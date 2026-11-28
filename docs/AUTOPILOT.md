@@ -81,8 +81,10 @@ and already-posted results are read from comments by `github-actions[bot]`
 (and, for the pull request, by the token's own user), never from anyone else's:
 on a public repository an outside comment carrying the marker text changes
 nothing. A scan that cannot record a failure still tries the pull requests
-behind it, and ends red. A pull request comment the token's owner is not
-allowed to post fails the report job; rerunning it posts the comment once.
+behind it, and ends red. The report tries both
+destinations (the tracking issue and, with the token, the pull request) whatever
+happens to the other; if either is rejected the job ends red after both were
+tried, and rerunning it posts to the one that failed, once.
 
 A pilot that cannot start (a commit with no readable harness, a preflight
 problem, a failed dispatch) is reported on the tracking issue with its attempt

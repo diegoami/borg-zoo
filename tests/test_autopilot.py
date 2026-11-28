@@ -449,6 +449,38 @@ class ResultTest(unittest.TestCase):
         ap.run_report(A, api, working)
         self.assertEqual(len(posted), 2)
 
+    def test_a_failing_tracking_issue_does_not_stop_the_pull_request_comment_and_vice_versa(self):
+        posted = []
+
+        def pr_ok(path, method='GET', body=None):
+            if path == 'user':
+                return {'login': 'owner'}
+            if method == 'POST':
+                posted.append(path)
+                return {}
+            return []
+
+        def pr_broken(path, method='GET', body=None):
+            if path == 'user':
+                return {'login': 'owner'}
+            raise RuntimeError('HTTP 403')
+
+        def tracking_down(path, method='GET', body=None):
+            raise RuntimeError('HTTP 503')
+        A, _ = self.pr_report(None)
+        with self.assertRaises(RuntimeError) as got:
+            ap.run_report(A, tracking_down, pr_ok)
+        self.assertEqual(posted, [f'repos/diegoami/borg-reborn-rs/issues/7/comments'])   # the PR got its comment
+        self.assertIn('tracking issue', str(got.exception))
+        self.assertNotIn('borg-reborn-rs#7', str(got.exception))
+        tracked = []
+        up = Api(**{'repos/diegoami/borg-zoo/issues?labels': [{'number': 40}],
+                    'repos/diegoami/borg-zoo/issues/40/comments': []})
+        with self.assertRaises(RuntimeError) as got:
+            ap.run_report(A, up, pr_broken)
+        self.assertEqual(len(up.writes), 1)                                           # the tracking issue got its own
+        self.assertIn('borg-reborn-rs#7', str(got.exception))
+
     def test_report_posts_once_and_skips_cancelled_runs(self):
         results = self.results()
         comments = []

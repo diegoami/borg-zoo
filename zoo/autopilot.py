@@ -588,17 +588,27 @@ def run_report(args, api=gh_api, pr_api=None):
     if args.dry_run:
         print(text)
         return 0
-    issue = find_tracking_issue(api)
-    if not already_posted(api, issue, marker):
-        comment(api, issue, text)
+    # Two destinations, each tried whatever happens to the other; a failure of either ends the job red
+    # (after both were tried), and a rerun posts to the one that failed, once (markers are looked for
+    # among this workflow's own comments only).
+    errors = []
+    try:
+        issue = find_tracking_issue(api)
+        if not already_posted(api, issue, marker):
+            comment(api, issue, text)
+    except Exception as err:
+        errors.append(f'the tracking issue: {err}')
     token = os.environ.get('PR_TOKEN', '')
     if token:  # a token with write access to borg-reborn-rs: the result also goes on the pull request
-        pr_api = pr_api or (lambda path, method='GET', body=None: gh_api(path, method, body, token))
-        # a rejected comment raises: the job is red, and a rerun posts it once (the marker is looked
-        # for among this token's own comments only)
-        login = pr_api('user')['login']
-        if not already_posted(pr_api, number, marker, SOURCE, login):
-            comment(pr_api, number, text, SOURCE)
+        try:
+            post_api = pr_api or (lambda path, method='GET', body=None: gh_api(path, method, body, token))
+            login = post_api('user')['login']
+            if not already_posted(post_api, number, marker, SOURCE, login):
+                comment(post_api, number, text, SOURCE)
+        except Exception as err:
+            errors.append(f'{SOURCE}#{number}: {err}')
+    if errors:
+        raise RuntimeError('result not delivered to: ' + '; '.join(errors))
     return 0
 
 
