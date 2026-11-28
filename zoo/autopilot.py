@@ -145,10 +145,15 @@ def pilot_runs(api):
 
 
 def ran_branches(api, names):
-    """The autopilot branches among `names` that have at least one compare.yml run, whatever its
-    state. A branch without one was pushed but never dispatched (or the dispatch failed)."""
-    return {name for name in names
-            if api(f'repos/{ZOO}/actions/workflows/compare.yml/runs?branch={name}&per_page=1').get('total_count', 0)}
+    """The autopilot branches among `names` that have a compare.yml run that was not cancelled, in
+    any other state. A branch without one was pushed but never dispatched, or its only runs were
+    cancelled (the label was removed, then put back): a fresh opt-in dispatches it again."""
+    out = set()
+    for name in names:
+        runs = api(f'repos/{ZOO}/actions/workflows/compare.yml/runs?branch={name}&per_page=100').get('workflow_runs', [])
+        if any(r.get('conclusion') != 'cancelled' for r in runs):
+            out.add(name)
+    return out
 
 
 # --- what a specimen pins ----------------------------------------------------
@@ -309,35 +314,40 @@ def redispatch(pull, api, shards, dispatch=None):
     return {'pull': number, 'head': head, 'branch': branch, 'experiment': experiment, 'redispatched': True}
 
 
-def start_pilot(pull, api, shards, run=git, dispatch=None):
+def commit_inputs(sha):
+    """What the shipped configuration of a borg-reborn-rs commit pins, read as data."""
+    with tempfile.TemporaryDirectory() as tmp:
+        fetch_commit(SOURCE, sha, tmp)
+        return pinned_inputs(lambda path: read_blob(tmp, path))
+
+
+def start_pilot(pull, api, shards, run=git, dispatch=None, root=None, inputs_of=commit_inputs):
     """Generate a pilot's branch for one pull request, push it and dispatch compare.yml on it.
-    A dispatch that fails leaves the branch; the next scan sees it has no run and dispatches again."""
+
+    The files are generated in a disposable worktree of HEAD, so a pilot that fails half way leaves
+    nothing in the checkout for the next one to commit. A dispatch that fails leaves the pushed
+    branch; the next scan sees it has no run and dispatches again."""
+    root = Path(root or ROOT)
     number, head = pull['number'], pull['head']['sha']
     base = merge_base(api, head)
     if base == head:
         raise RuntimeError('the head is its own merge base: nothing to compare')
-    with tempfile.TemporaryDirectory() as tmp:
-        inputs = {}
-        for sha in (head, base):
-            tree = Path(tmp) / sha[:8]
-            tree.mkdir()
-            fetch_commit(SOURCE, sha, tree)
-            inputs[sha] = pinned_inputs(lambda path, tree=tree: read_blob(tree, path))
-    start = run('rev-parse', 'HEAD')
+    inputs = {head: inputs_of(head), base: inputs_of(base)}
     branch = branch_name(number, head)
-    run('checkout', '-q', '-b', branch)
-    try:
-        exp_path, problems = generate(ROOT, number, head, base, inputs[head], inputs[base])
-        if problems:
-            raise RuntimeError('; '.join(problems))
-        run('add', '-A')
-        run('-c', 'user.name=borg-zoo', '-c', 'user.email=borg-zoo@users.noreply.github.com', 'commit', '-q', '-m',
-            f'Automatic pilot of {SOURCE}#{number} at {head[:8]} against {base[:8]} (borg-zoo#{ISSUE})')
-        run('push', 'origin', f'HEAD:refs/heads/{branch}')
-    finally:
-        run('checkout', '-q', '--detach', start)
-        run('branch', '-D', branch, check=False)
-    experiment = exp_path.relative_to(ROOT).as_posix()
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp) / 'work'
+        run('-C', str(root), 'worktree', 'add', '-q', '--detach', str(work), 'HEAD')
+        try:
+            exp_path, problems = generate(work, number, head, base, inputs[head], inputs[base])
+            if problems:
+                raise RuntimeError('; '.join(problems))
+            run('-C', str(work), 'add', '-A')
+            run('-C', str(work), '-c', 'user.name=borg-zoo', '-c', 'user.email=borg-zoo@users.noreply.github.com',
+                'commit', '-q', '-m', f'Automatic pilot of {SOURCE}#{number} at {head[:8]} against {base[:8]} (borg-zoo#{ISSUE})')
+            run('-C', str(work), 'push', 'origin', f'HEAD:refs/heads/{branch}')
+            experiment = exp_path.relative_to(work).as_posix()
+        finally:
+            run('-C', str(root), 'worktree', 'remove', '--force', str(work), check=False)
     (dispatch or dispatch_compare)(branch, experiment, shards)
     return {'pull': number, 'head': head, 'base': base, 'branch': branch, 'experiment': experiment}
 
@@ -347,15 +357,18 @@ def dispatch_compare(branch, experiment, shards):
                     '-f', f'experiment={experiment}', '-f', 'arm=', '-f', f'shards={shards}'], check=True)
 
 
-def choose(pulls, branches, runs, limit, ran=None):
-    """(to start, to cancel, deferred): what this scan does about the labelled pulls.
+def choose(pulls, branches, runs, limit, ran=None, skip=()):
+    """(candidates, to cancel, room): what this scan does about the labelled pulls.
 
-    Each pull is (pull, kind): kind "new" for a head with no branch, "dispatch" for a head whose
-    branch exists but never had a compare run (`ran` lists the branches that did; None counts every
-    branch as having run). A head with a run is done. A run of an autopilot branch whose pull
-    request has a newer head, or no longer asks for a pilot, is cancelled; it still holds its slot
-    until it has stopped, so it counts against `limit` this scan and the replacement starts at the
-    next one. The oldest pull requests start first."""
+    Each candidate is (pull, kind): kind "new" for a head with no branch, "dispatch" for a head whose
+    branch exists but has no run that was not cancelled (`ran` lists the branches that have one;
+    None counts every branch as having run). A head with a run is done; a head named in `skip`
+    (backing off after failures) is left out. A run of an autopilot branch whose pull request has a
+    newer head, or no longer asks for a pilot, is cancelled; it still holds its slot until it has
+    stopped, so it counts against `limit` this scan and the replacement starts at the next one.
+    `room` is the number of pilots that may start now: the caller tries the candidates, oldest pull
+    request first, until that many dispatches have succeeded, so a pull request that cannot be
+    prepared never blocks those behind it."""
     wanted = {p['number']: branch_name(p['number'], p['head']['sha']) for p in pulls}
     cancel = []
     for run in runs:
@@ -366,11 +379,13 @@ def choose(pulls, branches, runs, limit, ran=None):
     todo = []
     for p in pulls:
         name = wanted[p['number']]
+        if name in skip:
+            continue
         if name not in branches:
             todo.append((p, 'new'))
         elif ran is not None and name not in ran:
             todo.append((p, 'dispatch'))
-    return todo[:room], cancel, todo[room:]
+    return todo, cancel, room
 
 
 def find_tracking_issue(api, create=True):
@@ -405,38 +420,79 @@ def already_posted(api, issue, marker):
         page += 1
 
 
-def run_scan(api=gh_api, dry_run=False, start=start_pilot, redo=redispatch):
+FAILED = re.compile(r'<!-- autopilot (?:new|dispatch)-failed pr=(\d+) head=([0-9a-f]+) -->')
+BACKOFF = datetime.timedelta(minutes=30)   # after the first failure; doubles with each
+MAX_ATTEMPTS = 5                           # then the head is left until the pull request moves on
+
+
+def failure_history(api, issue):
+    """{(pull number, head8): [times of its failed attempts]} from the tracking issue's comments."""
+    out, page = {}, 1
+    while True:
+        batch = api(f'repos/{ZOO}/issues/{issue}/comments?per_page=100&page={page}')
+        for c in batch:
+            m = FAILED.search(c['body'])
+            if m:
+                out.setdefault((int(m.group(1)), m.group(2)), []).append(
+                    datetime.datetime.fromisoformat(c['created_at'].replace('Z', '+00:00')))
+        if len(batch) < 100:
+            return out
+        page += 1
+
+
+def backing_off(failures, now):
+    """The (number, head8) keys that must not be tried yet: the last failure is more recent than
+    BACKOFF * 2**(failures - 1) ago, or MAX_ATTEMPTS failures have been recorded."""
+    out = set()
+    for key, times in failures.items():
+        if len(times) >= MAX_ATTEMPTS or now - max(times) < BACKOFF * 2 ** (len(times) - 1):
+            out.add(key)
+    return out
+
+
+def run_scan(api=gh_api, dry_run=False, start=start_pilot, redo=redispatch, now=None):
+    now = now or datetime.datetime.now(datetime.timezone.utc)
     label, limit, shards = setting('AUTOPILOT_LABEL', 'zoo-pilot'), setting('AUTOPILOT_MAX', 1), setting('AUTOPILOT_SHARDS', 3)
     pulls = requested_pulls(api, label)
     branches = pilot_branches(api)
     wanted = {branch_name(p['number'], p['head']['sha']) for p in pulls}
     runs = pilot_runs(api)
-    todo, cancel, deferred = choose(pulls, branches, runs, limit, ran_branches(api, wanted & branches))
-    report = {'labelled': [p['number'] for p in pulls], 'start': [(p['number'], kind) for p, kind in todo],
-              'cancel': [r['id'] for r in cancel], 'deferred': [p['number'] for p, _ in deferred],
-              'started': [], 'failed': []}
+    issue = find_tracking_issue(api, create=False)
+    failures = failure_history(api, issue) if issue else {}
+    waiting = backing_off(failures, now)
+    skip = {branch_name(p['number'], p['head']['sha']) for p in pulls if (p['number'], p['head']['sha'][:8]) in waiting}
+    todo, cancel, room = choose(pulls, branches, runs, limit, ran_branches(api, wanted & branches), skip)
+    report = {'labelled': [p['number'] for p in pulls], 'candidates': [(p['number'], kind) for p, kind in todo],
+              'backing_off': sorted(n for n, _ in waiting), 'room': room,
+              'cancel': [r['id'] for r in cancel], 'started': [], 'failed': [], 'deferred': []}
     print(json.dumps(report))
     if dry_run:
         return report
     for r in cancel:
         subprocess.run(['gh', 'run', 'cancel', str(r['id']), '--repo', ZOO], check=False)
     active = {r['branch'] for r in runs}
-    for name in stale_branches(api, wanted, active, datetime.datetime.now(datetime.timezone.utc)):
+    for name in stale_branches(api, wanted, active, now):
         api(f'repos/{ZOO}/git/refs/heads/{name}', 'DELETE')
     for pull, kind in todo:
+        if room <= 0:
+            report['deferred'].append(pull['number'])
+            continue
         number, head = pull['number'], pull['head']['sha']
         try:
             report['started'].append((redo if kind == 'dispatch' else start)(pull, api, shards))
-        except Exception as err:  # one pull request's trouble must not stop the others
+            room -= 1          # only a dispatched pilot takes a slot; a failed attempt takes none
+        except Exception as err:  # one pull request's trouble must not stop the others, nor block them
             print(f'pilot of #{number} {head[:8]} failed to {"dispatch" if kind == "dispatch" else "start"}: {err}',
                   file=sys.stderr)
             report['failed'].append({'pull': number, 'error': str(err)})
+            tries = len(failures.get((number, head[:8]), [])) + 1
+            issue = issue or find_tracking_issue(api)
             marker = MARK.format(kind=f'{kind}-failed', pr=number, head=head[:8])
-            issue = find_tracking_issue(api)
-            if not already_posted(api, issue, marker):
-                comment(api, issue, f'{marker}\n**Pilot of {SOURCE}#{number} ({head[:8]}) could not start.** '
-                                    f'`{err}`\n\n{"The branch is kept and the dispatch is tried again at the next scan." if kind == "dispatch" else "It is tried again at the next scan."} '
-                                    'A new push to the pull request is piloted as a new head.')
+            again = ('It is tried again after a back-off, and not at all after '
+                     f'{MAX_ATTEMPTS} failures; a new push is piloted as a new head.' if tries < MAX_ATTEMPTS else
+                     f'This was attempt {tries}: it is not tried again for this head.')
+            comment(api, issue, f'{marker}\n**Pilot of {SOURCE}#{number} ({head[:8]}) could not '
+                                f'{"be dispatched" if kind == "dispatch" else "start"} (attempt {tries}).** `{err}`\n\n{again}')
     return report
 
 

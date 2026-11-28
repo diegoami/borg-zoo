@@ -42,12 +42,18 @@ fewer than `AUTOPILOT_MAX` pilots are queued or running:
 2. writes a YAML definition, the two specimens, the profile and the experiment
    with the zoo's own `define` machinery and checks that they plan and pass
    the preflight;
-3. commits those files on a branch `autopilot/prN-HEAD8` made from main, pushes
-   it and dispatches `compare.yml` on it.
+3. commits those files, from a disposable worktree of main (a pilot that fails
+   half way leaves nothing for the next), on a branch `autopilot/prN-HEAD8`,
+   pushes it and dispatches `compare.yml` on it.
+
+The pull requests are tried oldest first until enough dispatches have
+succeeded to fill the limit: a pull request that cannot be prepared uses no
+slot and never blocks the ones behind it.
 
 **The record that a head was piloted is a `compare.yml` run on its branch.**
-A branch with no run (the dispatch failed after the push) is dispatched again
-at the next scan without being rebuilt. A new push to the
+A branch with no run that was not cancelled (the dispatch failed after the
+push, or its pilot was cancelled when the label was removed and the label is
+back) is dispatched again at the next scan without being rebuilt. A new push to the
 pull request is piloted once, and the older pilot of that pull request is
 cancelled, and the cancelled pilot keeps its slot until it has stopped, so the
 new head starts at the next scan. A pilot is also cancelled when its label is
@@ -71,8 +77,9 @@ from the exact run and attempt that finished, never from another run of the
 same experiment.
 
 A pilot that cannot start (a commit with no readable harness, a preflight
-problem) is reported once, on the tracking issue, and retried when the head
-changes.
+problem, a failed dispatch) is reported on the tracking issue with its attempt
+number, retried after a back-off of 30 minutes that doubles with each failure,
+and given up after 5 for that head; a new push is a new head.
 
 ## Settings (the owner's decisions; defaults chosen 2026-11-28)
 

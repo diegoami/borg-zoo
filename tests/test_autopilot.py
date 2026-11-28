@@ -51,9 +51,9 @@ class SelectTest(unittest.TestCase):
     def test_a_piloted_head_is_not_piloted_again(self):
         pulls = [pull(3, HEAD), pull(4, BASE)]
         branch = ap.branch_name(3, HEAD)
-        todo, cancel, deferred = ap.choose(pulls, {branch}, [], limit=5, ran={branch})
+        todo, cancel, room = ap.choose(pulls, {branch}, [], limit=5, ran={branch})
         self.assertEqual([(p['number'], kind) for p, kind in todo], [(4, 'new')])
-        self.assertEqual((cancel, deferred), ([], []))
+        self.assertEqual((cancel, room), ([], 5))
 
     def test_a_pushed_branch_that_never_ran_is_dispatched_again_not_rebuilt(self):
         branch = ap.branch_name(3, HEAD)
@@ -63,76 +63,105 @@ class SelectTest(unittest.TestCase):
     def test_a_new_head_is_piloted_once_and_the_old_run_is_cancelled_but_still_holds_its_slot(self):
         old = {'id': 7, 'branch': ap.branch_name(3, HEAD), 'status': 'in_progress'}
         branches = {ap.branch_name(3, HEAD)}
-        todo, cancel, deferred = ap.choose([pull(3, OTHER)], branches, [old], limit=1, ran=branches)
+        todo, cancel, room = ap.choose([pull(3, OTHER)], branches, [old], limit=1, ran=branches)
         self.assertEqual([r['id'] for r in cancel], [7])
-        self.assertEqual(todo, [])                      # the old pilot may still be running
-        self.assertEqual([p['head']['sha'] for p, _ in deferred], [OTHER])
-        todo, cancel, _ = ap.choose([pull(3, OTHER)], branches, [], limit=1, ran=branches)  # next scan
-        self.assertEqual([p['head']['sha'] for p, _ in todo], [OTHER])
+        self.assertEqual(room, 0)                       # the old pilot may still be running
+        todo, cancel, room = ap.choose([pull(3, OTHER)], branches, [], limit=1, ran=branches)  # next scan
+        self.assertEqual(([p['head']['sha'] for p, _ in todo], room), ([OTHER], 1))
 
-    def test_the_limit_counts_pilots_in_flight_and_defers_the_rest(self):
+    def test_the_room_counts_pilots_in_flight(self):
         running = [{'id': 1, 'branch': ap.branch_name(1, HEAD), 'status': 'queued'}]
         pulls = [pull(1, HEAD), pull(2, BASE), pull(3, OTHER)]
         have = {ap.branch_name(1, HEAD)}
-        todo, cancel, deferred = ap.choose(pulls, have, running, limit=2, ran=have)
-        self.assertEqual([p['number'] for p, _ in todo], [2])
-        self.assertEqual([p['number'] for p, _ in deferred], [3])
-        todo, _, deferred = ap.choose(pulls, have, running, limit=1, ran=have)
-        self.assertEqual((todo, [p['number'] for p, _ in deferred]), ([], [2, 3]))
+        todo, _, room = ap.choose(pulls, have, running, limit=2, ran=have)
+        self.assertEqual(([p['number'] for p, _ in todo], room), ([2, 3], 1))
+        self.assertEqual(ap.choose(pulls, have, running, limit=1, ran=have)[2], 0)
 
     def test_a_run_whose_label_was_removed_is_cancelled(self):
         old = {'id': 7, 'branch': ap.branch_name(3, HEAD), 'status': 'queued'}
         _, cancel, _ = ap.choose([], {ap.branch_name(3, HEAD)}, [old], limit=1, ran=set())
         self.assertEqual([r['id'] for r in cancel], [7])
 
+    def test_a_head_backing_off_is_left_out_and_does_not_cancel_its_run(self):
+        branch = ap.branch_name(3, HEAD)
+        todo, cancel, _ = ap.choose([pull(3, HEAD), pull(4, BASE)], set(), [], limit=1, skip={branch})
+        self.assertEqual([p['number'] for p, _ in todo], [4])
+
+    def test_a_branch_whose_runs_were_all_cancelled_is_dispatched_again(self):
+        branch = ap.branch_name(3, HEAD)
+        runs = {'cancelled': {'workflow_runs': [{'conclusion': 'cancelled'}]},
+                'failed': {'workflow_runs': [{'conclusion': 'cancelled'}, {'conclusion': 'failure'}]},
+                'running': {'workflow_runs': [{'conclusion': None}]}, 'none': {'workflow_runs': []}}
+        for kind, expected in (('cancelled', set()), ('failed', {branch}), ('running', {branch}), ('none', set())):
+            api = Api(**{'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs?branch=': runs[kind]})
+            self.assertEqual(ap.ran_branches(api, {branch}), expected, kind)
+
     def test_dry_run_reports_and_changes_nothing(self):
         api = Api(**{'repos/diegoami/borg-reborn-rs/pulls': [pull(3, HEAD)],
                      'repos/diegoami/borg-zoo/git/matching-refs': [],
+                     'repos/diegoami/borg-zoo/issues?labels': [],
                      'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs': {'workflow_runs': []}})
         report = ap.run_scan(api, dry_run=True)
-        self.assertEqual(report['start'], [(3, 'new')])
+        self.assertEqual(report['candidates'], [(3, 'new')])
         self.assertEqual(api.writes, [])
 
-    def test_a_pull_that_cannot_start_is_reported_once_and_does_not_stop_the_rest(self):
-        issue = [{'number': 40}]
+    def scan_api(self, pulls, comments):
+        return Api(**{'repos/diegoami/borg-reborn-rs/pulls': pulls,
+                      'repos/diegoami/borg-zoo/git/matching-refs': [],
+                      'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs': {'workflow_runs': []},
+                      'repos/diegoami/borg-zoo/issues?labels': [{'number': 40}],
+                      'repos/diegoami/borg-zoo/issues/40/comments': lambda path: comments})
+
+    def test_a_pull_that_cannot_be_prepared_does_not_block_the_ones_behind_it(self):
+        import os
+        os.environ['AUTOPILOT_MAX'] = '1'
+        self.addCleanup(os.environ.pop, 'AUTOPILOT_MAX')
         comments = []
-        api = Api(**{'repos/diegoami/borg-reborn-rs/pulls': [pull(3, HEAD), pull(4, BASE)],
-                     'repos/diegoami/borg-zoo/git/matching-refs': [],
-                     'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs': {'workflow_runs': []},
-                     'repos/diegoami/borg-zoo/issues?labels': issue,
-                     'repos/diegoami/borg-zoo/issues/40/comments': lambda path: comments})
+        api = self.scan_api([pull(3, HEAD), pull(4, BASE), pull(5, OTHER)], comments)
 
         def start(p, api, shards):
             if p['number'] == 3:
                 raise RuntimeError('no harness')
             return {'pull': p['number']}
-        import os
-        os.environ['AUTOPILOT_MAX'] = '5'
-        self.addCleanup(os.environ.pop, 'AUTOPILOT_MAX')
         report = ap.run_scan(api, start=start)
         self.assertEqual([s['pull'] for s in report['started']], [4])
         self.assertEqual([f['pull'] for f in report['failed']], [3])
+        self.assertEqual(report['deferred'], [5])       # the slot is taken by 4, not by the failed attempt
         self.assertEqual(len(api.writes), 1)
-        self.assertIn('could not start', api.writes[0][2]['body'])
+        self.assertIn('attempt 1', api.writes[0][2]['body'])
         self.assertIn('Posted by the zoo', api.writes[0][2]['body'])
-        comments.append({'body': api.writes[0][2]['body']})  # the next run sees it and stays quiet
-        api.writes.clear()
-        ap.run_scan(api, start=start)
-        self.assertEqual(api.writes, [])
 
-
-class StaleTest(unittest.TestCase):
-    def test_only_old_unwanted_idle_branches_go(self):
+    def test_failures_back_off_and_stop_after_the_maximum(self):
         import datetime
-        now = datetime.datetime(2026, 12, 10, tzinfo=datetime.timezone.utc)
-        dates = {'1': '2026-12-01T00:00:00Z', '2': '2026-12-01T00:00:00Z', '3': '2026-12-01T00:00:00Z',
-                 '4': '2026-12-09T00:00:00Z'}
-        refs = [{'ref': f'refs/heads/autopilot/pr{i}-aaaaaaaa', 'object': {'sha': str(i)}} for i in (1, 2, 3, 4)]
-        api = Api(**{'repos/diegoami/borg-zoo/git/matching-refs': refs,
-                     'repos/diegoami/borg-zoo/commits/': lambda path: {'commit': {'committer': {'date': dates[path.rsplit('/', 1)[1]]}}}})
-        gone = ap.stale_branches(api, {'autopilot/pr1-aaaaaaaa'}, {'autopilot/pr2-aaaaaaaa'}, now)
-        self.assertEqual(gone, ['autopilot/pr3-aaaaaaaa'])  # 1 wanted, 2 running, 4 recent
+        t0 = datetime.datetime(2026, 11, 28, 12, 0, tzinfo=datetime.timezone.utc)
+        minutes = lambda n: t0 + datetime.timedelta(minutes=n)  # noqa: E731
+        key = (3, 'aaaaaaaa')
+        self.assertEqual(ap.backing_off({}, t0), set())
+        self.assertEqual(ap.backing_off({key: [t0]}, minutes(10)), {key})
+        self.assertEqual(ap.backing_off({key: [t0]}, minutes(31)), set())
+        self.assertEqual(ap.backing_off({key: [t0, minutes(31)]}, minutes(31 + 45)), {key})   # now 60 min
+        self.assertEqual(ap.backing_off({key: [t0, minutes(31)]}, minutes(31 + 61)), set())
+        self.assertEqual(ap.backing_off({key: [t0] * 5}, minutes(100000)), {key})              # given up
 
+    def test_a_failed_head_is_not_tried_again_until_its_back_off_ends(self):
+        import datetime
+        import os
+        os.environ['AUTOPILOT_MAX'] = '1'
+        self.addCleanup(os.environ.pop, 'AUTOPILOT_MAX')
+        failed_at = datetime.datetime(2026, 11, 28, 12, 0, tzinfo=datetime.timezone.utc)
+        comments = [{'body': ap.MARK.format(kind='new-failed', pr=3, head='aaaaaaaa'), 'created_at': '2026-11-28T12:00:00Z'}]
+        tried = []
+
+        def start(p, api, shards):
+            tried.append(p['number'])
+            return {'pull': p['number']}
+        api = self.scan_api([pull(3, HEAD), pull(4, BASE)], comments)
+        ap.run_scan(api, start=start, now=failed_at + datetime.timedelta(minutes=10))
+        self.assertEqual(tried, [4])
+        tried.clear()
+        api = self.scan_api([pull(3, HEAD)], comments)
+        ap.run_scan(api, start=start, now=failed_at + datetime.timedelta(minutes=40))
+        self.assertEqual(tried, [3])
 
 class ReconcileTest(unittest.TestCase):
     def test_a_branch_without_a_run_is_dispatched_again_and_a_branch_with_one_is_left(self):
@@ -141,7 +170,9 @@ class ReconcileTest(unittest.TestCase):
                      'repos/diegoami/borg-zoo/git/matching-refs': [{'ref': f'refs/heads/{branch3}', 'object': {'sha': 'x'}},
                                                                     {'ref': f'refs/heads/{branch4}', 'object': {'sha': 'y'}}],
                      'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs?branch=': (
-                         lambda path: {'total_count': 1 if branch4 in path else 0}),
+                         lambda path: {'workflow_runs': [{'conclusion': 'success'}] if branch4 in path else []}),
+                     'repos/diegoami/borg-zoo/issues?labels': [{'number': 40}],
+                     'repos/diegoami/borg-zoo/issues/40/comments': [],
                      'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs?status': {'workflow_runs': []},
                      'repos/diegoami/borg-zoo/commits/': {'commit': {'committer': {'date': '2026-11-28T00:00:00Z'}}}})
         import os
@@ -158,6 +189,52 @@ class ReconcileTest(unittest.TestCase):
             raise RuntimeError('HTTP 502')
         with self.assertRaises(RuntimeError):
             ap.redispatch(pull(3, HEAD), None, 3, dispatch=dispatch)
+
+
+class WorktreeTest(unittest.TestCase):
+    def sh(self, *args, cwd=None):
+        return subprocess.run(args, cwd=cwd, capture_output=True, text=True, check=True).stdout
+
+    def test_a_pilot_that_fails_half_way_leaves_nothing_for_the_next_one(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root, origin = Path(tmp.name) / 'root', Path(tmp.name) / 'origin.git'
+        for folder in ('catalogue', 'definitions', 'experiments'):
+            (root / folder).mkdir(parents=True)
+        (root / 'definitions/.keep').write_text('')
+        (root / 'experiments/.keep').write_text('')
+        (root / 'catalogue/specimens.json').write_text(json.dumps({'harness': {'commit': 'd' * 40}, 'specimens': {
+            # the pilot of HEAD collides with a specimen of that name pinned differently: preparation fails
+            # after its definition was written
+            ap.specimen_name(HEAD): {'repository': ap.SOURCE, 'ref': OTHER, 'kind': 'borg-rs'}}}))
+        (root / 'catalogue/profiles.json').write_text(json.dumps({'profiles': {}}))
+        (root / 'catalogue/suites.json').write_text(json.dumps({'suites': {
+            'classes-1800-verysmall': {'seeds': [1, 2, 3], 'birth': 'fixed', 'cap': 100000}}}))
+        self.sh('git', 'init', '-q', cwd=root)
+        self.sh('git', 'add', '-A', cwd=root)
+        self.sh('git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'main', cwd=root)
+        self.sh('git', 'init', '-q', '--bare', str(origin))
+        self.sh('git', 'remote', 'add', 'origin', str(origin), cwd=root)
+        dispatched = []
+        api = lambda path, method='GET', body=None: {'merge_base_commit': {'sha': BASE}}  # noqa: E731
+        inputs = lambda sha: {}  # noqa: E731
+
+        def start(number, head):
+            return ap.start_pilot(pull(number, head), api, 3, root=root, inputs_of=inputs,
+                                  dispatch=lambda *a: dispatched.append(a))
+        with self.assertRaises(RuntimeError):
+            start(3, HEAD)
+        self.assertEqual(self.sh('git', 'status', '--porcelain', cwd=root), '')       # no catalogue change, no definition
+        self.assertEqual(len(self.sh('git', 'worktree', 'list', cwd=root).splitlines()), 1)
+        self.assertEqual(dispatched, [])
+        started = start(4, OTHER)                                                      # a later pilot is clean
+        files = self.sh('git', '--git-dir', str(origin), 'diff-tree', '--no-commit-id', '--name-only', '-r',
+                        started['branch']).split()
+        self.assertEqual(sorted(files), ['catalogue/profiles.json', 'catalogue/specimens.json',
+                                         f'definitions/{ap.experiment_name(4, OTHER)}.yaml',
+                                         f'experiments/{ap.experiment_name(4, OTHER)}.json'])
+        self.assertEqual(self.sh('git', 'status', '--porcelain', cwd=root), '')
+        self.assertEqual(dispatched, [(ap.branch_name(4, OTHER), f'experiments/{ap.experiment_name(4, OTHER)}.json', 3)])
 
 
 class InputsTest(unittest.TestCase):
