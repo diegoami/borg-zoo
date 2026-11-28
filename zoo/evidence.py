@@ -16,8 +16,10 @@ def attach(record, directory):
     files = {}
     for path in sorted(directory.rglob('*')):
         if path.is_file() and path.name != 'evidence.json':
+            with path.open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
             files[str(path.relative_to(directory))] = {
-                'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                'sha256': digest,
                 'bytes': path.stat().st_size,
             }
     missing = []
