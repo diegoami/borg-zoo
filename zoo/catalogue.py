@@ -15,7 +15,7 @@ FORCED = 'borg_cheat_death = FALSE\nborg_respawn_winners = FALSE\n'
 MODE_CUTOFF = 'fd683cedbc74e1cbfabed276526964d0b04ee93c'
 MODE_CUTOFF_DATE = '2026-11-10'
 MODE_CUTOFF_HARNESS = '9ca986616cca66fe0f09de2b4cdc48591f94d33d'
-MODE_CUTOFF_REPOSITORY = 'diegoami/better-borg-c'
+MODE_CUTOFF_REPOSITORY = 'diegoami/patched-borg-c'
 MODE_CUTOFF_POST = {
     'fd683cedbc74e1cbfabed276526964d0b04ee93c',  # 4.2.6-bbc-munchkin-by-class
     '017e038e8726a7a423887a366b5d40e89c0550a1',  # 4.2.6-bbc-m8

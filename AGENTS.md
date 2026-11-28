@@ -17,7 +17,7 @@ gh run list -R diegoami/borg-zoo --limit 10
 
 Related repositories, read only:
 
-- [better-borg-c](https://github.com/diegoami/better-borg-c): the native C
+- [better-borg-c](https://github.com/diegoami/patched-borg-c): the native C
   Borg with carried fixes, and the runner the zoo uses.
 - [neo-angband-tracker](https://github.com/diegoami/neo-angband-tracker): the
   C Borg specification (`docs/c-borg/BORG_SPEC.md`), the tunable-Borg plan
