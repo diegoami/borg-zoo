@@ -80,7 +80,7 @@ changes.
 |---|---|---|
 | label | `zoo-pilot` | repository variable `AUTOPILOT_LABEL` |
 | size and suite | `classes-1800-verysmall`, 45 starts, 100,000 turns, 3 shards per specimen | shards: variable `AUTOPILOT_SHARDS`; suite: `TIER` in `zoo/autopilot.py` (a larger tier is the owner's call, RULES 14) |
-| pilots at once | 1 (at most about 8 of the 20 shared job slots) | variable `AUTOPILOT_MAX` |
+| pilots at once | 1 (about 8 jobs at once: 6 run jobs, 2 builds; the shared slot count is unmeasured, 36 jobs have run at once, see diegoami/borg-reborn-rs#1437) | variable `AUTOPILOT_MAX` |
 | where the result goes | tracking issue in borg-zoo; also the pull request if `ZOO_PILOT_COMMENT_TOKEN` exists | the secret: a fine-grained token with Issues and Pull requests write on `diegoami/borg-reborn-rs`; **the owner creates it**, no code change follows |
 | `exp/**` commits | not piloted: only pull requests into `track-p` | borg-reborn-rs#1424 is CI only for now |
 
