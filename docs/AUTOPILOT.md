@@ -33,19 +33,25 @@ through the public API (the workflow token is enough for a public
 repository; **no new secret**). For each head without a pilot, and while
 fewer than `AUTOPILOT_MAX` pilots are queued or running:
 
-1. fetches the head and the merge base and pins what the shipped configuration
-   reads (its scary list, and its plan if it names one) by sha256, as a
-   specimen must (`zoo/borgrs.py`);
+1. fetches the head and the merge base (git objects only: nothing is checked
+   out or run) and pins what the shipped configuration reads (its scary list,
+   and its plan if it names one) by sha256, as a specimen must
+   (`zoo/borgrs.py`). Their files are read as data by this repository's own
+   parser, as regular files only, with bare file names; the pull request's
+   `pborg-settings.py` is never imported;
 2. writes a YAML definition, the two specimens, the profile and the experiment
    with the zoo's own `define` machinery and checks that they plan and pass
    the preflight;
 3. commits those files on a branch `autopilot/prN-HEAD8` made from main, pushes
    it and dispatches `compare.yml` on it.
 
-**The branch name is the record that a head was piloted.** A new push to the
+**The record that a head was piloted is a `compare.yml` run on its branch.**
+A branch with no run (the dispatch failed after the push) is dispatched again
+at the next scan without being rebuilt. A new push to the
 pull request is piloted once, and the older pilot of that pull request is
-cancelled. A pilot is also cancelled when its label is removed or the pull
-request is closed. An `autopilot/*` branch with nothing running on it that is
+cancelled, and the cancelled pilot keeps its slot until it has stopped, so the
+new head starts at the next scan. A pilot is also cancelled when its label is
+removed or the pull request is closed. An `autopilot/*` branch with nothing running on it that is
 no pull request's current head is deleted when its commit is a week old.
 
 The generated files **never enter `main`**: they live on the branch only, so
@@ -55,6 +61,14 @@ its own catalogue snapshot, so the site and the reports read it without them.
 A pilot made this way never counts as the pilot RULES 16 asks of a later tier
 of the same specimens: that rule reads main's `experiments/`, which these are
 not in. A later tier is still requested the usual way.
+
+**What runs untrusted code.** The scheduled job holds a write token
+(branches, dispatch, issues) and runs only this repository's code on data from
+the pull request. The pull request's code is built and played by
+`compare.yml`'s build and run jobs, which have read-only tokens and no secret,
+as for every specimen. The report job (`workflow_run`) posts a result only
+from the exact run and attempt that finished, never from another run of the
+same experiment.
 
 A pilot that cannot start (a commit with no readable harness, a preflight
 problem) is reported once, on the tracking issue, and retried when the head

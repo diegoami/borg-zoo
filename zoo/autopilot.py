@@ -31,7 +31,6 @@ Pilots only: a larger tier is still the owner's call (RULES 14, 16).
 import argparse
 import datetime
 import hashlib
-import importlib.util
 import json
 import os
 import re
@@ -145,52 +144,89 @@ def pilot_runs(api):
     return out
 
 
+def ran_branches(api, names):
+    """The autopilot branches among `names` that have at least one compare.yml run, whatever its
+    state. A branch without one was pushed but never dispatched (or the dispatch failed)."""
+    return {name for name in names
+            if api(f'repos/{ZOO}/actions/workflows/compare.yml/runs?branch={name}&per_page=1').get('total_count', 0)}
+
+
 # --- what a specimen pins ----------------------------------------------------
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def fetch_checkout(repository, sha, into):
-    """The commit's tree, in `into`, from a public repository."""
+NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]*')   # a bare file name; no path, no leading dot
+ENTRY = re.compile(r'(borg_[a-zA-Z0-9_@]+):[ \t]*(.*)')
+
+
+def fetch_commit(repository, sha, into):
+    """Fetch one commit of a public repository into the empty git directory `into`. Nothing is
+    checked out and nothing of it is run: its files are read as data with read_blob."""
     def git(*args):
         done = subprocess.run(['git', '-C', str(into), *args], capture_output=True, text=True)
         if done.returncode:
             raise RuntimeError(f'git {args[0]} {repository}@{sha[:8]}: {done.stderr.strip()}')
     git('init', '-q')
     git('fetch', '-q', '--depth', '1', f'https://github.com/{repository}', sha)
-    git('checkout', '-q', 'FETCH_HEAD')
 
 
-def shipped_settings(tree):
-    """The settings the commit's shipped configuration (harness/pborg.yaml, or harness/borg.txt
-    before it) writes: {name: text}."""
-    harness = Path(tree) / 'harness'
-    if (harness / 'pborg.yaml').is_file():
-        spec = importlib.util.spec_from_file_location('pborg_settings', harness / 'pborg-settings.py')
-        editor = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(editor)
-        return dict(editor.settings((harness / 'pborg.yaml').read_text(encoding='utf-8')))
+def read_blob(into, path, commit='FETCH_HEAD'):
+    """The bytes of a regular file of the fetched commit, or None. A symbolic link or a submodule
+    is not read."""
+    listed = subprocess.run(['git', '-C', str(into), 'ls-tree', '-z', commit, '--', path],
+                            capture_output=True, text=True)
+    if listed.returncode or not listed.stdout:
+        return None
+    mode, kind, *_ = listed.stdout.split(None, 2)
+    if kind != 'blob' or mode not in ('100644', '100755'):
+        return None
+    return subprocess.run(['git', '-C', str(into), 'show', f'{commit}:{path}'], capture_output=True, check=True).stdout
+
+
+def parse_settings(text):
+    """{name: value text} of the single-line `borg_name: value` entries of a pborg.yaml, or of the
+    `borg_name = value` lines of a borg.txt. The pull request's own settings editor is never run
+    (it would run its code with this job's write token): this is the same reading, here."""
     values = {}
-    for line in (harness / 'borg.txt').read_text(encoding='utf-8', errors='replace').splitlines():
-        m = re.match(r'^[ \t]*(borg_\w+)[ \t]*=[ \t]*(.*?)[ \t]*$', line)
-        if m:
-            values[m.group(1)] = m.group(2)
+    for line in text.splitlines():
+        match = ENTRY.fullmatch(line.rstrip('\r'))
+        if match:
+            name, value = match.groups()
+            if value.startswith('"'):
+                try:
+                    value, _ = json.JSONDecoder().raw_decode(value)
+                except ValueError:
+                    continue
+            else:
+                value = re.split(r'\s+#', value, maxsplit=1)[0].strip()
+            values[name] = value
+            continue
+        match = re.match(r'^[ \t]*(borg_\w+)[ \t]*=[ \t]*(.*?)[ \t]*$', line)
+        if match:
+            values[match.group(1)] = match.group(2)
     return values
 
 
-def pinned_inputs(tree):
-    """{'scary_lists': {name: sha256}, 'plans': {name: sha256}} the shipped configuration reads,
-    as a specimen pins them (the build refuses a scary list the specimen does not pin)."""
-    harness = Path(tree) / 'harness'
-    values = shipped_settings(tree)
+def pinned_inputs(read):
+    """{'scary_lists': {name: sha256}, 'plans': {name: sha256}} the shipped configuration of a
+    commit reads, as a specimen pins them (the build refuses a scary list the specimen does not pin).
+    `read(path)` gives a file's bytes or None."""
+    text = read('harness/pborg.yaml') or read('harness/borg.txt')
+    if text is None:
+        raise RuntimeError('the commit has neither harness/pborg.yaml nor harness/borg.txt')
+    values = parse_settings(text.decode('utf-8', errors='replace'))
     out = {}
-    scary = values.get('borg_scary_list')
-    if scary and scary != 'none':
-        out['scary_lists'] = {scary: sha256((harness / scary).read_bytes())}
-    plan = values.get('borg_plan')
-    if plan and plan != 'none':
-        out['plans'] = {plan: sha256((harness / 'plans' / plan).read_bytes())}
+    for key, folder, field in (('borg_scary_list', 'harness', 'scary_lists'), ('borg_plan', 'harness/plans', 'plans')):
+        name = values.get(key)
+        if name and name != 'none':
+            if not NAME.fullmatch(name):
+                raise RuntimeError(f'{key} {name!r} is not a bare file name')
+            data = read(f'{folder}/{name}')
+            if data is None:
+                raise RuntimeError(f'{folder}/{name} is not a regular file of the commit')
+            out[field] = {name: sha256(data)}
     return out
 
 
@@ -265,8 +301,17 @@ def git(*args, check=True):
     return done.stdout.strip()
 
 
+def redispatch(pull, api, shards, dispatch=None):
+    """Dispatch compare.yml on the branch of a pilot that was pushed and never ran."""
+    number, head = pull['number'], pull['head']['sha']
+    branch, experiment = branch_name(number, head), f'experiments/{experiment_name(number, head)}.json'
+    (dispatch or dispatch_compare)(branch, experiment, shards)
+    return {'pull': number, 'head': head, 'branch': branch, 'experiment': experiment, 'redispatched': True}
+
+
 def start_pilot(pull, api, shards, run=git, dispatch=None):
-    """Generate a pilot's branch for one pull request, push it and dispatch compare.yml on it."""
+    """Generate a pilot's branch for one pull request, push it and dispatch compare.yml on it.
+    A dispatch that fails leaves the branch; the next scan sees it has no run and dispatches again."""
     number, head = pull['number'], pull['head']['sha']
     base = merge_base(api, head)
     if base == head:
@@ -276,8 +321,8 @@ def start_pilot(pull, api, shards, run=git, dispatch=None):
         for sha in (head, base):
             tree = Path(tmp) / sha[:8]
             tree.mkdir()
-            fetch_checkout(SOURCE, sha, tree)
-            inputs[sha] = pinned_inputs(tree)
+            fetch_commit(SOURCE, sha, tree)
+            inputs[sha] = pinned_inputs(lambda path, tree=tree: read_blob(tree, path))
     start = run('rev-parse', 'HEAD')
     branch = branch_name(number, head)
     run('checkout', '-q', '-b', branch)
@@ -302,22 +347,29 @@ def dispatch_compare(branch, experiment, shards):
                     '-f', f'experiment={experiment}', '-f', 'arm=', '-f', f'shards={shards}'], check=True)
 
 
-def choose(pulls, branches, runs, limit):
-    """(to start, to cancel, deferred): which labelled pulls get a pilot now.
+def choose(pulls, branches, runs, limit, ran=None):
+    """(to start, to cancel, deferred): what this scan does about the labelled pulls.
 
-    A pull request whose head already has a branch is done. A run of an autopilot branch whose
-    pull request has a newer head, or no longer asks for a pilot, is cancelled. The pilots in
-    flight count against `limit`; the oldest pull requests start first."""
+    Each pull is (pull, kind): kind "new" for a head with no branch, "dispatch" for a head whose
+    branch exists but never had a compare run (`ran` lists the branches that did; None counts every
+    branch as having run). A head with a run is done. A run of an autopilot branch whose pull
+    request has a newer head, or no longer asks for a pilot, is cancelled; it still holds its slot
+    until it has stopped, so it counts against `limit` this scan and the replacement starts at the
+    next one. The oldest pull requests start first."""
     wanted = {p['number']: branch_name(p['number'], p['head']['sha']) for p in pulls}
-    cancel, live = [], []
+    cancel = []
     for run in runs:
         parsed = parse_branch(run['branch'])
         if parsed and wanted.get(parsed[0]) != run['branch']:
             cancel.append(run)
-        else:
-            live.append(run)
-    room = max(0, limit - len({r['branch'] for r in live}))
-    todo = [p for p in pulls if wanted[p['number']] not in branches]
+    room = max(0, limit - len({r['branch'] for r in runs}))
+    todo = []
+    for p in pulls:
+        name = wanted[p['number']]
+        if name not in branches:
+            todo.append((p, 'new'))
+        elif ran is not None and name not in ran:
+            todo.append((p, 'dispatch'))
     return todo[:room], cancel, todo[room:]
 
 
@@ -353,49 +405,51 @@ def already_posted(api, issue, marker):
         page += 1
 
 
-def run_scan(api=gh_api, dry_run=False, start=start_pilot):
+def run_scan(api=gh_api, dry_run=False, start=start_pilot, redo=redispatch):
     label, limit, shards = setting('AUTOPILOT_LABEL', 'zoo-pilot'), setting('AUTOPILOT_MAX', 1), setting('AUTOPILOT_SHARDS', 3)
     pulls = requested_pulls(api, label)
-    todo, cancel, deferred = choose(pulls, pilot_branches(api), pilot_runs(api), limit)
-    report = {'labelled': [p['number'] for p in pulls], 'start': [p['number'] for p in todo],
-              'cancel': [r['id'] for r in cancel], 'deferred': [p['number'] for p in deferred], 'started': [], 'failed': []}
+    branches = pilot_branches(api)
+    wanted = {branch_name(p['number'], p['head']['sha']) for p in pulls}
+    runs = pilot_runs(api)
+    todo, cancel, deferred = choose(pulls, branches, runs, limit, ran_branches(api, wanted & branches))
+    report = {'labelled': [p['number'] for p in pulls], 'start': [(p['number'], kind) for p, kind in todo],
+              'cancel': [r['id'] for r in cancel], 'deferred': [p['number'] for p, _ in deferred],
+              'started': [], 'failed': []}
     print(json.dumps(report))
     if dry_run:
         return report
     for r in cancel:
         subprocess.run(['gh', 'run', 'cancel', str(r['id']), '--repo', ZOO], check=False)
-    wanted = {branch_name(p['number'], p['head']['sha']) for p in pulls}
-    active = {r['branch'] for r in pilot_runs(api)}
+    active = {r['branch'] for r in runs}
     for name in stale_branches(api, wanted, active, datetime.datetime.now(datetime.timezone.utc)):
         api(f'repos/{ZOO}/git/refs/heads/{name}', 'DELETE')
-    for pull in todo:
+    for pull, kind in todo:
         number, head = pull['number'], pull['head']['sha']
         try:
-            report['started'].append(start(pull, api, shards))
+            report['started'].append((redo if kind == 'dispatch' else start)(pull, api, shards))
         except Exception as err:  # one pull request's trouble must not stop the others
-            print(f'pilot of #{number} {head[:8]} failed to start: {err}', file=sys.stderr)
+            print(f'pilot of #{number} {head[:8]} failed to {"dispatch" if kind == "dispatch" else "start"}: {err}',
+                  file=sys.stderr)
             report['failed'].append({'pull': number, 'error': str(err)})
-            marker = MARK.format(kind='start-failed', pr=number, head=head[:8])
+            marker = MARK.format(kind=f'{kind}-failed', pr=number, head=head[:8])
             issue = find_tracking_issue(api)
             if not already_posted(api, issue, marker):
                 comment(api, issue, f'{marker}\n**Pilot of {SOURCE}#{number} ({head[:8]}) could not start.** '
-                                    f'`{err}`\n\nIt is tried again when the head changes, or when the label is '
-                                    'removed and put back after a new push.')
+                                    f'`{err}`\n\n{"The branch is kept and the dispatch is tried again at the next scan." if kind == "dispatch" else "It is tried again at the next scan."} '
+                                    'A new push to the pull request is piloted as a new head.')
     return report
 
 
 # --- the result ----------------------------------------------------------------
 
-def load_result(results, name, run_id=None):
-    """(meta, cells) of the run of the experiment under results/ that `run_id` ("RUN" or "RUN-ATTEMPT")
-    names, else the newest; None when it has none."""
-    runs = sorted(Path(results, name).glob('*/meta.json'), key=lambda p: p.parent.name)
-    if run_id:
-        runs = [p for p in runs if p.parent.name == run_id or p.parent.name.startswith(f'{run_id}-')] or runs
-    if not runs:
+def load_result(results, name, run):
+    """(meta, cells) of exactly the run `run` ("RUN-ATTEMPT", as compare.yml names the directory) of the
+    experiment under results/, or None. No other run is ever used in its place."""
+    meta_path = Path(results, name, run, 'meta.json')
+    if not meta_path.is_file():
         return None
-    meta = json.loads(runs[-1].read_text())
-    cells = [json.loads(line) for line in (runs[-1].parent / 'cells.jsonl').read_text().splitlines() if line.strip()]
+    meta = json.loads(meta_path.read_text())
+    cells = [json.loads(line) for line in (meta_path.parent / 'cells.jsonl').read_text().splitlines() if line.strip()]
     return meta, cells
 
 
@@ -447,11 +501,13 @@ def run_report(args, api=gh_api):
         return 0
     name = f'autopilot-pr{number}-{head8}'
     marker = MARK.format(kind='result', pr=number, head=f'{head8} run={args.run_id}-{args.attempt}')
-    loaded = load_result(args.results, name, f'{args.run_id}-{args.attempt}') if args.conclusion == 'success' else None
+    run = f'{args.run_id}-{args.attempt}'
+    loaded = load_result(args.results, name, run) if args.conclusion == 'success' else None
     if loaded:
         text = f'{marker}\n{result_text(*loaded)}'
     else:
-        text = (f'{marker}\n**Automatic pilot of {SOURCE}#{number} ({head8}): the run {args.conclusion}.** '
+        why = args.conclusion if args.conclusion != 'success' else 'succeeded but left no result under its own run id'
+        text = (f'{marker}\n**Automatic pilot of {SOURCE}#{number} ({head8}): the run {why}.** '
                 f'No result was recorded. Run: https://github.com/{ZOO}/actions/runs/{args.run_id}')
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
