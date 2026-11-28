@@ -106,6 +106,20 @@ Open a **Run request** issue. Its main field is a definition like the one above.
 The zoo session copies it into `definitions/`, generates, checks the build and
 the sanity cells, and dispatches the requested tier.
 
+## Capture engine checkpoints in long runs
+
+For a borg-rs specimen with native checkpoint support, use
+`extra: {retain_evidence: true, checkpoint_every: 500000}` to save at game
+command boundaries near the requested cadence. The per-attempt raw archive
+contains `checkpoints/index.jsonl` and the indexed save files. Check their
+hashes and verify a fresh load on the pinned build in a short pilot. A
+loaded checkpoint restores engine state and starts a fresh Borg with empty
+private memory. Keep the original key stream for uninterrupted history.
+
+For a rolling Track P bug hunt, pin each batch and use three run shards for
+the nine-game 3M pilot. Keep the save smoke separate and inspect the gate
+before launching long games. Leave slots for the next pinned head.
+
 ## Saving deaths in the cemetery
 
 Rust headless comparisons replay natural deaths into separate `deaths-*`

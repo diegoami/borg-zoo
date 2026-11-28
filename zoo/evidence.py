@@ -27,8 +27,11 @@ def attach(record, directory):
             if record['outcome'] == 'death' and not any(name.endswith('.map') for name in files):
                 missing.append('native final .map')
         elif record.get('harness_kind') == 'borg-rs':
-            required = ['summary.json', 'user/borg.txt', 'keys.log', 'state.log',
+            config = 'user/pborg.yaml' if record.get('config_format') == 'pborg.yaml' else 'user/borg.txt'
+            required = ['summary.json', config, 'keys.log', 'state.log',
                         'messages.log', 'town-recording.json', 'town-transactions.jsonl']
+            if record.get('checkpoint_every'):
+                required.append('checkpoints/index.jsonl')
             recording = directory / 'town-recording.json'
             if recording.exists():
                 required += list(json.loads(recording.read_text()).get('streams', {}).values())
