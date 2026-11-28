@@ -14,7 +14,7 @@ control: [ship]
 extra:
   retain_evidence: true
   shards_by_specimen: {4.2.6-reborn-rust-trackp-7c736198: 3}
-  resource_budget: {max_parallel_jobs: 3, processes_per_job: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 1}
   checkpoint_every: 500000
 prespecified: |
   One start per class to death or 3,000,000 engine turns, after the save smoke

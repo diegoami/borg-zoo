@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 import tempfile
@@ -37,6 +38,8 @@ class EvidenceTest(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.touch()
             (root / 'town-recording.json').write_text('{}')
+            trace = b'{"turn":50001}\n'
+            (root / 'trace-core.jsonl').write_bytes(trace)
             evidence.attach(record, root)
             self.assertEqual(record['evidence']['missing_required'], ['checkpoints/index.jsonl'])
             (root / 'checkpoints').mkdir()
@@ -45,6 +48,9 @@ class EvidenceTest(unittest.TestCase):
             evidence.attach(record, root)
             self.assertTrue(record['evidence']['complete'])
             self.assertIn('checkpoints/checkpoint.save', record['evidence']['files'])
+            self.assertIn('trace-core.jsonl.gz', record['evidence']['files'])
+            self.assertEqual(gzip.decompress((root / 'trace-core.jsonl.gz').read_bytes()), trace)
+            self.assertFalse((root / 'trace-core.jsonl').exists())
 
     def test_index_separates_failures_caps_and_deaths(self):
         with tempfile.TemporaryDirectory() as tmp:

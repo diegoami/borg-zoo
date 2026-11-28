@@ -3,8 +3,10 @@
 This is an evidence inventory, not a causal diagnosis or replay-verification claim.
 """
 import csv
+import gzip
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 from .catalogue import cell_key
@@ -13,6 +15,19 @@ from .catalogue import cell_key
 def attach(record, directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
+    if record.get('checkpoint_every') and (directory / 'trace-core.jsonl').is_file():
+        trace = directory / 'trace-core.jsonl'
+        compressed = directory / 'trace-core.jsonl.gz'
+        temporary = directory / 'trace-core.jsonl.gz.tmp'
+        try:
+            with trace.open('rb') as source, temporary.open('wb') as target:
+                with gzip.GzipFile(filename='', mode='wb', fileobj=target, compresslevel=1, mtime=0) as encoded:
+                    shutil.copyfileobj(source, encoded)
+            temporary.replace(compressed)
+            trace.unlink()
+        except OSError as exc:
+            temporary.unlink(missing_ok=True)
+            record['trace_compression_error'] = str(exc)
     files = {}
     for path in sorted(directory.rglob('*')):
         if path.is_file() and path.name != 'evidence.json':

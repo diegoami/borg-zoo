@@ -111,7 +111,8 @@ the sanity cells, and dispatches the requested tier.
 For a borg-rs specimen with native checkpoint support, use
 `extra: {retain_evidence: true, checkpoint_every: 500000}` to save at game
 command boundaries near the requested cadence. The per-attempt raw archive
-contains `checkpoints/index.jsonl` and the indexed save files. Check their
+contains `checkpoints/index.jsonl` and the indexed save files. The core
+decision trace is retained as `trace-core.jsonl.gz`. Check the save
 hashes and verify a fresh load on the pinned build in a short pilot. A
 loaded checkpoint restores engine state and starts a fresh Borg with empty
 private memory. Keep the original key stream for uninterrupted history.
