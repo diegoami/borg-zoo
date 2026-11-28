@@ -1,28 +1,43 @@
 name: test
 
+# A pull request checks the unit tests and only the experiments it adds or
+# changes (plus those that name a catalogue entry it changes): `zoo ci sweep
+# --base`. The full sweep of every experiment runs on main and nightly, so a
+# regression in an unchanged experiment is found within a day (borg-zoo#826).
 on:
-  push:
   pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   unit:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s tests -v
-      - name: Every experiment plans against the catalogue
-        run: for e in experiments/*.json smoke/*.json; do python3 -m zoo plan --experiment "$e"; done
+        with:
+          fetch-depth: 0  # a pull request is compared with its base commit
+      - name: Unit tests, one process per test file
+        run: python3 -m zoo ci tests
       - name: Every YAML definition matches the catalogue
         run: python3 -m zoo define --check definitions/*.yaml
-      - name: Every experiment passes the preflight
-        run: for e in experiments/*.json smoke/*.json; do python3 -m zoo preflight --experiment "$e" || exit 1; done
-      - name: Every arm of an experiment plans on its own
+      - name: Experiments plan, plan arm by arm, and pass the preflight
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          for e in experiments/*.json; do
-            python3 -m zoo arms --experiment "$e" | while read -r arm; do
-              python3 -m zoo plan --experiment "$e" --arm "$arm" > /dev/null
-            done
-          done
+          if [ "$EVENT" = pull_request ]; then
+            python3 -m zoo ci sweep --base "$BASE_SHA"
+          else
+            python3 -m zoo ci sweep --all
+          fi

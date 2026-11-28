@@ -27,9 +27,10 @@ def cell(specimen, seed, outcome, max_depth=3, turn=20000, profile='default', tr
 
 class CatalogueTest(unittest.TestCase):
     def test_every_experiment_validates(self):
+        cat = cat_mod.catalogue()  # once: loading it per experiment took ten minutes (borg-zoo#826)
         for path in [*(ROOT / 'experiments').glob('*.json'), *(ROOT / 'smoke').glob('*.json')]:
-            exp = cat_mod.experiment(path)
-            self.assertTrue(cat_mod.cells(exp))
+            exp = cat_mod.experiment(path, cat)
+            self.assertTrue(cat_mod.cells(exp, cat))
 
     def test_specimen_refs_are_full_shas(self):
         cat = cat_mod.catalogue()

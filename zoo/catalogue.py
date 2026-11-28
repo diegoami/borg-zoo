@@ -493,6 +493,16 @@ def arms(exp):
     return [(s, p) for s in exp['specimens'] for p in exp['profiles']]
 
 
+def narrow_to_arm(exp, arm):
+    """`exp` narrowed to one arm ("specimen:profile"); see load_experiment."""
+    specimen, profile = parse_arm(arm)
+    if (specimen, profile) not in arms(exp):
+        raise ValueError(f'{arm} is not an arm of {exp["name"]}')
+    full = {k: v for k, v in exp.items() if k != 'full'}
+    return {**exp, 'specimens': [specimen], 'profiles': [profile], 'control': specimen,
+            'control_profile': profile, 'arm': f'{specimen}:{profile}', 'full': full}
+
+
 def load_experiment(path, arm=None, cat=None):
     """The experiment file, validated whole; with `arm` ("specimen:profile"),
     narrowed to that one arm. A narrowed experiment keeps the experiment's
@@ -501,14 +511,7 @@ def load_experiment(path, arm=None, cat=None):
     definition for that step."""
     cat = cat or catalogue()
     exp = experiment(path, cat)
-    if not arm:
-        return exp
-    specimen, profile = parse_arm(arm)
-    if (specimen, profile) not in arms(exp):
-        raise ValueError(f'{arm} is not an arm of {exp["name"]}')
-    full = {k: v for k, v in exp.items() if k != 'full'}
-    return {**exp, 'specimens': [specimen], 'profiles': [profile], 'control': specimen,
-            'control_profile': profile, 'arm': f'{specimen}:{profile}', 'full': full}
+    return narrow_to_arm(exp, arm) if arm else exp
 
 
 def cells(exp, cat=None):

@@ -68,6 +68,17 @@ python3 -m zoo site --results results --out _site
 
 Tests: `python3 -m unittest discover -s tests`.
 
+CI (`.github/workflows/test.yml`, borg-zoo#826): a pull request runs the unit
+tests (one process per test file, `python3 -m zoo ci tests`) and checks only
+the experiments and smoke files it adds or changes, plus those that name a
+specimen, profile or suite whose catalogue entry it changes
+(`python3 -m zoo ci sweep --base origin/main`; `zoo ci select` shows which
+and why). A change to code that planning uses, to the workflow, or to a
+catalogue file's top-level fields sweeps everything. The full sweep
+(`python3 -m zoo ci sweep --all`: plan, plan each arm, preflight of every
+specimen) runs on pushes to `main` and nightly, so a regression in an
+unchanged experiment shows within a day.
+
 ## Deaths go to the cemetery
 
 When cemetery bundles are enabled (the default), each natural death of a borg-rs or borg-reborn-rs cell is replayed once with
