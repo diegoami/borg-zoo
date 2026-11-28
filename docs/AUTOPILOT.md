@@ -1,0 +1,88 @@
+# Automatic pilots for borg-reborn-rs pull requests (borg-zoo#827)
+
+A [borg-reborn-rs](https://github.com/diegoami/borg-reborn-rs) pull request
+into `track-p` that carries the label **`zoo-pilot`** gets the zoo's standard
+paired pilot, with no request issue, no definition pull request and no zoo
+session:
+
+- **Arms:** the pull request's head against its `track-p` merge base
+  (`compare/track-p...HEAD`), both at the shipped settings
+  (`borg_reborn_core: borg-rs`, `borg_reborn_errand: none`), both as
+  specimens `4.2.6-reborn-rust-autopilot-SHA8` labelled as pilot builds, never
+  as shipped ones.
+- **Size:** the 45 starts of `classes-1800-verysmall` (five per class) at
+  100,000 turns, 3 run jobs per specimen (6 in all) plus two builds.
+- **Result:** outcomes per arm (deaths / finished, CL5 by 100,000 turns, other
+  outcomes), the pairing (rescued, newly killed, exact McNemar p, CL5 gained
+  and lost, identical plays), and a link to the run. Descriptive only
+  (RULES 8, 14). It is a comment on the tracking issue
+  [borg-zoo, label `autopilot`](https://github.com/diegoami/borg-zoo/issues?q=label%3Aautopilot),
+  and on the pull request itself when the token below exists. The run's
+  cells go to the `results` branch and the site like any compare run.
+
+## How it runs
+
+```
+.github/workflows/auto-pilot.yml          every 30 min (7 and 37): python3 -m zoo autopilot run
+.github/workflows/compare.yml             the pilot itself, dispatched on branch autopilot/prN-HEAD8
+.github/workflows/auto-pilot-report.yml   when that compare run ends: python3 -m zoo autopilot report
+```
+
+`autopilot run` reads the open pull requests into `track-p` with the label
+through the public API (the workflow token is enough for a public
+repository; **no new secret**). For each head without a pilot, and while
+fewer than `AUTOPILOT_MAX` pilots are queued or running:
+
+1. fetches the head and the merge base and pins what the shipped configuration
+   reads (its scary list, and its plan if it names one) by sha256, as a
+   specimen must (`zoo/borgrs.py`);
+2. writes a YAML definition, the two specimens, the profile and the experiment
+   with the zoo's own `define` machinery and checks that they plan and pass
+   the preflight;
+3. commits those files on a branch `autopilot/prN-HEAD8` made from main, pushes
+   it and dispatches `compare.yml` on it.
+
+**The branch name is the record that a head was piloted.** A new push to the
+pull request is piloted once, and the older pilot of that pull request is
+cancelled. A pilot is also cancelled when its label is removed or the pull
+request is closed. An `autopilot/*` branch with nothing running on it that is
+no pull request's current head is deleted when its commit is a week old.
+
+The generated files **never enter `main`**: they live on the branch only, so
+the full CI sweep (#826) does not re-check them for ever, and main's catalogue
+does not grow by two specimens per pull request. The run's `meta.json` carries
+its own catalogue snapshot, so the site and the reports read it without them.
+A pilot made this way never counts as the pilot RULES 16 asks of a later tier
+of the same specimens: that rule reads main's `experiments/`, which these are
+not in. A later tier is still requested the usual way.
+
+A pilot that cannot start (a commit with no readable harness, a preflight
+problem) is reported once, on the tracking issue, and retried when the head
+changes.
+
+## Settings (the owner's decisions; defaults chosen 2026-11-28)
+
+| decision | default | change it |
+|---|---|---|
+| label | `zoo-pilot` | repository variable `AUTOPILOT_LABEL` |
+| size and suite | `classes-1800-verysmall`, 45 starts, 100,000 turns, 3 shards per specimen | shards: variable `AUTOPILOT_SHARDS`; suite: `TIER` in `zoo/autopilot.py` (a larger tier is the owner's call, RULES 14) |
+| pilots at once | 1 (at most about 8 of the 20 shared job slots) | variable `AUTOPILOT_MAX` |
+| where the result goes | tracking issue in borg-zoo; also the pull request if `ZOO_PILOT_COMMENT_TOKEN` exists | the secret: a fine-grained token with Issues and Pull requests write on `diegoami/borg-reborn-rs`; **the owner creates it**, no code change follows |
+| `exp/**` commits | not piloted: only pull requests into `track-p` | borg-reborn-rs#1424 is CI only for now |
+
+Variables are under Settings > Secrets and variables > Actions > Variables of
+borg-zoo. The label `zoo-pilot` has to exist in borg-reborn-rs.
+
+## Looking at it
+
+```sh
+python3 -m zoo autopilot run --dry-run      # what would start, be cancelled or wait; changes nothing
+gh workflow run auto-pilot.yml -R diegoami/borg-zoo     # start a scan now
+```
+
+`python3 -m zoo autopilot report --branch autopilot/prN-HEAD8 --run-id ID
+--conclusion success --results RESULTS --dry-run` prints the comment a
+finished run would get.
+
+Runner contention with borg-reborn-rs's own CI is tracked in
+diegoami/borg-reborn-rs#1437; one pilot at a time keeps the zoo's share small.

@@ -1,0 +1,497 @@
+"""Automatic pilots for borg-reborn-rs pull requests (borg-zoo#827).
+
+A borg-reborn-rs pull request into `track-p` that carries the label
+`zoo-pilot` gets the zoo's standard paired pilot: its head against its
+merge base with `track-p`, the shipped settings in both arms, the 45 starts
+of `classes-1800-verysmall` at 100,000 turns. Nobody opens a request issue or
+a zoo session; a scheduled workflow (`.github/workflows/auto-pilot.yml`) does
+this, using only the workflow's own token (a public repository is readable
+without a secret):
+
+    python3 -m zoo autopilot run [--dry-run]    find labelled pull requests, start pilots
+    python3 -m zoo autopilot report ...         the result, posted (auto-pilot-report.yml)
+
+`run` takes each labelled pull request whose head has no pilot yet and, for
+at most MAX pilots at a time, writes the pilot's definition, specimens and
+experiment on a branch `autopilot/prN-HEAD8` (main plus those generated
+files; they never enter main's catalogue, so the full CI sweep of #826 never
+re-checks them) and dispatches `compare.yml` on that branch. A pilot whose
+pull request has a newer head is cancelled and the new head is piloted once.
+The branch name is the record that a head was piloted.
+
+Settings, as repository variables (Settings > Secrets and variables >
+Actions > Variables), read from the environment:
+
+    AUTOPILOT_MAX      pilots running at once          (default 1)
+    AUTOPILOT_SHARDS   run jobs per specimen           (default 3: 6 run jobs)
+    AUTOPILOT_LABEL    the label                       (default zoo-pilot)
+
+Pilots only: a larger tier is still the owner's call (RULES 14, 16).
+"""
+import argparse
+import datetime
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from . import catalogue as cat_mod
+from . import define, preflight, stats
+
+ROOT = cat_mod.ROOT
+SOURCE = 'diegoami/borg-reborn-rs'
+BASE_BRANCH = 'track-p'
+ZOO = 'diegoami/borg-zoo'
+ISSUE = 827                       # the zoo issue every generated definition names
+TIER = 'verysmall'                # classes-1800 starts 1-45, 100,000 turns
+SETTINGS = {'borg_reborn_core': 'borg-rs', 'borg_reborn_errand': 'none'}  # the shipped game
+PROFILE_PREFIX = 'autopilot'
+ARM = 'ship'
+BRANCH_PREFIX = 'autopilot/'
+TRACKING_LABEL = 'autopilot'
+TRACKING_TITLE = 'Automatic pilots of borg-reborn-rs pull requests: results'
+
+
+def setting(name, default):
+    value = os.environ.get(name, '').strip()
+    return type(default)(value) if value else default
+
+
+# --- names -----------------------------------------------------------------
+
+def branch_name(number, head):
+    return f'{BRANCH_PREFIX}pr{number}-{head[:8]}'
+
+
+def experiment_name(number, head):
+    return f'autopilot-pr{number}-{head[:8]}'
+
+
+def specimen_name(sha):
+    return f'4.2.6-reborn-rust-autopilot-{sha[:8]}'
+
+
+def parse_branch(branch):
+    """(pull request number, head8) of an autopilot branch, or None."""
+    m = re.fullmatch(rf'{re.escape(BRANCH_PREFIX)}pr(\d+)-([0-9a-f]{{8}})', branch or '')
+    return (int(m.group(1)), m.group(2)) if m else None
+
+
+# --- GitHub (read with the workflow's token) ----------------------------------
+
+def gh_api(path, method='GET', body=None):
+    """The JSON of a `gh api` call; `body` is sent as the JSON request body."""
+    cmd = ['gh', 'api', '-X', method, path]
+    if body is not None:
+        cmd += ['--input', '-']
+    done = subprocess.run(cmd, input=json.dumps(body) if body is not None else None,
+                          capture_output=True, text=True)
+    if done.returncode:
+        raise RuntimeError(f'gh api {method} {path}: {done.stderr.strip() or done.stdout.strip()}')
+    return json.loads(done.stdout) if done.stdout.strip() else None
+
+
+def requested_pulls(api, label):
+    """Open pull requests into track-p that carry `label`, oldest first."""
+    out, page = [], 1
+    while True:
+        batch = api(f'repos/{SOURCE}/pulls?state=open&base={BASE_BRANCH}&per_page=100&page={page}')
+        out += [p for p in batch if label in {x['name'] for x in p.get('labels', [])}]
+        if len(batch) < 100:
+            break
+        page += 1
+    return sorted(out, key=lambda p: p['number'])
+
+
+def merge_base(api, head):
+    return api(f'repos/{SOURCE}/compare/{BASE_BRANCH}...{head}')['merge_base_commit']['sha']
+
+
+def pilot_branches(api):
+    """Names of the autopilot branches of the zoo repository."""
+    refs = api(f'repos/{ZOO}/git/matching-refs/heads/{BRANCH_PREFIX.rstrip("/")}') or []
+    names = {r['ref'].removeprefix('refs/heads/') for r in refs}
+    return {n for n in names if n.startswith(BRANCH_PREFIX)}
+
+
+def stale_branches(api, wanted, active, now, days=7):
+    """Autopilot branches nobody needs: not the current head of a labelled pull request, no run in
+    flight on them, and their commit is more than `days` old (a rerun of a failed pilot still finds them)."""
+    refs = api(f'repos/{ZOO}/git/matching-refs/heads/{BRANCH_PREFIX.rstrip("/")}') or []
+    out = []
+    for ref in refs:
+        name = ref['ref'].removeprefix('refs/heads/')
+        if not name.startswith(BRANCH_PREFIX) or name in wanted or name in active:
+            continue
+        committed = api(f'repos/{ZOO}/commits/{ref["object"]["sha"]}')['commit']['committer']['date']
+        age = now - datetime.datetime.fromisoformat(committed.replace('Z', '+00:00'))
+        if age > datetime.timedelta(days=days):
+            out.append(name)
+    return out
+
+
+def pilot_runs(api):
+    """compare.yml runs of autopilot branches that have not finished: {id, branch, status}."""
+    out = []
+    for status in ('queued', 'in_progress'):
+        runs = api(f'repos/{ZOO}/actions/workflows/compare.yml/runs?status={status}&per_page=100')
+        out += [{'id': r['id'], 'branch': r['head_branch'], 'status': status}
+                for r in runs.get('workflow_runs', []) if (r['head_branch'] or '').startswith(BRANCH_PREFIX)]
+    return out
+
+
+# --- what a specimen pins ----------------------------------------------------
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def fetch_checkout(repository, sha, into):
+    """The commit's tree, in `into`, from a public repository."""
+    def git(*args):
+        done = subprocess.run(['git', '-C', str(into), *args], capture_output=True, text=True)
+        if done.returncode:
+            raise RuntimeError(f'git {args[0]} {repository}@{sha[:8]}: {done.stderr.strip()}')
+    git('init', '-q')
+    git('fetch', '-q', '--depth', '1', f'https://github.com/{repository}', sha)
+    git('checkout', '-q', 'FETCH_HEAD')
+
+
+def shipped_settings(tree):
+    """The settings the commit's shipped configuration (harness/pborg.yaml, or harness/borg.txt
+    before it) writes: {name: text}."""
+    harness = Path(tree) / 'harness'
+    if (harness / 'pborg.yaml').is_file():
+        spec = importlib.util.spec_from_file_location('pborg_settings', harness / 'pborg-settings.py')
+        editor = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(editor)
+        return dict(editor.settings((harness / 'pborg.yaml').read_text(encoding='utf-8')))
+    values = {}
+    for line in (harness / 'borg.txt').read_text(encoding='utf-8', errors='replace').splitlines():
+        m = re.match(r'^[ \t]*(borg_\w+)[ \t]*=[ \t]*(.*?)[ \t]*$', line)
+        if m:
+            values[m.group(1)] = m.group(2)
+    return values
+
+
+def pinned_inputs(tree):
+    """{'scary_lists': {name: sha256}, 'plans': {name: sha256}} the shipped configuration reads,
+    as a specimen pins them (the build refuses a scary list the specimen does not pin)."""
+    harness = Path(tree) / 'harness'
+    values = shipped_settings(tree)
+    out = {}
+    scary = values.get('borg_scary_list')
+    if scary and scary != 'none':
+        out['scary_lists'] = {scary: sha256((harness / scary).read_bytes())}
+    plan = values.get('borg_plan')
+    if plan and plan != 'none':
+        out['plans'] = {plan: sha256((harness / 'plans' / plan).read_bytes())}
+    return out
+
+
+def specimen_block(sha, role, number, inputs):
+    """A catalogue specimen for a pilot build: labelled as a pilot, never as a shipped build."""
+    return {'name': specimen_name(sha), 'repository': SOURCE, 'ref': sha,
+            'label': f'Automatic pilot build (borg-zoo#{ISSUE}): {role} of {SOURCE}#{number}, commit {sha[:8]}, '
+                     f'built to be measured once against its pair; not a shipped build.',
+            **inputs}
+
+
+# --- the definition ----------------------------------------------------------
+
+def definition(number, head, base, head_inputs, base_inputs):
+    name = experiment_name(number, head)
+    base_name, head_name = specimen_name(base), specimen_name(head)
+    return {
+        'name': name,
+        'issue': ISSUE,
+        'question': f'Does {SOURCE}#{number} ({head[:8]}) play differently from its {BASE_BRANCH} merge base '
+                    f'({base[:8]}) at the shipped settings?',
+        'tier': TIER,
+        'suite': define.TIERS[TIER],
+        'pilot': True,
+        'specimens': [specimen_block(base, 'merge base', number, base_inputs),
+                      specimen_block(head, 'head', number, head_inputs)],
+        'settings': dict(SETTINGS),
+        'profile_prefix': PROFILE_PREFIX,
+        'arms': {ARM: {}},
+        'control_specimen': base_name,
+        'control_profile': f'{PROFILE_PREFIX}-{ARM}',
+        'owner_authorization': f'Standing, borg-zoo#{ISSUE}: a borg-reborn-rs pull request into {BASE_BRANCH} labelled '
+                               'zoo-pilot is piloted automatically, as a pilot only. Heavier tiers stay the owner\'s call.',
+        'prespecified': (
+            'Fixed before any result (RULES 14, 16, 22, #758). A paired pilot, descriptive only: the head and '
+            f'the merge base of pull request {SOURCE}#{number}, the shipped settings in both, the same starts '
+            f'(classes-1800 starts 1-45, five per class, {define.TIERS[TIER]}), 100,000 turns. Gate: no '
+            'config_error; one binary per build; every cell ends in death, turn_cap or borg_stopped. Progress '
+            'endpoint CL5 reached by 100,000 turns (known attainment out of all starts), deaths, unfinished '
+            'cells, and the pairing against the merge base (rescued, newly killed, exact McNemar p, identical '
+            'plays). A pilot is a lead for the pull request\'s own checks, never a claim of improvement '
+            '(RULES 8).'),
+        'extra': {'retain_evidence': False,
+                  'auto_pilot': {'pull_request': f'{SOURCE}#{number}', 'head': head, 'merge_base': base}},
+    }
+
+
+def generate(root, number, head, base, head_inputs, base_inputs):
+    """Write the definition, specimens, profile and experiment into `root`; (experiment path, problems)."""
+    root = Path(root)
+    d = definition(number, head, base, head_inputs, base_inputs)
+    path = root / 'definitions' / f'{d["name"]}.yaml'
+    path.write_text(f'# Generated by zoo autopilot (borg-zoo#{ISSUE}); not part of main.\n' + define.dump(d))
+    _, problems, changes = define.plan(path, root)
+    if problems:
+        return None, problems
+    define.write(changes, root)
+    exp_path = define.target(d, root)
+    cat = cat_mod.catalogue(root)
+    exp = cat_mod.experiment(exp_path, cat)
+    cat_mod.plan(exp, 3, cat)
+    problems = preflight.check(exp, cat)
+    return (None, problems) if problems else (exp_path, [])
+
+
+# --- the scheduled run -------------------------------------------------------
+
+def git(*args, check=True):
+    done = subprocess.run(['git', *args], capture_output=True, text=True)
+    if check and done.returncode:
+        raise RuntimeError(f'git {" ".join(args)}: {done.stderr.strip()}')
+    return done.stdout.strip()
+
+
+def start_pilot(pull, api, shards, run=git, dispatch=None):
+    """Generate a pilot's branch for one pull request, push it and dispatch compare.yml on it."""
+    number, head = pull['number'], pull['head']['sha']
+    base = merge_base(api, head)
+    if base == head:
+        raise RuntimeError('the head is its own merge base: nothing to compare')
+    with tempfile.TemporaryDirectory() as tmp:
+        inputs = {}
+        for sha in (head, base):
+            tree = Path(tmp) / sha[:8]
+            tree.mkdir()
+            fetch_checkout(SOURCE, sha, tree)
+            inputs[sha] = pinned_inputs(tree)
+    start = run('rev-parse', 'HEAD')
+    branch = branch_name(number, head)
+    run('checkout', '-q', '-b', branch)
+    try:
+        exp_path, problems = generate(ROOT, number, head, base, inputs[head], inputs[base])
+        if problems:
+            raise RuntimeError('; '.join(problems))
+        run('add', '-A')
+        run('-c', 'user.name=borg-zoo', '-c', 'user.email=borg-zoo@users.noreply.github.com', 'commit', '-q', '-m',
+            f'Automatic pilot of {SOURCE}#{number} at {head[:8]} against {base[:8]} (borg-zoo#{ISSUE})')
+        run('push', 'origin', f'HEAD:refs/heads/{branch}')
+    finally:
+        run('checkout', '-q', '--detach', start)
+        run('branch', '-D', branch, check=False)
+    experiment = exp_path.relative_to(ROOT).as_posix()
+    (dispatch or dispatch_compare)(branch, experiment, shards)
+    return {'pull': number, 'head': head, 'base': base, 'branch': branch, 'experiment': experiment}
+
+
+def dispatch_compare(branch, experiment, shards):
+    subprocess.run(['gh', 'workflow', 'run', 'compare.yml', '--repo', ZOO, '--ref', branch,
+                    '-f', f'experiment={experiment}', '-f', 'arm=', '-f', f'shards={shards}'], check=True)
+
+
+def choose(pulls, branches, runs, limit):
+    """(to start, to cancel, deferred): which labelled pulls get a pilot now.
+
+    A pull request whose head already has a branch is done. A run of an autopilot branch whose
+    pull request has a newer head, or no longer asks for a pilot, is cancelled. The pilots in
+    flight count against `limit`; the oldest pull requests start first."""
+    wanted = {p['number']: branch_name(p['number'], p['head']['sha']) for p in pulls}
+    cancel, live = [], []
+    for run in runs:
+        parsed = parse_branch(run['branch'])
+        if parsed and wanted.get(parsed[0]) != run['branch']:
+            cancel.append(run)
+        else:
+            live.append(run)
+    room = max(0, limit - len({r['branch'] for r in live}))
+    todo = [p for p in pulls if wanted[p['number']] not in branches]
+    return todo[:room], cancel, todo[room:]
+
+
+def find_tracking_issue(api, create=True):
+    found = api(f'repos/{ZOO}/issues?labels={TRACKING_LABEL}&state=open&per_page=1')
+    if found:
+        return found[0]['number']
+    if not create:
+        return None
+    body = (f'One comment per automatic pilot of a borg-reborn-rs pull request labelled `zoo-pilot` '
+            f'(borg-zoo#{ISSUE}, `docs/AUTOPILOT.md`): the paired result of its head against its `{BASE_BRANCH}` '
+            'merge base, or why the pilot could not run. Pilots only, descriptive (RULES 8, 14); a larger '
+            'tier is the owner\'s call.')
+    return api(f'repos/{ZOO}/issues', 'POST', {'title': TRACKING_TITLE, 'body': body, 'labels': [TRACKING_LABEL]})['number']
+
+
+MARK = '<!-- autopilot {kind} pr={pr} head={head} -->'
+
+
+def comment(api, issue, text, repository=ZOO):
+    footer = '\n\n---\n_Posted by the zoo\'s automatic pilot workflow (borg-zoo#827)._'
+    return api(f'repos/{repository}/issues/{issue}/comments', 'POST', {'body': text + footer})
+
+
+def already_posted(api, issue, marker):
+    page = 1
+    while True:
+        batch = api(f'repos/{ZOO}/issues/{issue}/comments?per_page=100&page={page}')
+        if any(marker in c['body'] for c in batch):
+            return True
+        if len(batch) < 100:
+            return False
+        page += 1
+
+
+def run_scan(api=gh_api, dry_run=False, start=start_pilot):
+    label, limit, shards = setting('AUTOPILOT_LABEL', 'zoo-pilot'), setting('AUTOPILOT_MAX', 1), setting('AUTOPILOT_SHARDS', 3)
+    pulls = requested_pulls(api, label)
+    todo, cancel, deferred = choose(pulls, pilot_branches(api), pilot_runs(api), limit)
+    report = {'labelled': [p['number'] for p in pulls], 'start': [p['number'] for p in todo],
+              'cancel': [r['id'] for r in cancel], 'deferred': [p['number'] for p in deferred], 'started': [], 'failed': []}
+    print(json.dumps(report))
+    if dry_run:
+        return report
+    for r in cancel:
+        subprocess.run(['gh', 'run', 'cancel', str(r['id']), '--repo', ZOO], check=False)
+    wanted = {branch_name(p['number'], p['head']['sha']) for p in pulls}
+    active = {r['branch'] for r in pilot_runs(api)}
+    for name in stale_branches(api, wanted, active, datetime.datetime.now(datetime.timezone.utc)):
+        api(f'repos/{ZOO}/git/refs/heads/{name}', 'DELETE')
+    for pull in todo:
+        number, head = pull['number'], pull['head']['sha']
+        try:
+            report['started'].append(start(pull, api, shards))
+        except Exception as err:  # one pull request's trouble must not stop the others
+            print(f'pilot of #{number} {head[:8]} failed to start: {err}', file=sys.stderr)
+            report['failed'].append({'pull': number, 'error': str(err)})
+            marker = MARK.format(kind='start-failed', pr=number, head=head[:8])
+            issue = find_tracking_issue(api)
+            if not already_posted(api, issue, marker):
+                comment(api, issue, f'{marker}\n**Pilot of {SOURCE}#{number} ({head[:8]}) could not start.** '
+                                    f'`{err}`\n\nIt is tried again when the head changes, or when the label is '
+                                    'removed and put back after a new push.')
+    return report
+
+
+# --- the result ----------------------------------------------------------------
+
+def load_result(results, name, run_id=None):
+    """(meta, cells) of the run of the experiment under results/ that `run_id` ("RUN" or "RUN-ATTEMPT")
+    names, else the newest; None when it has none."""
+    runs = sorted(Path(results, name).glob('*/meta.json'), key=lambda p: p.parent.name)
+    if run_id:
+        runs = [p for p in runs if p.parent.name == run_id or p.parent.name.startswith(f'{run_id}-')] or runs
+    if not runs:
+        return None
+    meta = json.loads(runs[-1].read_text())
+    cells = [json.loads(line) for line in (runs[-1].parent / 'cells.jsonl').read_text().splitlines() if line.strip()]
+    return meta, cells
+
+
+def p_text(p):
+    return 'n/a' if p is None else f'{p:.3f}'
+
+
+def result_text(meta, cells, site='https://diegoami.github.io/borg-zoo/'):
+    exp = meta['experiment']
+    auto = exp.get('auto_pilot', {})
+    head, base = auto.get('head', ''), auto.get('merge_base', '')
+    control, profile = exp['control'], exp['control_profile']
+    by = {}
+    for c in cells:
+        by.setdefault(c['specimen'], []).append(c)
+    rows = []
+    for label, sha in (('merge base', base), ('head', head)):
+        s = stats.arm_summary(by.get(specimen_name(sha), []))
+        other = {k: v for k, v in s['counts'].items() if v and k not in ('death', 'turn_cap')}
+        rows.append(f'| {label} `{sha[:8]}` | {s["cells"]} | {s["deaths"]} / {s["valid"]} | '
+                    f'{s["cl5_reached"]} / {s["cl5_known"]} | {s["median_max_level"]} | '
+                    f'{", ".join(f"{k} {v}" for k, v in sorted(other.items())) or "none"} |')
+    lines = [f'**Automatic pilot of {auto.get("pull_request", exp["name"])}**: head `{head[:8]}` against its '
+             f'`{BASE_BRANCH}` merge base `{base[:8]}`, shipped settings, classes-1800 starts 1-45, 100,000 turns.', '',
+             '| build | cells | deaths / finished | CL5 by 100,000 turns | median max level | other outcomes |',
+             '|---|---|---|---|---|---|', *rows, '']
+    if control in by and specimen_name(head) in by:
+        p = stats.paired(by[control], by[specimen_name(head)])
+        lines += [f'Paired over {p["pairs"]} starts: **rescued {p["rescued"]}**, **newly killed {p["newly_killed"]}** '
+                  f'(exact McNemar p = {p_text(p["death_p"])}); CL5 by 100,000 turns gained {p["cl5_gained"]}, '
+                  f'lost {p["cl5_lost"]} over {p["cl5_pairs"]} known pairs (p = {p_text(p["cl5_p"])}); '
+                  f'{p["identical_traces"]} identical plays.', '']
+    missing = meta.get('missing_cells', 0)
+    if missing:
+        lines += [f'**{missing} cells have no record** (a job failed or was cancelled); read the run before the numbers.', '']
+    lines += [f'Run: {meta.get("run_url", "")} · [zoo site]({site}) · pilot only, descriptive (RULES 8, 14); '
+              'a larger tier is the owner\'s call.']
+    return '\n'.join(lines)
+
+
+def run_report(args, api=gh_api):
+    parsed = parse_branch(args.branch)
+    if not parsed:
+        print(f'{args.branch} is not an autopilot branch')
+        return 0
+    number, head8 = parsed
+    if args.conclusion == 'cancelled':
+        print('cancelled (superseded or stopped): nothing to report')
+        return 0
+    name = f'autopilot-pr{number}-{head8}'
+    marker = MARK.format(kind='result', pr=number, head=f'{head8} run={args.run_id}-{args.attempt}')
+    loaded = load_result(args.results, name, f'{args.run_id}-{args.attempt}') if args.conclusion == 'success' else None
+    if loaded:
+        text = f'{marker}\n{result_text(*loaded)}'
+    else:
+        text = (f'{marker}\n**Automatic pilot of {SOURCE}#{number} ({head8}): the run {args.conclusion}.** '
+                f'No result was recorded. Run: https://github.com/{ZOO}/actions/runs/{args.run_id}')
+    summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary:
+        Path(summary).write_text(text + '\n')
+    if args.dry_run:
+        print(text)
+        return 0
+    issue = find_tracking_issue(api)
+    if not already_posted(api, issue, marker):
+        comment(api, issue, text)
+    token = os.environ.get('PR_TOKEN', '')
+    if token:  # a token with write access to borg-reborn-rs: the result also goes on the pull request
+        env = dict(os.environ, GH_TOKEN=token)
+        done = subprocess.run(['gh', 'api', f'repos/{SOURCE}/issues/{number}/comments', '--input', '-'], env=env,
+                              input=json.dumps({'body': text + '\n\n---\n_Posted by the zoo\'s automatic pilot workflow (borg-zoo#827)._'}),
+                              capture_output=True, text=True)
+        if done.returncode:
+            print(f'the comment on {SOURCE}#{number} failed: {done.stderr.strip()}', file=sys.stderr)
+    return 0
+
+
+def main(argv):
+    p = argparse.ArgumentParser(prog='python -m zoo autopilot', description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='cmd', required=True)
+    s = sub.add_parser('run', help='start pilots for labelled pull requests')
+    s.add_argument('--dry-run', action='store_true', help='say what would start or be cancelled; change nothing')
+    s = sub.add_parser('report', help='post the result of a finished pilot')
+    s.add_argument('--branch', required=True)
+    s.add_argument('--run-id', required=True)
+    s.add_argument('--attempt', default='1')
+    s.add_argument('--conclusion', required=True)
+    s.add_argument('--results', required=True, help='the results/ directory of the results branch')
+    s.add_argument('--dry-run', action='store_true')
+    args = p.parse_args(argv)
+    if args.cmd == 'run':
+        report = run_scan(dry_run=args.dry_run)
+        return 1 if report['failed'] and not report['started'] else 0
+    return run_report(args)
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
