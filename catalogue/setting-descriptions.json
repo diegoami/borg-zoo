@@ -1,7 +1,7 @@
 {
  "borg_allow_strange_opts": {
   "text": "some birth options don't allow the borg to run well. If you want to allow the borg to run anyways, set this to TRUE and run at your own risk.",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "FALSE",
   "shipped_from": "compiled default"
@@ -71,7 +71,7 @@
  },
  "borg_lunal_mode": {
   "text": "The borg will dive deep in the dungeon, even while he is still low level, bouncing between levels to take nearby down stairs. Once deep, he will gather items, then recall to town. He will not recall back down into the dungeon, but walk all the way down again. If you want a fast win, this is not the option for you. If you want the borg to have maxed stats early on at the expense of game turns, then give this a try. The best way to use this is to have a borg that can cast Satisfy Hunger. This is a one way trip for the borg and he will be getting hungry. The borg should also have a perma light source (like the phial). Again, one way trip. He won't be stopping to restock his fuel source. However, if he has food or fuel, he will use them when appropriate. Having extra speed will help the borg too. Often he will come down the stairs, and find himself right next to a monster. Sometimes, that monster can get the first hit on a borg, killing him instantly. Even +3 speed would help to avoid this type of instadeath. Self Lunal Mode will allow the borg to use the stair scumming in order to dive deep in the dungeon for his own goals. For example, if the borg has been down to depth 99, and now has no more potions of healing, he will only be prepared for depth 45. He will remain shallow in the dungeon, from depth 1-10 waiting for the shops to cycle. Then he will attempt to buy a healing potion from the town shops. If none is available, he will return to the shallow dungeon depths and wait for the shops to cycle. He will repeat this pattern until he gets a potion of healing. If the borg is allowed to self-lunal, then it will bounce the stairs down to a depth where it feels comfortable. In the case above, it will do this until about depth 40.",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "retired",
   "shipped_from": "retired (inert)"
@@ -84,35 +84,35 @@
  },
  "borg_munchkin_by_class": {
   "text": "Munchkin start by class: with borg_munchkin_start FALSE, Warriors, Druids and Rangers still take the munchkin start, stair-scumming at borg_munchkin_class_depth. Every other class plays without it. Set this FALSE to play every class as borg_munchkin_start says.",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "retired",
   "shipped_from": "retired (inert)"
  },
  "borg_munchkin_class_depth": {
   "text": "Munchkin start by class: with borg_munchkin_start FALSE, Warriors, Druids and Rangers still take the munchkin start, stair-scumming at borg_munchkin_class_depth. Every other class plays without it. Set this FALSE to play every class as borg_munchkin_start says.",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "retired",
   "shipped_from": "retired (inert)"
  },
  "borg_munchkin_depth": {
   "text": "Munchkin start will have the borg stair-scum at depth 5-6, looking for items which he will then sell in town. He will continue this process until about clevel 6 or 7. The advantage is a sizable boost to his early income and he can find some wands early on to assist with monster killing.",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "retired",
   "shipped_from": "retired (inert)"
  },
  "borg_munchkin_level": {
   "text": "Munchkin start will have the borg stair-scum at depth 5-6, looking for items which he will then sell in town. He will continue this process until about clevel 6 or 7. The advantage is a sizable boost to his early income and he can find some wands early on to assist with monster killing.",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "retired",
   "shipped_from": "retired (inert)"
  },
  "borg_munchkin_start": {
   "text": "Munchkin start will have the borg stair-scum at depth 5-6, looking for items which he will then sell in town. He will continue this process until about clevel 6 or 7. The advantage is a sizable boost to his early income and he can find some wands early on to assist with monster killing.",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "retired",
   "shipped_from": "retired (inert)"
@@ -15724,7 +15724,7 @@
  },
  "borg_restore_ignore_settings": {
   "text": "keep the ignore settings from before the borg was run",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "FALSE",
   "shipped_from": "compiled default"
@@ -15743,7 +15743,7 @@
  },
  "borg_self_lunal": {
   "text": "The borg will dive deep in the dungeon, even while he is still low level, bouncing between levels to take nearby down stairs. Once deep, he will gather items, then recall to town. He will not recall back down into the dungeon, but walk all the way down again. If you want a fast win, this is not the option for you. If you want the borg to have maxed stats early on at the expense of game turns, then give this a try. The best way to use this is to have a borg that can cast Satisfy Hunger. This is a one way trip for the borg and he will be getting hungry. The borg should also have a perma light source (like the phial). Again, one way trip. He won't be stopping to restock his fuel source. However, if he has food or fuel, he will use them when appropriate. Having extra speed will help the borg too. Often he will come down the stairs, and find himself right next to a monster. Sometimes, that monster can get the first hit on a borg, killing him instantly. Even +3 speed would help to avoid this type of instadeath. Self Lunal Mode will allow the borg to use the stair scumming in order to dive deep in the dungeon for his own goals. For example, if the borg has been down to depth 99, and now has no more potions of healing, he will only be prepared for depth 45. He will remain shallow in the dungeon, from depth 1-10 waiting for the shops to cycle. Then he will attempt to buy a healing potion from the town shops. If none is available, he will return to the shallow dungeon depths and wait for the shops to cycle. He will repeat this pattern until he gets a potion of healing. If the borg is allowed to self-lunal, then it will bounce the stairs down to a depth where it feels comfortable. In the case above, it will do this until about depth 40.",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "retired",
   "shipped_from": "retired (inert)"
@@ -16008,7 +16008,7 @@
  },
  "borg_uses_dynamic_calcs": {
   "text": "Use the FORMULA SECTION below. If false the borg will use the calcs in the C code. Which is recommended since those are honed more frequently than the dynamic calcs. Most borg users will have more successful borgs by leaving this option as FALSE. note: the dynamic calcs are slower than the internal calcs",
-  "source": "diegoami/better-borg-c/src/borg/borg.txt",
+  "source": "diegoami/patched-borg-c/src/borg/borg.txt",
   "commit": "b0bacee0697b5ca5ca2706d9335e24454bbdb4e9",
   "shipped": "FALSE",
   "shipped_from": "compiled default"

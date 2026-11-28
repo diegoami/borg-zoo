@@ -56,7 +56,7 @@ and keeps them out of the comparisons.
 Locally (under the shared validation lock if other sessions use this machine):
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git harness
+git clone https://github.com/diegoami/patched-borg-c.git harness
 git -C harness checkout "$(python3 -c 'import json;print(json.load(open("catalogue/specimens.json"))["harness"]["commit"])')"
 python3 -m zoo build --specimen 4.2.6 --harness harness --out specimens/4.2.6
 python3 -m zoo run --experiment smoke/milestones-smoke.json --specimen 4.2.6 \

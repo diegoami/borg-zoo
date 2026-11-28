@@ -403,7 +403,7 @@ class ModeCutoffTest(unittest.TestCase):
     def test_every_bbc_specimen_declares_its_cutoff_side(self):
         specs = cat_mod.catalogue()['specimens']['specimens']
         for name, s in specs.items():
-            if s.get('repository') == 'diegoami/better-borg-c' or name in ('angband-e473-original', 'angband-42cd156-original', 'angband-574b618-original'):
+            if s.get('repository') == 'diegoami/patched-borg-c' or name in ('angband-e473-original', 'angband-42cd156-original', 'angband-574b618-original'):
                 self.assertIn(s.get('mode_side'), ('pre', 'post'), name)
             else:
                 self.assertNotIn('mode_side', s, name)
@@ -416,7 +416,7 @@ class ModeCutoffTest(unittest.TestCase):
         # so silent drift here would change which comparisons get excluded
         for name, s in specs.items():
             derived = cat_mod.mode_side({k: v for k, v in s.items() if k != 'mode_side'})
-            if s.get('repository') == 'diegoami/better-borg-c':
+            if s.get('repository') == 'diegoami/patched-borg-c':
                 self.assertEqual(s['mode_side'], derived, name)
             elif name == 'angband-e473-original':
                 self.assertEqual(derived, None)  # the field is its only source
