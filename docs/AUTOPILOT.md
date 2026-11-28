@@ -76,6 +76,14 @@ as for every specimen. The report job (`workflow_run`) posts a result only
 from the exact run and attempt that finished, never from another run of the
 same experiment.
 
+**Comments are records only when this workflow wrote them.** Failure attempts
+and already-posted results are read from comments by `github-actions[bot]`
+(and, for the pull request, by the token's own user), never from anyone else's:
+on a public repository an outside comment carrying the marker text changes
+nothing. A scan that cannot record a failure still tries the pull requests
+behind it, and ends red. A pull request comment the token's owner is not
+allowed to post fails the report job; rerunning it posts the comment once.
+
 A pilot that cannot start (a commit with no readable harness, a preflight
 problem, a failed dispatch) is reported on the tracking issue with its attempt
 number, retried after a back-off of 30 minutes that doubles with each failure,

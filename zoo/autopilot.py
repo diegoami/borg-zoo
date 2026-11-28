@@ -83,13 +83,15 @@ def parse_branch(branch):
 
 # --- GitHub (read with the workflow's token) ----------------------------------
 
-def gh_api(path, method='GET', body=None):
-    """The JSON of a `gh api` call; `body` is sent as the JSON request body."""
+def gh_api(path, method='GET', body=None, token=None):
+    """The JSON of a `gh api` call; `body` is sent as the JSON request body; `token` replaces
+    the workflow's own."""
     cmd = ['gh', 'api', '-X', method, path]
     if body is not None:
         cmd += ['--input', '-']
+    env = dict(os.environ, GH_TOKEN=token) if token else None
     done = subprocess.run(cmd, input=json.dumps(body) if body is not None else None,
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, env=env)
     if done.returncode:
         raise RuntimeError(f'gh api {method} {path}: {done.stderr.strip() or done.stdout.strip()}')
     return json.loads(done.stdout) if done.stdout.strip() else None
@@ -409,15 +411,23 @@ def comment(api, issue, text, repository=ZOO):
     return api(f'repos/{repository}/issues/{issue}/comments', 'POST', {'body': text + footer})
 
 
-def already_posted(api, issue, marker):
-    page = 1
+BOT = 'github-actions[bot]'   # the author of every comment this workflow posts with its own token
+
+
+def comments_by(api, repository, number, author):
+    """The comments of an issue or pull request written by `author`. Anyone can comment on a
+    public repository, so a marker in somebody else's comment is never a record."""
+    out, page = [], 1
     while True:
-        batch = api(f'repos/{ZOO}/issues/{issue}/comments?per_page=100&page={page}')
-        if any(marker in c['body'] for c in batch):
-            return True
+        batch = api(f'repos/{repository}/issues/{number}/comments?per_page=100&page={page}')
+        out += [c for c in batch if (c.get('user') or {}).get('login') == author]
         if len(batch) < 100:
-            return False
+            return out
         page += 1
+
+
+def already_posted(api, issue, marker, repository=ZOO, author=BOT):
+    return any(marker in c['body'] for c in comments_by(api, repository, issue, author))
 
 
 FAILED = re.compile(r'<!-- autopilot (?:new|dispatch)-failed pr=(\d+) head=([0-9a-f]+) -->')
@@ -426,18 +436,16 @@ MAX_ATTEMPTS = 5                           # then the head is left until the pul
 
 
 def failure_history(api, issue):
-    """{(pull number, head8): [times of its failed attempts]} from the tracking issue's comments."""
-    out, page = {}, 1
-    while True:
-        batch = api(f'repos/{ZOO}/issues/{issue}/comments?per_page=100&page={page}')
-        for c in batch:
-            m = FAILED.search(c['body'])
-            if m:
-                out.setdefault((int(m.group(1)), m.group(2)), []).append(
-                    datetime.datetime.fromisoformat(c['created_at'].replace('Z', '+00:00')))
-        if len(batch) < 100:
-            return out
-        page += 1
+    """{(pull number, head8): [times of its failed attempts]} from the tracking issue's comments
+    that this workflow wrote (not from anyone else's: an outside comment cannot use up a head's
+    attempts)."""
+    out = {}
+    for c in comments_by(api, ZOO, issue, BOT):
+        m = FAILED.search(c['body'])
+        if m:
+            out.setdefault((int(m.group(1)), m.group(2)), []).append(
+                datetime.datetime.fromisoformat(c['created_at'].replace('Z', '+00:00')))
+    return out
 
 
 def backing_off(failures, now):
@@ -457,14 +465,19 @@ def run_scan(api=gh_api, dry_run=False, start=start_pilot, redo=redispatch, now=
     branches = pilot_branches(api)
     wanted = {branch_name(p['number'], p['head']['sha']) for p in pulls}
     runs = pilot_runs(api)
-    issue = find_tracking_issue(api, create=False)
-    failures = failure_history(api, issue) if issue else {}
+    notify_errors = []
+    try:
+        issue = find_tracking_issue(api, create=False)
+        failures = failure_history(api, issue) if issue else {}
+    except Exception as err:  # scheduling goes on without the history; the error is reported at the end
+        issue, failures = None, {}
+        notify_errors.append(f'reading the tracking issue: {err}')
     waiting = backing_off(failures, now)
     skip = {branch_name(p['number'], p['head']['sha']) for p in pulls if (p['number'], p['head']['sha'][:8]) in waiting}
     todo, cancel, room = choose(pulls, branches, runs, limit, ran_branches(api, wanted & branches), skip)
     report = {'labelled': [p['number'] for p in pulls], 'candidates': [(p['number'], kind) for p, kind in todo],
               'backing_off': sorted(n for n, _ in waiting), 'room': room,
-              'cancel': [r['id'] for r in cancel], 'started': [], 'failed': [], 'deferred': []}
+              'cancel': [r['id'] for r in cancel], 'started': [], 'failed': [], 'deferred': [], 'notify_errors': notify_errors}
     print(json.dumps(report))
     if dry_run:
         return report
@@ -486,13 +499,17 @@ def run_scan(api=gh_api, dry_run=False, start=start_pilot, redo=redispatch, now=
                   file=sys.stderr)
             report['failed'].append({'pull': number, 'error': str(err)})
             tries = len(failures.get((number, head[:8]), [])) + 1
-            issue = issue or find_tracking_issue(api)
             marker = MARK.format(kind=f'{kind}-failed', pr=number, head=head[:8])
             again = ('It is tried again after a back-off, and not at all after '
                      f'{MAX_ATTEMPTS} failures; a new push is piloted as a new head.' if tries < MAX_ATTEMPTS else
                      f'This was attempt {tries}: it is not tried again for this head.')
-            comment(api, issue, f'{marker}\n**Pilot of {SOURCE}#{number} ({head[:8]}) could not '
-                                f'{"be dispatched" if kind == "dispatch" else "start"} (attempt {tries}).** `{err}`\n\n{again}')
+            try:  # a failed notification must not stop the pull requests behind this one
+                issue = issue or find_tracking_issue(api)
+                comment(api, issue, f'{marker}\n**Pilot of {SOURCE}#{number} ({head[:8]}) could not '
+                                    f'{"be dispatched" if kind == "dispatch" else "start"} (attempt {tries}).** `{err}`\n\n{again}')
+            except Exception as note:
+                print(f'the failure of #{number} could not be recorded: {note}', file=sys.stderr)
+                notify_errors.append(f'recording the failure of #{number}: {note}')
     return report
 
 
@@ -546,7 +563,7 @@ def result_text(meta, cells, site='https://diegoami.github.io/borg-zoo/'):
     return '\n'.join(lines)
 
 
-def run_report(args, api=gh_api):
+def run_report(args, api=gh_api, pr_api=None):
     parsed = parse_branch(args.branch)
     if not parsed:
         print(f'{args.branch} is not an autopilot branch')
@@ -576,12 +593,12 @@ def run_report(args, api=gh_api):
         comment(api, issue, text)
     token = os.environ.get('PR_TOKEN', '')
     if token:  # a token with write access to borg-reborn-rs: the result also goes on the pull request
-        env = dict(os.environ, GH_TOKEN=token)
-        done = subprocess.run(['gh', 'api', f'repos/{SOURCE}/issues/{number}/comments', '--input', '-'], env=env,
-                              input=json.dumps({'body': text + '\n\n---\n_Posted by the zoo\'s automatic pilot workflow (borg-zoo#827)._'}),
-                              capture_output=True, text=True)
-        if done.returncode:
-            print(f'the comment on {SOURCE}#{number} failed: {done.stderr.strip()}', file=sys.stderr)
+        pr_api = pr_api or (lambda path, method='GET', body=None: gh_api(path, method, body, token))
+        # a rejected comment raises: the job is red, and a rerun posts it once (the marker is looked
+        # for among this token's own comments only)
+        login = pr_api('user')['login']
+        if not already_posted(pr_api, number, marker, SOURCE, login):
+            comment(pr_api, number, text, SOURCE)
     return 0
 
 
@@ -601,7 +618,8 @@ def main(argv):
     args = p.parse_args(argv)
     if args.cmd == 'run':
         report = run_scan(dry_run=args.dry_run)
-        return 1 if report['failed'] and not report['started'] else 0
+        # a scan that could not record a failure ends red, after it has tried every pull request
+        return 1 if report['notify_errors'] or (report['failed'] and not report['started']) else 0
     return run_report(args)
 
 

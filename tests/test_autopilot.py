@@ -131,6 +131,37 @@ class SelectTest(unittest.TestCase):
         self.assertIn('attempt 1', api.writes[0][2]['body'])
         self.assertIn('Posted by the zoo', api.writes[0][2]['body'])
 
+    def test_an_outside_comment_cannot_use_up_a_heads_attempts(self):
+        import datetime
+        marker = ap.MARK.format(kind='new-failed', pr=3, head='aaaaaaaa')
+        spam = [{'body': marker, 'created_at': '2026-11-28T12:00:00Z', 'user': {'login': 'someone-else'}}] * 6
+        api = Api(**{'repos/diegoami/borg-zoo/issues/40/comments': spam + [
+            {'body': marker, 'created_at': '2026-11-28T11:00:00Z', 'user': {'login': ap.BOT}}]})
+        history = ap.failure_history(api, 40)
+        self.assertEqual(len(history[(3, 'aaaaaaaa')]), 1)
+        self.assertFalse(ap.already_posted(Api(**{'repos/diegoami/borg-zoo/issues/40/comments': spam}), 40, marker))
+
+    def test_a_failed_notification_does_not_stop_the_queue_and_is_reported(self):
+        import os
+        os.environ['AUTOPILOT_MAX'] = '1'
+        self.addCleanup(os.environ.pop, 'AUTOPILOT_MAX')
+        api = self.scan_api([pull(3, HEAD), pull(4, BASE)], [])
+        plain = api.__call__
+
+        def broken(path, method='GET', body=None):
+            if method == 'POST':
+                raise RuntimeError('HTTP 403')
+            return plain(path, method, body)
+
+        def start(p, api, shards):
+            if p['number'] == 3:
+                raise RuntimeError('no harness')
+            return {'pull': p['number']}
+        report = ap.run_scan(broken, start=start)
+        self.assertEqual([s['pull'] for s in report['started']], [4])
+        self.assertEqual(len(report['notify_errors']), 1)
+        self.assertIn('HTTP 403', report['notify_errors'][0])
+
     def test_failures_back_off_and_stop_after_the_maximum(self):
         import datetime
         t0 = datetime.datetime(2026, 11, 28, 12, 0, tzinfo=datetime.timezone.utc)
@@ -149,7 +180,8 @@ class SelectTest(unittest.TestCase):
         os.environ['AUTOPILOT_MAX'] = '1'
         self.addCleanup(os.environ.pop, 'AUTOPILOT_MAX')
         failed_at = datetime.datetime(2026, 11, 28, 12, 0, tzinfo=datetime.timezone.utc)
-        comments = [{'body': ap.MARK.format(kind='new-failed', pr=3, head='aaaaaaaa'), 'created_at': '2026-11-28T12:00:00Z'}]
+        comments = [{'body': ap.MARK.format(kind='new-failed', pr=3, head='aaaaaaaa'), 'created_at': '2026-11-28T12:00:00Z',
+                     'user': {'login': ap.BOT}}]
         tried = []
 
         def start(p, api, shards):
@@ -374,6 +406,49 @@ class ResultTest(unittest.TestCase):
         meta['missing_cells'] = 4
         self.assertIn('4 cells have no record', ap.result_text(meta, cells))
 
+    def pr_report(self, pr_api, comments=()):
+        results = self.results()
+        api = Api(**{'repos/diegoami/borg-zoo/issues?labels': [{'number': 40}],
+                     'repos/diegoami/borg-zoo/issues/40/comments': lambda path: [
+                         {'body': 'x', 'user': {'login': ap.BOT}}]})
+
+        class A:
+            branch, run_id, attempt, conclusion, dry_run = ap.branch_name(7, HEAD), '555', '1', 'success', False
+        A.results = results
+        import os
+        os.environ['PR_TOKEN'] = 'token'
+        self.addCleanup(os.environ.pop, 'PR_TOKEN')
+        return A, api
+
+    def test_a_rejected_pr_comment_fails_the_job_and_a_rerun_posts_it_once(self):
+        posted, existing = [], []
+
+        def rejecting(path, method='GET', body=None):
+            if path == 'user':
+                return {'login': 'owner'}
+            if method == 'POST':
+                raise RuntimeError('HTTP 403')
+            return existing
+        A, api = self.pr_report(rejecting)
+        with self.assertRaises(RuntimeError):
+            ap.run_report(A, api, rejecting)
+
+        def working(path, method='GET', body=None):
+            if path == 'user':
+                return {'login': 'owner'}
+            if method == 'POST':
+                posted.append(body['body'])
+                existing.append({'body': body['body'], 'user': {'login': 'owner'}})
+                return {}
+            return existing
+        ap.run_report(A, api, working)
+        ap.run_report(A, api, working)                       # a second rerun posts nothing more
+        self.assertEqual(len(posted), 1)
+        # a stranger's comment carrying the marker is no record: the owner's own comment is what counts
+        existing[:] = [{'body': posted[0], 'user': {'login': 'stranger'}}]
+        ap.run_report(A, api, working)
+        self.assertEqual(len(posted), 2)
+
     def test_report_posts_once_and_skips_cancelled_runs(self):
         results = self.results()
         comments = []
@@ -387,7 +462,7 @@ class ResultTest(unittest.TestCase):
         self.assertEqual(len(api.writes), 1)
         body = api.writes[0][2]['body']
         self.assertIn('autopilot result pr=7', body)
-        comments.append({'body': body})
+        comments.append({'body': body, 'user': {'login': ap.BOT}})
         api.writes.clear()
         ap.run_report(A, api)
         self.assertEqual(api.writes, [])
