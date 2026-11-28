@@ -16,7 +16,7 @@ session:
   outcomes), the pairing (rescued, newly killed, exact McNemar p, CL5 gained
   and lost, identical plays), and a link to the run. Descriptive only
   (RULES 8, 14). It is a comment on the tracking issue
-  [borg-zoo, label `autopilot`](https://github.com/diegoami/borg-zoo/issues?q=label%3Aautopilot),
+  [borg-zoo#830](https://github.com/diegoami/borg-zoo/issues/830) (found by its label `autopilot`),
   and on the pull request itself when the token below exists. The run's
   cells go to the `results` branch and the site like any compare run.
 
