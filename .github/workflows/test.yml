@@ -15,8 +15,10 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels its older run; a run on main, the nightly
+# and a manual run each keep a group of their own, so none is dropped.
 concurrency:
-  group: test-${{ github.ref }}
+  group: test-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
