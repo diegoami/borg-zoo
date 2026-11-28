@@ -10,7 +10,8 @@ first. What the finished experiments showed, and what is still open, is in
 ```sh
 git status --short
 python3 -m unittest discover -s tests
-for e in experiments/*.json smoke/*.json; do python3 -m zoo plan --experiment "$e"; done
+python3 -m zoo ci sweep --all      # every experiment: plan, each arm, preflight (seconds)
+python3 -m zoo ci sweep --base origin/main   # only what your change touches, as a pull request is checked
 gh run list -R diegoami/borg-zoo --limit 10
 ```
 
