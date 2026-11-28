@@ -69,13 +69,11 @@ def _git(root, *args):
 
 
 def changed_files(base, root=ROOT):
-    """(status, path) of every file that differs between `base` and the working tree's HEAD."""
-    out = _git(root, 'diff', '--name-status', '--no-renames', base, 'HEAD')
-    rows = []
-    for line in out.splitlines():
-        status, _, path = line.partition('\t')
-        rows.append((status[:1], path))
-    return rows
+    """(status, path) of every file that differs between `base` and the working tree's HEAD. Read
+    NUL-delimited: git quotes a path with non-ASCII or unusual characters in its other formats."""
+    out = _git(root, 'diff', '--name-status', '-z', '--no-renames', base, 'HEAD')
+    fields = out.split('\0')
+    return [(status[:1], path) for status, path in zip(fields[0::2], fields[1::2]) if status]
 
 
 def _imports(path):

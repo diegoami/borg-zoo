@@ -84,6 +84,12 @@ class SelectTest(unittest.TestCase):
         self.repo.commit('change')
         self.assertEqual(self.repo.selected(), (['new', 'uses-a'], False))
 
+    def test_a_path_git_would_quote_is_still_swept(self):
+        self.repo.git('config', 'core.quotepath', 'true')
+        self.repo.write('experiments/caf\u00e9 \u201cx\u201d.json', experiment('cafe', ['sp-b'], ['on'], ['two']))
+        self.repo.commit('non-ascii name')
+        self.assertEqual(self.repo.selected(), (['caf\u00e9 \u201cx\u201d'], False))
+
     def test_a_deleted_experiment_is_not_swept(self):
         (self.repo.root / 'experiments/uses-b.json').unlink()
         self.repo.commit('delete')
