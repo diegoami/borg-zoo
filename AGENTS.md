@@ -27,6 +27,9 @@ Related repositories, read only:
   [borg-reborn-rs](https://github.com/diegoami/borg-reborn-rs): native
   headless specimens, including pinned source and engine identities in modern runs.
 
+A borg-reborn-rs pull request labelled `zoo-pilot` is piloted automatically, with no
+request and no session ([docs/AUTOPILOT.md](docs/AUTOPILOT.md)); a larger tier is still the owner's call.
+
 Adding a specimen, profile, suite or experiment is a catalogue change with a
 pull request. Experiments are written as YAML in `definitions/` and generated
 with `python3 -m zoo define` (RULES 15, `docs/DEFINE.md`); what can be asked

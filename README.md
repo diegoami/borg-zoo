@@ -79,6 +79,10 @@ catalogue file's top-level fields sweeps everything. The full sweep
 specimen) runs on pushes to `main` and nightly, so a regression in an
 unchanged experiment shows within a day.
 
+Automatic pilots: a borg-reborn-rs pull request into `track-p` labelled
+`zoo-pilot` is piloted without a request (head against its merge base,
+classes-1800 starts 1-45): [docs/AUTOPILOT.md](docs/AUTOPILOT.md).
+
 ## Deaths go to the cemetery
 
 When cemetery bundles are enabled (the default), each natural death of a borg-rs or borg-reborn-rs cell is replayed once with
