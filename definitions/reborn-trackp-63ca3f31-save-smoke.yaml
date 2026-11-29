@@ -1,0 +1,29 @@
+name: reborn-trackp-63ca3f31-save-smoke
+issue: 805
+question: Can current Track P play the timed pilot with loadable native engine checkpoints?
+tier: pilot
+specimen:
+  name: 4.2.6-reborn-rust-trackp-63ca3f31
+  repository: diegoami/borg-reborn-rs
+  ref: 63ca3f31beed9c432ccce35f1c5992ea20174d5d
+  label: "Track P 63ca3f31, the #1458 charged staff-stack merge. Shipped PBorg YAML settings and vendored Rust core."
+  loop_checks: true
+  scary_lists:
+    scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings:
+  borg_reborn_core: borg-rs
+  borg_reborn_errand: none
+profile_prefix: reborn-trackp-63ca3f31-save
+arms:
+  ship: {}
+control: [ship]
+extra:
+  retain_evidence: true
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-63ca3f31: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 3}
+  checkpoint_every: 50000
+prespecified: |
+  Cloud smoke for the current-head long-game bug hunt. One binary, shipped settings,
+  complete attempt accounting and native engine checkpoints at 50,000-turn intervals.
+  Check the checkpoint index, saved files and a fresh-Borg load before increasing
+  the turn cap. Report CL5 by 100,000 turns, deaths and unfinished attempts separately.

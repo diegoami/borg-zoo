@@ -1,0 +1,12 @@
+seed: 105
+keys: 2500
+specimens:
+  post: eb1a89caccc89817475ab9fd5aa9fd2c94dbb8d4
+  parent: 78d681ba710f26e62c4bcca6dc6df306603883b3
+cases:
+  - {name: short-wallet, fixture: arrival-supply-surplus, gold: 250, str: 18, ccw: 1}
+  - {name: ample-wallet, fixture: arrival-supply-surplus, gold: 5000, str: 18, ccw: 1}
+  - {name: tight-weight, fixture: arrival-supply-surplus, gold: 5000, str: 5, ccw: 1}
+  - {name: ccw-unavailable, fixture: arrival-supply-surplus, gold: 5000, str: 18, ccw: 1, without: '26:10'}
+  - {name: full-pack, fixture: exploration-full-pack, gold: 5000}
+  - {name: ranger, fixture: ranger-level5, gold: 5000}

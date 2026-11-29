@@ -14,7 +14,7 @@ Source heads were resolved and frozen before its outcomes:
 | Angband and C Borg | angband/angband | e473720ed88a0f0c7ca66815cef3000eb4a38bc3 |
 | Neo engine, content, SDK and API2 host | neostryder/neo-angband | 5a9cab20621278b74f8376996eba1f6fda14c523 |
 | Neo Borg | neostryder/neo-angband-mod-borg | 014c810466ec7ac0b9b7a83416e075238c72edd0 |
-| Native observer/runner, separately from game source | diegoami/better-borg-c | fc9d97cb46aa0aaa27773e5c83a41ec395d515fc |
+| Native observer/runner, separately from game source | diegoami/patched-borg-c | fc9d97cb46aa0aaa27773e5c83a41ec395d515fc |
 
 The native pin is official **master**, not the 4.2.6 release tag. The Neo
 pins are official source heads, not a claim that an npm release contains

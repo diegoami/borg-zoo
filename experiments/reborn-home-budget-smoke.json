@@ -1,0 +1,31 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-home-budget-smoke",
+  "issue": 834,
+  "definition": "definitions/reborn-home-budget-smoke.yaml",
+  "question": "Do the shipped and disabled Home-budget arms apply their settings and retain the Home and preparedness traces?",
+  "description": "Do the shipped and disabled Home-budget arms apply their settings and retain the Home and preparedness traces? Generated from definitions/reborn-home-budget-smoke.yaml: 2 arms on 4.2.6-reborn-rust-trackp-1c9f3ed9, suite classes-18.",
+  "prespecified": "Qualify both exact arms with 18 matched starts, one binary, the resolved Home values (2/1/1 and 0/0/0),\ncorrect cap, all outcomes accounted for, and retained town snapshots and core traces. Record CL5 by\n100,000 turns, deaths and unfinished separately. Read the qualification before dispatching the same\narms on the 3M suite. A short game may never exercise the Home rules.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-1c9f3ed9"
+  ],
+  "profiles": [
+    "reborn-home-budget-off",
+    "reborn-home-budget-ship"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-1c9f3ed9",
+  "control_profile": "reborn-home-budget-off",
+  "retain_evidence": true,
+  "town_dump": true,
+  "checkpoint_every": 50000,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-1c9f3ed9": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 3
+  }
+}

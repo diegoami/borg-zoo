@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-home-replacement-smoke",
+  "issue": 848,
+  "definition": "definitions/reborn-home-replacement-smoke.yaml",
+  "question": "Do both track-p builds (78d681ba with",
+  "description": "Do both track-p builds (78d681ba with Generated from definitions/reborn-home-replacement-smoke.yaml: 1 arms on 4.2.6-reborn-rust-trackp-56e80c33, 4.2.6-reborn-rust-trackp-78d681ba, suite smoke.",
+  "prespecified": "Smoke (RULES 11), nothing measured. One binary per specimen, resolved Home settings identical\n(town_home_slot_groups 1, town_home_gate_reserve 1, town_home_melee_spares 2), no config_error,\nevery cell ends in death, turn_cap or borg_stopped, town dump and core trace retained.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-56e80c33",
+    "4.2.6-reborn-rust-trackp-78d681ba"
+  ],
+  "profiles": [
+    "reborn-home-replacement-ship"
+  ],
+  "suites": [
+    "smoke"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-56e80c33",
+  "control_profile": "reborn-home-replacement-ship",
+  "retain_evidence": true,
+  "town_dump": true
+}

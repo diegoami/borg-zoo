@@ -660,6 +660,10 @@ def run_cell(cell, build_dir, work, cat, keep=False):
     world_record, data_root = make_world(spec, manifest, build_dir, out, world) if world else (None, None)
     game = build_dir / 'game'
     argv = command(game / 'angband', out, cell, race_i, cls_i, suite, spec, keep=keep, data_root=data_root)
+    if cadence := cell.get('checkpoint_every'):
+        checkpoints = out / 'checkpoints'
+        checkpoints.mkdir()
+        argv += ['-checkpoint-every', str(cadence), '-checkpoint-dir', str(checkpoints)]
     env = dict(os.environ, TZ='UTC', LANG='C.UTF-8', LC_ALL='C.UTF-8')
     # This also keeps parallel cells from writing to an inherited
     # process-global record path (BORG_TOWN_PLAN_RECORD, BORG_TRIP_RECORD).
@@ -674,6 +678,11 @@ def run_cell(cell, build_dir, work, cat, keep=False):
                 env[name] = str(out / filename)
                 (out / filename).touch()  # Empty means no recorded consultation.
                 streams[name] = filename
+        if cell.get('town_dump'):
+            name = 'town-dump.jsonl'
+            env['BORG_TOWN_DUMP'] = str(out / name)
+            (out / name).touch()
+            streams['BORG_TOWN_DUMP'] = name
         (out / 'town-recording.json').write_text(json.dumps({
             'schema': 'borg-zoo/town-recording@1', 'argv': argv,
             'source_commit': spec['ref'], 'profile_applied': applied,

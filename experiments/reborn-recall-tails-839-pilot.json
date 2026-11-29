@@ -1,0 +1,33 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-recall-tails-839-pilot",
+  "issue": 839,
+  "definition": "definitions/reborn-recall-tails-839-pilot.yaml",
+  "question": "Do the new Recall, purchase-tail and CCW settings change early shopping or progress on Track P?",
+  "description": "Do the new Recall, purchase-tail and CCW settings change early shopping or progress on Track P? Generated from definitions/reborn-recall-tails-839-pilot.yaml: 5 arms on 4.2.6-reborn-rust-trackp-a34b575a, suite classes-18.",
+  "prespecified": "Early matched pilot on 18 starts, 100,000 exact turns, five arms and one binary.\nVerify effective shared and class settings, all attempts, and complete retained town and\nplanner receipts. Compare shipped with before and each one-group rollback with shipped.\nReport CL5 by 100,000 turns with known denominator, deaths and unfinished attempts,\nactual purchases by item, gold spent, and matched maximum level and depth.\nWhen departure joins are verified, report Recall and CCW in the outgoing pack and the\nwallet. Keep missing departure evidence separate. Report how many control games reached\nDL8 and returned to town. More shipped deaths or a lower median max CL or DL than before\nfails the early gate. Qualify the saved-town arm only after reading this gate.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-a34b575a"
+  ],
+  "profiles": [
+    "reborn-recall-tails-839-before",
+    "reborn-recall-tails-839-shipped",
+    "reborn-recall-tails-839-recall110",
+    "reborn-recall-tails-839-notails",
+    "reborn-recall-tails-839-floor10"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-a34b575a",
+  "control_profile": "reborn-recall-tails-839-before",
+  "retain_evidence": true,
+  "town_dump": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-a34b575a": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 3
+  }
+}

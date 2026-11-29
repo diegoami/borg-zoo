@@ -15,7 +15,7 @@ FORCED = 'borg_cheat_death = FALSE\nborg_respawn_winners = FALSE\n'
 MODE_CUTOFF = 'fd683cedbc74e1cbfabed276526964d0b04ee93c'
 MODE_CUTOFF_DATE = '2026-11-10'
 MODE_CUTOFF_HARNESS = '9ca986616cca66fe0f09de2b4cdc48591f94d33d'
-MODE_CUTOFF_REPOSITORY = 'diegoami/better-borg-c'
+MODE_CUTOFF_REPOSITORY = 'diegoami/patched-borg-c'
 MODE_CUTOFF_POST = {
     'fd683cedbc74e1cbfabed276526964d0b04ee93c',  # 4.2.6-bbc-munchkin-by-class
     '017e038e8726a7a423887a366b5d40e89c0550a1',  # 4.2.6-bbc-m8
@@ -250,6 +250,18 @@ def experiment(path, cat=None):
     for name in exp['suites']:
         if name not in cat['suites']:
             raise ValueError(f'unknown suite: {name}')
+    if 'checkpoint_every' in exp:
+        cadence = exp['checkpoint_every']
+        if type(cadence) is not int or not 1 <= cadence <= 1_000_000_000:
+            raise ValueError('checkpoint_every must be an integer from 1 to 1,000,000,000')
+        if not exp.get('retain_evidence') or any(
+                specimens[name].get('kind') != 'borg-rs' for name in exp['specimens']):
+            raise ValueError('checkpoint capture requires borg-rs adapters and retain_evidence')
+    if 'town_dump' in exp and type(exp['town_dump']) is not bool:
+        raise ValueError('town_dump must be true or false')
+    if exp.get('town_dump') and (not exp.get('retain_evidence') or any(
+            specimens[name].get('kind') != 'borg-rs' for name in exp['specimens'])):
+        raise ValueError('town_dump requires borg-rs adapters and retain_evidence')
     for name in exp['specimens']:
         if specimens[name].get('pending'):
             raise ValueError(f'{name} cannot be measured yet: {specimens[name]["pending"]}')
@@ -461,6 +473,16 @@ def not_changeable(root=ROOT):
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+# A suite whose cap is this many engine turns or more plays every game to
+# death (classes-9-full, classes-9-full-3m; borg-zoo#805). Its runs are death
+# runs: success is the character level at death, not CL5 by 100,000 turns.
+FULL_GAME_CAP = 1_000_000
+
+
+def is_full_game(suite):
+    return suite.get('cap', 0) >= FULL_GAME_CAP
+
+
 def smoke_names(root=ROOT):
     """Names of the smoke checks: the files in smoke/ and smoke/retired/ (checks
     of specimens that were retired; they keep their runs on the Smoke tab but
@@ -483,6 +505,16 @@ def arms(exp):
     return [(s, p) for s in exp['specimens'] for p in exp['profiles']]
 
 
+def narrow_to_arm(exp, arm):
+    """`exp` narrowed to one arm ("specimen:profile"); see load_experiment."""
+    specimen, profile = parse_arm(arm)
+    if (specimen, profile) not in arms(exp):
+        raise ValueError(f'{arm} is not an arm of {exp["name"]}')
+    full = {k: v for k, v in exp.items() if k != 'full'}
+    return {**exp, 'specimens': [specimen], 'profiles': [profile], 'control': specimen,
+            'control_profile': profile, 'arm': f'{specimen}:{profile}', 'full': full}
+
+
 def load_experiment(path, arm=None, cat=None):
     """The experiment file, validated whole; with `arm` ("specimen:profile"),
     narrowed to that one arm. A narrowed experiment keeps the experiment's
@@ -491,14 +523,7 @@ def load_experiment(path, arm=None, cat=None):
     definition for that step."""
     cat = cat or catalogue()
     exp = experiment(path, cat)
-    if not arm:
-        return exp
-    specimen, profile = parse_arm(arm)
-    if (specimen, profile) not in arms(exp):
-        raise ValueError(f'{arm} is not an arm of {exp["name"]}')
-    full = {k: v for k, v in exp.items() if k != 'full'}
-    return {**exp, 'specimens': [specimen], 'profiles': [profile], 'control': specimen,
-            'control_profile': profile, 'arm': f'{specimen}:{profile}', 'full': full}
+    return narrow_to_arm(exp, arm) if arm else exp
 
 
 def cells(exp, cat=None):
@@ -510,6 +535,10 @@ def cells(exp, cat=None):
             for profile in exp['profiles']:
                 for seed in suite['seeds']:
                     cell = {'specimen': specimen, 'profile': profile, 'suite': suite_name, 'seed': seed}
+                    if 'checkpoint_every' in exp:
+                        cell['checkpoint_every'] = exp['checkpoint_every']
+                    if exp.get('town_dump'):
+                        cell['town_dump'] = True
                     if suite['birth'] == 'assigned':
                         cell['race'], cell['class'] = character(suite, seed)
                     out.append(cell)

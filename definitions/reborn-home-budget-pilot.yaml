@@ -1,0 +1,22 @@
+name: reborn-home-budget-pilot
+issue: 834
+question: How do the shipped Home budget, spare cap and gate reserve change the Home, departing kit and outcomes through 3M turns?
+tier: pilot
+suite: classes-9-full-3m
+specimen: 4.2.6-reborn-rust-trackp-1c9f3ed9
+profiles: [reborn-home-budget-off, reborn-home-budget-ship]
+control_profile: reborn-home-budget-off
+extra:
+  retain_evidence: true
+  town_dump: true
+  checkpoint_every: 500000
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-1c9f3ed9: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 1}
+prespecified: |
+  Eighteen games, nine paired starts across the two exact arms, to death or 3M turns.
+  Retain town dumps, full core traces and 500k-turn checkpoints. Compare Home stacks by role,
+  free slots, melee spares and the next gate's reserve at Home and at departure. Read first
+  failed preparedness requirement per trip and its outcome. Report first paired divergence,
+  outcomes, death cause, terminal and verified maximum CL, and maximum DL. Preserve unfinished
+  attempts and diagnose repeated Home actions. If the Home conditions never occur, the study
+  measures limited exposure and the settings effect is inconclusive.
