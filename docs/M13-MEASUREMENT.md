@@ -123,7 +123,7 @@ supplies the new Borg source.
 
 Pinned sources:
 
-- [M13 ledger](https://github.com/diegoami/better-borg-c/blob/9ccb2aaeebc56ad6aeb35b668f112f0f58b142f8/patches/series.json)
-- [M13 package](https://github.com/diegoami/better-borg-c/blob/cfcb6f13fad7e5392c0efc35f8bbe9d69d5087e8/docs/measurement/IMPACT-MILESTONE13.md) (published after the runtime pin; it is absent at `9ccb2aae`)
-- [M12 import account](https://github.com/diegoami/better-borg-c/blob/9ccb2aaeebc56ad6aeb35b668f112f0f58b142f8/docs/measurement/IMPACT-MILESTONE12.md)
-- [0101 runtime-gate corrections and reachability](https://github.com/diegoami/better-borg-c/blob/9ccb2aaeebc56ad6aeb35b668f112f0f58b142f8/docs/measurement/LUNALTAKE-73.md)
+- [M13 ledger](https://github.com/diegoami/patched-borg-c/blob/9ccb2aaeebc56ad6aeb35b668f112f0f58b142f8/patches/series.json)
+- [M13 package](https://github.com/diegoami/patched-borg-c/blob/cfcb6f13fad7e5392c0efc35f8bbe9d69d5087e8/docs/measurement/IMPACT-MILESTONE13.md) (published after the runtime pin; it is absent at `9ccb2aae`)
+- [M12 import account](https://github.com/diegoami/patched-borg-c/blob/9ccb2aaeebc56ad6aeb35b668f112f0f58b142f8/docs/measurement/IMPACT-MILESTONE12.md)
+- [0101 runtime-gate corrections and reachability](https://github.com/diegoami/patched-borg-c/blob/9ccb2aaeebc56ad6aeb35b668f112f0f58b142f8/docs/measurement/LUNALTAKE-73.md)

@@ -3,8 +3,10 @@
 This is an evidence inventory, not a causal diagnosis or replay-verification claim.
 """
 import csv
+import gzip
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 from .catalogue import cell_key
@@ -13,11 +15,26 @@ from .catalogue import cell_key
 def attach(record, directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
+    if record.get('checkpoint_every') and (directory / 'trace-core.jsonl').is_file():
+        trace = directory / 'trace-core.jsonl'
+        compressed = directory / 'trace-core.jsonl.gz'
+        temporary = directory / 'trace-core.jsonl.gz.tmp'
+        try:
+            with trace.open('rb') as source, temporary.open('wb') as target:
+                with gzip.GzipFile(filename='', mode='wb', fileobj=target, compresslevel=1, mtime=0) as encoded:
+                    shutil.copyfileobj(source, encoded)
+            temporary.replace(compressed)
+            trace.unlink()
+        except OSError as exc:
+            temporary.unlink(missing_ok=True)
+            record['trace_compression_error'] = str(exc)
     files = {}
     for path in sorted(directory.rglob('*')):
         if path.is_file() and path.name != 'evidence.json':
+            with path.open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
             files[str(path.relative_to(directory))] = {
-                'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                'sha256': digest,
                 'bytes': path.stat().st_size,
             }
     missing = []
@@ -27,8 +44,11 @@ def attach(record, directory):
             if record['outcome'] == 'death' and not any(name.endswith('.map') for name in files):
                 missing.append('native final .map')
         elif record.get('harness_kind') == 'borg-rs':
-            required = ['summary.json', 'user/borg.txt', 'keys.log', 'state.log',
+            config = 'user/pborg.yaml' if record.get('config_format') == 'pborg.yaml' else 'user/borg.txt'
+            required = ['summary.json', config, 'keys.log', 'state.log',
                         'messages.log', 'town-recording.json', 'town-transactions.jsonl']
+            if record.get('checkpoint_every'):
+                required.append('checkpoints/index.jsonl')
             recording = directory / 'town-recording.json'
             if recording.exists():
                 required += list(json.loads(recording.read_text()).get('streams', {}).values())

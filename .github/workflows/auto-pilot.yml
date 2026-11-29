@@ -1,0 +1,53 @@
+name: auto-pilot
+
+# borg-zoo#827: a borg-reborn-rs pull request into track-p labelled `zoo-pilot`
+# gets the standard paired pilot (its head against its merge base, shipped
+# settings, classes-1800 starts 1-45, 100,000 turns) with no request issue and
+# no zoo session. This scheduled job reads the repository's open pull requests
+# through the public API, writes each new head's pilot on a branch
+# `autopilot/prN-HEAD8` (main plus generated files; never in main's catalogue)
+# and dispatches compare.yml on it. It needs no secret: the workflow token
+# pushes the branch and dispatches. auto-pilot-report.yml posts the result.
+# Settings are repository variables: AUTOPILOT_MAX (pilots at once, default 1),
+# AUTOPILOT_SHARDS (run jobs per specimen, default 3), AUTOPILOT_LABEL.
+# See docs/AUTOPILOT.md.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # push the autopilot/* branches
+  actions: write    # dispatch compare.yml, cancel a superseded pilot
+  issues: write     # say on the tracking issue when a pilot could not start
+
+concurrency:
+  group: auto-pilot
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Start the pilots that are due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTOPILOT_MAX: ${{ vars.AUTOPILOT_MAX }}
+          AUTOPILOT_SHARDS: ${{ vars.AUTOPILOT_SHARDS }}
+          AUTOPILOT_LABEL: ${{ vars.AUTOPILOT_LABEL }}
+        run: python3 -m zoo autopilot run
+      # The report workflow did not fire for a pilot dispatched with this token (smoke run 46210351883):
+      # every scan also posts the result of any finished pilot that has none yet, once per run and attempt.
+      - name: Post the results of finished pilots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TOKEN: ${{ secrets.ZOO_PILOT_COMMENT_TOKEN }}
+        run: |
+          git fetch origin results
+          git worktree add results-branch origin/results
+          python3 -m zoo autopilot report-pending --results results-branch/results

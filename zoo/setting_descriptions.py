@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / 'catalogue' / 'setting-descriptions.json'
-SOURCES = [('diegoami/borg-reborn-rs', 'harness/borg.txt'), ('diegoami/better-borg-c', 'src/borg/borg.txt')]
+SOURCES = [('diegoami/borg-reborn-rs', 'harness/borg.txt'), ('diegoami/patched-borg-c', 'src/borg/borg.txt')]
 # The borg_param_* registry: name => (default, unit, min, max, location, "description").
 REGISTRY = ('diegoami/borg-reborn-rs', 'borg-core/src/params.rs')
 KEY = re.compile(r'^(borg_\w+)\s*=')

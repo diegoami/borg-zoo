@@ -1,0 +1,45 @@
+name: ESP wall-guess pilot (#824)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/esp-824-qualification.yml
+      - scenario-inputs/esp-824/**
+permissions:
+  contents: read
+concurrency:
+  group: esp-824-pilot-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 41f1fbe1bb56338a8c0ca0a2a5c853d13781e6bf
+          path: scenario-inputs/esp-824/41f1fbe1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 3926961e678d25ad71a4efec148061595936d210
+          path: scenario-inputs/esp-824/3926961e
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Run the single-worker synthetic pilot
+        run: python3 scenario-inputs/esp-824/smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esp-824-pilot
+          path: |
+            scenario-inputs/esp-824/plan.json
+            scenario-inputs/esp-824/*.build
+            scenario-inputs/esp-824/smoke-cells.jsonl
+            scenario-inputs/esp-824/smoke/
+          retention-days: 14

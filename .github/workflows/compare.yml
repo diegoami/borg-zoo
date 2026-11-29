@@ -94,7 +94,7 @@ jobs:
       - if: matrix.kind == 'better-borg-c'
         uses: actions/checkout@v4
         with:
-          repository: diegoami/better-borg-c
+          repository: diegoami/patched-borg-c
           ref: ${{ needs.plan.outputs.harness }}
           path: harness
           fetch-depth: 0
@@ -157,7 +157,7 @@ jobs:
       - if: matrix.kind == 'better-borg-c'
         uses: actions/checkout@v4
         with:
-          repository: diegoami/better-borg-c
+          repository: diegoami/patched-borg-c
           ref: ${{ needs.plan.outputs.harness }}
           path: harness
       - if: matrix.kind == 'neo-original'

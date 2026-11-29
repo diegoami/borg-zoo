@@ -56,7 +56,7 @@ and keeps them out of the comparisons.
 Locally (under the shared validation lock if other sessions use this machine):
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git harness
+git clone https://github.com/diegoami/patched-borg-c.git harness
 git -C harness checkout "$(python3 -c 'import json;print(json.load(open("catalogue/specimens.json"))["harness"]["commit"])')"
 python3 -m zoo build --specimen 4.2.6 --harness harness --out specimens/4.2.6
 python3 -m zoo run --experiment smoke/milestones-smoke.json --specimen 4.2.6 \
@@ -67,6 +67,21 @@ python3 -m zoo site --results results --out _site
 ```
 
 Tests: `python3 -m unittest discover -s tests`.
+
+CI (`.github/workflows/test.yml`, borg-zoo#826): a pull request runs the unit
+tests (one process per test file, `python3 -m zoo ci tests`) and checks only
+the experiments and smoke files it adds or changes, plus those that name a
+specimen, profile or suite whose catalogue entry it changes
+(`python3 -m zoo ci sweep --base origin/main`; `zoo ci select` shows which
+and why). A change to code that planning uses, to the workflow, or to a
+catalogue file's top-level fields sweeps everything. The full sweep
+(`python3 -m zoo ci sweep --all`: plan, plan each arm, preflight of every
+specimen) runs on pushes to `main` and nightly, so a regression in an
+unchanged experiment shows within a day.
+
+Automatic pilots: a borg-reborn-rs pull request into `track-p` labelled
+`zoo-pilot` is piloted without a request (head against its merge base,
+classes-1800 starts 1-45): [docs/AUTOPILOT.md](docs/AUTOPILOT.md).
 
 ## Deaths go to the cemetery
 

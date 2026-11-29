@@ -1,0 +1,32 @@
+name: reborn-home-replacement-smoke
+issue: 848
+question: Do both track-p builds (78d681ba with #1479, 56e80c33 without) build, apply the identical shipped Home settings and complete cells before the 3M run?
+suite: smoke
+folder: smoke
+specimens:
+  - name: 4.2.6-reborn-rust-trackp-56e80c33
+    repository: diegoami/borg-reborn-rs
+    ref: 56e80c33b6ce1f19c796d8af0743523ab9900ad7
+    label: Track P 56e80c33, before #1479 (the first parent of its merge; has the 16/8 Home budget of #1459 and the other P9 work). Shipped harness/pborg.yaml, borg-rs core.
+    loop_checks: true
+    scary_lists:
+      scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+  - name: 4.2.6-reborn-rust-trackp-78d681ba
+    repository: diegoami/borg-reborn-rs
+    ref: 78d681ba710f26e62c4bcca6dc6df306603883b3
+    label: Track P 78d681ba, the merge of #1479 (Home replacement scoring of #1444). Shipped harness/pborg.yaml, identical to 56e80c33; borg-rs core.
+    loop_checks: true
+    scary_lists:
+      scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none}
+profile_prefix: reborn-home-replacement
+arms: {ship: {}}
+control_specimen: 4.2.6-reborn-rust-trackp-56e80c33
+control_profile: reborn-home-replacement-ship
+extra:
+  retain_evidence: true
+  town_dump: true
+prespecified: |
+  Smoke (RULES 11), nothing measured. One binary per specimen, resolved Home settings identical
+  (town_home_slot_groups 1, town_home_gate_reserve 1, town_home_melee_spares 2), no config_error,
+  every cell ends in death, turn_cap or borg_stopped, town dump and core trace retained.

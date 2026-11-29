@@ -1,0 +1,29 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-trackp-8fb22590-long-save",
+  "issue": 805,
+  "definition": "definitions/reborn-trackp-8fb22590-long-save.yaml",
+  "question": "Which reproducible failures emerge in retained 3M-turn games on shipped Track P?",
+  "description": "Which reproducible failures emerge in retained 3M-turn games on shipped Track P? Generated from definitions/reborn-trackp-8fb22590-long-save.yaml: 1 arms on 4.2.6-reborn-rust-trackp-8fb22590, suite classes-9-full-3m.",
+  "prespecified": "One start per class to death or 3,000,000 engine turns, after the save smoke\npasses. Retain raw logs, the shipped-settings receipt and native engine\ncheckpoints at 500,000-turn intervals. Inspect deaths, stops, frozen turns,\nrepetitive actions and capped runs with little progress. Report observed\noutcome, terminal and maximum character level, maximum depth, last useful\ncheckpoint and the trigger for each suspected defect. A loaded checkpoint\nstarts a fresh Borg; use keys from the original run for exact history.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-8fb22590"
+  ],
+  "profiles": [
+    "reborn-trackp-8fb22590-save-ship"
+  ],
+  "suites": [
+    "classes-9-full-3m"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-8fb22590",
+  "control_profile": "reborn-trackp-8fb22590-save-ship",
+  "retain_evidence": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-8fb22590": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 1
+  },
+  "checkpoint_every": 500000
+}
