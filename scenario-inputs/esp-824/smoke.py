@@ -47,8 +47,11 @@ with (root / 'smoke-cells.jsonl').open('x') as cells:
             result['summary'] = {key: actual.get(key) for key in ('synthetic', 'loaded', 'start_build_sha256',
                                   'initial_cave_depth', 'dungeon_mode', 'game_turns', 'clevel', 'max_depth',
                                   'stop_reason', 'dead', 'death_cause')}
-            receipt = json.loads((out / 'settings-resolved.json').read_text())
-            value = receipt['effective_settings'].get('update_miss_wall_guess')
+            receipt = json.loads((out / 'params-core.json').read_text())
+            values = [entry['value'] for entry in receipt if entry['name'] == 'update_miss_wall_guess']
+            if len(values) != 1:
+                raise ValueError('expected one resolved update_miss_wall_guess value')
+            value = values[0]
             result['effective_miss_wall_guess'] = value
             messages = (out / 'messages.log').read_text(errors='replace')
             result['message_counts'] = {phrase: messages.count(phrase) for phrase in
