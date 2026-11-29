@@ -13,7 +13,7 @@ _CHART_SEEN = {}  # emitted option hashes -> how many times, so identical
                   # tiles still get distinct element ids on one page
 
 from . import catalogue as cat_mod
-from . import stats
+from . import other_experiments, stats
 from .site import esc, explain, num, pct, pval, table, experiment_brief, study_info
 from .briefs import question
 
@@ -1143,7 +1143,9 @@ DEATH_COLS = [('Experiment', 'The full-game run; the link opens its report.'),
 
 
 def nav(active, base=""):
-    tabs = [('index.html', 'Timed runs'), ('deaths/index.html', 'Death runs')]
+    tabs = [('index.html', 'Timed runs'), ('deaths/index.html', 'Death runs'),
+            (other_experiments.INDEX_PATH, 'Other experiments')]
+    active = other_experiments.INDEX_PATH if active == 'scenarios/index.html' else active
     return ('<p class="tabs">' +
             ''.join(f'<a class="tab{" active" if href == active else ""}" href="{base}{href}">{esc(label)}</a>'
                     for href, label in tabs) + '</p>')

@@ -106,6 +106,12 @@ quotas for all nine classes and a bounded saved-state execution in Zoo.
 
 ## Reading the results
 
+The **Other experiments** tab shows shopping, saved-character and diagnostic
+readouts completed in the past 14 days (UTC). Each study has its own measures
+and links to its evidence. Add a readout in `reports/other-experiments/`
+after verifying the workflow and findings. The scenario archive is linked from
+the tab.
+
 The Detailed tab lists experiments by the question they ask. Each run starts
 with a short comparison brief: versions, settings, baseline, seed count and
 turn cap. Background, study plans and exact settings expand on demand.
