@@ -1,0 +1,32 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-home-replacement-trackp",
+  "issue": 848,
+  "definition": "definitions/reborn-home-replacement-trackp.yaml",
+  "question": "Does the Home replacement scoring of borg-reborn-rs #1479 change deaths, depth or the Home's supply stacks in full games against the track-p head just before it?",
+  "description": "Does the Home replacement scoring of borg-reborn-rs #1479 change deaths, depth or the Home's supply stacks in full games against the track-p head just before it? Generated from definitions/reborn-home-replacement-trackp.yaml: 1 arms on 4.2.6-reborn-rust-trackp-56e80c33, 4.2.6-reborn-rust-trackp-78d681ba, suite classes-18, classes-9-full-3m.",
+  "prespecified": "Descriptive pilot (RULES 14), counted in events.\nclasses-18: CL5 by 100,000 turns, deaths, identical plays, paired gained/lost.\nclasses-9-full-3m: outcome at the cap (alive / death with cause / borg_stopped), max CL (ledger), max DL,\ndeaths by cause; the first turn each game diverges from its control twin and what it was doing (town or\ndungeon, which action).\nPer town visit (town-visit dump, BORG_TOWN_DUMP; observation only): the Home's supply stacks (kind, copies,\ncapability), free supply slots, and the stacks the visit cleared (Overflow) or stored; the gate-reserve\nkinds (Teleportation, Healing, *Healing*, Speed) at Home and in the pack when the Borg leaves town.\nCount the visits where a Home supply stack is replaced by another, and any game that repeats the same Home\nmoves visit after visit.\nGate: one binary per specimen, no config_error, every cell ends in death, turn_cap or borg_stopped.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-56e80c33",
+    "4.2.6-reborn-rust-trackp-78d681ba"
+  ],
+  "profiles": [
+    "reborn-home-replacement-ship"
+  ],
+  "suites": [
+    "classes-18",
+    "classes-9-full-3m"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-56e80c33",
+  "control_profile": "reborn-home-replacement-ship",
+  "retain_evidence": true,
+  "town_dump": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-56e80c33": 3,
+    "4.2.6-reborn-rust-trackp-78d681ba": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 6,
+    "processes_per_job": 1
+  }
+}
