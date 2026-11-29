@@ -40,3 +40,14 @@ jobs:
           AUTOPILOT_SHARDS: ${{ vars.AUTOPILOT_SHARDS }}
           AUTOPILOT_LABEL: ${{ vars.AUTOPILOT_LABEL }}
         run: python3 -m zoo autopilot run
+      # The report workflow did not fire for a pilot dispatched with this token (smoke run 46210351883):
+      # every scan also posts the result of any finished pilot that has none yet, once per run and attempt.
+      - name: Post the results of finished pilots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TOKEN: ${{ secrets.ZOO_PILOT_COMMENT_TOKEN }}
+        run: |
+          git fetch origin results
+          git worktree add results-branch origin/results
+          python3 -m zoo autopilot report-pending --results results-branch/results

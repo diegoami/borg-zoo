@@ -612,6 +612,39 @@ def run_report(args, api=gh_api, pr_api=None):
     return 0
 
 
+def finished_pilot_runs(api, days=14, now=None):
+    """The compare.yml runs of autopilot branches that have finished, from the last `days` days."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    since = (now - datetime.timedelta(days=days)).strftime('%Y-%m-%d')
+    out, page = [], 1
+    while True:
+        batch = api(f'repos/{ZOO}/actions/workflows/compare.yml/runs?status=completed&per_page=100&page={page}'
+                    f'&created=%3E%3D{since}').get('workflow_runs', [])
+        out += [r for r in batch if parse_branch(r['head_branch'])]
+        if len(batch) < 100:
+            return out
+        page += 1
+
+
+def report_pending(api, results, dry_run=False, pr_api=None, days=14, runs=None):
+    """Post the result of every finished pilot that has none yet. The `workflow_run` report can miss a run
+    (it did not fire for a run dispatched with the workflow token), so each scan reconciles: a result is
+    posted once per run and attempt, whoever posts it first (the marker is looked for among this workflow's
+    own comments). Every run is tried; the errors are raised together at the end."""
+    errors, done = [], []
+    for r in (runs if runs is not None else finished_pilot_runs(api, days)):
+        args = argparse.Namespace(branch=r['head_branch'], run_id=str(r['id']), attempt=str(r.get('run_attempt', 1)),
+                                  conclusion=r.get('conclusion') or 'failure', results=results, dry_run=dry_run)
+        try:
+            run_report(args, api, pr_api)
+            done.append(r['id'])
+        except Exception as err:
+            errors.append(f'run {r["id"]}: {err}')
+    if errors:
+        raise RuntimeError('; '.join(errors))
+    return done
+
+
 def main(argv):
     p = argparse.ArgumentParser(prog='python -m zoo autopilot', description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -625,7 +658,17 @@ def main(argv):
     s.add_argument('--conclusion', required=True)
     s.add_argument('--results', required=True, help='the results/ directory of the results branch')
     s.add_argument('--dry-run', action='store_true')
+    s = sub.add_parser('report-pending', help='post the result of every finished pilot that has none yet')
+    s.add_argument('--results', required=True, help='the results/ directory of the results branch')
+    s.add_argument('--dry-run', action='store_true')
     args = p.parse_args(argv)
+    if args.cmd == 'report-pending':
+        try:
+            print(json.dumps({'reported': report_pending(gh_api, args.results, args.dry_run)}))
+        except RuntimeError as err:
+            print(err, file=sys.stderr)
+            return 1
+        return 0
     if args.cmd == 'run':
         report = run_scan(dry_run=args.dry_run)
         # a scan that could not record a failure ends red, after it has tried every pull request

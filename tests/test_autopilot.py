@@ -223,6 +223,51 @@ class ReconcileTest(unittest.TestCase):
             ap.redispatch(pull(3, HEAD), None, 3, dispatch=dispatch)
 
 
+class ReportPendingTest(unittest.TestCase):
+    def runs(self):
+        return [{'id': 555, 'run_attempt': 1, 'conclusion': 'success', 'head_branch': ap.branch_name(7, HEAD)},
+                {'id': 556, 'run_attempt': 1, 'conclusion': 'cancelled', 'head_branch': ap.branch_name(8, BASE)},
+                {'id': 557, 'run_attempt': 1, 'conclusion': 'failure', 'head_branch': ap.branch_name(9, OTHER)}]
+
+    def test_only_finished_pilot_branches_are_listed(self):
+        api = Api(**{'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs': {'workflow_runs': self.runs() + [
+            {'id': 1, 'run_attempt': 1, 'conclusion': 'success', 'head_branch': 'definition/x'}]}})
+        self.assertEqual([r['id'] for r in ap.finished_pilot_runs(api)], [555, 556, 557])
+
+    def test_each_run_is_reported_once_whoever_gets_there_first(self):
+        results = ResultTest.results(self)
+        comments = []
+        api = Api(**{'repos/diegoami/borg-zoo/issues?labels': [{'number': 40}],
+                     'repos/diegoami/borg-zoo/issues/40/comments': lambda path: comments})
+        done = ap.report_pending(api, results, runs=self.runs())
+        self.assertEqual(done, [555, 556, 557])
+        bodies = [w[2]['body'] for w in api.writes]
+        self.assertEqual(len(bodies), 2)                  # the cancelled run has nothing to say
+        self.assertTrue(any('rescued' in b for b in bodies) and any('failure' in b for b in bodies))
+        comments.extend({'body': b, 'user': {'login': ap.BOT}} for b in bodies)
+        api.writes.clear()
+        ap.report_pending(api, results, runs=self.runs())  # the next scan posts nothing again
+        self.assertEqual(api.writes, [])
+
+    def test_one_run_failing_to_post_does_not_stop_the_others(self):
+        results = ResultTest.results(self)
+        calls = []
+
+        def api(path, method='GET', body=None):
+            if path.startswith('repos/diegoami/borg-zoo/issues?labels'):
+                return [{'number': 40}]
+            if path.endswith('/comments?per_page=100&page=1'):
+                return []
+            calls.append(body['body'])
+            if 'failure' in body['body']:
+                raise RuntimeError('HTTP 503')
+            return {}
+        with self.assertRaises(RuntimeError) as got:
+            ap.report_pending(api, results, runs=self.runs())
+        self.assertIn('run 557', str(got.exception))
+        self.assertEqual(len(calls), 2)                    # the success was still tried, before the failure
+
+
 class WorktreeTest(unittest.TestCase):
     def sh(self, *args, cwd=None):
         return subprocess.run(args, cwd=cwd, capture_output=True, text=True, check=True).stdout
