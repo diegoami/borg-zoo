@@ -250,6 +250,13 @@ def experiment(path, cat=None):
     for name in exp['suites']:
         if name not in cat['suites']:
             raise ValueError(f'unknown suite: {name}')
+    if 'checkpoint_every' in exp:
+        cadence = exp['checkpoint_every']
+        if type(cadence) is not int or not 1 <= cadence <= 1_000_000_000:
+            raise ValueError('checkpoint_every must be an integer from 1 to 1,000,000,000')
+        if not exp.get('retain_evidence') or any(
+                specimens[name].get('kind') != 'borg-rs' for name in exp['specimens']):
+            raise ValueError('checkpoint capture requires borg-rs adapters and retain_evidence')
     for name in exp['specimens']:
         if specimens[name].get('pending'):
             raise ValueError(f'{name} cannot be measured yet: {specimens[name]["pending"]}')
@@ -523,6 +530,8 @@ def cells(exp, cat=None):
             for profile in exp['profiles']:
                 for seed in suite['seeds']:
                     cell = {'specimen': specimen, 'profile': profile, 'suite': suite_name, 'seed': seed}
+                    if 'checkpoint_every' in exp:
+                        cell['checkpoint_every'] = exp['checkpoint_every']
                     if suite['birth'] == 'assigned':
                         cell['race'], cell['class'] = character(suite, seed)
                     out.append(cell)

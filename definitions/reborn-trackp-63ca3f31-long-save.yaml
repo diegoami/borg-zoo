@@ -1,0 +1,26 @@
+name: reborn-trackp-63ca3f31-long-save
+issue: 805
+question: Which reproducible failures emerge in retained 3M-turn games on shipped Track P?
+tier: pilot
+suite: classes-9-full-3m
+specimen: 4.2.6-reborn-rust-trackp-63ca3f31
+settings:
+  borg_reborn_core: borg-rs
+  borg_reborn_errand: none
+profile_prefix: reborn-trackp-63ca3f31-save
+arms:
+  ship: {}
+control: [ship]
+extra:
+  retain_evidence: true
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-63ca3f31: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 1}
+  checkpoint_every: 500000
+prespecified: |
+  One start per class to death or 3,000,000 engine turns, after the save smoke
+  passes. Retain raw logs, the shipped-settings receipt and native engine
+  checkpoints at 500,000-turn intervals. Inspect deaths, stops, frozen turns,
+  repetitive actions and capped runs with little progress. Report observed
+  outcome, terminal and maximum character level, maximum depth, last useful
+  checkpoint and the trigger for each suspected defect. A loaded checkpoint
+  starts a fresh Borg; use keys from the original run for exact history.

@@ -660,6 +660,10 @@ def run_cell(cell, build_dir, work, cat, keep=False):
     world_record, data_root = make_world(spec, manifest, build_dir, out, world) if world else (None, None)
     game = build_dir / 'game'
     argv = command(game / 'angband', out, cell, race_i, cls_i, suite, spec, keep=keep, data_root=data_root)
+    if cadence := cell.get('checkpoint_every'):
+        checkpoints = out / 'checkpoints'
+        checkpoints.mkdir()
+        argv += ['-checkpoint-every', str(cadence), '-checkpoint-dir', str(checkpoints)]
     env = dict(os.environ, TZ='UTC', LANG='C.UTF-8', LC_ALL='C.UTF-8')
     # This also keeps parallel cells from writing to an inherited
     # process-global record path (BORG_TOWN_PLAN_RECORD, BORG_TRIP_RECORD).

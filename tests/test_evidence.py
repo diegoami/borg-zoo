@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 import tempfile
@@ -24,6 +25,32 @@ class EvidenceTest(unittest.TestCase):
             self.assertEqual((root / 'trace.txt').read_bytes(), b'final death message\n')
             evidence.attach(record, root)
             self.assertNotIn('evidence.json', record['evidence']['files'])
+
+    def test_yaml_checkpoint_inventory_uses_the_written_config_and_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            record = {'suite': 's', 'specimen': 'rust', 'profile': 'p', 'seed': 1,
+                      'harness_kind': 'borg-rs', 'outcome': 'turn_cap',
+                      'config_format': 'pborg.yaml', 'checkpoint_every': 50_000}
+            for name in ('summary.json', 'user/pborg.yaml', 'keys.log', 'state.log',
+                         'messages.log', 'town-recording.json', 'town-transactions.jsonl'):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            (root / 'town-recording.json').write_text('{}')
+            trace = b'{"turn":50001}\n'
+            (root / 'trace-core.jsonl').write_bytes(trace)
+            evidence.attach(record, root)
+            self.assertEqual(record['evidence']['missing_required'], ['checkpoints/index.jsonl'])
+            (root / 'checkpoints').mkdir()
+            (root / 'checkpoints/index.jsonl').touch()
+            (root / 'checkpoints/checkpoint.save').write_bytes(b'engine state')
+            evidence.attach(record, root)
+            self.assertTrue(record['evidence']['complete'])
+            self.assertIn('checkpoints/checkpoint.save', record['evidence']['files'])
+            self.assertIn('trace-core.jsonl.gz', record['evidence']['files'])
+            self.assertEqual(gzip.decompress((root / 'trace-core.jsonl.gz').read_bytes()), trace)
+            self.assertFalse((root / 'trace-core.jsonl').exists())
 
     def test_index_separates_failures_caps_and_deaths(self):
         with tempfile.TemporaryDirectory() as tmp:
