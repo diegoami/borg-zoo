@@ -1,0 +1,24 @@
+name: Read funded supply opportunities (849)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/shopping-849-read.yml
+      - reports/shopping-849/read.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46276713142
+          github-token: ${{ github.token }}
+          pattern: shopping-849-*
+          path: receipts
+      - name: Read the retained town visits
+        run: python3 reports/shopping-849/read.py receipts
