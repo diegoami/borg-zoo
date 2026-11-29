@@ -1,0 +1,29 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "autopilot-pr1477-253dd0f5",
+  "issue": 827,
+  "definition": "definitions/autopilot-pr1477-253dd0f5.yaml",
+  "question": "Does diegoami/borg-reborn-rs#1477 (253dd0f5) play differently from its track-p merge base (ee45fd31) at the shipped settings?",
+  "description": "Does diegoami/borg-reborn-rs#1477 (253dd0f5) play differently from its track-p merge base (ee45fd31) at the shipped settings? Generated from definitions/autopilot-pr1477-253dd0f5.yaml: 1 arms on 4.2.6-reborn-rust-autopilot-ee45fd31, 4.2.6-reborn-rust-autopilot-253dd0f5, suite classes-1800-verysmall.",
+  "prespecified": "Fixed before any result (RULES 14, 16, 22, #758). A paired pilot, descriptive only: the head and the merge base of pull request diegoami/borg-reborn-rs#1477, the shipped settings in both, the same starts (classes-1800 starts 1-45, five per class, classes-1800-verysmall), 100,000 turns. Gate: no config_error; one binary per build; every cell ends in death, turn_cap or borg_stopped. Progress endpoint CL5 reached by 100,000 turns (known attainment out of all starts), deaths, unfinished cells, and the pairing against the merge base (rescued, newly killed, exact McNemar p, identical plays). A pilot is a lead for the pull request's own checks, never a claim of improvement (RULES 8).",
+  "pilot": true,
+  "specimens": [
+    "4.2.6-reborn-rust-autopilot-ee45fd31",
+    "4.2.6-reborn-rust-autopilot-253dd0f5"
+  ],
+  "profiles": [
+    "autopilot-ship"
+  ],
+  "suites": [
+    "classes-1800-verysmall"
+  ],
+  "control": "4.2.6-reborn-rust-autopilot-ee45fd31",
+  "control_profile": "autopilot-ship",
+  "owner_authorization": "Standing, borg-zoo#827: a borg-reborn-rs pull request into track-p labelled zoo-pilot is piloted automatically, as a pilot only. Heavier tiers stay the owner's call.",
+  "retain_evidence": false,
+  "auto_pilot": {
+    "pull_request": "diegoami/borg-reborn-rs#1477",
+    "head": "253dd0f52eeb66064a1dcb60673f3954f4ca2861",
+    "merge_base": "ee45fd3161523e735e33af567c76fbc385c367c5"
+  }
+}
