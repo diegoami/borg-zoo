@@ -31,14 +31,16 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1.100.0
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev python3-yaml
-      - name: Run the 12-case pilot
-        run: PYTHONPATH=. /usr/bin/python3 scenario-inputs/wallet-837/pilot.py wallet-source "$RUNNER_TEMP/wallet-837"
+      - name: Run the 12-case shopping-opportunity pilot
+        run: >-
+          PYTHONPATH=. /usr/bin/python3 scenario-inputs/wallet-837/pilot.py
+          wallet-source "$RUNNER_TEMP/wallet-837" scenario-inputs/wallet-837/shopping-opportunity.yaml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: wallet-837-pilot
           path: |
-            scenario-inputs/wallet-837/pilot.yaml
+            scenario-inputs/wallet-837/*.yaml
             ${{ runner.temp }}/wallet-837/*.json*
             ${{ runner.temp }}/wallet-837/build.log
             ${{ runner.temp }}/wallet-837/cells/

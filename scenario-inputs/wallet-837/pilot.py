@@ -59,10 +59,12 @@ def observation(out, plan, seed, wallet, target):
     if identity != (seed, plan['race'], plan['class']) or game['loaded']:
         raise ValueError('start identity differs')
     params = json.loads((out / 'params-core.json').read_text())
-    effective = [row.get('class_values', {}).get('warrior', {}).get('value', row['value'])
-                 for row in params if row['name'] == plan['target']]
-    if effective != [target]:
-        raise ValueError(f'expected effective target {target}, got {effective}')
+    effective = {row['name']: row.get('class_values', {}).get('warrior', {}).get('value', row['value'])
+                 for row in params}
+    expected = {**plan.get('common_settings', {}), plan['target']: target}
+    for key, value in expected.items():
+        if effective.get(key) != value:
+            raise ValueError(f'expected {key}={value}, got {effective.get(key)}')
     frames = list(states(out / 'state.log'))
     if not frames or (frames[0]['depth'], frames[0]['level'], frames[0]['gold']) != (0, plan['level'], wallet):
         raise ValueError('first engine state does not match town, CL and wallet')
@@ -84,8 +86,8 @@ def observation(out, plan, seed, wallet, target):
             'last_observed_town_kit': {k: last_town[k] for k in ('turn', 'gold', 'pack', 'equip')}}
 
 
-def main(source, output):
-    plan = yaml.safe_load(Path(__file__).with_name('pilot.yaml').read_text())
+def main(source, output, definition):
+    plan = yaml.safe_load(definition.read_text())
     sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
     if sha != plan['source']:
         raise ValueError(f'wrong source checkout {sha}')
@@ -116,8 +118,11 @@ def main(source, output):
             for arm, target in plan['arms'].items():
                 out = output / 'cells' / str(seed) / str(wallet) / arm
                 cell_env = {**env, 'BORGH_DATA_ROOT': str(world), 'BORG_TOWN_STATE': str(out / 'town-state.jsonl')}
+                overrides = {**plan.get('common_settings', {})}
                 if arm != 'shipped':
-                    cell_env['PBORG_SET'] = f'borg_param_{plan["target"]}__warrior={target}'
+                    overrides[f'{plan["target"]}__warrior'] = target
+                if overrides:
+                    cell_env['PBORG_SET'] = ';'.join(f'borg_param_{key}={value}' for key, value in overrides.items())
                 status = run(source, plan, out, seed, cell_env, extra=['-depth', '1'])
                 row = {'seed': seed, 'wallet': wallet, 'arm': arm, 'gross_start_gold': gross,
                        'constants_sha256': constants_hash, 'status': status}
@@ -142,5 +147,6 @@ def main(source, output):
 
 
 if __name__ == '__main__':
-    source_dir, output_dir = (Path(arg).resolve() for arg in sys.argv[1:])
-    raise SystemExit(main(source_dir, output_dir))
+    source_dir, output_dir = (Path(arg).resolve() for arg in sys.argv[1:3])
+    definition = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(__file__).with_name('pilot.yaml')
+    raise SystemExit(main(source_dir, output_dir, definition))
