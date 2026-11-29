@@ -1,0 +1,53 @@
+name: reborn-recall-tails-839-pilot
+issue: 839
+question: Do the new Recall, purchase-tail and CCW settings change early shopping or progress on Track P?
+tier: pilot
+specimen:
+  name: 4.2.6-reborn-rust-trackp-a34b575a
+  repository: diegoami/borg-reborn-rs
+  ref: a34b575a1eb265849deb63d07f3fe128a72fd233
+  label: Track P a34b575a, the #1478 merge, with the earlier Recall curve and prepared purchase tails.
+  loop_checks: true
+  scary_lists:
+    scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings:
+  borg_reborn_core: borg-rs
+  borg_reborn_errand: none
+  borg_town_plan: 1
+profile_prefix: reborn-recall-tails-839
+arms:
+  before:
+    borg_param_town_recall_curve_scale_percent: 110
+    borg_param_town_prepared_ccw_tail_percent: 0
+    borg_param_town_prepared_tail_percent: 0
+    borg_param_town_requirement_tail_percent: 0
+    borg_param_town_ccw_gate_floor_from_depth: 0
+    borg_param_town_staple_ccw__mage: 4
+    borg_param_town_staple_ccw__necromancer: 4
+    borg_param_town_staple_ccw__druid: 4
+    borg_param_town_staple_ccw__priest: 4
+  shipped: {}
+  recall110:
+    borg_param_town_recall_curve_scale_percent: 110
+  notails:
+    borg_param_town_prepared_ccw_tail_percent: 0
+    borg_param_town_prepared_tail_percent: 0
+    borg_param_town_requirement_tail_percent: 0
+  floor10:
+    borg_param_town_ccw_gate_floor_from_depth: 0
+control: [before]
+extra:
+  retain_evidence: true
+  town_dump: true
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-a34b575a: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 3}
+prespecified: |
+  Early matched pilot on 18 starts, 100,000 exact turns, five arms and one binary.
+  Verify effective shared and class settings, all attempts, and complete retained town and
+  planner receipts. Compare shipped with before and each one-group rollback with shipped.
+  Report CL5 by 100,000 turns with known denominator, deaths and unfinished attempts,
+  actual purchases by item, gold spent, and matched maximum level and depth.
+  When departure joins are verified, report Recall and CCW in the outgoing pack and the
+  wallet. Keep missing departure evidence separate. Report how many control games reached
+  DL8 and returned to town. More shipped deaths or a lower median max CL or DL than before
+  fails the early gate. Qualify the saved-town arm only after reading this gate.

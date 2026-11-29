@@ -1,0 +1,29 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-trackp-7c736198-save-smoke",
+  "issue": 805,
+  "definition": "definitions/reborn-trackp-7c736198-save-smoke.yaml",
+  "question": "Can current Track P play the timed pilot with loadable native engine checkpoints?",
+  "description": "Can current Track P play the timed pilot with loadable native engine checkpoints? Generated from definitions/reborn-trackp-7c736198-save-smoke.yaml: 1 arms on 4.2.6-reborn-rust-trackp-7c736198, suite classes-18.",
+  "prespecified": "Current-head smoke for the long-game bug hunt. One binary, shipped settings,\ncomplete attempt accounting and native engine checkpoints at 50,000-turn intervals.\nCheck the checkpoint index, saved files and a fresh-Borg load before increasing\nthe turn cap. Report CL5 by 100,000 turns, deaths and unfinished attempts separately.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-7c736198"
+  ],
+  "profiles": [
+    "reborn-trackp-7c736198-save-ship"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-7c736198",
+  "control_profile": "reborn-trackp-7c736198-save-ship",
+  "retain_evidence": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-7c736198": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 3
+  },
+  "checkpoint_every": 50000
+}

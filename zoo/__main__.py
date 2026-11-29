@@ -217,6 +217,12 @@ def main(argv=None):
     if args_in[:1] == ['define']:
         from . import define
         return define.main(args_in[1:])
+    if args_in[:1] == ['autopilot']:
+        from . import autopilot
+        return autopilot.main(args_in[1:])
+    if args_in[:1] == ['ci']:
+        from . import ci
+        return ci.main(args_in[1:])
     p = argparse.ArgumentParser(prog='python -m zoo', description=__doc__)
     sub = p.add_subparsers(dest='cmd', required=True)
     sub.add_parser('define', help='generate or check experiment files from YAML')

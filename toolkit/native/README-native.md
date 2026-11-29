@@ -5,7 +5,7 @@ This toolkit runs **angband/angband master e473720ed88a0f0c7ca66815cef3000eb4a38
 Prerequisites: Linux, Python 3.12+, CMake, a C compiler and X11 development headers. Run heavy local checks through the shared workspace lock if other Angband sessions use this machine. A standalone maintainer machine can omit `flock`.
 
 ```sh
-git clone https://github.com/diegoami/better-borg-c.git native-harness
+git clone https://github.com/diegoami/patched-borg-c.git native-harness
 git -C native-harness checkout --detach fc9d97cb46aa0aaa27773e5c83a41ec395d515fc
 git -C native-harness fetch https://github.com/angband/angband.git master
 # Confirm FETCH_HEAD equals the original pin above. Never silently replace it.

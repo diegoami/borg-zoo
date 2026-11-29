@@ -1,0 +1,42 @@
+name: reborn-home-replacement-trackp
+issue: 848
+question: >-
+  Does the Home replacement scoring of borg-reborn-rs #1479 change deaths, depth or the Home's supply stacks in full games against the track-p head just before it?
+suites: [classes-18, classes-9-full-3m]
+specimens:
+  - name: 4.2.6-reborn-rust-trackp-56e80c33
+    repository: diegoami/borg-reborn-rs
+    ref: 56e80c33b6ce1f19c796d8af0743523ab9900ad7
+    label: Track P 56e80c33, before #1479 (the first parent of its merge; has the 16/8 Home budget of #1459 and the other P9 work). Shipped harness/pborg.yaml, borg-rs core.
+    loop_checks: true
+    scary_lists:
+      scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+  - name: 4.2.6-reborn-rust-trackp-78d681ba
+    repository: diegoami/borg-reborn-rs
+    ref: 78d681ba710f26e62c4bcca6dc6df306603883b3
+    label: Track P 78d681ba, the merge of #1479 (Home replacement scoring of #1444). Shipped harness/pborg.yaml, identical to 56e80c33; borg-rs core.
+    loop_checks: true
+    scary_lists:
+      scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none}
+profile_prefix: reborn-home-replacement
+arms: {ship: {}}
+control_specimen: 4.2.6-reborn-rust-trackp-56e80c33
+control_profile: reborn-home-replacement-ship
+extra:
+  retain_evidence: true
+  town_dump: true
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-56e80c33: 3, 4.2.6-reborn-rust-trackp-78d681ba: 3}
+  resource_budget: {max_parallel_jobs: 6, processes_per_job: 1}
+prespecified: |
+  Descriptive pilot (RULES 14), counted in events.
+  classes-18: CL5 by 100,000 turns, deaths, identical plays, paired gained/lost.
+  classes-9-full-3m: outcome at the cap (alive / death with cause / borg_stopped), max CL (ledger), max DL,
+  deaths by cause; the first turn each game diverges from its control twin and what it was doing (town or
+  dungeon, which action).
+  Per town visit (town-visit dump, BORG_TOWN_DUMP; observation only): the Home's supply stacks (kind, copies,
+  capability), free supply slots, and the stacks the visit cleared (Overflow) or stored; the gate-reserve
+  kinds (Teleportation, Healing, *Healing*, Speed) at Home and in the pack when the Borg leaves town.
+  Count the visits where a Home supply stack is replaced by another, and any game that repeats the same Home
+  moves visit after visit.
+  Gate: one binary per specimen, no config_error, every cell ends in death, turn_cap or borg_stopped.

@@ -1,0 +1,90 @@
+name: Read funded supply opportunities (849)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/shopping-849-read.yml
+      - reports/shopping-849/read.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46276713142
+          github-token: ${{ github.token }}
+          pattern: shopping-849-*
+          path: receipts
+      - name: Read the retained town visits
+        run: python3 reports/shopping-849/read.py receipts
+  saved-town:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: eb1a89caccc89817475ab9fd5aa9fd2c94dbb8d4
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: borg-cemetery
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46254013276
+          github-token: ${{ github.token }}
+          name: recall-839-town
+          path: donor-receipts
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - name: Load the earned wallet and play its first town visit
+        env: {BORG_IMPL: rust, BORG_CORE: borg-rs, RUN_TIMEOUT_SECONDS: '180', STALL_TIMEOUT_SECONDS: '50', PYTHONPATH: .}
+        run: |
+          save=$(python3 reports/shopping-849/return_visit.py donor donor-receipts)
+          turn=$(awk 'END {print $1}' "$(dirname "$save")/state.log")
+          (cd source && bash harness/build.sh)
+          for arm in shipped recall3 buffer0; do
+            case "$arm" in
+              shipped) override="" ;;
+              recall3) override="borg_param_town_recall_reserve=3" ;;
+              buffer0) override="borg_param_town_departure_free_weight__druid=0" ;;
+            esac
+            out="$RUNNER_TEMP/merged-town/$arm"
+            mkdir -p "$RUNNER_TEMP/merged-town"
+            (cd source && PBORG_SET="$override" BORG_TOWN_STATE="$out/town-state.jsonl" BORG_TOWN_PLAN_RECORD="$out/plan.jsonl" harness/run.sh "$out" 1759985081 0 2 "$((turn + 20000))" exact,menu,keep-load-rng -- -load "$save")
+            echo "AUDIT ARM $arm"
+            python3 reports/shopping-849/return_visit.py report "$out"
+          done
+          python3 - "$RUNNER_TEMP/merged-town" <<'PYVERIFY'
+          from pathlib import Path
+          import json,sys
+          arms = {}
+          for arm in ("shipped", "recall3", "buffer0"):
+              root = Path(sys.argv[1], arm)
+              with (root / "town-state.jsonl").open() as f:
+                  state = json.loads(next(f))
+              arms[arm] = [state[k] for k in ("turn","gold","shops","pack","equip","home","traits")]
+              params = {p["name"]:p for p in json.loads((root / "params-core.json").read_text())}
+              def effective(k):
+                  p = params[k]
+                  return p.get("class_values", {}).get("druid", {}).get("value", p["value"])
+              settings = [effective("town_recall_reserve"),effective("town_departure_free_weight")]
+              assert settings == {"shipped":[2,80],"recall3":[3,80],"buffer0":[2,0]}[arm], (arm,settings)
+          assert arms["shipped"] == arms["recall3"] == arms["buffer0"], "opening states differ"
+          PYVERIFY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: merged-earned-wallet
+          path: ${{ runner.temp }}/merged-town
+          retention-days: 30

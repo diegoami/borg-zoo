@@ -1,0 +1,54 @@
+{
+  "issue": 824,
+  "records": {
+    "Ranger": {
+      "record": "ranger-esp.build",
+      "sha256": "f3ef47fa50fce03ed625b94407e945002f3c7edebdef2717befd1ff19bb6abed",
+      "race": 0,
+      "class": 7
+    },
+    "Necromancer": {
+      "record": "necromancer-esp.build",
+      "sha256": "f747d333f8d8a370d5d21701ab010b44f94f7d9392f26a99a7428247117547d0",
+      "race": 0,
+      "class": 4
+    }
+  },
+  "arms": {
+    "ctl": {
+      "source": "41f1fbe1bb56338a8c0ca0a2a5c853d13781e6bf",
+      "miss_wall_guess": 1
+    },
+    "fix": {
+      "source": "3926961e678d25ad71a4efec148061595936d210",
+      "miss_wall_guess": 1
+    },
+    "cguess": {
+      "source": "3926961e678d25ad71a4efec148061595936d210",
+      "miss_wall_guess": 0
+    }
+  },
+  "smoke": {
+    "seeds": [
+      101
+    ],
+    "depths": [
+      3,
+      5,
+      7
+    ],
+    "cap": 50000,
+    "cells": 18,
+    "max_parallel": 1
+  },
+  "requested_pilot": {
+    "depths": [
+      3,
+      5,
+      7
+    ],
+    "seeds_per_record_and_depth": 20,
+    "cells": 360,
+    "cap": 50000
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schema": "borg-zoo/specimens@1",
   "harness": {
-    "repository": "diegoami/better-borg-c",
+    "repository": "diegoami/patched-borg-c",
     "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
     "runner": "tools/measure-native.py",
     "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
@@ -21,7 +21,7 @@
   "note": "Mode cutoff (borg-zoo#54): better-borg-c commit fd683ced (PR 302) made borg_munchkin_by_class default TRUE, so specimens before it do not carry the class rule and play a different game under the same profile name. Every better-borg-c-kind specimen declares which side of that commit it is on (\"mode_side\"); comparisons that straddle the cutoff are excluded, and profile \"default\" is only a compatibility alias for experiments recorded before the cutoff. Profiles normal, munchkin-class, munchkin-on and lunal name the modes explicitly.",
   "specimens": {
     "4.2.6": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "e473720ed88a0f0c7ca66815cef3000eb4a38bc3",
       "mode_side": "pre",
       "carries": 0,
@@ -32,210 +32,210 @@
       ]
     },
     "4.2.6-bbc-m1": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "d4bfdce9d4782cf83994ad52de707a52d1f31018",
       "mode_side": "pre",
       "carries": 2,
       "label": "better-borg-c milestone 1",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/MILESTONE-1.md",
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/MILESTONE-1.md",
       "tag": "4.2.6-impact-v1",
       "formerly": [
         "bbc-m1"
       ]
     },
     "4.2.6-bbc-m2": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "2675d198e4c3fcb1c69ee63ef25a2b6ac27ab96f",
       "mode_side": "pre",
       "carries": 7,
       "label": "better-borg-c milestone 2",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE2.md",
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE2.md",
       "tag": "4.2.6-impact-v2",
       "formerly": [
         "bbc-m2"
       ]
     },
     "4.2.6-bbc-m3": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "702f091f6ac06cae1014df2f85ac218be0189813",
       "mode_side": "pre",
       "carries": 34,
       "label": "better-borg-c milestone 3",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE3.md",
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE3.md",
       "tag": "4.2.6-impact-v3",
       "formerly": [
         "bbc-m3"
       ]
     },
     "4.2.6-bbc-m4": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "70993393a1c946ce8cd38ee558bf1ce6464350e7",
       "mode_side": "pre",
       "carries": 42,
       "label": "better-borg-c milestone 4",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE4.md",
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE4.md",
       "tag": "4.2.6-impact-v4",
       "formerly": [
         "bbc-m4"
       ]
     },
     "4.2.6-bbc-m5": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "5384f12ed51e8fef6f31353fd2daaf0e7fb43856",
       "mode_side": "pre",
       "carries": 50,
       "label": "better-borg-c milestone 5 (tag 4.2.6-impact-v5)",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE5.md",
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE5.md",
       "tag": "4.2.6-impact-v5",
       "formerly": [
         "bbc-m5"
       ]
     },
     "4.2.6-bbc-m5-s01": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "ae64c39cb8cf90ebf5f55b7627414847c155b4d2",
       "mode_side": "pre",
       "carries": 51,
       "role": "bisect",
       "label": "Between milestones 5 and 6, step 1 of 10: M5 plus the carries up to source245: raise the munchkin stair range only when it increases",
-      "source": "https://github.com/diegoami/better-borg-c/commit/ae64c39cb8cf90ebf5f55b7627414847c155b4d2"
+      "source": "https://github.com/diegoami/patched-borg-c/commit/ae64c39cb8cf90ebf5f55b7627414847c155b4d2"
     },
     "4.2.6-bbc-m5-s02": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "120ca9916d0b0813171112f9345375fd7745d76b",
       "mode_side": "pre",
       "carries": 52,
       "role": "bisect",
       "label": "Between milestones 5 and 6, step 2 of 10: M5 plus the carries up to source246: reset the Borg clock gracefully instead of aborting",
-      "source": "https://github.com/diegoami/better-borg-c/commit/120ca9916d0b0813171112f9345375fd7745d76b"
+      "source": "https://github.com/diegoami/patched-borg-c/commit/120ca9916d0b0813171112f9345375fd7745d76b"
     },
     "4.2.6-bbc-m5-s03": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "9cb711cd2fc7bb5ee45530c61bd25a063253492b",
       "mode_side": "pre",
       "carries": 53,
       "role": "bisect",
       "label": "Between milestones 5 and 6, step 3 of 10: M5 plus the carries up to source156: flee excessive danger unless going after Morgoth",
-      "source": "https://github.com/diegoami/better-borg-c/commit/9cb711cd2fc7bb5ee45530c61bd25a063253492b"
+      "source": "https://github.com/diegoami/patched-borg-c/commit/9cb711cd2fc7bb5ee45530c61bd25a063253492b"
     },
     "4.2.6-bbc-m5-s04": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "b2c9db4798768703134bffe78014ca94a3432261",
       "mode_side": "pre",
       "carries": 54,
       "role": "bisect",
       "label": "Between milestones 5 and 6, step 4 of 10: M5 plus the carries up to source157: compare current mana with the maximum while waiting for recall",
-      "source": "https://github.com/diegoami/better-borg-c/commit/b2c9db4798768703134bffe78014ca94a3432261"
+      "source": "https://github.com/diegoami/patched-borg-c/commit/b2c9db4798768703134bffe78014ca94a3432261"
     },
     "4.2.6-bbc-m5-s05": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "f0e10ee1236a800f9b538e609b24afca4b864ff5",
       "mode_side": "pre",
       "carries": 55,
       "role": "bisect",
       "label": "Between milestones 5 and 6, step 5 of 10: M5 plus the carries up to source153: head for the nearest free staircase when desperate",
-      "source": "https://github.com/diegoami/better-borg-c/commit/f0e10ee1236a800f9b538e609b24afca4b864ff5"
+      "source": "https://github.com/diegoami/patched-borg-c/commit/f0e10ee1236a800f9b538e609b24afca4b864ff5"
     },
     "4.2.6-bbc-m5-s06": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "20d7d4e6203d976a6fd294818d6e74c73eb94ad7",
       "mode_side": "pre",
       "carries": 56,
       "role": "bisect",
       "label": "Between milestones 5 and 6, step 6 of 10: M5 plus the carries up to source155: judge each back-away grid on its own",
-      "source": "https://github.com/diegoami/better-borg-c/commit/20d7d4e6203d976a6fd294818d6e74c73eb94ad7"
+      "source": "https://github.com/diegoami/patched-borg-c/commit/20d7d4e6203d976a6fd294818d6e74c73eb94ad7"
     },
     "4.2.6-bbc-m5-s07": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "d4f9bb5c92179fcc4107d357af3882738d482aff",
       "mode_side": "pre",
       "carries": 59,
       "role": "bisect",
       "label": "Between milestones 5 and 6, step 7 of 10: M5 plus the carries up to sources 141, 142, 144: borg.txt parser hang, bare minus, unreadable file",
-      "source": "https://github.com/diegoami/better-borg-c/commit/d4f9bb5c92179fcc4107d357af3882738d482aff"
+      "source": "https://github.com/diegoami/patched-borg-c/commit/d4f9bb5c92179fcc4107d357af3882738d482aff"
     },
     "4.2.6-bbc-m5-s08": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "828d5eec26626f0c588b83497b189fbb606e62bb",
       "mode_side": "pre",
       "carries": 60,
       "role": "bisect",
       "label": "Between milestones 5 and 6, step 8 of 10: M5 plus the carries up to source134: skip an unidentified single item in the sell count",
-      "source": "https://github.com/diegoami/better-borg-c/commit/828d5eec26626f0c588b83497b189fbb606e62bb"
+      "source": "https://github.com/diegoami/patched-borg-c/commit/828d5eec26626f0c588b83497b189fbb606e62bb"
     },
     "4.2.6-bbc-m5-s09": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "31e71f0873c3166b195499bf86b5457ec962b2b5",
       "mode_side": "pre",
       "carries": 61,
       "role": "bisect",
       "label": "Between milestones 5 and 6, step 9 of 10: M5 plus the carries up to source235: keep a drained Borg from diving regardless of prior direction",
-      "source": "https://github.com/diegoami/better-borg-c/commit/31e71f0873c3166b195499bf86b5457ec962b2b5"
+      "source": "https://github.com/diegoami/patched-borg-c/commit/31e71f0873c3166b195499bf86b5457ec962b2b5"
     },
     "4.2.6-bbc-m6": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "b3c825c97c8aef18b252a7fb7d9b7dceef83d586",
       "mode_side": "pre",
       "tag": "4.2.6-impact-v6",
       "carries": 63,
       "label": "better-borg-c milestone 6 (tag 4.2.6-impact-v6): 13 carries and one overlap since milestone 5",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE6.md",
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE6.md",
       "formerly": [
         "bbc-m6"
       ]
     },
     "4.2.6-bbc-m7": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "3573d741e6dc3cafa4099fcef8b38fdb32952977",
       "mode_side": "pre",
       "tag": "4.2.6-impact-v7",
       "carries": 76,
       "label": "better-borg-c milestone 7 (tag 4.2.6-impact-v7): 13 patch units since milestone 6 (patches 0064-0077, corrections 0068/0069). Its game and Borg source equal 4.2.6-bbc-ca3cd62; munchkin start by class came after it.",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE7.md"
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE7.md"
     },
     "4.2.6-bbc-m8": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "017e038e8726a7a423887a366b5d40e89c0550a1",
       "mode_side": "post",
       "tag": "4.2.6-impact-v8",
       "carries": 88,
       "label": "better-borg-c milestone 8 (tag 4.2.6-impact-v8): 12 patch units since milestone 7 (patches 0078-0089), plus the owner's munchkin-by-class change (PR302). 4.2.6-bbc-munchkin-by-class shares that munchkin default (same 4 classes, depth 6) but not milestone 8's 12 fixes: it carries 76, this carries 88. Because the munchkin-by-class default is already in M8's game, the munchkin-wdr profile is a no-op on this specimen (confirmed identical play/trace hashes, 2026-11-09).",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE8.md"
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE8.md"
     },
     "4.2.6-bbc-m9": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "33207fbeeb582e67d6b18e9f40613617667905ae",
       "mode_side": "post",
       "tag": "4.2.6-impact-v9",
       "carries": 98,
       "label": "better-borg-c milestone 9 (tag 4.2.6-impact-v9): 10 patch units since milestone 8 (patches 0090-0099: the 0090-0096 board batch and 0097-0099, including a memory-safety carry). Ported to borg-rs as 4.2.6-rs-m9.",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE9.md"
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE9.md"
     },
     "4.2.6-bbc-m10": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "6944d88e87d02e9d24e85438d25f0c6ef864c170",
       "mode_side": "post",
       "tag": "4.2.6-impact-v10",
       "carries": 98,
       "label": "better-borg-c milestone 10 (tag 4.2.6-impact-v10): carries stays 98, unchanged from milestone 9 - this cycle adds no new tracker carry. Its units are two owner-directed local improvements never proposed upstream (I-001: attack a lone adjacent monster one blow would kill; I-002: borg_caution() heals while fleeing at survivable danger) and a crash correction to the already-carried 0090-0099 patch 0099 (a stale borg.c position read out of bounds after a level change into a smaller level, matching borg-rs's reported SIGSEGV on first town return, borg-rs#21). Full matrix 234/234 cases, no failed group.",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE10.md"
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE10.md"
     },
     "4.2.6-bbc-m11": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "39268ca8a470d1cbd44de27bf1fd1b3ee403bada",
       "mode_side": "post",
       "tag": "4.2.6-impact-v11",
       "carries": 116,
       "label": "better-borg-c milestone 11 (tag 4.2.6-impact-v11): carries 116, up from 98. The v11 cycle adopts 17 new units (0100-0117, each a reviewed C-only source fix) plus the 0101a correction that gates the Lunal take skip on the runtime munchkin mode: stair escape ordering, per-monster flow-kill state, melee danger (armour divided by to-hit), pickup measured from the nearest up staircase, the no-rest-after-prep timer width, the preparedness reason copy, constitution-drain fear, Crush clearing ranged danger, the granite ranged test, Shoot'N'Scoot's adjacent monster, and the home/shop flows (empty pack slot, cure potions only when hurt, left ring search, swap and home-grab flags, staff charges, sold-item ego). Full matrix 95 groups / 290 cases, no failed group; 237/250 compared cases byte-identical, the 13 differences in six pre-existing fixture groups plus preparation (0105's timer width, identical decisions). No per-mode arm was measured in this cycle: each unit's per-mode effect is recorded as not measured, not neutral - the explicit-arms batch is the zoo's job (borg-zoo#54).",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE11.md"
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE11.md"
     },
     "4.2.6-bbc-9ca98661": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
       "mode_side": "post",
       "carries": 100,
       "label": "better-borg-c main at 9ca98661, 24 commits after the v10 tag, no new tag yet: two new patch units since milestone 10 - 0100 (STAIRPHASE-34, the stair escape) and 0101 (LUNALTAKE-73, the Lunal take skip) plus correction 0101a, which gates the first 0101 fix on the runtime mode (borg_lunal_mode), so the Lunal take fix only fires when Lunal is on and the Warrior cohort comparison measures real code again. First specimen whose lunal profile plays the fixed path; the harness pin moved here with it (borg-zoo#54).",
-      "source": "https://github.com/diegoami/better-borg-c/commit/9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "source": "https://github.com/diegoami/patched-borg-c/commit/9ca986616cca66fe0f09de2b4cdc48591f94d33d",
       "role": "candidate"
     },
     "4.2.6-rs-m0-c": {
@@ -522,21 +522,21 @@
       "source": "https://github.com/diegoami/mandos/tree/v1.4.0-beta.4-port.1"
     },
     "4.2.6-bbc-ca3cd62": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "ca3cd62e510b3a6b621c1818c80835b12ef272e7",
       "mode_side": "pre",
       "carries": 76,
       "label": "better-borg-c main at ca3cd62 (the milestone 7 review package, before any tag): 76 carries",
-      "source": "https://github.com/diegoami/better-borg-c/commit/ca3cd62e510b3a6b621c1818c80835b12ef272e7",
+      "source": "https://github.com/diegoami/patched-borg-c/commit/ca3cd62e510b3a6b621c1818c80835b12ef272e7",
       "role": "candidate"
     },
     "4.2.6-bbc-munchkin-by-class": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "fd683cedbc74e1cbfabed276526964d0b04ee93c",
       "mode_side": "post",
       "carries": 76,
       "label": "4.2.6-bbc-ca3cd62 with the munchkin start by class as the default (Warriors, Druids and Rangers, depth 6). Superseded by 4.2.6-bbc-m8, which carries the same default plus milestone 8's twelve fixes.",
-      "source": "https://github.com/diegoami/better-borg-c/tree/fd683cedbc74e1cbfabed276526964d0b04ee93c",
+      "source": "https://github.com/diegoami/patched-borg-c/tree/fd683cedbc74e1cbfabed276526964d0b04ee93c",
       "role": "candidate"
     },
     "neo-b3-api2-upstream": {
@@ -694,13 +694,13 @@
       "pending": "retired: superseded by neo-fork-ba513ff, which the fork's own zoo entry point (tools/zoo) builds without any pin patch. Its one recorded check (neo-fork-smoke, 18 cells) stays on the results branch."
     },
     "4.2.6-bbc-m12": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "4e1b912cbf6d2b8a0243b19ebddfb2d26e7509f2",
       "mode_side": "post",
       "tag": "4.2.6-impact-v12",
       "carries": 115,
       "label": "better-borg-c milestone 12 (tag 4.2.6-impact-v12): v11 plus one carry (0118 NEWKILL-95: borg_new_kill() no longer forces a newly seen wall-walker's grid to floor) and the official angband import to master 42cd156a (12 commits past e473720, 5 of them in the Borg), which retires carries 0001 and 0002. Carries 115 = 116 + 1 - 2, counted here from the milestone package, not stated there. The milestone package says the retired carries' effect and the import's per-mode effect are not measured; this is the zoo's measurement of them. The tag message is a placeholder.",
-      "source": "https://github.com/diegoami/better-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE12.md"
+      "source": "https://github.com/diegoami/patched-borg-c/blob/main/docs/measurement/IMPACT-MILESTONE12.md"
     },
     "neo-fork-ba513ff": {
       "kind": "neo-original",
@@ -792,12 +792,12 @@
       "label": "borg-rs M13 (tag 4.2.6-impact-v13, v13R): the Rust Borg carrying better-borg-c milestone 13 (9ccb2aaee): nineteen carries 0119-0137 - twelve from the issue-426 queue (glyph-flow fixes, the Lunal teleport disconnect, the dead-unique bookkeeping fixes, the respawn birth-menu letters, the rest-danger comment and three dead-code removals) and seven from the 2026-11-13/14 source-board pairs (wand svals by name, swap fear protection, fixed 20/40/60 heal amounts, narrowed cure lists, BI_PSTUN, and the elemental-vulnerability modelling in borg_danger) (borg-rs PR 72, merge commit 5dcc1db; independent review approve with corrections, one low finding F1 - the receipt's changed-run count - corrected; consumer-side milestone-13 review approve with corrections, docs/fixture tooling only, no src/borg change; 123 Rust tests, 111/111 three-column C/Rust parity after a full two-pass oracle re-record; accepted 2026-11-14). Carries 134, as for better-borg-c M13. Unlike M8 to M12, the by-class munchkin start is OFF in this specimen's borg.txt (owner decision 2026-11-14): an unconfigured run does not stair-scum with Warriors, Druids and Rangers, so arms that want the product class rule must name the munchkin-class profile explicitly (borg-zoo#54 already requires named mode profiles), and an m12-to-m13 default comparison moves the nineteen units and this config change together."
     },
     "4.2.6-bbc-m13": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "9ccb2aaeebc56ad6aeb35b668f112f0f58b142f8",
       "mode_side": "post",
       "carries": 134,
       "label": "better-borg-c milestone 13 runtime head 9ccb2aae (PR 519): nineteen carries since impact v12 - twelve from the issue-426 queue (0119-0130) and seven from the 2026-11-13/14 source-board pairs (0131-0137). Carries 134 = 115 + 19, counted here from the milestone package, not stated there. The 4.2.6-impact-v13 tag was placed on this commit on 2026-11-14 (owner authorization, borg-zoo#87 comment), so the tag now names the pin and the ref is unchanged; src/ at the later head cfcb6f13 is identical. The package records the per-mode effects as not measured. The prepared M12/M13 aggregate comparison and within-M13 policy grid do not discharge that per-unit debt; see docs/M13-MEASUREMENT.md (borg-zoo#87).",
-      "source": "https://github.com/diegoami/better-borg-c/blob/cfcb6f13fad7e5392c0efc35f8bbe9d69d5087e8/docs/measurement/IMPACT-MILESTONE13.md",
+      "source": "https://github.com/diegoami/patched-borg-c/blob/cfcb6f13fad7e5392c0efc35f8bbe9d69d5087e8/docs/measurement/IMPACT-MILESTONE13.md",
       "tag": "4.2.6-impact-v13"
     },
     "4.2.6-rs-joint-m12-d9a56f4": {
@@ -1748,12 +1748,12 @@
       "source": "https://github.com/angband/angband/commit/574b618c3bfec595f3503a58f8e488b1c4ae3a46"
     },
     "4.2.6-bbc-m15": {
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "ref": "646ebfc2a3a80a0caf87f1ab72fe4bcee0d94343",
       "mode_side": "post",
       "carries": 137,
       "label": "better-borg-c milestone 15 (tag 4.2.6-impact-v15, 2026-11-19): official angband master 574b618c with 137 carried C Borg fixes (review issue better-borg-c#547). Same game commit as angband-574b618-original.",
-      "source": "https://github.com/diegoami/better-borg-c/blob/646ebfc2a3a80a0caf87f1ab72fe4bcee0d94343/docs/measurement/IMPACT-MILESTONE15.md",
+      "source": "https://github.com/diegoami/patched-borg-c/blob/646ebfc2a3a80a0caf87f1ab72fe4bcee0d94343/docs/measurement/IMPACT-MILESTONE15.md",
       "tag": "4.2.6-impact-v15"
     },
     "4.2.6-reborn-rust-main-0d8b61d7": {
@@ -3864,6 +3864,132 @@
       "repository": "diegoami/borg-reborn-rs",
       "ref": "bbe83d0b550f8265a0bad1fc5de5f325ab7b1925",
       "label": "borg-reborn-rs track-p head bbe83d0b on 2026-11-26 (the #1292 merge, 23 commits past a0b73ca9: \"Ship both Borgs behind Ctrl-Z, with PBorg selected by default\" - the YAML migration completed: harness/borg.txt REMOVED, the shipped settings live in harness/pborg.yaml 6daa73f5..., with harness/pborg-settings.py the settings editor; scary_monsters.txt f35bfc49...), borg-rs core.",
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-7c736198": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "7c736198466862c72c5a344a746e9af18dca97c5",
+      "label": "Track P 7c736198, the #1415 lantern-spares merge. Shipped PBorg YAML settings and vendored Rust core.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-63ca3f31": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "63ca3f31beed9c432ccce35f1c5992ea20174d5d",
+      "label": "Track P 63ca3f31, the #1458 charged staff-stack merge. Shipped PBorg YAML settings and vendored Rust core.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-1c9f3ed9": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "1c9f3ed95bc1732ed734aa5ed2aa1ad17f8b76d6",
+      "label": "Track P 1c9f3ed9, after",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-8fb22590": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "8fb22590dc006b8a9af429ca60d7cfab4dec909f",
+      "label": "Track P 8fb22590, the #1476 town-arrival unloading merge. Shipped PBorg YAML settings and vendored Rust core.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-a34b575a": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "a34b575a1eb265849deb63d07f3fe128a72fd233",
+      "label": "Track P a34b575a, the",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-6fbb7e3d": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "6fbb7e3d345527c1d42f52db0001d28d6deb11b9",
+      "label": "Track P 6fbb7e3d, the #1482 harmful-stack Ignore merge. Shipped PBorg YAML settings and vendored Rust core.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-213ba7a8": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "213ba7a853645e39dd9ab9a0cf0a6a9480b5559a",
+      "label": "Track P 213ba7a8, the",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-56e80c33": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "56e80c33b6ce1f19c796d8af0743523ab9900ad7",
+      "label": "Track P 56e80c33, before",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-78d681ba": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "78d681ba710f26e62c4bcca6dc6df306603883b3",
+      "label": "Track P 78d681ba, the merge of",
+      "loop_checks": true,
       "scary_lists": {
         "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
       }

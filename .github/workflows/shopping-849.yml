@@ -1,0 +1,64 @@
+name: Synthetic town shopping pilot (849)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/shopping-849.yml
+      - scenario-inputs/shopping-849/**
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {specimen: post, sha: eb1a89caccc89817475ab9fd5aa9fd2c94dbb8d4}
+          - {specimen: parent, sha: 78d681ba710f26e62c4bcca6dc6df306603883b3}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: ${{ matrix.sha }}
+          path: source
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - name: Build the native fixture engine and play paired town visits
+        env: {BORG_IMPL: rust, BORG_TEST_FEATURES: test-junk-consumables}
+        run: |
+          (cd source && bash harness/build.sh)
+          PYTHONPATH=. /usr/bin/python3 scenario-inputs/shopping-849/run.py source evidence ${{ matrix.specimen }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shopping-849-${{ matrix.specimen }}
+          path: |
+            evidence
+            source/build/rust-test.make.log
+            source/build/rust-test.cmake.log
+          retention-days: 30
+  verify:
+    needs: play
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: shopping-849-*, path: results}
+      - name: Check that the three arms observed identical opening facts
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          def load(specimen):
+              record, = Path("results", f"shopping-849-{specimen}").rglob("observations.json")
+              return json.loads(record.read_text())
+          post, parent = load("post"), load("parent")
+          assert post.keys() == parent.keys() and len(post) == 6
+          for case in post:
+              arms = [post[case]["post"], parent[case]["parent"], post[case]["historical"]]
+              for field in ("opening", "fixture"):
+                  assert len({a[field] for a in arms}) == 1, (case, field)
+              print(case, [a["outcome"] for a in arms])
+          PY
