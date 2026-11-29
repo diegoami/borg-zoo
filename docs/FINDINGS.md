@@ -1,5 +1,16 @@
 # Findings
 
+- **#837, advanced Blackguard wallets.** All eight CL5 and CL10 cases verified
+  their matched opening stock and kit and entered DL1. A 125-gold reserve left
+  more gold at all four wallets and increased verified Recall purchases by one
+  at each CL10 wallet. [Workflow and receipts](https://github.com/diegoami/borg-zoo/actions/runs/46254182659).
+- **#849, town shopping and the DL10 Druid save.** The Druid banked four Speed
+  potions and left with 741 gold and one of three needed Recall uses, with 40
+  scrolls in stock at 125 gold each. Raising the reserve repeated the visit.
+  Removing the 8 lb departure buffer added one Recall use.
+  [Synthetic and saved-town findings](https://github.com/diegoami/borg-zoo/issues/849#issuecomment-7258266184).
+
+
 What the zoo's completed experiments have shown, with the run behind each.
 
 **Balanced999 saved encounters (#168):** [full paired experiment](../reports/saved-encounters/balanced999-incidents/full-44058010288/README.md)

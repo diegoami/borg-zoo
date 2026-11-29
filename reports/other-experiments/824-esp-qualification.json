@@ -1,0 +1,27 @@
+{
+  "issue": 824,
+  "completed": "2026-11-29T04:01:47Z",
+  "title": "ESP wall-guess qualification",
+  "question": "Can the two ESP build records run on each pinned arm at the three test depths?",
+  "summary": "The 18-case qualification passed. It checks the startup contract for the planned comparison.",
+  "columns": [
+    "Character records",
+    "Start depths",
+    "Arms",
+    "Qualification cases"
+  ],
+  "rows": [
+    [
+      "Ranger, Necromancer",
+      "DL3, DL5, DL7",
+      "Control, fix, C-style guess",
+      "18"
+    ]
+  ],
+  "links": [
+    [
+      "Qualification run and cells",
+      "https://github.com/diegoami/borg-zoo/actions/runs/46222513551"
+    ]
+  ]
+}

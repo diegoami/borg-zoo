@@ -1,0 +1,43 @@
+{
+  "issue": 849,
+  "completed": "2026-11-29T15:38:39Z",
+  "title": "Gold left at departure and supplies still on offer",
+  "question": "When the Borg leaves town short on supplies, would a larger reserve or a lighter kit change what it buys?",
+  "summary": "The Druid left by stairs with 741 gold and one of three needed Recall uses. Forty scrolls were on sale at 125 gold each. Raising only the reserve repeated the visit. Removing the 8 lb departure buffer added one Recall.",
+  "columns": [
+    "Case",
+    "Observed result"
+  ],
+  "rows": [
+    [
+      "Druid DL10 save, shipped",
+      "1,641 starting gold · 4 Speed potions banked · 741 gold left · 1 of 3 Recall uses"
+    ],
+    [
+      "Same save, higher shopping reserve",
+      "Same visit and Recall shortfall"
+    ],
+    [
+      "Same save, no 8 lb departure buffer",
+      "1 additional Recall use · still 1 short"
+    ],
+    [
+      "Weight-limited synthetic Warrior",
+      "4,988 gold left at departure"
+    ]
+  ],
+  "links": [
+    [
+      "Synthetic pilot · 18 cases",
+      "https://github.com/diegoami/borg-zoo/actions/runs/46276713142"
+    ],
+    [
+      "DL10 diagnostic and report",
+      "https://github.com/diegoami/borg-zoo/actions/runs/46279383809"
+    ],
+    [
+      "Written findings",
+      "https://github.com/diegoami/borg-zoo/issues/849#issuecomment-7258266184"
+    ]
+  ]
+}

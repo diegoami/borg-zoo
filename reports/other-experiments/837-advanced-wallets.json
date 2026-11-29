@@ -1,0 +1,100 @@
+{
+  "issue": 837,
+  "completed": "2026-11-29T10:52:38Z",
+  "title": "First-trip shopping at character level 5 and 10",
+  "question": "How do starting gold and a 125-gold shopping reserve change first-trip purchases from matched town saves?",
+  "summary": "All eight Blackguard cases used the verified opening stock and kit for their saved start and entered DL1. The reserve held more gold at every wallet and increased Scrolls of Recall bought by one at each CL10 wallet.",
+  "columns": [
+    "Character level",
+    "Opening gold",
+    "Reserve",
+    "Purchase gold",
+    "Gold at departure",
+    "Recall bought",
+    "Cure potions bought"
+  ],
+  "rows": [
+    [
+      5,
+      500,
+      0,
+      477,
+      23,
+      2,
+      1
+    ],
+    [
+      5,
+      500,
+      125,
+      354,
+      146,
+      2,
+      0
+    ],
+    [
+      5,
+      1000,
+      0,
+      908,
+      92,
+      3,
+      0
+    ],
+    [
+      5,
+      1000,
+      125,
+      785,
+      215,
+      3,
+      0
+    ],
+    [
+      10,
+      1000,
+      0,
+      928,
+      72,
+      3,
+      0
+    ],
+    [
+      10,
+      1000,
+      125,
+      871,
+      129,
+      4,
+      0
+    ],
+    [
+      10,
+      2000,
+      0,
+      1994,
+      6,
+      7,
+      0
+    ],
+    [
+      10,
+      2000,
+      125,
+      1842,
+      158,
+      8,
+      0
+    ]
+  ],
+  "links": [
+    [
+      "Advanced wallet run and receipts",
+      "https://github.com/diegoami/borg-zoo/actions/runs/46254182659"
+    ],
+    [
+      "CL1 qualification",
+      "https://github.com/diegoami/borg-zoo/actions/runs/46254182674"
+    ]
+  ]
+}

@@ -1307,10 +1307,9 @@ def build_site(results, out):
                      landing.range_cell(list(reversed(death_ivs)))])
     shutil.copy(Path(__file__).parent / 'assets' / 'echarts.min.js', out / 'echarts.min.js')
     (out / 'overview.html').write_text(page('Borg comparisons · borg-zoo', landing.overview_page(runs), charts=True))
-    from . import scenarios
+    from . import other_experiments, scenarios
     scenarios.build_site(results, out)
-    # The Settings tab is retired (owner, 2026-11-26): the two lists are
-    # Timed runs (this index) and Death runs (deaths/index.html).
+    other_experiments.build_site(out)
     # The /runs/ directory contains per-run report folders, not a page of its
     # own. Publish an index there so the directory URL is useful instead of
     # returning 404/503, and point it at the Detailed experiment catalogue.
