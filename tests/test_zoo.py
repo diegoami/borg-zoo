@@ -27,9 +27,10 @@ def cell(specimen, seed, outcome, max_depth=3, turn=20000, profile='default', tr
 
 class CatalogueTest(unittest.TestCase):
     def test_every_experiment_validates(self):
+        cat = cat_mod.catalogue()  # once: loading it per experiment took ten minutes (borg-zoo#826)
         for path in [*(ROOT / 'experiments').glob('*.json'), *(ROOT / 'smoke').glob('*.json')]:
-            exp = cat_mod.experiment(path)
-            self.assertTrue(cat_mod.cells(exp))
+            exp = cat_mod.experiment(path, cat)
+            self.assertTrue(cat_mod.cells(exp, cat))
 
     def test_specimen_refs_are_full_shas(self):
         cat = cat_mod.catalogue()
@@ -403,7 +404,7 @@ class ModeCutoffTest(unittest.TestCase):
     def test_every_bbc_specimen_declares_its_cutoff_side(self):
         specs = cat_mod.catalogue()['specimens']['specimens']
         for name, s in specs.items():
-            if s.get('repository') == 'diegoami/better-borg-c' or name in ('angband-e473-original', 'angband-42cd156-original', 'angband-574b618-original'):
+            if s.get('repository') == 'diegoami/patched-borg-c' or name in ('angband-e473-original', 'angband-42cd156-original', 'angband-574b618-original'):
                 self.assertIn(s.get('mode_side'), ('pre', 'post'), name)
             else:
                 self.assertNotIn('mode_side', s, name)
@@ -416,7 +417,7 @@ class ModeCutoffTest(unittest.TestCase):
         # so silent drift here would change which comparisons get excluded
         for name, s in specs.items():
             derived = cat_mod.mode_side({k: v for k, v in s.items() if k != 'mode_side'})
-            if s.get('repository') == 'diegoami/better-borg-c':
+            if s.get('repository') == 'diegoami/patched-borg-c':
                 self.assertEqual(s['mode_side'], derived, name)
             elif name == 'angband-e473-original':
                 self.assertEqual(derived, None)  # the field is its only source

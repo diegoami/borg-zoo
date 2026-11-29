@@ -10,13 +10,14 @@ first. What the finished experiments showed, and what is still open, is in
 ```sh
 git status --short
 python3 -m unittest discover -s tests
-for e in experiments/*.json smoke/*.json; do python3 -m zoo plan --experiment "$e"; done
+python3 -m zoo ci sweep --all      # every experiment: plan, each arm, preflight (seconds)
+python3 -m zoo ci sweep --base origin/main   # only what your change touches, as a pull request is checked
 gh run list -R diegoami/borg-zoo --limit 10
 ```
 
 Related repositories, read only:
 
-- [better-borg-c](https://github.com/diegoami/better-borg-c): the native C
+- [better-borg-c](https://github.com/diegoami/patched-borg-c): the native C
   Borg with carried fixes, and the runner the zoo uses.
 - [neo-angband-tracker](https://github.com/diegoami/neo-angband-tracker): the
   C Borg specification (`docs/c-borg/BORG_SPEC.md`), the tunable-Borg plan
@@ -25,6 +26,9 @@ Related repositories, read only:
 - [borg-rs](https://github.com/diegoami/borg-rs) and
   [borg-reborn-rs](https://github.com/diegoami/borg-reborn-rs): native
   headless specimens, including pinned source and engine identities in modern runs.
+
+A borg-reborn-rs pull request labelled `zoo-pilot` is piloted automatically, with no
+request and no session ([docs/AUTOPILOT.md](docs/AUTOPILOT.md)); a larger tier is still the owner's call.
 
 Adding a specimen, profile, suite or experiment is a catalogue change with a
 pull request. Experiments are written as YAML in `definitions/` and generated
