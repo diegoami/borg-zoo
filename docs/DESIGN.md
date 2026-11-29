@@ -498,7 +498,9 @@ recorded a median cell wall time of 29.04 s and a maximum of 52.76 s over
 from the intended build and cap when sizing its shards.
 
 Public repositories have no Actions minute charge on standard runners. The owner's
-account budgets 20 concurrent jobs across workflows. GitHub allows up to
+account budgets 20 concurrent jobs across workflows (its stated figure; up to 51 jobs ran at once on
+2026-11-23 to 28, counting only the zoo's `compare.yml` and borg-reborn-rs's `ci.yml`, so the real cap is
+at least that and unmeasured: borg-reborn-rs#1437). GitHub allows up to
 256 jobs in a workflow matrix and 6 hours per hosted job. See
 [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits).
 `compare.yml`'s own `run` job sets `timeout-minutes: 300` (5 hours).

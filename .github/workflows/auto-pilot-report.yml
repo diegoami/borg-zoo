@@ -1,0 +1,42 @@
+name: auto-pilot-report
+
+# borg-zoo#827: when the compare run of an automatic pilot (a run on an
+# `autopilot/*` branch) finishes, post its result: a comment on the standing
+# tracking issue of this repository, and also on the borg-reborn-rs pull
+# request when the repository secret ZOO_PILOT_COMMENT_TOKEN exists (a
+# fine-grained token with Issues and Pull requests write on
+# diegoami/borg-reborn-rs; the owner's to create). See docs/AUTOPILOT.md.
+on:
+  workflow_run:
+    workflows: [compare]
+    types: [completed]
+    branches: ['autopilot/**']
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    if: startsWith(github.event.workflow_run.head_branch, 'autopilot/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Fetch results
+        run: |
+          git fetch origin results
+          git worktree add results-branch origin/results
+      - name: Post the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TOKEN: ${{ secrets.ZOO_PILOT_COMMENT_TOKEN }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: >
+          python3 -m zoo autopilot report --branch "$BRANCH" --run-id "$RUN_ID" --attempt "$ATTEMPT"
+          --conclusion "$CONCLUSION" --results results-branch/results
