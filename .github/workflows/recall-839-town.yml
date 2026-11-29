@@ -1,0 +1,59 @@
+name: Saved-town Recall qualification (#839)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/recall-839-town.yml
+      - scenario-inputs/recall-839-town/**
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: recall-839-town-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: a34b575a1eb265849deb63d07f3fe128a72fd233
+          path: target-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: borg-cemetery
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46223496874
+          github-token: ${{ github.token }}
+          name: build-4.2.6-reborn-rust-trackp-1c9f3ed9
+          path: ${{ runner.temp }}/donor-build
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46223496874
+          github-token: ${{ github.token }}
+          name: raw-4.2.6-reborn-rust-trackp-1c9f3ed9-2
+          path: ${{ runner.temp }}/donor-raw
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev libx11-dev python3-yaml
+      - name: Capture a reproducible town arrival and compare all five arms
+        run: |
+          mkdir -p specimens
+          tar -C specimens -xzf "$RUNNER_TEMP/donor-build/build-4.2.6-reborn-rust-trackp-1c9f3ed9.tgz"
+          archive=$(find "$RUNNER_TEMP/donor-raw" -name 'raw-*.tgz' -type f)
+          test -f "$archive"
+          /usr/bin/python3 scenario-inputs/recall-839-town/pilot.py target-source specimens/4.2.6-reborn-rust-trackp-1c9f3ed9 "$archive" "$RUNNER_TEMP/recall-839"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recall-839-town
+          path: ${{ runner.temp }}/recall-839/
+          retention-days: 14
