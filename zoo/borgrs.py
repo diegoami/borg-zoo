@@ -678,6 +678,11 @@ def run_cell(cell, build_dir, work, cat, keep=False):
                 env[name] = str(out / filename)
                 (out / filename).touch()  # Empty means no recorded consultation.
                 streams[name] = filename
+        if cell.get('town_dump'):
+            name = 'town-dump.jsonl'
+            env['BORG_TOWN_DUMP'] = str(out / name)
+            (out / name).touch()
+            streams['BORG_TOWN_DUMP'] = name
         (out / 'town-recording.json').write_text(json.dumps({
             'schema': 'borg-zoo/town-recording@1', 'argv': argv,
             'source_commit': spec['ref'], 'profile_applied': applied,

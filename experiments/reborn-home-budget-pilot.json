@@ -1,0 +1,31 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-home-budget-pilot",
+  "issue": 834,
+  "definition": "definitions/reborn-home-budget-pilot.yaml",
+  "question": "How do the shipped Home budget, spare cap and gate reserve change the Home, departing kit and outcomes through 3M turns?",
+  "description": "How do the shipped Home budget, spare cap and gate reserve change the Home, departing kit and outcomes through 3M turns? Generated from definitions/reborn-home-budget-pilot.yaml: 2 arms on 4.2.6-reborn-rust-trackp-1c9f3ed9, suite classes-9-full-3m.",
+  "prespecified": "Eighteen games, nine paired starts across the two exact arms, to death or 3M turns.\nRetain town dumps, full core traces and 500k-turn checkpoints. Compare Home stacks by role,\nfree slots, melee spares and the next gate's reserve at Home and at departure. Read first\nfailed preparedness requirement per trip and its outcome. Report first paired divergence,\noutcomes, death cause, terminal and verified maximum CL, and maximum DL. Preserve unfinished\nattempts and diagnose repeated Home actions. If the Home conditions never occur, the study\nmeasures limited exposure and the settings effect is inconclusive.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-1c9f3ed9"
+  ],
+  "profiles": [
+    "reborn-home-budget-off",
+    "reborn-home-budget-ship"
+  ],
+  "suites": [
+    "classes-9-full-3m"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-1c9f3ed9",
+  "control_profile": "reborn-home-budget-off",
+  "retain_evidence": true,
+  "town_dump": true,
+  "checkpoint_every": 500000,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-1c9f3ed9": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 1
+  }
+}

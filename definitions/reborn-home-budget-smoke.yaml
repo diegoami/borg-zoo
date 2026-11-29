@@ -1,0 +1,31 @@
+name: reborn-home-budget-smoke
+issue: 834
+question: Do the shipped and disabled Home-budget arms apply their settings and retain the Home and preparedness traces?
+tier: pilot
+specimen:
+  name: 4.2.6-reborn-rust-trackp-1c9f3ed9
+  repository: diegoami/borg-reborn-rs
+  ref: 1c9f3ed95bc1732ed734aa5ed2aa1ad17f8b76d6
+  label: Track P 1c9f3ed9, after #1459, with the 16/8 Home budget, melee spare cap and depth-gate reserve shipped.
+  loop_checks: true
+  scary_lists:
+    scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings:
+  borg_reborn_core: borg-rs
+  borg_reborn_errand: none
+profile_prefix: reborn-home-budget
+arms:
+  'off': {borg_param_town_home_melee_spares: 0, borg_param_town_home_slot_groups: 0, borg_param_town_home_gate_reserve: 0}
+  ship: {}
+control: ['off']
+extra:
+  retain_evidence: true
+  town_dump: true
+  checkpoint_every: 50000
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-1c9f3ed9: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 3}
+prespecified: |
+  Qualify both exact arms with 18 matched starts, one binary, the resolved Home values (2/1/1 and 0/0/0),
+  correct cap, all outcomes accounted for, and retained town snapshots and core traces. Record CL5 by
+  100,000 turns, deaths and unfinished separately. Read the qualification before dispatching the same
+  arms on the 3M suite. A short game may never exercise the Home rules.

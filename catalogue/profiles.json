@@ -14438,6 +14438,23 @@
         "borg_reborn_core": "borg-rs",
         "borg_reborn_errand": "none"
       }
+    },
+    "reborn-home-budget-off": {
+      "description": "borg-zoo#834 (reborn-home-budget-smoke.yaml): arm off.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_param_town_home_melee_spares": 0,
+        "borg_param_town_home_slot_groups": 0,
+        "borg_param_town_home_gate_reserve": 0
+      }
+    },
+    "reborn-home-budget-ship": {
+      "description": "borg-zoo#834 (reborn-home-budget-smoke.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none"
+      }
     }
   }
 }

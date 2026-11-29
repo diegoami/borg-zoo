@@ -257,6 +257,11 @@ def experiment(path, cat=None):
         if not exp.get('retain_evidence') or any(
                 specimens[name].get('kind') != 'borg-rs' for name in exp['specimens']):
             raise ValueError('checkpoint capture requires borg-rs adapters and retain_evidence')
+    if 'town_dump' in exp and type(exp['town_dump']) is not bool:
+        raise ValueError('town_dump must be true or false')
+    if exp.get('town_dump') and (not exp.get('retain_evidence') or any(
+            specimens[name].get('kind') != 'borg-rs' for name in exp['specimens'])):
+        raise ValueError('town_dump requires borg-rs adapters and retain_evidence')
     for name in exp['specimens']:
         if specimens[name].get('pending'):
             raise ValueError(f'{name} cannot be measured yet: {specimens[name]["pending"]}')
@@ -532,6 +537,8 @@ def cells(exp, cat=None):
                     cell = {'specimen': specimen, 'profile': profile, 'suite': suite_name, 'seed': seed}
                     if 'checkpoint_every' in exp:
                         cell['checkpoint_every'] = exp['checkpoint_every']
+                    if exp.get('town_dump'):
+                        cell['town_dump'] = True
                     if suite['birth'] == 'assigned':
                         cell['race'], cell['class'] = character(suite, seed)
                     out.append(cell)
