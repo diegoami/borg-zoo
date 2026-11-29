@@ -23,6 +23,12 @@ jobs:
           ref: 63ca3f31beed9c432ccce35f1c5992ea20174d5d
           path: wallet-source
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: borg-cemetery
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@1.100.0
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev python3-yaml
       - name: Run the 12-case pilot
