@@ -34,5 +34,6 @@ Adding a specimen, profile, suite or experiment is a catalogue change with a
 pull request. Experiments are written as YAML in `definitions/` and generated
 with `python3 -m zoo define` (RULES 15, `docs/DEFINE.md`); what can be asked
 for is in `docs/PROFILES.md` (`/profiles`). Starting a large experiment is the owner's call. It costs no
-money (standard runners are free for this public repository), but its shards share the owner's 20 concurrent Actions job slots with other
-workflows and publish to the append-only results branch.
+money (standard runners are free for this public repository), but its shards share the account's concurrent Actions job slots (the owner's stated figure is 20, but
+up to 51 jobs ran at once on 2026-11-23 to 28, so the real cap is unmeasured; see borg-reborn-rs#1437)
+with other workflows and publish to the append-only results branch.
