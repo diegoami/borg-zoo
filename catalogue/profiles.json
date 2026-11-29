@@ -14462,6 +14462,60 @@
         "borg_reborn_core": "borg-rs",
         "borg_reborn_errand": "none"
       }
+    },
+    "reborn-recall-tails-839-before": {
+      "description": "borg-zoo#839 (reborn-recall-tails-839-pilot.yaml): arm before.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_recall_curve_scale_percent": 110,
+        "borg_param_town_prepared_ccw_tail_percent": 0,
+        "borg_param_town_prepared_tail_percent": 0,
+        "borg_param_town_requirement_tail_percent": 0,
+        "borg_param_town_ccw_gate_floor_from_depth": 0,
+        "borg_param_town_staple_ccw__mage": 4,
+        "borg_param_town_staple_ccw__necromancer": 4,
+        "borg_param_town_staple_ccw__druid": 4,
+        "borg_param_town_staple_ccw__priest": 4
+      }
+    },
+    "reborn-recall-tails-839-shipped": {
+      "description": "borg-zoo#839 (reborn-recall-tails-839-pilot.yaml): arm shipped.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-recall-tails-839-recall110": {
+      "description": "borg-zoo#839 (reborn-recall-tails-839-pilot.yaml): arm recall110.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_recall_curve_scale_percent": 110
+      }
+    },
+    "reborn-recall-tails-839-notails": {
+      "description": "borg-zoo#839 (reborn-recall-tails-839-pilot.yaml): arm notails.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_prepared_ccw_tail_percent": 0,
+        "borg_param_town_prepared_tail_percent": 0,
+        "borg_param_town_requirement_tail_percent": 0
+      }
+    },
+    "reborn-recall-tails-839-floor10": {
+      "description": "borg-zoo#839 (reborn-recall-tails-839-pilot.yaml): arm floor10.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_ccw_gate_floor_from_depth": 0
+      }
     }
   }
 }
