@@ -1,0 +1,52 @@
+name: Advanced-character wallet qualification (#837)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/advanced-wallet-837.yml
+      - scenario-inputs/advanced-wallet-837/**
+      - zoo/town_start.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: advanced-wallet-837-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 1c9f3ed95bc1732ed734aa5ed2aa1ad17f8b76d6
+          path: wallet-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: borg-cemetery
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46222895373
+          github-token: ${{ github.token }}
+          name: raw-4.2.6-reborn-rust-trackp-1c9f3ed9-2
+          path: ${{ runner.temp }}/source-evidence
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev python3-yaml
+      - name: Load and play the four prepared town starts
+        run: |
+          archive=$(find "$RUNNER_TEMP/source-evidence" -name 'raw-*.tgz' -type f)
+          test -f "$archive"
+          PYTHONPATH=. /usr/bin/python3 scenario-inputs/advanced-wallet-837/pilot.py wallet-source "$archive" "$RUNNER_TEMP/advanced-wallet-837"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: advanced-wallet-837
+          path: ${{ runner.temp }}/advanced-wallet-837/
+          retention-days: 14
