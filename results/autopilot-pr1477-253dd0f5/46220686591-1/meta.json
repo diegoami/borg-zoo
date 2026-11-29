@@ -1,0 +1,353 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "autopilot-ship": {
+        "description": "borg-zoo#827 (autopilot-pr1477-253dd0f5.yaml): arm ship.",
+        "settings": {
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none"
+        },
+        "sha256": "9a08e48e6a13eb6ab6417048bffbd24e25938846937ea8787957922b9c4a6180"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-autopilot-253dd0f5": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Automatic pilot build (borg-zoo#827): head of diegoami/borg-reborn-rs#1477, commit 253dd0f5, built to be measured once against its pair; not a shipped build.",
+        "ref": "253dd0f52eeb66064a1dcb60673f3954f4ca2861",
+        "repository": "diegoami/borg-reborn-rs",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+        }
+      },
+      "4.2.6-reborn-rust-autopilot-ee45fd31": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Automatic pilot build (borg-zoo#827): merge base of diegoami/borg-reborn-rs#1477, commit ee45fd31, built to be measured once against its pair; not a shipped build.",
+        "ref": "ee45fd3161523e735e33af567c76fbc385c367c5",
+        "repository": "diegoami/borg-reborn-rs",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+        }
+      }
+    },
+    "suites": {
+      "classes-1800-verysmall": {
+        "assigned_characters": {
+          "102088710": [
+            "Elf",
+            "Rogue"
+          ],
+          "1042834709": [
+            "Gnome",
+            "Rogue"
+          ],
+          "1199401383": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "1217781050": [
+            "Human",
+            "Priest"
+          ],
+          "1236782037": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "1248006956": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "1277697136": [
+            "Human",
+            "Rogue"
+          ],
+          "1285833235": [
+            "Gnome",
+            "Paladin"
+          ],
+          "129607500": [
+            "Human",
+            "Ranger"
+          ],
+          "1326666591": [
+            "Gnome",
+            "Warrior"
+          ],
+          "1356248624": [
+            "Elf",
+            "Warrior"
+          ],
+          "1478804878": [
+            "Elf",
+            "Priest"
+          ],
+          "1515505937": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "1516096046": [
+            "Gnome",
+            "Druid"
+          ],
+          "1552244183": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "1584060551": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "167240942": [
+            "Gnome",
+            "Ranger"
+          ],
+          "1678765969": [
+            "Elf",
+            "Druid"
+          ],
+          "1751715076": [
+            "Human",
+            "Blackguard"
+          ],
+          "1758620521": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1759555484": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "176707408": [
+            "Human",
+            "Necromancer"
+          ],
+          "1859521195": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "2002578196": [
+            "Hobbit",
+            "Druid"
+          ],
+          "2022908874": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "2093434235": [
+            "Gnome",
+            "Mage"
+          ],
+          "2097768768": [
+            "Human",
+            "Mage"
+          ],
+          "2109297965": [
+            "Human",
+            "Druid"
+          ],
+          "234773070": [
+            "Elf",
+            "Mage"
+          ],
+          "247597266": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "300461652": [
+            "Hobbit",
+            "Mage"
+          ],
+          "352388688": [
+            "Human",
+            "Paladin"
+          ],
+          "384988836": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "412975293": [
+            "Elf",
+            "Necromancer"
+          ],
+          "446353753": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "507571350": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "572215387": [
+            "Elf",
+            "Ranger"
+          ],
+          "584077430": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "652511567": [
+            "Gnome",
+            "Priest"
+          ],
+          "765432699": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "826156836": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "884072154": [
+            "Human",
+            "Warrior"
+          ],
+          "892923114": [
+            "Hobbit",
+            "Priest"
+          ],
+          "920137153": [
+            "Elf",
+            "Paladin"
+          ],
+          "957287853": [
+            "Elf",
+            "Blackguard"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 100000,
+        "description": "Tier verysmall of classes-1800 (RULES 14): starts 1-45 (5 per class), with each seed's classes-1800 character. Between the pilot and small: a study that ran it continues with small-rest (starts 46-90), so its tiers stay disjoint.",
+        "role": "development",
+        "saves": false,
+        "seeds": [
+          884072154,
+          2097768768,
+          2109297965,
+          1217781050,
+          176707408,
+          352388688,
+          1277697136,
+          129607500,
+          1751715076,
+          1859521195,
+          247597266,
+          507571350,
+          584077430,
+          1199401383,
+          1584060551,
+          1759555484,
+          1758620521,
+          446353753,
+          1356248624,
+          234773070,
+          1678765969,
+          1478804878,
+          412975293,
+          920137153,
+          102088710,
+          572215387,
+          957287853,
+          1515505937,
+          300461652,
+          2002578196,
+          892923114,
+          384988836,
+          765432699,
+          826156836,
+          1248006956,
+          2022908874,
+          1326666591,
+          2093434235,
+          1516096046,
+          652511567,
+          1236782037,
+          1285833235,
+          1042834709,
+          167240942,
+          1552244183
+        ],
+        "stall_seconds": 90,
+        "subset": {
+          "range": [
+            0,
+            45
+          ],
+          "suite": "classes-1800"
+        },
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-11-29 03:37 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "auto_pilot": {
+      "head": "253dd0f52eeb66064a1dcb60673f3954f4ca2861",
+      "merge_base": "ee45fd3161523e735e33af567c76fbc385c367c5",
+      "pull_request": "diegoami/borg-reborn-rs#1477"
+    },
+    "control": "4.2.6-reborn-rust-autopilot-ee45fd31",
+    "control_profile": "autopilot-ship",
+    "definition": "definitions/autopilot-pr1477-253dd0f5.yaml",
+    "description": "Does diegoami/borg-reborn-rs#1477 (253dd0f5) play differently from its track-p merge base (ee45fd31) at the shipped settings? Generated from definitions/autopilot-pr1477-253dd0f5.yaml: 1 arms on 4.2.6-reborn-rust-autopilot-ee45fd31, 4.2.6-reborn-rust-autopilot-253dd0f5, suite classes-1800-verysmall.",
+    "issue": 827,
+    "name": "autopilot-pr1477-253dd0f5",
+    "owner_authorization": "Standing, borg-zoo#827: a borg-reborn-rs pull request into track-p labelled zoo-pilot is piloted automatically, as a pilot only. Heavier tiers stay the owner's call.",
+    "pilot": true,
+    "prespecified": "Fixed before any result (RULES 14, 16, 22, #758). A paired pilot, descriptive only: the head and the merge base of pull request diegoami/borg-reborn-rs#1477, the shipped settings in both, the same starts (classes-1800 starts 1-45, five per class, classes-1800-verysmall), 100,000 turns. Gate: no config_error; one binary per build; every cell ends in death, turn_cap or borg_stopped. Progress endpoint CL5 reached by 100,000 turns (known attainment out of all starts), deaths, unfinished cells, and the pairing against the merge base (rescued, newly killed, exact McNemar p, identical plays). A pilot is a lead for the pull request's own checks, never a claim of improvement (RULES 8).",
+    "profiles": [
+      "autopilot-ship"
+    ],
+    "question": "Does diegoami/borg-reborn-rs#1477 (253dd0f5) play differently from its track-p merge base (ee45fd31) at the shipped settings?",
+    "retain_evidence": false,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-autopilot-ee45fd31",
+      "4.2.6-reborn-rust-autopilot-253dd0f5"
+    ],
+    "suites": [
+      "classes-1800-verysmall"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "46220686591-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/46220686591",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "20b4a48ecc5018904ad7be432ee3d697513c2df9"
+}
