@@ -59,7 +59,8 @@ def observation(out, plan, seed, wallet, target):
     if identity != (seed, plan['race'], plan['class']) or game['loaded']:
         raise ValueError('start identity differs')
     params = json.loads((out / 'params-core.json').read_text())
-    effective = [row['value'] for row in params if row['name'] == plan['target']]
+    effective = [row.get('class_values', {}).get('warrior', {}).get('value', row['value'])
+                 for row in params if row['name'] == plan['target']]
     if effective != [target]:
         raise ValueError(f'expected effective target {target}, got {effective}')
     frames = list(states(out / 'state.log'))
