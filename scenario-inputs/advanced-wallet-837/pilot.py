@@ -13,6 +13,7 @@ import tarfile
 import yaml
 
 from zoo import town, town_start
+from replay import donor_save
 
 ROOT = Path(__file__).resolve().parent
 START = runpy.run_path(str(ROOT.parent / 'wallet-837/pilot.py'))
@@ -60,16 +61,22 @@ def observation(out, plan, gold, reserve):
             'outcome': summary['stop_reason']}
 
 
-def main(source, archive, output):
-    plan = yaml.safe_load((ROOT / 'pilot.yaml').read_text())
+def main(source, archive, output, definition, donor):
+    plan = yaml.safe_load(definition.read_text())
     pin = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
     if plan['source'] != pin:
         raise ValueError('unexpected Reborn source pin')
     output.mkdir()
-    source_save = source_fixture(archive, plan, output)
     env = {k: v for k, v in os.environ.items()
            if not k.startswith(('BORG_', 'PBORG_', 'BORGH_', 'ANGBAND_'))}
-    env.update(BORG_IMPL='rust', TZ='UTC', RUN_TIMEOUT_SECONDS='90', STALL_TIMEOUT_SECONDS='30')
+    env.update(BORG_IMPL='rust', TZ='UTC', LANG='C.UTF-8', LC_ALL='C.UTF-8',
+               RUN_TIMEOUT_SECONDS='90', STALL_TIMEOUT_SECONDS='30')
+    if 'key' in plan:
+        source_save = donor_save(archive, donor, output / 'donor', plan, env)
+        source_hash = hashlib.sha256(source_save.read_bytes()).hexdigest()
+    else:
+        source_save = source_fixture(archive, plan, output)
+        source_hash = plan['save_sha256']
     with (output / 'build.log').open('x') as log:
         subprocess.run(['harness/build.sh'], cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
     original = source_save.read_bytes()
@@ -77,7 +84,7 @@ def main(source, archive, output):
     with (output / 'cells.jsonl').open('x') as journal:
         for gold, (arm, reserve) in itertools.product(plan['wallets'], plan['arms'].items()):
             fixture = output / f'{gold}-{arm}.save'
-            receipt = town_start.prepare(source_save, fixture, expected_sha256=plan['save_sha256'],
+            receipt = town_start.prepare(source_save, fixture, expected_sha256=source_hash,
                                          gold=gold, level=plan['level'])
             # Reversing the wallet change must recover all the original save bytes.
             assert town_start.wallet_variant(fixture.read_bytes(), gold=receipt['source_gold'],

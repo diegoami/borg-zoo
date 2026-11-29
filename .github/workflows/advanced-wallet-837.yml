@@ -15,6 +15,11 @@ jobs:
   pilot:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case: [blackguard-cl5, blackguard-cl10]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: diegoami/borg-reborn-rs
-          ref: 8fb22590dc006b8a9af429ca60d7cfab4dec909f
+          ref: 6fbb7e3d345527c1d42f52db0001d28d6deb11b9
           path: wallet-source
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -33,20 +38,30 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          run-id: 46222895373
+          run-id: 46223496874
           github-token: ${{ github.token }}
           name: raw-4.2.6-reborn-rust-trackp-1c9f3ed9-2
           path: ${{ runner.temp }}/source-evidence
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46223496874
+          github-token: ${{ github.token }}
+          name: build-4.2.6-reborn-rust-trackp-1c9f3ed9
+          path: ${{ runner.temp }}/donor-build
       - uses: dtolnay/rust-toolchain@1.100.0
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev python3-yaml
       - name: Load and play the four prepared town starts
         run: |
           archive=$(find "$RUNNER_TEMP/source-evidence" -name 'raw-*.tgz' -type f)
           test -f "$archive"
-          PYTHONPATH=. /usr/bin/python3 scenario-inputs/advanced-wallet-837/pilot.py wallet-source "$archive" "$RUNNER_TEMP/advanced-wallet-837"
+          mkdir -p specimens
+          tar -C specimens -xzf "$RUNNER_TEMP/donor-build/build-4.2.6-reborn-rust-trackp-1c9f3ed9.tgz"
+          PYTHONPATH=. /usr/bin/python3 scenario-inputs/advanced-wallet-837/pilot.py \
+            wallet-source "$archive" "$RUNNER_TEMP/advanced-wallet-837" \
+            scenario-inputs/advanced-wallet-837/${{ matrix.case }}.yaml specimens/4.2.6-reborn-rust-trackp-1c9f3ed9
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: advanced-wallet-837
+          name: advanced-wallet-837-${{ matrix.case }}
           path: ${{ runner.temp }}/advanced-wallet-837/
           retention-days: 14
