@@ -38,9 +38,11 @@ def observation(out, plan, gold, reserve):
     if not frames or (frames[0]['depth'], frames[0]['level'], frames[0]['gold']) != (0, plan['level'], gold):
         raise ValueError('first engine state does not match qualified town, level and wallet')
     params = json.loads((out / 'params-core.json').read_text())
-    values = [row['value'] for row in params if row['name'] == 'town_gold_reserve']
-    if values != [reserve]:
-        raise ValueError(f'expected effective cash reserve {reserve}, got {values}')
+    values = {row['name']: row['value'] for row in params}
+    targets = {**plan.get('common_settings', {}), 'town_gold_reserve': reserve}
+    for key, expected in targets.items():
+        if values.get(key) != expected:
+            raise ValueError(f'expected effective {key}={expected}, got {values.get(key)}')
     snapshots = START['jsonl'](out / 'town-state.jsonl')
     if not snapshots or snapshots[0]['gold'] != gold:
         raise ValueError('opening town observation missing or wallet differs')
@@ -50,7 +52,8 @@ def observation(out, plan, gold, reserve):
     town.collect(out)
     departure_idx = next((i for i, state in enumerate(frames) if state['depth'] > 0), None)
     departure = frames[departure_idx] if departure_idx is not None else None
-    purchases = START['jsonl'](out / 'town-transactions.jsonl')
+    purchases = [p for p in START['jsonl'](out / 'town-transactions.jsonl')
+                 if p['game_turn'] >= plan['saved_turn']]
     if departure is not None:
         purchases = [p for p in purchases if p['game_turn'] < departure['turn']
                      or (p['game_turn'] == departure['turn'] and p['key_index'] <= departure_idx)]
@@ -91,8 +94,11 @@ def main(source, archive, output, definition, donor):
                                              level=plan['level'])[0] == original
             out = output / 'cells' / str(gold) / arm
             case_env = {**env, 'BORG_TOWN_STATE': str(out / 'town-state.jsonl')}
+            overrides = dict(plan.get('common_settings', {}))
             if arm != 'shipped':
-                case_env['PBORG_SET'] = f'borg_param_town_gold_reserve={reserve}'
+                overrides['town_gold_reserve'] = reserve
+            if overrides:
+                case_env['PBORG_SET'] = ';'.join(f'borg_param_{key}={value}' for key,value in overrides.items())
             status = START['run'](source, plan, out, plan['seed'], case_env,
                                   extra=['-load', str(fixture), '-keep-load-rng'])
             row = {**receipt, 'arm': arm, 'status': status}
