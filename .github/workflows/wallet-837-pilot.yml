@@ -1,0 +1,42 @@
+name: Starting wallet shopping pilot (#837)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/wallet-837-pilot.yml
+      - scenario-inputs/wallet-837/**
+permissions:
+  contents: read
+concurrency:
+  group: wallet-837-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 63ca3f31beed9c432ccce35f1c5992ea20174d5d
+          path: wallet-source
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev python3-yaml
+      - name: Run the 12-case pilot
+        run: PYTHONPATH=. /usr/bin/python3 scenario-inputs/wallet-837/pilot.py wallet-source "$RUNNER_TEMP/wallet-837"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wallet-837-pilot
+          path: |
+            scenario-inputs/wallet-837/pilot.yaml
+            ${{ runner.temp }}/wallet-837/*.json*
+            ${{ runner.temp }}/wallet-837/build.log
+            ${{ runner.temp }}/wallet-837/cells/
+            ${{ runner.temp }}/wallet-837/calibration/
+            ${{ runner.temp }}/wallet-837/data/**/constants.txt
+            wallet-source/build/rust/BUILD_ID
+          retention-days: 14
