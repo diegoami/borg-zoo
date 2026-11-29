@@ -72,10 +72,13 @@ def evaluate(out, plan):
     with (out / 'params-core.json').open() as stream:
         settings = {r['name']: r['value'] for r in json.load(stream)}
     records = []
+    opening_stock = None
     with (out / 'town-plan.jsonl').open() as stream:
         for line in stream:
             row = json.loads(line)
             carried = sum(item[3] for item in row['kit'] if item[0] == 0 and item[2] == RECALL)
+            if not records:
+                opening_stock = any(item[2] == RECALL for item in row['wares'])
             records.append([row['gturn'], carried])
     first_departure = next((s for s in states if s[1] > 0), None)
     first_max = next((s for s in states if s[1] == plan['max_depth']), None)
@@ -85,6 +88,9 @@ def evaluate(out, plan):
                             if (stamp := re.match(r'^\d+ (\d+) ', line)) and int(stamp[1]) <= first_departure[0])
     return {'effectively_configured_recall': settings['town_recall_curve_scale_percent'],
             'opening_planner_recall': records[0] if records else None,
+            'opening_stocked_recall': opening_stock,
+            'recall_purchase_receipts': [line for line in messages.splitlines()
+                                         if 'You bought ' in line and 'Word of Recall' in line],
             'last_planner_recall_before_departure': next((r for r in reversed(records)
                  if not first_departure or r[0] <= first_departure[0]), None),
             'first_departure': first_departure, 'first_at_previous_max_depth': first_max,
