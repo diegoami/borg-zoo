@@ -1,4 +1,4 @@
-"""Publish recent specialist studies and keep their report URLs available."""
+"""Link to recent experiment findings and preserve existing report URLs."""
 from datetime import datetime, timedelta, timezone
 import json
 
@@ -34,27 +34,36 @@ def build_site(out, now=None):
     cutoff = now - timedelta(days=14)
     archive = out / 'other-experiments'
     archive.mkdir()
-    recent = []
+    index_path = READOUTS / 'findings-index.json'
     for path in READOUTS.glob('*.json'):
+        if path == index_path:
+            continue
         study = json.loads(path.read_text())
         completed = datetime.fromisoformat(study['completed'])
         report_name = f'{path.stem}.html'
         report = (f'<h1>Borg zoo</h1>{nav(INDEX_PATH, "../")}'
                   + study_section(study, completed, '../'))
         (archive / report_name).write_text(page(study['title'], report, base='../'))
+    findings = json.loads(index_path.read_text())
+    recent = []
+    for finding in findings:
+        completed = datetime.fromisoformat(finding['completed']).astimezone(timezone.utc)
         if cutoff <= completed <= now:
-            recent.append((completed, report_name, study))
-    recent.sort(key=lambda entry: (entry[0], entry[1]), reverse=True)
+            recent.append((completed, finding))
+    recent.sort(key=lambda entry: entry[0], reverse=True)
 
     parts = [
         f'<h1>Borg zoo</h1>{nav(INDEX_PATH)}',
         '<h2>Other experiments</h2>',
-        '<p class="lead">Shopping, saved characters, and diagnostics completed in the last 14 days.</p>',
-        '<p><a href="scenarios/index.html">Browse the saved and synthetic scenario archive</a></p>',
+        '<p class="lead">Findings from the last 14 days.</p>',
     ]
-    for completed, report_name, study in recent:
-        permanent_link = ['Permanent report', f'other-experiments/{report_name}']
-        parts.append(study_section({**study, 'links': [*study['links'], permanent_link]}, completed))
-    if not recent:
-        parts.append('<p class="muted">No other experiments completed in the last 14 days.</p>')
+    if recent:
+        parts.append('<ul>')
+        for completed, finding in recent:
+            parts.append(f'<li><a href="{esc(finding["comment"])}">{esc(finding["title"])}</a>'
+                         f' <span class="muted">· {completed:%Y-%m-%d} UTC</span></li>')
+        parts.append('</ul>')
+    else:
+        parts.append('<p class="muted">No findings from the last 14 days.</p>')
+    parts.append('<p><a href="scenarios/index.html">Saved and synthetic scenario archive</a></p>')
     (out / INDEX_PATH).write_text(page('Other experiments · borg-zoo', ''.join(parts)))
