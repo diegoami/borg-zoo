@@ -4,6 +4,9 @@ on:
     paths:
       - .github/workflows/phase-876-town.yml
       - scenario-inputs/phase-876-town/**
+concurrency:
+  group: phase-876-town-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
@@ -28,6 +31,12 @@ jobs:
           repository: diegoami/borg-reborn-rs
           ref: ${{ matrix.pin }}
           path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:

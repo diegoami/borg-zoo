@@ -6,9 +6,10 @@ import os
 from pathlib import Path
 import re
 import runpy
+import shutil
 import subprocess
 
-from zoo import town, town_start
+from zoo import town
 
 ROOT = Path(__file__).resolve().parents[2]
 NATIVE = runpy.run_path(str(ROOT / 'scenario-inputs/wallet-837/pilot.py'))
@@ -16,7 +17,7 @@ SOURCE_SHA = 'f4a7bcc2656c6452b3ee1d576995f24382e0da5b6132ecdfa7a7ac473eec1ded'
 PINS = {'control': '42d4ea407a10475d596e63c991667f4af46eb034',
         'candidate': '5bda48150a0b919b55a876c0c2fb89bbe788c03d'}
 START, END = 841228, 861228
-GOLD = 20000
+GOLD = 1641
 READ = re.compile(r'^# Reading Scrolls? of Phase Door\b')
 REMAINING = re.compile(r'^You have (?:no more|\d+|an?) Scrolls? of Phase Door\b')
 
@@ -62,12 +63,17 @@ def main():
     source_receipt = read_json(args.donor / 'donor/summary.json')
     assert [source_receipt[k] for k in ('game_turns','seed','clevel','max_depth','depth','race_idx','class_idx')] == [
         START,1759985081,15,10,0,0,2]
-    saved = root/'level15-town-20000.save'
-    wallet = town_start.prepare(original, saved, expected_sha256=SOURCE_SHA, gold=GOLD, level=15)
-    assert town_start.wallet_variant(saved.read_bytes(), gold=wallet['source_gold'], level=15)[0] == original.read_bytes()
+    if digest(original) != SOURCE_SHA:
+        raise ValueError('original town save differs from its pinned SHA-256')
+    saved = root/'level15-town-original.save'
+    shutil.copyfile(original, saved)
+    assert digest(saved) == SOURCE_SHA
+    wallet = {'source_sha256': SOURCE_SHA, 'loaded_sha256': SOURCE_SHA,
+              'character_level': 15, 'depth': 0, 'earned_gold': GOLD}
     env = {k:v for k,v in os.environ.items() if not k.startswith(('BORG_','PBORG_','BORGH_','ANGBAND_'))}
     env.update(BORG_IMPL='rust', BORG_CORE='borg-rs', RUN_TIMEOUT_SECONDS='125', STALL_TIMEOUT_SECONDS='40',
-               TZ='UTC')
+               TZ='UTC', BORG_CEMETERY_DIR=str(source.parent / 'cemetery'),
+               BORG_DEATH_RECORDS_DIR=str(root / 'death-records'))
     with (root/'build.log').open('w') as log:
         subprocess.run(['harness/build.sh'], cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
     out = root/'run'
