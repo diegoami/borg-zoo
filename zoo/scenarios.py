@@ -194,6 +194,14 @@ def effective_settings(case, text):
     return dict(core=case['character_build']['core'], profile_sha256=params['profile_sha256'], parameters=values)
 
 
+def supports_character_build(support, race, cls, level):
+    """Recognize a declared identity list and the legacy single identity."""
+    identities = support.get('identities', [support])
+    return (1 <= level <= support.get('maximum_level', 0)
+            and any((entry.get('race_idx'), entry.get('class_idx')) == (race, cls)
+                    for entry in identities))
+
+
 def run_target(plan, bank, source, pushid, out):
     """Execute one target through the pinned Cemetery adapter, flush every cell."""
     import datetime
@@ -243,9 +251,9 @@ def run_target(plan, bank, source, pushid, out):
             try:
                 if case['character_build']['start'] == 'record':
                     support = module.read(Path(source) / 'harness/capabilities.json').get('character_build_support', {})
-                    if (case['character_build']['race_idx'] != support.get('race_idx') or
-                            case['character_build']['class_idx'] != support.get('class_idx') or
-                            case['expected_start']['level'] > support.get('maximum_level', 0)):
+                    build = case['character_build']
+                    if not supports_character_build(support, build['race_idx'], build['class_idx'],
+                                                    case['expected_start']['level']):
                         raise module.ExecutionError('unsupported', 'pinned harness cannot apply this character kit')
                 row['attempted'] = True
                 rc = adapter.run(case, generated['root'], attempt / 'run')

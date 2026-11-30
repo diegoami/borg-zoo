@@ -14629,6 +14629,100 @@
         "borg_reborn_core": "borg-rs",
         "borg_reborn_errand": "none"
       }
+    },
+    "reborn-readiness-845-pilot-shipped": {
+      "description": "borg-zoo#845 (reborn-readiness-845-pilot.yaml): arm shipped.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-readiness-845-pilot-gates": {
+      "description": "borg-zoo#845 (reborn-readiness-845-pilot.yaml): arm gates.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_prepared_dl10_min_teleports": 3,
+        "borg_param_restock_dl10_min_teleports": 2,
+        "borg_param_restock_dl20_min_teleports": 5,
+        "borg_param_prepared_dl26_min_teleports": 8,
+        "borg_param_restock_dl36_min_teleport_or_teleport_level": 3,
+        "borg_param_prepared_dl21_min_basic_resists": 2,
+        "borg_param_prepared_dl26_min_resist_cold": 1,
+        "borg_param_prepared_dl26_min_resist_electricity": 1,
+        "borg_param_prepared_dl26_min_resist_acid": 1,
+        "borg_param_prepared_dl26_min_basic_resists": 0,
+        "borg_param_prepared_dl26_min_cure_serious_or_critical": 12
+      }
+    },
+    "reborn-readiness-845-pilot-shop": {
+      "description": "borg-zoo#845 (reborn-readiness-845-pilot.yaml): arm shop.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_ccw_gate_floor": 0,
+        "borg_param_town_staple_ccw": 2,
+        "borg_param_town_staple_csw": 4,
+        "borg_param_town_staple_ccw__mage": 2,
+        "borg_param_town_staple_ccw__druid": 2,
+        "borg_param_town_staple_ccw__priest": 2,
+        "borg_param_town_staple_ccw__necromancer": 2,
+        "borg_param_town_staple_csw__mage": 3,
+        "borg_param_town_staple_csw__druid": 3,
+        "borg_param_town_staple_csw__priest": 3,
+        "borg_param_town_staple_csw__necromancer": 3
+      }
+    },
+    "reborn-readiness-845-pilot-before": {
+      "description": "borg-zoo#845 (reborn-readiness-845-pilot.yaml): arm before.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_ccw_gate_floor": 0,
+        "borg_param_town_staple_ccw": 2,
+        "borg_param_town_staple_csw": 4,
+        "borg_param_town_staple_ccw__mage": 2,
+        "borg_param_town_staple_ccw__druid": 2,
+        "borg_param_town_staple_ccw__priest": 2,
+        "borg_param_town_staple_ccw__necromancer": 2,
+        "borg_param_town_staple_csw__mage": 3,
+        "borg_param_town_staple_csw__druid": 3,
+        "borg_param_town_staple_csw__priest": 3,
+        "borg_param_town_staple_csw__necromancer": 3,
+        "borg_param_prepared_dl10_min_teleports": 3,
+        "borg_param_restock_dl10_min_teleports": 2,
+        "borg_param_restock_dl20_min_teleports": 5,
+        "borg_param_prepared_dl26_min_teleports": 8,
+        "borg_param_restock_dl36_min_teleport_or_teleport_level": 3,
+        "borg_param_prepared_dl21_min_basic_resists": 2,
+        "borg_param_prepared_dl26_min_resist_cold": 1,
+        "borg_param_prepared_dl26_min_resist_electricity": 1,
+        "borg_param_prepared_dl26_min_resist_acid": 1,
+        "borg_param_prepared_dl26_min_basic_resists": 0,
+        "borg_param_prepared_dl26_min_cure_serious_or_critical": 12
+      }
+    },
+    "reborn-readiness-845-pilot-slots-off": {
+      "description": "borg-zoo#845 (reborn-readiness-845-pilot.yaml): arm slots-off.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_inventory_staff_charged_stack": 0,
+        "borg_param_inventory_device_charged_stack": 0
+      }
+    },
+    "reborn-phase-valued-876-ship": {
+      "description": "borg-zoo#876 (reborn-phase-valued-876-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
     }
   }
 }

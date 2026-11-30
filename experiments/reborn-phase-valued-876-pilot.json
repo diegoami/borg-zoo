@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-phase-valued-876-pilot",
+  "issue": 876,
+  "definition": "definitions/reborn-phase-valued-876-pilot.yaml",
+  "question": "How many Phase Door scrolls does the Borg use when it values them without a shopping reserve or a restock requirement?",
+  "description": "How many Phase Door scrolls does the Borg use when it values them without a shopping reserve or a restock requirement? Generated from definitions/reborn-phase-valued-876-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-42d4ea40, 4.2.6-reborn-rust-phase-valued-5bda4815, suite classes-18-300k.",
+  "prespecified": "Bounded natural-birth pilot on two assigned starts per class. Compare\nPhase Door scrolls read per game within paired starts and levels 1\u201314,\n15\u201329, 30+ and 15+ at the read. Separate verified scroll reads, spells,\nretail purchases and uncertain events. Report matched departures, town\nreturn triggers where recorded, death/cap pairs, depth, level, and\nincomplete outcomes separately. Verify native values and one binary per\nbuild. No larger tier until this gate is read and approved.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-42d4ea40",
+    "4.2.6-reborn-rust-phase-valued-5bda4815"
+  ],
+  "profiles": [
+    "reborn-phase-valued-876-ship"
+  ],
+  "suites": [
+    "classes-18-300k"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-42d4ea40",
+  "control_profile": "reborn-phase-valued-876-ship",
+  "retain_evidence": true,
+  "town_dump": true
+}

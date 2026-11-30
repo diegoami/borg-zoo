@@ -1,0 +1,51 @@
+name: reborn-readiness-845-pilot
+issue: 845
+tier: pilot
+suite: classes-18-300k
+question: Do the shipped readiness gates, cure purchases and charged-stack choices change dungeon readiness and progress compared with the old values?
+specimen: 4.2.6-reborn-rust-trackp-42d4ea40
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+arms:
+  shipped: {}
+  gates: &old_gates
+    borg_param_prepared_dl10_min_teleports: 3
+    borg_param_restock_dl10_min_teleports: 2
+    borg_param_restock_dl20_min_teleports: 5
+    borg_param_prepared_dl26_min_teleports: 8
+    borg_param_restock_dl36_min_teleport_or_teleport_level: 3
+    borg_param_prepared_dl21_min_basic_resists: 2
+    borg_param_prepared_dl26_min_resist_cold: 1
+    borg_param_prepared_dl26_min_resist_electricity: 1
+    borg_param_prepared_dl26_min_resist_acid: 1
+    borg_param_prepared_dl26_min_basic_resists: 0
+    borg_param_prepared_dl26_min_cure_serious_or_critical: 12
+  shop: &old_shop
+    borg_param_town_ccw_gate_floor: 0
+    borg_param_town_staple_ccw: 2
+    borg_param_town_staple_csw: 4
+    borg_param_town_staple_ccw__mage: 2
+    borg_param_town_staple_ccw__druid: 2
+    borg_param_town_staple_ccw__priest: 2
+    borg_param_town_staple_ccw__necromancer: 2
+    borg_param_town_staple_csw__mage: 3
+    borg_param_town_staple_csw__druid: 3
+    borg_param_town_staple_csw__priest: 3
+    borg_param_town_staple_csw__necromancer: 3
+  before:
+    <<: [*old_gates, *old_shop]
+  slots-off:
+    borg_param_inventory_staff_charged_stack: 0
+    borg_param_inventory_device_charged_stack: 0
+control: [before]
+extra: {retain_evidence: true, town_dump: true}
+prespecified: |
+  On the current Track P pin, match the five arms over 18 natural starts
+  at 300,000 turns. Require verified settings, one binary, and every attempt
+  accounted for. In before, report how many reached DL10. Compare outcomes,
+  maximum dungeon and character levels, and rescue/new-death pairs by class.
+  At DL9 and deeper, record explicit preparedness refusals, carried
+  teleport uses and cure stock when evidenced, gold, and the first town
+  return after DL10. Check charged-stack exposure and paired keys, and
+  report missing or unexercised evidence separately. This compares setting
+  values on one build. Teleport accounting and shared resist logic apply
+  to every arm. Keep raw evidence and report the pilot gate before expansion.

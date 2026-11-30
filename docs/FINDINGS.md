@@ -9,6 +9,24 @@ with the earliest at turn 151 on Human Necromancer seed 300036923. Two
 additional starts differed only in messages.
 [Per-seed results, build pins and raw traces](../reports/borg-rs-vanilla-classes18/README.md).
 
+## Readiness and Phase Door pilots, 2026-11-30
+
+- **#876, Phase Door valued without a hard requirement.** All 36 natural
+  games reached 300,000 turns. Control read two scrolls in town. Candidate
+  read one in the dungeon. Wallet-verified purchases fell 94 to 76 and
+  median departure stock fell six to four. Neither arm reached CL15.
+  [Read and purchase tables](https://github.com/diegoami/borg-zoo/issues/876#issuecomment-7282443977).
+  The native CL15 Druid follow-up retained its original 1,641 gold. Both
+  pins bought the same items and left for DL10 at the same turn. In the
+  dungeon, the first differing action was dropping Phase Door under
+  control and dropping a shot under the candidate. Both had zero scroll
+  reads. [Matched town follow-up](https://github.com/diegoami/borg-zoo/issues/876#issuecomment-7282809785).
+- **#845, five arms on 42d4ea40.** All 90 games reached 300,000 turns.
+  No start reached DL10. Seven of 18 matched plays changed with the cure
+  shopping values. The readiness and charged-stack toggles produced
+  identical keys in this cohort. Named CCW purchases rose from 19 to 24
+  with shipped shopping. [Exposure and purchase tables](https://github.com/diegoami/borg-zoo/issues/845#issuecomment-7282162187).
+
 ## Vendored borg-rs v16 refresh, 2026-11-30
 
 - **Shipped core refresh (#867).** All 36 games reached 100,000 turns with
