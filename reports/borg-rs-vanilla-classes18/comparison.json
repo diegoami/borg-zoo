@@ -1,0 +1,1796 @@
+{
+  "binary_sha256": {
+    "c": "b9a5f87c407917fea660b0ebb3526f7c953ea07b97744425a671190ab82e4163",
+    "rust": "7c5047a8febc78a370b2c3c4068673b456c3cf0bf43f1622e77a473099080531"
+  },
+  "boundary": "exact",
+  "cap": 100000,
+  "identity": {
+    "overlay_sha256": "bb45d308fc2c58cd1fc9528502109527021c849d5991dc4b1acdb8619f8b60c8",
+    "parity_target": "vanilla",
+    "port_commit": "a4ccd0db06a35f680074a6a0218f1c5ab18285bf",
+    "port_worktree_dirty": "no",
+    "upstream_borg_tree": "f243077e4bea213a5af275c90c222eb5c15bc204",
+    "upstream_commit": "c14fa18b0c94c29904ce834f243a5d2af1152935",
+    "upstream_data_tree": "8f9a9f46b0bd4a9c9fd75e21376545178bf9eeb1"
+  },
+  "pairs": [
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 4,
+            "hp": null,
+            "keys": 9960,
+            "kind": "death",
+            "level": 7,
+            "max_depth": 4,
+            "max_level": 7,
+            "max_level_verified": true,
+            "turn": 73439
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "c568224eacee946c31877ad528240caecc29101f1688018fcc484eb46777a5cb",
+            "messages.log": "06cf54be847062790275ba9815366d0672632528f90ffb1b7d3fc20d5cf83f6a",
+            "state.log": "661fce5bba2861c8698a406b11c4a10ab8948683dd2ea160fbc63329adfe0b38",
+            "user/borg.txt": "f20f7ed7065a31dec52467b932f8f9ea4b17f69922732c02c583e160b6ddb419"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 4,
+            "hp": null,
+            "keys": 9960,
+            "kind": "death",
+            "level": 7,
+            "max_depth": 4,
+            "max_level": 7,
+            "max_level_verified": true,
+            "turn": 73439
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "c568224eacee946c31877ad528240caecc29101f1688018fcc484eb46777a5cb",
+            "messages.log": "06cf54be847062790275ba9815366d0672632528f90ffb1b7d3fc20d5cf83f6a",
+            "state.log": "661fce5bba2861c8698a406b11c4a10ab8948683dd2ea160fbc63329adfe0b38",
+            "user/borg.txt": "f20f7ed7065a31dec52467b932f8f9ea4b17f69922732c02c583e160b6ddb419"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 13952,
+            "kind": "turns",
+            "level": 8,
+            "max_depth": 3,
+            "max_level": 8,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "9bc15bc24070fbda8a4608cef58ecfc035f6e59ad246eb12d3455879f3abc7ef",
+            "messages.log": "c3748d263101cee738a6e214de82a815dccf2574f98eed69c9180d8d63250b49",
+            "state.log": "4eb0969b6afdc5862851bfe1fef2c3a9766bb4b93af4691a3535e4d1f7d8b4d8",
+            "user/borg.txt": "f20f7ed7065a31dec52467b932f8f9ea4b17f69922732c02c583e160b6ddb419"
+          }
+        }
+      },
+      "class": "Warrior",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "23559 1 33 0",
+              "line": 3197,
+              "other": "23559 1 39 0"
+            },
+            "messages.log": {
+              "c": "3196 23559 0 # Fleeing and leaving the level. (Looking for any stair)",
+              "line": 3355,
+              "other": "3196 23559 0 # Flowing toward down-stairs at cost 1"
+            },
+            "state.log": {
+              "c": "23569 37,28 d1/2 hp37/37 sp0/0 f6649 au73 xp43 lv3 t- o2:2972,4:5000 pa6d09030bdc4471c e95c178eea8e53849 r5e31ed4504a3f115",
+              "line": 3198,
+              "other": "23569 37,26 d1/2 hp37/37 sp0/0 f6649 au73 xp43 lv3 t- o2:2972,4:5000 pa6d09030bdc4471c e95c178eea8e53849 r5e31ed4504a3f115"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Human",
+      "seed": 1085222502
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 0,
+            "hp": null,
+            "keys": 7188,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 1,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "223d1b3f3c6c496c00f729a855ae8e7d140e515edc426751fb9a6bef5d73c34a",
+            "messages.log": "1e8ad373a18ac2843e6d5322e4cf0cd7f81f119927a56dcb869b00483dad9915",
+            "state.log": "1fa8af2c8c212cd65cab9166d8687632ccc3576324d5a63af6925edf1f40cfca",
+            "user/borg.txt": "6abc2d6376206f3199f84a7c5b707965c0d6c9aced180e27ea4691ccbca44e0a"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 0,
+            "hp": null,
+            "keys": 7188,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 1,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "223d1b3f3c6c496c00f729a855ae8e7d140e515edc426751fb9a6bef5d73c34a",
+            "messages.log": "1e8ad373a18ac2843e6d5322e4cf0cd7f81f119927a56dcb869b00483dad9915",
+            "state.log": "1fa8af2c8c212cd65cab9166d8687632ccc3576324d5a63af6925edf1f40cfca",
+            "user/borg.txt": "6abc2d6376206f3199f84a7c5b707965c0d6c9aced180e27ea4691ccbca44e0a"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 4555,
+            "kind": "death",
+            "level": 3,
+            "max_depth": 1,
+            "max_level": 3,
+            "max_level_verified": true,
+            "turn": 58734
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "57e3cb8f864740c0adf867f1868b1925eedad8bae433d2892e065c5fc3efd67c",
+            "messages.log": "7bd548558fc0d890ec289d2dd60a5db8adb28870831a2a5122abf3b232a2ea59",
+            "state.log": "d729cbda8f3f42c97a59bc6c2f2c6da87551ae6b3925b698593239d52f50a1a6",
+            "user/borg.txt": "6abc2d6376206f3199f84a7c5b707965c0d6c9aced180e27ea4691ccbca44e0a"
+          }
+        }
+      },
+      "class": "Mage",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "50886 1 2b 0",
+              "line": 4178,
+              "other": "50886 1 37 0"
+            },
+            "messages.log": {
+              "c": "4177 50886 0 # Adjacent to monster on Scaryguy Level.",
+              "line": 4207,
+              "other": "4177 50886 0 # Backing up to 51,53 (15 > 2)"
+            },
+            "state.log": {
+              "c": "50886 52,54 d1/1 hp17/17 sp2/5 f5974 au47 xp42 lv3 t- o2:4075,4:5000,5:4134 pbb299ca9eedbdc8e e9cad0bc96697876f r734792b52c7d8f04",
+              "line": 4179,
+              "other": "50896 51,53 d1/1 hp17/17 sp2/5 f5974 au47 xp42 lv3 t- o2:4075,4:5000,5:4133 pbb299ca9eedbdc8e e9cad0bc96697876f r734792b52c7d8f04"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Human",
+      "seed": 1548306106
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 4327,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 2,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 32809
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "efae7854674c35d32f282040b43f3229971a84ccda01330702b749cbb4cb42a0",
+            "messages.log": "2866606ddf4d2cb53c70ecaf7ab8dfc94507f9d612d694d236b1ce91b9ba597e",
+            "state.log": "03813d1fafc86dcfd93839e210f5816c302f27db04537ea137902e3f1463f084",
+            "user/borg.txt": "89145b00a6f0d8d23e80d478b08dda7734e55abb2ebb6b85b1b7dda0dfa223d8"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 4327,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 2,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 32809
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "efae7854674c35d32f282040b43f3229971a84ccda01330702b749cbb4cb42a0",
+            "messages.log": "2866606ddf4d2cb53c70ecaf7ab8dfc94507f9d612d694d236b1ce91b9ba597e",
+            "state.log": "03813d1fafc86dcfd93839e210f5816c302f27db04537ea137902e3f1463f084",
+            "user/borg.txt": "89145b00a6f0d8d23e80d478b08dda7734e55abb2ebb6b85b1b7dda0dfa223d8"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 11109,
+            "kind": "turns",
+            "level": 5,
+            "max_depth": 2,
+            "max_level": 5,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "dca437fdb71ebd98c0fa849bb2fdb436ad9eab4cf0c50da621a14c73bf2ac0d3",
+            "messages.log": "c803deee9b80ad3175f5fe6d31e11f80e509fd69ab05c4162d248b0ab9a52dac",
+            "state.log": "3b8902c7be044231ed5dac73948eb40c9740566068cb9a448a456522afd5f450",
+            "user/borg.txt": "89145b00a6f0d8d23e80d478b08dda7734e55abb2ebb6b85b1b7dda0dfa223d8"
+          }
+        }
+      },
+      "class": "Druid",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "30302 1 2b 0",
+              "line": 4008,
+              "other": "30302 1 36 0"
+            },
+            "messages.log": {
+              "c": "4007 30302 0 # Performing attack type 1 with value 11.",
+              "line": 4803,
+              "other": "4007 30302 0 # Backing up to 156,31 (18 > 13)"
+            },
+            "state.log": {
+              "c": "30302 155,31 d1/2 hp25/25 sp4/4 f6239 au7 xp10 lv2 t- o1:2914,4:5000,5:4624 p334773e1e739fa84 eccc76dfe16943477 r734792b52c7d8f04",
+              "line": 4009,
+              "other": "30312 156,31 d1/2 hp25/25 sp4/4 f6239 au7 xp10 lv2 t- o1:2914,4:5000,5:4623 p334773e1e739fa84 eccc76dfe16943477 r734792b52c7d8f04"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Human",
+      "seed": 102023799
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 1826,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 24865
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "14a18ca9cba97c03ef8222be1539e6782e107d7691e84af88d7eaf886642c807",
+            "messages.log": "80e99f0b1b3faa289336cccdc96b7348e1b02ffb2d672d0c5fc0bf44a0ac4f9b",
+            "state.log": "79cedf9385bd4542083db571a6252e11c0f6796a95dbf69c7d1a233f66ae9966",
+            "user/borg.txt": "9d0272c6cd936d6fc80123babbdfd00567b98f7a84f2edc976acf7951266970e"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 1826,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 24865
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "14a18ca9cba97c03ef8222be1539e6782e107d7691e84af88d7eaf886642c807",
+            "messages.log": "80e99f0b1b3faa289336cccdc96b7348e1b02ffb2d672d0c5fc0bf44a0ac4f9b",
+            "state.log": "79cedf9385bd4542083db571a6252e11c0f6796a95dbf69c7d1a233f66ae9966",
+            "user/borg.txt": "9d0272c6cd936d6fc80123babbdfd00567b98f7a84f2edc976acf7951266970e"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 1810,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 23950
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "ec0b50bff59ae13c82379abdad9bcecb6773fa53b897d590cae960df50a6e6d6",
+            "messages.log": "ea250c14e2eaf370f67893cc2350d7a410d8134f1e88f275d6a7df5740558be0",
+            "state.log": "94379d812b69279668839bb5a7958cf4d080838f64b83141b40e88610d16b256",
+            "user/borg.txt": "9d0272c6cd936d6fc80123babbdfd00567b98f7a84f2edc976acf7951266970e"
+          }
+        }
+      },
+      "class": "Priest",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "20327 1 2b 0",
+              "line": 1438,
+              "other": "20327 1 34 0"
+            },
+            "messages.log": {
+              "c": "1437 20327 0 # Performing attack type 1 with value 22.",
+              "line": 1582,
+              "other": "1437 20327 0 # Backing up to 134,46 (12 > 6)"
+            },
+            "state.log": {
+              "c": "20327 135,46 d1/1 hp9/13 sp2/2 f6969 au6 xp9 lv1 t- o2:3583,4:5000 pd1971cefc3a4e3f3 ee4bbf3662645379a r5ca4c6f608d8a9a4",
+              "line": 1439,
+              "other": "20337 134,46 d1/1 hp9/13 sp2/2 f6969 au6 xp9 lv1 t- o2:3582,4:5000 pd1971cefc3a4e3f3 ee4bbf3662645379a r5ca4c6f608d8a9a4"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Human",
+      "seed": 1569794094
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 2606,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 33239
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "b3486522e226a0bc09f57b9db6efc0cc82cb9ad616f462343040a5770141d1cf",
+            "messages.log": "08261adcc3999564e691d9494cdca02b16772ecb31c20f25cc7d4472bf1710b7",
+            "state.log": "d2718498d18a63e82f840e71b79b374ec91533ecb563b633244bf0bb5fac6842",
+            "user/borg.txt": "bd7ac811b170ea5dc6fbfaca3b8aa89aadf68f25742fd31c7cf756c219eeea48"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 2606,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 33239
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "b3486522e226a0bc09f57b9db6efc0cc82cb9ad616f462343040a5770141d1cf",
+            "messages.log": "08261adcc3999564e691d9494cdca02b16772ecb31c20f25cc7d4472bf1710b7",
+            "state.log": "d2718498d18a63e82f840e71b79b374ec91533ecb563b633244bf0bb5fac6842",
+            "user/borg.txt": "bd7ac811b170ea5dc6fbfaca3b8aa89aadf68f25742fd31c7cf756c219eeea48"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 6685,
+            "kind": "turns",
+            "level": 3,
+            "max_depth": 2,
+            "max_level": 3,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "0db5dc17a7138b2b3eb9fe251dc2e89cff8f207880f980afb50d3fea4ae04e19",
+            "messages.log": "e00f6b38085e56adfeeba6c3d2b3d52539161b685a69a64aa74c9a82dd604336",
+            "state.log": "8189f555c4cebe93b1fdcef189cbbb203ce77d55d7e2f1754e92f9f392ea6d3f",
+            "user/borg.txt": "bd7ac811b170ea5dc6fbfaca3b8aa89aadf68f25742fd31c7cf756c219eeea48"
+          }
+        }
+      },
+      "class": "Necromancer",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "151 1 2a 0",
+              "line": 20,
+              "other": "151 1 2b 0"
+            },
+            "messages.log": {
+              "c": "19 151 0 # Performing attack type 38 with value 7.",
+              "line": 29,
+              "other": "19 151 0 # Performing attack type 1 with value 1."
+            },
+            "state.log": {
+              "c": "151 38,10 d0/0 hp12/12 sp2/2 f8989 au363 xp0 lv1 t- o- pa294081cf560a73b ef45f8eba99899246 rdbb9fa197f4a7174",
+              "line": 22,
+              "other": "160 38,10 d0/0 hp12/12 sp2/2 f8989 au363 xp0 lv1 t- o- pa294081cf560a73b ef45f8eba99899246 rdbb9fa197f4a7174"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Human",
+      "seed": 300036923
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 0,
+            "hp": null,
+            "keys": 7252,
+            "kind": "turns",
+            "level": 5,
+            "max_depth": 2,
+            "max_level": 5,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "87f72d42706603fa2978ff1941dbe5a449896f45c8968a8d3beed942d97ef115",
+            "messages.log": "32cecfee75b838408c315378de358489310fc0bea784894edbb522a2413387bf",
+            "state.log": "cb0aa3ec969b0f88b9b97a97733019bd38071f096b3f493a4cf420010b9fedc0",
+            "user/borg.txt": "06d9e76a02029b1b7430751547642463772c56141227cc86a6f7577816d2f34e"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 0,
+            "hp": null,
+            "keys": 7252,
+            "kind": "turns",
+            "level": 5,
+            "max_depth": 2,
+            "max_level": 5,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "87f72d42706603fa2978ff1941dbe5a449896f45c8968a8d3beed942d97ef115",
+            "messages.log": "32cecfee75b838408c315378de358489310fc0bea784894edbb522a2413387bf",
+            "state.log": "cb0aa3ec969b0f88b9b97a97733019bd38071f096b3f493a4cf420010b9fedc0",
+            "user/borg.txt": "06d9e76a02029b1b7430751547642463772c56141227cc86a6f7577816d2f34e"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 0,
+            "hp": null,
+            "keys": 7252,
+            "kind": "turns",
+            "level": 5,
+            "max_depth": 2,
+            "max_level": 5,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "87f72d42706603fa2978ff1941dbe5a449896f45c8968a8d3beed942d97ef115",
+            "messages.log": "e5902fde2482cfdef646251eb914ce5b0eacd94d72bf841a65d5227187abcb2c",
+            "state.log": "cb0aa3ec969b0f88b9b97a97733019bd38071f096b3f493a4cf420010b9fedc0",
+            "user/borg.txt": "06d9e76a02029b1b7430751547642463772c56141227cc86a6f7577816d2f34e"
+          }
+        }
+      },
+      "class": "Paladin",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "messages.log": {
+              "c": "256 1229 0 # Desperate for Stairs (three)",
+              "line": 405,
+              "other": "256 1229 0 # Desperate for Stairs (one)"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Human",
+      "seed": 766958386
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 14699,
+            "kind": "turns",
+            "level": 6,
+            "max_depth": 2,
+            "max_level": 6,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "bfea4698521097e75aa66050e4a4d35ff9c7cee228a359c358e184bf3eb7acac",
+            "messages.log": "56e1743eba18c534316b18283190fcd0017e9fa9248255363eaafe49479ad667",
+            "state.log": "0dc6d8aefff5c3340924248d7298eaa7c17b84a99d7e4b24747d9c8c6a40fd00",
+            "user/borg.txt": "e6c5e62dec0475b5eb2c491ccad76304ce87f2ab3d36fc66d60ec4711eae457d"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 14699,
+            "kind": "turns",
+            "level": 6,
+            "max_depth": 2,
+            "max_level": 6,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "bfea4698521097e75aa66050e4a4d35ff9c7cee228a359c358e184bf3eb7acac",
+            "messages.log": "56e1743eba18c534316b18283190fcd0017e9fa9248255363eaafe49479ad667",
+            "state.log": "0dc6d8aefff5c3340924248d7298eaa7c17b84a99d7e4b24747d9c8c6a40fd00",
+            "user/borg.txt": "e6c5e62dec0475b5eb2c491ccad76304ce87f2ab3d36fc66d60ec4711eae457d"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 0,
+            "hp": null,
+            "keys": 14650,
+            "kind": "death",
+            "level": 6,
+            "max_depth": 2,
+            "max_level": 6,
+            "max_level_verified": true,
+            "turn": 97374
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "9cfe5458737acbef4532f68396b312d393c02009482654d89db7a36e617d32c0",
+            "messages.log": "68da6eb2e9462a7232a2bb9be53dc65961ad6940bd987afc61fb0fcaeb15fd38",
+            "state.log": "4211e09242bff5cfc65076930c0f54f5c3879a7833b95ddab76c4d3d76fb1760",
+            "user/borg.txt": "e6c5e62dec0475b5eb2c491ccad76304ce87f2ab3d36fc66d60ec4711eae457d"
+          }
+        }
+      },
+      "class": "Rogue",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "33713 1 37 0",
+              "line": 4443,
+              "other": "33713 1 38 0"
+            },
+            "messages.log": {
+              "c": "4380 33123 0 # Flowing toward dark-2 at cost 5",
+              "line": 4994,
+              "other": "4380 33123 0 # Flowing toward dark-2 at cost 4"
+            },
+            "state.log": {
+              "c": "33723 139,54 d1/1 hp27/27 sp0/0 f5629 au7 xp46 lv4 t- o2:3010,4:5000,17:4900 pbf4f335f41a9ca9b e85d80473cf7872f4 r3c0dde13ca1c8364",
+              "line": 4444,
+              "other": "33723 140,54 d1/1 hp27/27 sp0/0 f5629 au7 xp46 lv4 t- o2:3010,4:5000,17:4900 pbf4f335f41a9ca9b e85d80473cf7872f4 r3c0dde13ca1c8364"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Human",
+      "seed": 1502695781
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 521,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 2376
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "fe886d09e6d6f0cb2edf80b5d5df167f929617f78c50eee71d2bdda8fe40e7c8",
+            "messages.log": "671386553703ad460d39a94ea27255c5157b5c90e985885e577261bb8df550b6",
+            "state.log": "22548a8a0d8f1ad9380e6ccf7f211823582244dae6c66c5b94434e69a5ba416b",
+            "user/borg.txt": "b68e5773184f2bd83a95c5339e7915a855e2b77712ccfb6c4b08b24225747409"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 521,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 2376
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "fe886d09e6d6f0cb2edf80b5d5df167f929617f78c50eee71d2bdda8fe40e7c8",
+            "messages.log": "671386553703ad460d39a94ea27255c5157b5c90e985885e577261bb8df550b6",
+            "state.log": "22548a8a0d8f1ad9380e6ccf7f211823582244dae6c66c5b94434e69a5ba416b",
+            "user/borg.txt": "b68e5773184f2bd83a95c5339e7915a855e2b77712ccfb6c4b08b24225747409"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 521,
+            "kind": "death",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 2376
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "fe886d09e6d6f0cb2edf80b5d5df167f929617f78c50eee71d2bdda8fe40e7c8",
+            "messages.log": "671386553703ad460d39a94ea27255c5157b5c90e985885e577261bb8df550b6",
+            "state.log": "22548a8a0d8f1ad9380e6ccf7f211823582244dae6c66c5b94434e69a5ba416b",
+            "user/borg.txt": "b68e5773184f2bd83a95c5339e7915a855e2b77712ccfb6c4b08b24225747409"
+          }
+        }
+      },
+      "class": "Ranger",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {},
+          "matched": true
+        }
+      },
+      "race": "Human",
+      "seed": 226104090
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 7572,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 2,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "06b65fde2cf97c3ed74813ec5bb9b35fe7ec3180770007fa70d6879c031ceb15",
+            "messages.log": "07a2b6baecfccbe2e83a338d602232af557bff9e5fb0fb39ceff500d85667972",
+            "state.log": "16697d798a0f17a5f1908155ba5fdf941a496b294db0c22702183dd65105926d",
+            "user/borg.txt": "5042da45245dbf69c8f85635d2f2cbf253facc12a97b2c85860490094c7b639e"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 7572,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 2,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "06b65fde2cf97c3ed74813ec5bb9b35fe7ec3180770007fa70d6879c031ceb15",
+            "messages.log": "07a2b6baecfccbe2e83a338d602232af557bff9e5fb0fb39ceff500d85667972",
+            "state.log": "16697d798a0f17a5f1908155ba5fdf941a496b294db0c22702183dd65105926d",
+            "user/borg.txt": "5042da45245dbf69c8f85635d2f2cbf253facc12a97b2c85860490094c7b639e"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 4247,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 2,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "5a6a4d2e5729ff722f7312957549689b237d982572e25309172ea19cf1a3458a",
+            "messages.log": "3d1921642840919d65535aa8ae9e4d78510b26b19b7bab218b3b91c90b2c8ee5",
+            "state.log": "65429ca1ea6bfc938f88db4a7068923db2909a5adcdd678aaac6f1ef54aeb788",
+            "user/borg.txt": "5042da45245dbf69c8f85635d2f2cbf253facc12a97b2c85860490094c7b639e"
+          }
+        }
+      },
+      "class": "Blackguard",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "61071 1 36 0",
+              "line": 2838,
+              "other": "61071 1 34 0"
+            },
+            "messages.log": {
+              "c": "2837 61071 0 # Fleeing and leaving the level. (Looking for any stair)",
+              "line": 3530,
+              "other": "2837 61071 0 # Flowing toward down-stairs at cost 94"
+            },
+            "state.log": {
+              "c": "61081 113,38 d1/2 hp33/33 sp2/3 f5709 au127 xp36 lv3 t- o2:5000,3:4459 pd8e2822d618b22a5 ea8759fa569772765 r734792b52c7d8f04",
+              "line": 2839,
+              "other": "61081 111,38 d1/2 hp33/33 sp2/3 f5709 au127 xp36 lv3 t- o2:5000,3:4459 pd8e2822d618b22a5 ea8759fa569772765 r734792b52c7d8f04"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Human",
+      "seed": 1472012981
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 18431,
+            "kind": "turns",
+            "level": 7,
+            "max_depth": 4,
+            "max_level": 7,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "fa33ab47639165db64bd9105c5f3ee300dd8bf28c5277a611f47f6dd651a8fbe",
+            "messages.log": "bf2107fc9fa24d6595e1b0c4168ff9d8455f13226d84b49038786e09872d5c64",
+            "state.log": "99758f88c114b244723eaef13833fdc70addda42f7a1d04457e0c1c1b9ac70c4",
+            "user/borg.txt": "fb095ac33a6f655e1391c88b415a723f733d3ccbf06f8c99e8d0553eda308d8a"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 18431,
+            "kind": "turns",
+            "level": 7,
+            "max_depth": 4,
+            "max_level": 7,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "fa33ab47639165db64bd9105c5f3ee300dd8bf28c5277a611f47f6dd651a8fbe",
+            "messages.log": "bf2107fc9fa24d6595e1b0c4168ff9d8455f13226d84b49038786e09872d5c64",
+            "state.log": "99758f88c114b244723eaef13833fdc70addda42f7a1d04457e0c1c1b9ac70c4",
+            "user/borg.txt": "fb095ac33a6f655e1391c88b415a723f733d3ccbf06f8c99e8d0553eda308d8a"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 17576,
+            "kind": "turns",
+            "level": 8,
+            "max_depth": 3,
+            "max_level": 8,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "b99d3b26991dee1906a9c4bd6e389f0be8bcf0c6a89939efbff650ca97cc484d",
+            "messages.log": "35d9f761d5beb76e2292d1b39571a2c08a0f8ec63a3a49fb65cdfcd5aae428e7",
+            "state.log": "50acf16ad24f0c703c61b504a5d2f6182c240940d30247a7194d8756da667988",
+            "user/borg.txt": "fb095ac33a6f655e1391c88b415a723f733d3ccbf06f8c99e8d0553eda308d8a"
+          }
+        }
+      },
+      "class": "Warrior",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "51427 1 e000 0",
+              "line": 7570,
+              "other": "51427 1 2a 0"
+            },
+            "messages.log": {
+              "c": "3711 29059 0 # Fleeing and leaving the level. (Looking for any stair)",
+              "line": 4116,
+              "other": "3711 29059 0 # Flowing toward down-stairs at cost 2"
+            },
+            "state.log": {
+              "c": "51437 133,50 d2/3 hp78/78 sp0/0 f3999 au777 xp153 lv6 t- o2:355,4:5000 p9b225c9bd7352190 e52a518fdb320d6d2 r20352454e8ba1ac5",
+              "line": 7574,
+              "other": "51427 122,51 d2/3 hp78/78 sp0/0 f3999 au777 xp153 lv6 t- o2:356,4:5000 pc01e736c90886210 e52a518fdb320d6d2 r20352454e8ba1ac5"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Half-Elf",
+      "seed": 1019921749
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 964,
+            "kind": "death",
+            "level": 1,
+            "max_depth": 1,
+            "max_level": 1,
+            "max_level_verified": true,
+            "turn": 6253
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "1559a6b16758e659656fafeedef16464706f688db0b4ec1368a2b4fc58762a3a",
+            "messages.log": "a6e856828f372cdc830d057fc0c5d585c1e897b6a87b6037f0b0bfc3366fde24",
+            "state.log": "0e8cb8491353963f196fafd862d6e01b185d3b1475ce24f54f65b8088f0ed958",
+            "user/borg.txt": "e6d6978ca7222fc2ddc12072c2b6bb9d677a1890e958498c72793f5430a25375"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 964,
+            "kind": "death",
+            "level": 1,
+            "max_depth": 1,
+            "max_level": 1,
+            "max_level_verified": true,
+            "turn": 6253
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "1559a6b16758e659656fafeedef16464706f688db0b4ec1368a2b4fc58762a3a",
+            "messages.log": "a6e856828f372cdc830d057fc0c5d585c1e897b6a87b6037f0b0bfc3366fde24",
+            "state.log": "0e8cb8491353963f196fafd862d6e01b185d3b1475ce24f54f65b8088f0ed958",
+            "user/borg.txt": "e6d6978ca7222fc2ddc12072c2b6bb9d677a1890e958498c72793f5430a25375"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 964,
+            "kind": "death",
+            "level": 1,
+            "max_depth": 1,
+            "max_level": 1,
+            "max_level_verified": true,
+            "turn": 6253
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "1559a6b16758e659656fafeedef16464706f688db0b4ec1368a2b4fc58762a3a",
+            "messages.log": "a6e856828f372cdc830d057fc0c5d585c1e897b6a87b6037f0b0bfc3366fde24",
+            "state.log": "0e8cb8491353963f196fafd862d6e01b185d3b1475ce24f54f65b8088f0ed958",
+            "user/borg.txt": "e6d6978ca7222fc2ddc12072c2b6bb9d677a1890e958498c72793f5430a25375"
+          }
+        }
+      },
+      "class": "Mage",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {},
+          "matched": true
+        }
+      },
+      "race": "Half-Elf",
+      "seed": 801785300
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 679,
+            "kind": "death",
+            "level": 1,
+            "max_depth": 1,
+            "max_level": 1,
+            "max_level_verified": true,
+            "turn": 4079
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "0683e929c8ff03ff857fb3b644662d04b4743d18697b119e31dc23737c6bdc96",
+            "messages.log": "7f992a45c6e2132971712f6b9cf864bb34ab2b0519ff9ad843ec27fb631e7680",
+            "state.log": "9416295781f8aa3eca3f801ff5bba1bed58eff5962638b7ee68b5ec5bcd54143",
+            "user/borg.txt": "8901575c8657411039f94e8b774bc82dde7d5398f51452a3d4eb6d9d3f2725cb"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 679,
+            "kind": "death",
+            "level": 1,
+            "max_depth": 1,
+            "max_level": 1,
+            "max_level_verified": true,
+            "turn": 4079
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "0683e929c8ff03ff857fb3b644662d04b4743d18697b119e31dc23737c6bdc96",
+            "messages.log": "7f992a45c6e2132971712f6b9cf864bb34ab2b0519ff9ad843ec27fb631e7680",
+            "state.log": "9416295781f8aa3eca3f801ff5bba1bed58eff5962638b7ee68b5ec5bcd54143",
+            "user/borg.txt": "8901575c8657411039f94e8b774bc82dde7d5398f51452a3d4eb6d9d3f2725cb"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 679,
+            "kind": "death",
+            "level": 1,
+            "max_depth": 1,
+            "max_level": 1,
+            "max_level_verified": true,
+            "turn": 4079
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "0683e929c8ff03ff857fb3b644662d04b4743d18697b119e31dc23737c6bdc96",
+            "messages.log": "7f992a45c6e2132971712f6b9cf864bb34ab2b0519ff9ad843ec27fb631e7680",
+            "state.log": "9416295781f8aa3eca3f801ff5bba1bed58eff5962638b7ee68b5ec5bcd54143",
+            "user/borg.txt": "8901575c8657411039f94e8b774bc82dde7d5398f51452a3d4eb6d9d3f2725cb"
+          }
+        }
+      },
+      "class": "Druid",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {},
+          "matched": true
+        }
+      },
+      "race": "Half-Elf",
+      "seed": 934061548
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 6869,
+            "kind": "turns",
+            "level": 5,
+            "max_depth": 2,
+            "max_level": 5,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "63c1735ebfc3bebbca2e85e3eedb199db2775f544bbab301e0899dd1abf80c81",
+            "messages.log": "3f92383ea714a605675dc92fea680fcd1d6c42f67022ebb9339bb1a379d54a4f",
+            "state.log": "7783e74d82c70abab8c32d0d275b488ebd4c7381b8465aec519f8bc3d0bff149",
+            "user/borg.txt": "0690543f7419c83730dfe1458fffda4df7489b2a5bdfdc9674b01198ad98fb89"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 6869,
+            "kind": "turns",
+            "level": 5,
+            "max_depth": 2,
+            "max_level": 5,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "63c1735ebfc3bebbca2e85e3eedb199db2775f544bbab301e0899dd1abf80c81",
+            "messages.log": "3f92383ea714a605675dc92fea680fcd1d6c42f67022ebb9339bb1a379d54a4f",
+            "state.log": "7783e74d82c70abab8c32d0d275b488ebd4c7381b8465aec519f8bc3d0bff149",
+            "user/borg.txt": "0690543f7419c83730dfe1458fffda4df7489b2a5bdfdc9674b01198ad98fb89"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 6795,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 2,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "43157043ef7d7455727dc3c0562307535302cf66258fdce9e6f7071ec8d61f39",
+            "messages.log": "a067a3cb038c41cc4801bd959b6a189e33b652af2ee8e32c25fc47284d25e9f0",
+            "state.log": "546823c7f2d75c5f47e5b826a736753d1a1169ee6649fbd2f0ce577d1639b922",
+            "user/borg.txt": "0690543f7419c83730dfe1458fffda4df7489b2a5bdfdc9674b01198ad98fb89"
+          }
+        }
+      },
+      "class": "Priest",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "19435 1 34 0",
+              "line": 1420,
+              "other": "19435 1 38 0"
+            },
+            "messages.log": {
+              "c": "1420 19445 39 The wild dog bites you.",
+              "line": 2050,
+              "other": "1419 19435 0 # Backing up to 40,45 (14 > 6)"
+            },
+            "state.log": {
+              "c": "19445 39,46 d1/2 hp26/28 sp1/7 f7059 au124 xp69 lv4 t- o2:4719,4:5000,5:3656 pbf9b98c2f57738d0 e03584063bc8b3a64 rc30275242b0df2f5",
+              "line": 1421,
+              "other": "19445 40,45 d1/2 hp27/28 sp1/7 f7059 au124 xp69 lv4 t- o2:4719,4:5000,5:3656 pbf9b98c2f57738d0 e03584063bc8b3a64 rc30275242b0df2f5"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Half-Elf",
+      "seed": 592068863
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 2330,
+            "kind": "turns",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "38bed4d1130afb12148cacb11ecc09d42254462fd469b6874fc281a9c09b3a4a",
+            "messages.log": "99f146a3bc3acc0d66d896f0222176627b43b55556e1f502e2d16225e7d71e12",
+            "state.log": "aa718a61ebe4d99407fc7c430df3777061e9c272ef0b36a7a1ff5675e56ba97d",
+            "user/borg.txt": "0fc1b6590151685a01637fa8edff8faaebd7f1e4c89380e7e87437957ff37681"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 2330,
+            "kind": "turns",
+            "level": 2,
+            "max_depth": 1,
+            "max_level": 2,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "38bed4d1130afb12148cacb11ecc09d42254462fd469b6874fc281a9c09b3a4a",
+            "messages.log": "99f146a3bc3acc0d66d896f0222176627b43b55556e1f502e2d16225e7d71e12",
+            "state.log": "aa718a61ebe4d99407fc7c430df3777061e9c272ef0b36a7a1ff5675e56ba97d",
+            "user/borg.txt": "0fc1b6590151685a01637fa8edff8faaebd7f1e4c89380e7e87437957ff37681"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 5033,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 1,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "c9f531e0aa82a97e96fe6c58dcd278d765a38b3715d6424223d741d33ca875e2",
+            "messages.log": "6e5db5c0bb6240e726eddf4388537831eac1b0dc1816aa67b55e9918e62178a2",
+            "state.log": "68fa408bc5f48332a207fdb6964777597769fb4b3a53748ddb53a6694c18e8de",
+            "user/borg.txt": "0fc1b6590151685a01637fa8edff8faaebd7f1e4c89380e7e87437957ff37681"
+          }
+        }
+      },
+      "class": "Necromancer",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "2864 1 2a 0",
+              "line": 478,
+              "other": "2864 1 33 0"
+            },
+            "messages.log": {
+              "c": "477 2864 0 # Performing attack type 38 with value 12.",
+              "line": 301,
+              "other": "477 2864 0 # Nothing to sell in town (leaving)."
+            },
+            "state.log": {
+              "c": "2864 33,1 d0/1 hp12/12 sp2/2 f8719 au2 xp4 lv1 t- o- pce47f5ca9ae5ea0d e12aab051ff8e0fbe rc30275242b0df2f5",
+              "line": 479,
+              "other": "2874 34,2 d0/1 hp12/12 sp2/2 f8719 au2 xp4 lv1 t- o- pce47f5ca9ae5ea0d e12aab051ff8e0fbe rc30275242b0df2f5"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Half-Elf",
+      "seed": 1574344917
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 0,
+            "hp": null,
+            "keys": 6968,
+            "kind": "turns",
+            "level": 3,
+            "max_depth": 2,
+            "max_level": 3,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "f84c051484204029345e03935ab9aad5954f6fd94df724998874202f79949a3e",
+            "messages.log": "9233de3a8dfc97115296427df2f563031731d9aa5f7037b7e996b2d36e0d468c",
+            "state.log": "a167267a81989fa7e1e5c296b0f7a078cdd5c283c2fde77779e86b87582295f8",
+            "user/borg.txt": "9aa3b6878601db9ebb57d01ff9d16c8a5e1dcf1269e823839e62a5ceee27947d"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 0,
+            "hp": null,
+            "keys": 6968,
+            "kind": "turns",
+            "level": 3,
+            "max_depth": 2,
+            "max_level": 3,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "f84c051484204029345e03935ab9aad5954f6fd94df724998874202f79949a3e",
+            "messages.log": "9233de3a8dfc97115296427df2f563031731d9aa5f7037b7e996b2d36e0d468c",
+            "state.log": "a167267a81989fa7e1e5c296b0f7a078cdd5c283c2fde77779e86b87582295f8",
+            "user/borg.txt": "9aa3b6878601db9ebb57d01ff9d16c8a5e1dcf1269e823839e62a5ceee27947d"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 2,
+            "hp": null,
+            "keys": 7378,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 2,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "1dd4a0e9ba893cd5a19d6d9b0526abee443f4e36a9236e27ee1fe1a51073356d",
+            "messages.log": "50dca8bbde381f6ab8ae4ad3a60c86bd5520ad25cae8b6eb618d46143e67c236",
+            "state.log": "928715e714da08a0cfadaf1336aa33929976422aa6fae7e150cca2f1e38e983a",
+            "user/borg.txt": "9aa3b6878601db9ebb57d01ff9d16c8a5e1dcf1269e823839e62a5ceee27947d"
+          }
+        }
+      },
+      "class": "Paladin",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "65918 1 2a 0",
+              "line": 5620,
+              "other": "65918 1 36 0"
+            },
+            "messages.log": {
+              "c": "5619 65918 0 # Performing attack type 2 with value 8.",
+              "line": 5940,
+              "other": "5619 65918 0 # Backing up to 161,45 (64 > 5)"
+            },
+            "state.log": {
+              "c": "65918 160,45 d1/2 hp35/35 sp1/3 f4299 au4 xp44 lv3 t- o2:1103,4:5000,5:3745 p00569a40b819df14 e97bceefdbb5a402d ra5f1ac4ddf8eb0d5",
+              "line": 5621,
+              "other": "65928 161,45 d1/2 hp35/35 sp1/3 f4299 au4 xp44 lv3 t- o2:1103,4:5000,5:3744 p00569a40b819df14 e97bceefdbb5a402d ra5f1ac4ddf8eb0d5"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Half-Elf",
+      "seed": 661409606
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 15017,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 2,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "8e10b5fc6b424e7e1812ea17693a3d709601967a16011c8833da3468dfe3a180",
+            "messages.log": "91e2b56529747fb9e530f67f29d47f4f8a9fc2858d0fce594ca88009c49970cc",
+            "state.log": "f9d5344c85e7caf974b0837771788dfa8c4ed5cd2b8255f2ee3da9742fb85086",
+            "user/borg.txt": "ff2e8e02508bb4741262028358d12fb81eb43c6fec099531c134ee3840e73732"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 15017,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 2,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "8e10b5fc6b424e7e1812ea17693a3d709601967a16011c8833da3468dfe3a180",
+            "messages.log": "91e2b56529747fb9e530f67f29d47f4f8a9fc2858d0fce594ca88009c49970cc",
+            "state.log": "f9d5344c85e7caf974b0837771788dfa8c4ed5cd2b8255f2ee3da9742fb85086",
+            "user/borg.txt": "ff2e8e02508bb4741262028358d12fb81eb43c6fec099531c134ee3840e73732"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 14216,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 2,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "7dffcba27f7e0b937db466ea30b05a5a3316ea82e9df1bbeac95b54bbe155fca",
+            "messages.log": "6379e7eeb9898218e3b10568145c44cc5baa8917d6fda537a590b2703ec1d6ec",
+            "state.log": "1a6d65a285e9d7650e8a88f4edc1fe0a5e6370bc5cc86ce798f3955c219da0e6",
+            "user/borg.txt": "ff2e8e02508bb4741262028358d12fb81eb43c6fec099531c134ee3840e73732"
+          }
+        }
+      },
+      "class": "Rogue",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "31845 1 31 0",
+              "line": 4499,
+              "other": "31845 1 39 0"
+            },
+            "messages.log": {
+              "c": "4499 31855 0 # Loc:15,163 Dep:1 Lev:2 HP:17/17 SP:0/0 Danger:p=8",
+              "line": 4682,
+              "other": "4498 31845 0 # Backing up to 165,13 (8 > 0)"
+            },
+            "state.log": {
+              "c": "31855 163,15 d1/1 hp17/17 sp0/0 f5819 au9 xp22 lv2 t- o3:2619,5:5000 pa5adc3d8673c6a64 e9cc014a8e06fee11 r42755f37a72b7d25",
+              "line": 4500,
+              "other": "31855 165,13 d1/1 hp17/17 sp0/0 f5819 au9 xp22 lv2 t- o3:2619,5:5000 pa5adc3d8673c6a64 e9cc014a8e06fee11 r42755f37a72b7d25"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Half-Elf",
+      "seed": 1381972077
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 2,
+            "hp": null,
+            "keys": 6569,
+            "kind": "death",
+            "level": 4,
+            "max_depth": 3,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 50252
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "bc805c6bb9819056c3b57d4e3fadd0615d14a0f0b421e1bfda8dd4e680c6b418",
+            "messages.log": "6f15dfc944b2aa87e36b4751197963109f96480854b2bf5bc3ae837a97450507",
+            "state.log": "a4da5f61ade10bf503f7c4d08c7b4c2d1d351a6c199e7e4c3fa5b3ec88f5500b",
+            "user/borg.txt": "12dab38ddc1c2d669f9503a2cdcaa4640b565a8c0afb5685a3cb4bb2e562cde0"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 2,
+            "hp": null,
+            "keys": 6569,
+            "kind": "death",
+            "level": 4,
+            "max_depth": 3,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 50252
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "bc805c6bb9819056c3b57d4e3fadd0615d14a0f0b421e1bfda8dd4e680c6b418",
+            "messages.log": "6f15dfc944b2aa87e36b4751197963109f96480854b2bf5bc3ae837a97450507",
+            "state.log": "a4da5f61ade10bf503f7c4d08c7b4c2d1d351a6c199e7e4c3fa5b3ec88f5500b",
+            "user/borg.txt": "12dab38ddc1c2d669f9503a2cdcaa4640b565a8c0afb5685a3cb4bb2e562cde0"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 2,
+            "hp": null,
+            "keys": 6569,
+            "kind": "death",
+            "level": 4,
+            "max_depth": 3,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 50252
+          },
+          "outcome": "death",
+          "sha256": {
+            "keys.log": "bc805c6bb9819056c3b57d4e3fadd0615d14a0f0b421e1bfda8dd4e680c6b418",
+            "messages.log": "9f9c52368eccb3398870b5b5a9404b20b9d3a2a6181f15953855fdca4bf6da63",
+            "state.log": "a4da5f61ade10bf503f7c4d08c7b4c2d1d351a6c199e7e4c3fa5b3ec88f5500b",
+            "user/borg.txt": "12dab38ddc1c2d669f9503a2cdcaa4640b565a8c0afb5685a3cb4bb2e562cde0"
+          }
+        }
+      },
+      "class": "Ranger",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "messages.log": {
+              "c": "6125 46590 0 # Fleeing and leaving the level. (Looking for any stair)",
+              "line": 7197,
+              "other": "6125 46590 0 # Flowing toward down-stairs at cost 2"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Half-Elf",
+      "seed": 1739161339
+    },
+    {
+      "arms": {
+        "vanilla-c": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 8356,
+            "kind": "turns",
+            "level": 5,
+            "max_depth": 2,
+            "max_level": 5,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "20ec05610434577da258cd9dbd9e719243a72d3fa056c1e2fad3d9cf2f36a653",
+            "messages.log": "8643190498e3b635a196b74592a02f392dbc96c1d98700328ec8d1dd3ae59970",
+            "state.log": "eca6e68f1effd6523d028746f0f6dca8fd45739e38d5a9e89f0162f1826e1892",
+            "user/borg.txt": "d64fd65cc2f6851678242bd70b3a513b4a7522a0b93fa8635269c1cbb0a3225d"
+          }
+        },
+        "vanilla-c-repeat": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 1,
+            "hp": null,
+            "keys": 8356,
+            "kind": "turns",
+            "level": 5,
+            "max_depth": 2,
+            "max_level": 5,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "20ec05610434577da258cd9dbd9e719243a72d3fa056c1e2fad3d9cf2f36a653",
+            "messages.log": "8643190498e3b635a196b74592a02f392dbc96c1d98700328ec8d1dd3ae59970",
+            "state.log": "eca6e68f1effd6523d028746f0f6dca8fd45739e38d5a9e89f0162f1826e1892",
+            "user/borg.txt": "d64fd65cc2f6851678242bd70b3a513b4a7522a0b93fa8635269c1cbb0a3225d"
+          }
+        },
+        "vanilla-rust": {
+          "config_error": null,
+          "error": null,
+          "final": {
+            "decisions": null,
+            "depth": 0,
+            "hp": null,
+            "keys": 6840,
+            "kind": "turns",
+            "level": 4,
+            "max_depth": 2,
+            "max_level": 4,
+            "max_level_verified": true,
+            "turn": 100000
+          },
+          "outcome": "turn_cap",
+          "sha256": {
+            "keys.log": "e88c544d3cbbac18f4381ec341d5339970c3560d57f4af2e4df638a016e9d4ef",
+            "messages.log": "5d972992e9b78936190c38ed5dc88a6e0970da1d28e330d87c0657da721278b5",
+            "state.log": "0267127dd5e94d811e2907ea8170a2c8c4c77a3dd212dfd22241a398e5d0a0e5",
+            "user/borg.txt": "d64fd65cc2f6851678242bd70b3a513b4a7522a0b93fa8635269c1cbb0a3225d"
+          }
+        }
+      },
+      "class": "Blackguard",
+      "comparisons": {
+        "vanilla-c-repeat": {
+          "first_difference": {},
+          "matched": true
+        },
+        "vanilla-rust": {
+          "first_difference": {
+            "keys.log": {
+              "c": "59848 1 32 0",
+              "line": 3501,
+              "other": "59848 1 31 0"
+            },
+            "messages.log": {
+              "c": "3099 56760 0 # Fleeing and leaving the level. (Looking for any stair)",
+              "line": 4903,
+              "other": "3099 56760 0 # Flowing toward down-stairs at cost 1"
+            },
+            "state.log": {
+              "c": "59858 125,54 d2/2 hp26/32 sp3/4 f3019 au347 xp47 lv3 t- o3:5000,4:4508 p8671d1283a7128b1 e456eaa70741ca133 r2df5fd80e2f1f585",
+              "line": 3502,
+              "other": "59858 124,54 d2/2 hp26/32 sp3/4 f3019 au347 xp47 lv3 t- o3:5000,4:4508 p8671d1283a7128b1 e456eaa70741ca133 r2df5fd80e2f1f585"
+            }
+          },
+          "matched": false
+        }
+      },
+      "race": "Half-Elf",
+      "seed": 888896726
+    }
+  ],
+  "profile": {
+    "base": "shipped",
+    "settings": {
+      "borg_cheat_death": false,
+      "borg_respawn_winners": false
+    }
+  },
+  "suite": "classes-18",
+  "zoo_commit": "207efe2eddf6ea6fb6bf487dd87f08333222d502"
+}

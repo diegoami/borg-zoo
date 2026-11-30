@@ -1,5 +1,14 @@
 # Findings
 
+## Borg-rs vanilla Angband parity, 2026-11-30
+
+**Borg-rs #114, classes-18 pilot.** All 54 stock-settings attempts finished.
+The upstream C repeat matched 18/18. Rust matched 3/18 across keys, messages,
+game state and deterministic summaries. Thirteen starts had key differences,
+with the earliest at turn 151 on Human Necromancer seed 300036923. Two
+additional starts differed only in messages.
+[Per-seed results, build pins and raw traces](../reports/borg-rs-vanilla-classes18/README.md).
+
 ## Vendored borg-rs v16 refresh, 2026-11-30
 
 - **Shipped core refresh (#867).** All 36 games reached 100,000 turns with
