@@ -63,7 +63,7 @@ def run_case(source, donor, output, case, cap, env):
     return {**result, 'opening_town': observations[0], 'first_departure': departure,
             'last_town_observation': next(row for row in reversed(observations) if row['turn'] < cutoff),
             'last_state': frames[-1],
-            'purchases_before_departure': [row for row in purchases if row['game_turn'] < cutoff]}
+            'purchases_before_departure': [row for row in purchases if case['turn'] <= row['game_turn'] < cutoff]}
 
 
 def main():
