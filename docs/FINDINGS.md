@@ -1,5 +1,17 @@
 # Findings
 
+## Vendored borg-rs v16 refresh, 2026-11-30
+
+- **Shipped core refresh (#867).** All 36 games reached 100,000 turns with
+  no deaths, stalls, or invalid cells. Thirteen of 18 pairs matched keys.
+  The refreshed core lost one level on a Druid and one dungeon level on a
+  Ranger. Both builds stayed at DL2 or shallower.
+  [Paired findings](https://github.com/diegoami/borg-zoo/issues/867#issuecomment-7279313538).
+- **CI death control (#869).** The first compiled-default deaths above seed
+  1016 were 1017, 1020 and 1021. The fastest was 1021 at turn 4,243 on DL1.
+  Each native death reconciled with its dossier and retained a 200-line
+  classified trace tail. [Seeds and exact hashes](https://github.com/diegoami/borg-zoo/issues/869#issuecomment-7279120335).
+
 ## Native C v15 versus v16, 2026-11-30
 
 **#846, paired four-profile pilot.** All 144 games were archived with verified
