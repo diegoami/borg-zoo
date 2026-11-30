@@ -1,0 +1,81 @@
+source: 159f5c27f153a8a19af99c546ce51716f185c8fd
+level: 15
+cap: 100000
+records:
+  warrior:
+    file: warrior.build
+    race: 0
+    cls: 0
+    sha256: 966cb0ef995cad57ee1ecca935350ea85c59fd3ad6cb8033e0c4bf2e3b9d09b5
+  ranger:
+    file: ranger.build
+    race: 0
+    cls: 7
+    sha256: 7deec4c8c11306403fe40e732ceb5d4d76c68a0bea001652c415ffe1ab2a5431
+  necromancer:
+    file: necromancer.build
+    race: 0
+    cls: 4
+    sha256: 9044eb3f4459faec6a4eaf25d8a9fbd1d3ff95501c7b0250d1a0c23090ab3eeb
+studies:
+  854:
+    question: Do the dragon breath wand and Dispel Undead scroll change play and outcomes?
+    depths:
+    - 10
+    seeds:
+    - 1134054173
+    params:
+      dragon_breath: attack_dragons_breath_wand
+      dispel_undead: attack_dispel_undead_scroll
+    arms:
+      'on': []
+      nowand:
+      - dragon_breath
+      noscroll:
+      - dispel_undead
+      'off':
+      - dragon_breath
+      - dispel_undead
+  855:
+    question: Do the Second Sight and Emergency mushrooms change play and outcomes?
+    depths:
+    - 10
+    - 20
+    seeds:
+    - 1949051837
+    params:
+      second_sight: item_use_second_sight
+      emergency: item_use_emergency_mushroom
+    arms:
+      'on': []
+      nosight:
+      - second_sight
+      noemergency:
+      - emergency
+      'off':
+      - second_sight
+      - emergency
+  856:
+    question: Do the staff and confusion recovery switches prevent confused walks
+      or deaths?
+    depths:
+    - 10
+    - 15
+    seeds:
+    - 1571186707
+    params:
+      staff: item_use_cure_light_staff
+      clw: caution_confused_clw_cure
+      walk: caution_confused_cure_before_walk
+    arms:
+      'on': []
+      nostaff:
+      - staff
+      noclw:
+      - clw
+      nowalk:
+      - walk
+      old:
+      - staff
+      - clw
+      - walk
