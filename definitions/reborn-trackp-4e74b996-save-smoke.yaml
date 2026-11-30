@@ -1,0 +1,32 @@
+name: reborn-trackp-4e74b996-save-smoke
+issue: 805
+question: Does current Track P reach its early endpoints and retain usable checkpoint evidence for the long-game bug hunt?
+tier: pilot
+specimen:
+  name: 4.2.6-reborn-rust-trackp-4e74b996
+  repository: diegoami/borg-reborn-rs
+  ref: 4e74b996cfa27ff4c45d7a00493693a80e0d9e1c
+  label: Track P 4e74b996, the #1538 merge on engine c14fa18b, with shipped PBorg YAML settings.
+  loop_checks: true
+  scary_lists:
+    scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings:
+  borg_reborn_core: borg-rs
+  borg_reborn_errand: none
+profile_prefix: reborn-trackp-4e74b996-save
+arms:
+  ship: {}
+control: [ship]
+extra:
+  retain_evidence: true
+  town_dump: true
+  checkpoint_every: 50000
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-4e74b996: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 3}
+prespecified: |
+  Current-head cloud smoke. Verify the 18 planned starts, one binary, the native
+  resolved settings and YAML hashes, every outcome accounted for, and no runner
+  failures, misapplied settings or unexplained frozen-turn bursts. Check the
+  checkpoint index and saved bytes for every capped game and confirm town dump
+  and core trace retention. Report CL5 by 100,000, deaths and unfinished
+  attempts separately before dispatching the long pilot.

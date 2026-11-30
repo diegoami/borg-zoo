@@ -1,0 +1,30 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-trackp-4e74b996-long-save",
+  "issue": 805,
+  "definition": "definitions/reborn-trackp-4e74b996-long-save.yaml",
+  "question": "What failures and progression do retained long games expose on shipped Track P 4e74b996?",
+  "description": "What failures and progression do retained long games expose on shipped Track P 4e74b996? Generated from definitions/reborn-trackp-4e74b996-long-save.yaml: 1 arms on 4.2.6-reborn-rust-trackp-4e74b996, suite classes-9-full-3m.",
+  "prespecified": "One start per class to death or an exact cap of 3,000,000 engine turns.\nRun after the published exact-head smoke's evidence gate. Retain native\ncheckpoints at 500,000-turn intervals, town snapshots, full core decision\ntraces and configuration receipts. Report all outcomes, terminal and\nmaximum CL, maximum DL, death causes, abnormal stops and the latest\nusable checkpoints. List reproducible loops, stalls or failed\npreparedness checks for investigation. Descriptive bug-hunting pilot.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-4e74b996"
+  ],
+  "profiles": [
+    "reborn-trackp-4e74b996-save-ship"
+  ],
+  "suites": [
+    "classes-9-full-3m"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-4e74b996",
+  "control_profile": "reborn-trackp-4e74b996-save-ship",
+  "retain_evidence": true,
+  "town_dump": true,
+  "checkpoint_every": 500000,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-4e74b996": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 1
+  }
+}
