@@ -1,0 +1,41 @@
+name: Core-refresh CI death seeds (#869)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/ci-death-869.yml
+      - scenario-inputs/ci-death-869/**
+permissions:
+  contents: read
+concurrency:
+  group: ci-death-869-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: d8d88af5d8ea2a0e717098dd002a2c85ee032801
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Build the exact candidate and search in seed order
+        run: python3 scenario-inputs/ci-death-869/search.py source cemetery "$RUNNER_TEMP/ci-death-869"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-death-seeds-869
+          path: ${{ runner.temp }}/ci-death-869/
+          retention-days: 30
