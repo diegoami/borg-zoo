@@ -1,0 +1,48 @@
+name: Later-start inventory on Track P (#888)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/later-inventory-888.yml
+      - scenario-inputs/later-inventory-888/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  saved-town-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 7eb46e51d74c457aa80d3e78ae2a36eb2579bafa
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: 95ad88a5b0844cb2c186929e76d0cb312b191dca
+          path: cemetery-save
+          persist-credentials: false
+          sparse-checkout: characters/saves
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Replay original town saves with shipped settings
+        run: >-
+          PYTHONPATH=. python3 scenario-inputs/later-inventory-888/pilot.py
+          source cemetery-save "$RUNNER_TEMP/later-inventory-888"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: later-inventory-888
+          path: ${{ runner.temp }}/later-inventory-888/
+          retention-days: 90
