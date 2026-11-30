@@ -70,7 +70,7 @@
                                   '--', *extra], env=self.env, capture_output=True, text=True, timeout=45)
          return out, result
  
-@@ -53,6 +53,52 @@
+@@ -53,6 +53,48 @@
          for name in ('keys.log', 'state.log', 'messages.log'):
              self.assertEqual((runs[0] / name).read_bytes(), (runs[1] / name).read_bytes())
          self.assertFalse((self.base / 'natural').exists())
@@ -89,9 +89,7 @@
 +            fields[3] = f'observed:1000:{hp}:{sp}'
 +            fields[4] = f'vitals:{exp}:84:{hp}:{sp}'
 +            record = self.base / f'{race}-{name}-level30.build'
-+            record.write_text('
-+'.join(fields) + '
-+')
++            record.write_text('\n'.join(fields) + '\n')
 +            digest = hashlib.sha256(record.read_bytes()).hexdigest()
 +            for core in ('reborn', 'borg-rs'):
 +                with self.subTest(core=core, race=race, character=name):
@@ -113,9 +111,7 @@
 +        fields = FIXTURE.read_text().splitlines()
 +        fields[2:5] = ['identity:0:0:31', 'observed:1000:400:0', 'vitals:100000:84:400:0']
 +        record = self.base / 'above-bound.build'
-+        record.write_text('
-+'.join(fields) + '
-+')
++        record.write_text('\n'.join(fields) + '\n')
 +        out, result = self.launch('above-bound', extra=('-start-build', str(record)), turns=200)
 +        self.assertNotEqual(result.returncode, 0)
 +        self.assertIn('invalid or unsupported synthetic character build', (out / 'stderr.log').read_text())
