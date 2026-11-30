@@ -1,0 +1,28 @@
+name: reborn-phase-valued-876-pilot
+issue: 876
+tier: pilot
+suite: classes-18-300k
+question: How many Phase Door scrolls does the Borg use when it values them without a shopping reserve or a restock requirement?
+specimens:
+  - 4.2.6-reborn-rust-trackp-42d4ea40
+  - name: 4.2.6-reborn-rust-phase-valued-5bda4815
+    repository: diegoami/borg-reborn-rs
+    ref: 5bda48150a0b919b55a876c0c2fb89bbe788c03d
+    label: Phase Door valued without a hard requirement, candidate for borg-reborn-rs #1608.
+    loop_checks: true
+    scary_lists:
+      scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+profile_prefix: reborn-phase-valued-876
+arms: {ship: {}}
+control_specimen: 4.2.6-reborn-rust-trackp-42d4ea40
+control: [ship]
+extra: {retain_evidence: true, town_dump: true}
+prespecified: |
+  Bounded natural-birth pilot on two assigned starts per class. Compare
+  Phase Door scrolls read per game within paired starts and levels 1–14,
+  15–29, 30+ and 15+ at the read. Separate verified scroll reads, spells,
+  retail purchases and uncertain events. Report matched departures, town
+  return triggers where recorded, death/cap pairs, depth, level, and
+  incomplete outcomes separately. Verify native values and one binary per
+  build. No larger tier until this gate is read and approved.
