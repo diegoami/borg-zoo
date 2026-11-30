@@ -19,11 +19,17 @@
          observed[1] < 0 || observed[1] > vitals[2] || observed[2] < 0 || observed[2] > vitals[3]) fail();
 --- a/harness/capabilities.json
 +++ b/harness/capabilities.json
-@@ -6,7 +6,7 @@
+@@ -6,7 +6,13 @@
    "character_build_support": {
      "race_idx": 0,
      "class_idx": 0,
 -    "maximum_level": 15,
++    "identities": [
++      {"race_idx": 0, "class_idx": 0},
++      {"race_idx": 0, "class_idx": 4},
++      {"race_idx": 0, "class_idx": 7},
++      {"race_idx": 1, "class_idx": 0}
++    ],
 +    "maximum_level": 30,
      "maximum_bytes": 16384,
      "items": "mundane base-kind properties with combat bonuses, charges, fuel and awareness",
@@ -52,38 +58,64 @@
  RUN_TIMEOUT_SECONDS=30 harness/run.sh /tmp/tier-source 101 0 0 20000 menu \
 --- a/engine/tests/test_character_build.py
 +++ b/engine/tests/test_character_build.py
-@@ -53,6 +53,38 @@
+@@ -27,9 +27,9 @@
+     def tearDown(self):
+         self.tmp.cleanup()
+ 
+-    def launch(self, name, flags='menu,start-depth=10', extra=(), turns=1000, player_class=0):
++    def launch(self, name, flags='menu,start-depth=10', extra=(), turns=1000, player_class=0, player_race=0):
+         out = self.base / name
+-        result = subprocess.run(['bash', str(ROOT / 'harness/run.sh'), str(out), '101', '0', str(player_class), str(turns), flags,
++        result = subprocess.run(['bash', str(ROOT / 'harness/run.sh'), str(out), '101', str(player_race), str(player_class), str(turns), flags,
+                                  '--', *extra], env=self.env, capture_output=True, text=True, timeout=45)
+         return out, result
+ 
+@@ -53,6 +53,52 @@
          for name in ('keys.log', 'state.log', 'messages.log'):
              self.assertEqual((runs[0] / name).read_bytes(), (runs[1] / name).read_bytes())
          self.assertFalse((self.base / 'natural').exists())
 +
 +    def test_declared_level30_starts_with_native_vitals_on_both_cores(self):
-+        record = self.base / 'warrior-level30.build'
-+        # A declared tier, using the observed fixture's kit, stats and HP rolls.
-+        original = FIXTURE.read_text()
-+        level30 = original.replace('identity:0:0:5', 'identity:0:0:30')
-+        level30 = level30.replace('observed:18057:58:0', 'observed:18057:386:0')
-+        level30 = level30.replace('vitals:70:84:72:0', 'vitals:75000:84:386:0')
-+        record.write_text(level30)
-+        digest = hashlib.sha256(record.read_bytes()).hexdigest()
-+        for core in ('reborn', 'borg-rs'):
-+            with self.subTest(core=core):
-+                self.env['BORG_CORE'] = core
-+                out, result = self.launch(core, extra=('-start-build', str(record)), turns=200)
-+                self.assertEqual(result.returncode, 0, (out / 'stderr.log').read_text())
-+                summary = json.loads((out / 'summary.json').read_text())
-+                self.assertIs(summary['synthetic'], True)
-+                self.assertIs(summary['loaded'], False)
-+                self.assertEqual(summary['initial_cave_depth'], 10)
-+                self.assertEqual(summary['start_build_sha256'], digest)
-+                self.assertEqual((summary['initial_clevel'], summary['initial_max_hp'],
-+                                  summary['initial_max_sp']), (30, 386, 0))
-+                self.assertIn('hp386/386', (out / 'state.log').read_text().splitlines()[0])
++        cases = (
++            ('warrior', 0, 0, 75000, 386, 0),
++            ('ranger', 0, 7, 75000, 308, 54),
++            ('necromancer', 0, 4, 75000, 217, 68),
++            ('warrior', 1, 0, 95000, 371, 0),
++        )
++        for name, race, cls, exp, hp, sp in cases:
++            fixture = ROOT / f'engine/tests/fixtures/{name}-level5.build'
++            fields = fixture.read_text().splitlines()
++            fields[2] = f'identity:{race}:{cls}:30'
++            fields[3] = f'observed:1000:{hp}:{sp}'
++            fields[4] = f'vitals:{exp}:84:{hp}:{sp}'
++            record = self.base / f'{race}-{name}-level30.build'
++            record.write_text('
++'.join(fields) + '
++')
++            digest = hashlib.sha256(record.read_bytes()).hexdigest()
++            for core in ('reborn', 'borg-rs'):
++                with self.subTest(core=core, race=race, character=name):
++                    self.env['BORG_CORE'] = core
++                    out, result = self.launch(f'{core}-{race}-{name}',
++                        extra=('-start-build', str(record)), turns=200,
++                        player_class=cls, player_race=race)
++                    self.assertEqual(result.returncode, 0, (out / 'stderr.log').read_text())
++                    summary = json.loads((out / 'summary.json').read_text())
++                    self.assertIs(summary['synthetic'], True)
++                    self.assertIs(summary['loaded'], False)
++                    self.assertEqual(summary['initial_cave_depth'], 10)
++                    self.assertEqual(summary['start_build_sha256'], digest)
++                    self.assertEqual((summary['race_idx'], summary['class_idx']), (race, cls))
++                    self.assertEqual((summary['initial_clevel'], summary['initial_max_hp'],
++                                      summary['initial_max_sp']), (30, hp, sp))
++                    self.assertIn(f'hp{hp}/{hp}', (out / 'state.log').read_text().splitlines()[0])
 +
-+        level31 = level30.replace('identity:0:0:30', 'identity:0:0:31')
-+        level31 = level31.replace('observed:18057:386:0', 'observed:18057:400:0')
-+        level31 = level31.replace('vitals:75000:84:386:0', 'vitals:100000:84:400:0')
-+        record.write_text(level31)
++        fields = FIXTURE.read_text().splitlines()
++        fields[2:5] = ['identity:0:0:31', 'observed:1000:400:0', 'vitals:100000:84:400:0']
++        record = self.base / 'above-bound.build'
++        record.write_text('
++'.join(fields) + '
++')
 +        out, result = self.launch('above-bound', extra=('-start-build', str(record)), turns=200)
 +        self.assertNotEqual(result.returncode, 0)
 +        self.assertIn('invalid or unsupported synthetic character build', (out / 'stderr.log').read_text())
