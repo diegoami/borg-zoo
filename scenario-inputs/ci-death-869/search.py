@@ -41,10 +41,10 @@ def run_seed(source, root, env, seed):
             raise ValueError(f'{seed}: unresolved non-death: {row}')
         return row
 
-    known = folder / 'known'
-    known.mkdir()
+    # A new fixture is expected to be unrecorded. Use its exported registry
+    # as the known set to verify that the native run resolves to this dossier.
     with (folder / 'reconcile.log').open('wb') as log:
-        subprocess.run(['python3', 'tools/reconcile-deaths.py', str(registry), '--registry', str(known),
+        subprocess.run(['python3', 'tools/reconcile-deaths.py', str(registry), '--registry', str(registry),
                         '--runs', str(out)], cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
     record_path, = registry.glob('D-*/record.json')
     record = read(record_path)
