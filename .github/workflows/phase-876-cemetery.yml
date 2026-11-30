@@ -1,0 +1,77 @@
+name: Phase Door on Cemetery town saves (#876)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/phase-876-cemetery.yml
+      - scenario-inputs/phase-876-town/cemetery*
+concurrency:
+  group: phase-876-cemetery-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  town:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arm: control
+            pin: 42d4ea407a10475d596e63c991667f4af46eb034
+          - arm: candidate
+            pin: 5bda48150a0b919b55a876c0c2fb89bbe788c03d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: ${{ matrix.pin }}
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Compare the original Cemetery town saves
+        run: >-
+          PYTHONPATH=. python3 scenario-inputs/phase-876-town/cemetery_cohort.py
+          ${{ matrix.arm }} source "$RUNNER_TEMP/phase-876-cemetery"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-876-cemetery-${{ matrix.arm }}
+          path: ${{ runner.temp }}/phase-876-cemetery/
+          retention-days: 30
+  pair:
+    needs: town
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phase-876-cemetery-*
+          path: paired
+      - name: Verify identical starting state across both builds
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          def cells(arm):
+              path = Path('paired') / f'phase-876-cemetery-{arm}' / 'cells.jsonl'
+              rows = [json.loads(line) for line in path.read_text().splitlines()]
+              return {row['case']['id']: row for row in rows}
+          control, candidate = cells('control'), cells('candidate')
+          assert control.keys() == candidate.keys() and len(control) == 4
+          for name, a in control.items():
+              b = candidate[name]
+              assert all(a[k] == b[k] for k in ('case','first_state','opening_town')), name
+          print('Matched all four original saves, wallets, kits and store stocks.')
+          PY
