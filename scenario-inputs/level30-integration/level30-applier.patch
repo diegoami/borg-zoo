@@ -62,27 +62,27 @@
 +        # A declared tier, using the observed fixture's kit, stats and HP rolls.
 +        original = FIXTURE.read_text()
 +        level30 = original.replace('identity:0:0:5', 'identity:0:0:30')
-+        level30 = level30.replace('observed:18057:58:0', 'observed:18057:366:0')
-+        level30 = level30.replace('vitals:70:84:72:0', 'vitals:75000:84:366:0')
++        level30 = level30.replace('observed:18057:58:0', 'observed:18057:386:0')
++        level30 = level30.replace('vitals:70:84:72:0', 'vitals:75000:84:386:0')
 +        record.write_text(level30)
 +        digest = hashlib.sha256(record.read_bytes()).hexdigest()
 +        for core in ('reborn', 'borg-rs'):
 +            with self.subTest(core=core):
 +                self.env['BORG_CORE'] = core
 +                out, result = self.launch(core, extra=('-start-build', str(record)), turns=200)
-+                self.assertEqual(result.returncode, 0, result.stderr)
++                self.assertEqual(result.returncode, 0, (out / 'stderr.log').read_text())
 +                summary = json.loads((out / 'summary.json').read_text())
 +                self.assertIs(summary['synthetic'], True)
 +                self.assertIs(summary['loaded'], False)
 +                self.assertEqual(summary['initial_cave_depth'], 10)
 +                self.assertEqual(summary['start_build_sha256'], digest)
 +                self.assertEqual((summary['initial_clevel'], summary['initial_max_hp'],
-+                                  summary['initial_max_sp']), (30, 366, 0))
-+                self.assertIn('hp366/366', (out / 'state.log').read_text().splitlines()[0])
++                                  summary['initial_max_sp']), (30, 386, 0))
++                self.assertIn('hp386/386', (out / 'state.log').read_text().splitlines()[0])
 +
 +        level31 = level30.replace('identity:0:0:30', 'identity:0:0:31')
-+        level31 = level31.replace('observed:18057:366:0', 'observed:18057:378:0')
-+        level31 = level31.replace('vitals:75000:84:366:0', 'vitals:100000:84:378:0')
++        level31 = level31.replace('observed:18057:386:0', 'observed:18057:400:0')
++        level31 = level31.replace('vitals:75000:84:386:0', 'vitals:100000:84:400:0')
 +        record.write_text(level31)
 +        out, result = self.launch('above-bound', extra=('-start-build', str(record)), turns=200)
 +        self.assertNotEqual(result.returncode, 0)
