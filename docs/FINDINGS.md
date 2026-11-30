@@ -1,5 +1,17 @@
 # Findings
 
+## Track P later-start inventory on 7eb46e51
+
+Seven original CL20–37 Cemetery town saves retained their earned gold,
+pack, Home stock and engine RNG. Four reached the dungeon. The CL29 Warrior
+and CL37 Mage stalled in town, and the CL22 Rogue with 19,437 starting gold
+reached the cap in town. Together those three spent 57,288 gold on repeated
+shovel purchases. The Mage repeated four zero-gold Phase Door transfers
+from Home to the Alchemist. A CL20 Druid bought a Mushroom of Emergency for
+180 gold and immediately discarded it. A CL24 Druid went down the stairs
+after reporting too few Recall scrolls, with 40 for sale at 125 gold each.
+[Per-character inventory findings](https://github.com/diegoami/borg-zoo/issues/888#issuecomment-7293718116).
+
 ## Track P 4e74b996 long saves
 
 All nine characters reached 3,000,000 turns without deaths or stalls. The
