@@ -1,5 +1,19 @@
 # Findings
 
+## Paired digger and quiver pilots from original later-game saves
+
+- **#892, one digger on `1b259403`.** Across 11 paired starts, the setting
+  cut shovel purchases from 6,707 for 442,662 gold to one for 66 gold. It
+  stopped repeated purchases in all seven cases that repeated them when
+  disabled. One Druid still bought and dropped a single shovel. All 22 runs
+  reached the cap alive. [Digger findings](https://github.com/diegoami/borg-zoo/issues/892#issuecomment-7294799250).
+- **#891, Mage quiver on `c397a7fa`.** The shipped value of 30 freed one
+  allocation on both starts. The Dunadan's last packing snapshot before
+  first departure showed 80 shots in two allocations, against 89 in
+  three with the setting disabled. The Gnome dropped 35 shots and
+  stayed in town at the cap in both arms while repeatedly buying shovels.
+  [Quiver findings](https://github.com/diegoami/borg-zoo/issues/891#issuecomment-7294798862).
+
 ## Track P later-start inventory on 7eb46e51
 
 Seven original CL20–37 Cemetery town saves retained their earned gold,
