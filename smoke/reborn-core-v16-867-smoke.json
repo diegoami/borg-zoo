@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-core-v16-867-smoke",
+  "issue": 867,
+  "definition": "definitions/reborn-core-v16-867-smoke.yaml",
+  "question": "Can both pinned core builds run and report the same shipped settings on engine c14fa18b?",
+  "description": "Can both pinned core builds run and report the same shipped settings on engine c14fa18b? Generated from definitions/reborn-core-v16-867-smoke.yaml: 1 arms on 4.2.6-reborn-rust-trackp-85e5b72c, 4.2.6-reborn-rust-core-v16-d8d88af5, suite smoke.",
+  "prespecified": "Require six attempted cells, one binary per specimen, the same resolved\nsettings on matched starts, the same upstream engine and no configuration\nerrors or abnormal stops. The trace can diverge because this is a core refresh.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-85e5b72c",
+    "4.2.6-reborn-rust-core-v16-d8d88af5"
+  ],
+  "profiles": [
+    "reborn-core-v16-867-ship"
+  ],
+  "suites": [
+    "smoke"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-85e5b72c",
+  "control_profile": "reborn-core-v16-867-ship",
+  "retain_evidence": true
+}

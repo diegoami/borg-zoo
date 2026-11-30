@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-core-v16-867-pilot",
+  "issue": 867,
+  "definition": "definitions/reborn-core-v16-867-pilot.yaml",
+  "question": "On the same engine and shipped settings, how does the borg-rs v16 core refresh change survival and dungeon progress across the usual class spread?",
+  "description": "On the same engine and shipped settings, how does the borg-rs v16 core refresh change survival and dungeon progress across the usual class spread? Generated from definitions/reborn-core-v16-867-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-85e5b72c, 4.2.6-reborn-rust-core-v16-d8d88af5, suite classes-18.",
+  "prespecified": "Match 18 assigned race, class and seed starts per build at 100,000 engine\nturns. Verify one binary per pin, identical shipped config bytes, resolved\noptions, engine identity and no configuration errors. Count deaths, cap\nfinishes, stalls and invalid games separately. Compare death-versus-cap\npairs, deepest dungeon level and highest character level. Identify the\nfirst changed actions in asymmetric outcomes when the retained traces\nestablish them. This pilot measures the bundled core refresh.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-85e5b72c",
+    "4.2.6-reborn-rust-core-v16-d8d88af5"
+  ],
+  "profiles": [
+    "reborn-core-v16-867-ship"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-85e5b72c",
+  "control_profile": "reborn-core-v16-867-ship",
+  "retain_evidence": true
+}
