@@ -41,6 +41,13 @@ additional starts differed only in messages.
   The CL31 Warrior bought four Phase Doors in both arms. Three pairs
   switched their first surplus drop from a Phase Door to oil or a cure.
   No scroll reads were recorded. [Cemetery cohort and first actions](https://github.com/diegoami/borg-zoo/issues/876#issuecomment-7290392628).
+  A living CL37 Gnome Mage entered town with six carried scrolls and
+  789,981 earned gold. Over the first 1,250 turns from its saved town
+  checkpoint, both pins withdrew 40 Phase Doors from Home and sold them to
+  the Alchemist four times. Both bought zero Phase Doors at retail, read
+  zero, and stayed in town. The longer control capture then spent 20,790
+  gold buying and dropping shovels before stalling.
+  [Matched replay and preserved save](https://github.com/diegoami/borg-zoo/issues/876#issuecomment-7292882973).
 - **#845, five arms on 42d4ea40.** All 90 games reached 300,000 turns.
   No start reached DL10. Seven of 18 matched plays changed with the cure
   shopping values. The readiness and charged-stack toggles produced

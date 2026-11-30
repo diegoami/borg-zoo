@@ -2,13 +2,12 @@ name: Phase Door from a natural town return (#876)
 on:
   pull_request:
     paths:
-      - .github/workflows/phase-876-low-stock.yml
-      - scenario-inputs/phase-876-town/low_stock.py
+      - .github/workflows/phase-876-mage-return.yml
+      - scenario-inputs/phase-876-town/mage_return.py
 permissions:
   contents: read
-  actions: read
 jobs:
-  low-stock:
+  mage-return:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -30,24 +29,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: diegoami/borg-cemetery
-          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          ref: 95ad88a5b0844cb2c186929e76d0cb312b191dca
           path: cemetery
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 46518562094
-          name: phase-876-low-stock
-          github-token: ${{ github.token }}
-          path: donor
       - uses: dtolnay/rust-toolchain@stable
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
       - name: Compare from a verified natural town return
         run: >-
-          PYTHONPATH=. python3 scenario-inputs/phase-876-town/low_stock.py
-          source-control source-candidate donor "$RUNNER_TEMP/phase-876-low-stock"
+          PYTHONPATH=. python3 scenario-inputs/phase-876-town/mage_return.py
+          source-control source-candidate cemetery "$RUNNER_TEMP/phase-876-mage-return"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phase-876-low-stock
-          path: ${{ runner.temp }}/phase-876-low-stock/
+          name: phase-876-mage-return
+          path: ${{ runner.temp }}/phase-876-mage-return/
           retention-days: 30
