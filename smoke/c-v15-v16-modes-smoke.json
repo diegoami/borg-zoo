@@ -1,0 +1,25 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "c-v15-v16-modes-smoke",
+  "issue": 846,
+  "definition": "definitions/c-v15-v16-modes-smoke.yaml",
+  "question": "Can v15 and v16 play all four explicit mode profiles under the same C observer?",
+  "description": "Can v15 and v16 play all four explicit mode profiles under the same C observer? Generated from definitions/c-v15-v16-modes-smoke.yaml: 4 arms on 4.2.6-bbc-m15, 4.2.6-bbc-m16, suite smoke.",
+  "prespecified": "Require all 24 cells, one observer build per specimen and matching explicit\noptions. Count native Munchkin and Lunal action notes separately from configured\npermission. A missing mode entry during smoke is an exposure result.",
+  "specimens": [
+    "4.2.6-bbc-m15",
+    "4.2.6-bbc-m16"
+  ],
+  "profiles": [
+    "normal",
+    "lunal",
+    "c-munchkin-only",
+    "c-unrestricted"
+  ],
+  "suites": [
+    "smoke"
+  ],
+  "control": "4.2.6-bbc-m15",
+  "control_profile": "normal",
+  "retain_evidence": true
+}

@@ -1,0 +1,43 @@
+name: c-v15-v16-modes-smoke
+folder: smoke
+issue: 846
+question: Can v15 and v16 play all four explicit mode profiles under the same C observer?
+specimens:
+  - 4.2.6-bbc-m15
+  - name: 4.2.6-bbc-m16
+    kind: better-borg-c
+    repository: diegoami/patched-borg-c
+    ref: 83e3827614c5812889e7fd79e1154f64352c7452
+    mode_side: post
+    label: "Native C impact v16 on official Angband c14fa18b, approved Zoo #846 runtime pin."
+    source: https://github.com/diegoami/patched-borg-c/commit/83e3827614c5812889e7fd79e1154f64352c7452
+suite: smoke
+profile_prefix: ''
+arms:
+  normal:
+    borg_munchkin_start: false
+    borg_munchkin_by_class: false
+    borg_self_lunal: false
+    borg_lunal_mode: false
+  lunal:
+    borg_munchkin_start: false
+    borg_munchkin_by_class: false
+    borg_self_lunal: true
+    borg_lunal_mode: true
+  c-munchkin-only:
+    borg_munchkin_start: true
+    borg_munchkin_by_class: false
+    borg_self_lunal: false
+    borg_lunal_mode: false
+  c-unrestricted:
+    borg_munchkin_start: true
+    borg_munchkin_by_class: true
+    borg_self_lunal: true
+    borg_lunal_mode: true
+control_specimen: 4.2.6-bbc-m15
+control_profile: normal
+extra: {retain_evidence: true}
+prespecified: |-
+  Require all 24 cells, one observer build per specimen and matching explicit
+  options. Count native Munchkin and Lunal action notes separately from configured
+  permission. A missing mode entry during smoke is an exposure result.

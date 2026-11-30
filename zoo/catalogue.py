@@ -26,6 +26,7 @@ MODE_CUTOFF_POST = {
     '4e1b912cbf6d2b8a0243b19ebddfb2d26e7509f2',  # 4.2.6-bbc-m12
     '9ccb2aaeebc56ad6aeb35b668f112f0f58b142f8',  # 4.2.6-bbc-m13
     '646ebfc2a3a80a0caf87f1ab72fe4bcee0d94343',  # 4.2.6-bbc-m15
+    '83e3827614c5812889e7fd79e1154f64352c7452',  # 4.2.6-bbc-m16
 }
 
 # The settings whose built-in default drifts across the cutoff, plus the
