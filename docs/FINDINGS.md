@@ -1,5 +1,14 @@
 # Findings
 
+## Track P 4e74b996 long saves
+
+All nine characters reached 3,000,000 turns without deaths or stalls. The
+Warrior reached CL31 and DL24. The run retained 45 periodic checkpoints.
+Cemetery kept selected original checkpoints plus the native CL31 Warrior
+town save at turn 2,999,211 with 887 earned gold.
+[Per-class findings](https://github.com/diegoami/borg-zoo/issues/805#issuecomment-7290198519) ·
+[Cemetery's level-31 catalogue](https://github.com/diegoami/borg-cemetery/blob/main/saves/level-31.md).
+
 ## Track P 42d4ea40 long saves
 
 Eight of nine characters reached 3,000,000 turns. The Paladin died from poison
@@ -28,6 +37,10 @@ additional starts differed only in messages.
   dungeon, the first differing action was dropping Phase Door under
   control and dropping a shot under the candidate. Both had zero scroll
   reads. [Matched town follow-up](https://github.com/diegoami/borg-zoo/issues/876#issuecomment-7282809785).
+  The four-save Cemetery expansion matched earned gold, pack, and stock.
+  The CL31 Warrior bought four Phase Doors in both arms. Three pairs
+  switched their first surplus drop from a Phase Door to oil or a cure.
+  No scroll reads were recorded. [Cemetery cohort and first actions](https://github.com/diegoami/borg-zoo/issues/876#issuecomment-7290392628).
 - **#845, five arms on 42d4ea40.** All 90 games reached 300,000 turns.
   No start reached DL10. Seven of 18 matched plays changed with the cure
   shopping values. The readiness and charged-stack toggles produced
