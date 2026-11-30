@@ -1,5 +1,18 @@
 # Findings
 
+## Readiness and Phase Door pilots, 2026-11-30
+
+- **#876, Phase Door valued without a hard requirement.** All 36 natural
+  games reached 300,000 turns. Control read two scrolls in town. Candidate
+  read one in the dungeon. Wallet-verified purchases fell 94 to 76 and
+  median departure stock fell six to four. Neither arm reached CL15.
+  [Read and purchase tables](https://github.com/diegoami/borg-zoo/issues/876#issuecomment-7282443977).
+- **#845, five arms on 42d4ea40.** All 90 games reached 300,000 turns.
+  No start reached DL10. Seven of 18 matched plays changed with the cure
+  shopping values. The readiness and charged-stack toggles produced
+  identical keys in this cohort. Named CCW purchases rose from 19 to 24
+  with shipped shopping. [Exposure and purchase tables](https://github.com/diegoami/borg-zoo/issues/845#issuecomment-7282162187).
+
 ## Vendored borg-rs v16 refresh, 2026-11-30
 
 - **Shipped core refresh (#867).** All 36 games reached 100,000 turns with
