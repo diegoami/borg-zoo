@@ -1,5 +1,12 @@
 # Findings
 
+## Track P 42d4ea40 long saves
+
+Eight of nine characters reached 3,000,000 turns. The Paladin died from poison
+at turn 360,920 on dungeon level 1. No games stalled, and the survivors gave
+40 checkpoints. The Paladin's verified replay and selected living saves are
+in Cemetery. [Per-class findings](https://github.com/diegoami/borg-zoo/issues/805#issuecomment-7288372843).
+
 ## Borg-rs vanilla Angband parity, 2026-11-30
 
 **Borg-rs #114, classes-18 pilot.** All 54 stock-settings attempts finished.
