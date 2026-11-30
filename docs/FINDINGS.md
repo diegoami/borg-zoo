@@ -10,8 +10,9 @@
 - **#891, Mage quiver on `c397a7fa`.** The shipped value of 30 freed one
   allocation on both starts. The Dunadan's last packing snapshot before
   first departure showed 80 shots in two allocations, against 89 in
-  three with the setting disabled. The Gnome dropped 35 shots and
-  stayed in town at the cap in both arms while repeatedly buying shovels.
+  three with the setting disabled. The Gnome dropped 35 shots with the
+  setting enabled. Both Gnome runs stayed in town at the cap while
+  repeatedly buying shovels.
   [Quiver findings](https://github.com/diegoami/borg-zoo/issues/891#issuecomment-7294798862).
 
 ## Track P later-start inventory on 7eb46e51
