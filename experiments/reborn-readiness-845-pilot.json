@@ -1,0 +1,26 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-readiness-845-pilot",
+  "issue": 845,
+  "definition": "definitions/reborn-readiness-845-pilot.yaml",
+  "question": "Do the shipped readiness gates, cure purchases and charged-stack choices change dungeon readiness and progress compared with the old values?",
+  "description": "Do the shipped readiness gates, cure purchases and charged-stack choices change dungeon readiness and progress compared with the old values? Generated from definitions/reborn-readiness-845-pilot.yaml: 5 arms on 4.2.6-reborn-rust-trackp-42d4ea40, suite classes-18-300k.",
+  "prespecified": "On the current Track P pin, match the five arms over 18 natural starts\nat 300,000 turns. Require verified settings, one binary, and every attempt\naccounted for. In before, report how many reached DL10. Compare outcomes,\nmaximum dungeon and character levels, and rescue/new-death pairs by class.\nAt DL9 and deeper, record explicit preparedness refusals, carried\nteleport uses and cure stock when evidenced, gold, and the first town\nreturn after DL10. Check charged-stack exposure and paired keys, and\nreport missing or unexercised evidence separately. This compares setting\nvalues on one build. Teleport accounting and shared resist logic apply\nto every arm. Keep raw evidence and report the pilot gate before expansion.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-42d4ea40"
+  ],
+  "profiles": [
+    "reborn-readiness-845-pilot-shipped",
+    "reborn-readiness-845-pilot-gates",
+    "reborn-readiness-845-pilot-shop",
+    "reborn-readiness-845-pilot-before",
+    "reborn-readiness-845-pilot-slots-off"
+  ],
+  "suites": [
+    "classes-18-300k"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-42d4ea40",
+  "control_profile": "reborn-readiness-845-pilot-before",
+  "retain_evidence": true,
+  "town_dump": true
+}
