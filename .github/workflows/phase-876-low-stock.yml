@@ -1,0 +1,46 @@
+name: Phase Door from a natural low-stock town return (#876)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/phase-876-low-stock.yml
+      - scenario-inputs/phase-876-town/low_stock.py
+permissions:
+  contents: read
+jobs:
+  low-stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 42d4ea407a10475d596e63c991667f4af46eb034
+          path: source-control
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 5bda48150a0b919b55a876c0c2fb89bbe788c03d
+          path: source-candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Find a real town return, then compare the verified checkpoint
+        run: >-
+          PYTHONPATH=. python3 scenario-inputs/phase-876-town/low_stock.py
+          source-control source-candidate "$RUNNER_TEMP/phase-876-low-stock"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-876-low-stock
+          path: ${{ runner.temp }}/phase-876-low-stock/
+          retention-days: 30
