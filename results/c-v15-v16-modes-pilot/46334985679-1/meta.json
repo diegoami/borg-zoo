@@ -1,0 +1,184 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "c-munchkin-only": {
+        "description": "borg-zoo#846 (c-v15-v16-modes-smoke.yaml): arm c-munchkin-only.",
+        "settings": {
+          "borg_lunal_mode": false,
+          "borg_munchkin_by_class": false,
+          "borg_munchkin_start": true,
+          "borg_self_lunal": false
+        },
+        "sha256": "73d39aef9015c62c9dfde6c0c47579144d2723de3417ae507e3da9af76571ecf"
+      },
+      "c-unrestricted": {
+        "description": "borg-zoo#846 (c-v15-v16-modes-smoke.yaml): arm c-unrestricted.",
+        "settings": {
+          "borg_lunal_mode": true,
+          "borg_munchkin_by_class": true,
+          "borg_munchkin_start": true,
+          "borg_self_lunal": true
+        },
+        "sha256": "5c8d8dd6dd4a564ea657d1965201ae00476aa59d0e002df079399c3c2fd76a0f"
+      },
+      "lunal": {
+        "description": "Lunal, the deep stair-scum path (borg_think_dungeon_lunal, borg_flow_take_lunal), munchkin off: borg_self_lunal enters the mode when the Borg is prepared for 15 levels deeper and maxdepth >= depth + 15 (borg-think-dungeon.c), so an arm needs a long suite - or a deep-start suite the zoo does not have yet - or it measures nothing. The 0101/0101a fixes live on this path and only exist from 4.2.6-bbc-9ca98661 on. borg_plays_risky must stay off (a risky Borg is in a hurry and never enters).",
+        "settings": {
+          "borg_lunal_mode": true,
+          "borg_munchkin_by_class": false,
+          "borg_munchkin_start": false,
+          "borg_self_lunal": true
+        },
+        "sha256": "d820c03c4c30bdacff41e01288c181ad302dd4efbf2122621797b5cf740f9d65"
+      },
+      "normal": {
+        "description": "Ordinary play with every mode flag pinned off: no munchkin start, no munchkin by class, no Lunal. The arm every change can be checked against. Only builds that know borg_munchkin_by_class (better-borg-c fd683ced and later) can run it; older builds ignore the unknown setting, the observer cannot verify it, and the run is a config_error.",
+        "settings": {
+          "borg_lunal_mode": false,
+          "borg_munchkin_by_class": false,
+          "borg_munchkin_start": false,
+          "borg_self_lunal": false
+        },
+        "sha256": "b67c601bb7ce659bfef67b5aca175f7656c1423e8f5d68d79bbe6c20d1c40d20"
+      }
+    },
+    "specimens": {
+      "4.2.6-bbc-m15": {
+        "carries": 137,
+        "label": "better-borg-c milestone 15 (tag 4.2.6-impact-v15, 2026-11-19): official angband master 574b618c with 137 carried C Borg fixes (review issue better-borg-c#547). Same game commit as angband-574b618-original.",
+        "mode_side": "post",
+        "ref": "646ebfc2a3a80a0caf87f1ab72fe4bcee0d94343",
+        "repository": "diegoami/patched-borg-c",
+        "source": "https://github.com/diegoami/patched-borg-c/blob/646ebfc2a3a80a0caf87f1ab72fe4bcee0d94343/docs/measurement/IMPACT-MILESTONE15.md",
+        "tag": "4.2.6-impact-v15"
+      },
+      "4.2.6-bbc-m16": {
+        "kind": "better-borg-c",
+        "label": "Native C impact v16 on official Angband c14fa18b, approved Zoo #846 runtime pin.",
+        "mode_side": "post",
+        "ref": "83e3827614c5812889e7fd79e1154f64352c7452",
+        "repository": "diegoami/patched-borg-c",
+        "source": "https://github.com/diegoami/patched-borg-c/commit/83e3827614c5812889e7fd79e1154f64352c7452"
+      }
+    },
+    "suites": {
+      "classes-18": {
+        "birth": "assigned",
+        "cap": 100000,
+        "characters": {
+          "classes": [
+            "Warrior",
+            "Mage",
+            "Druid",
+            "Priest",
+            "Necromancer",
+            "Paladin",
+            "Rogue",
+            "Ranger",
+            "Blackguard"
+          ],
+          "races": [
+            "Human",
+            "Half-Elf",
+            "Elf",
+            "Hobbit",
+            "Gnome",
+            "Dwarf",
+            "Half-Orc",
+            "Half-Troll",
+            "Dunadan",
+            "High-Elf",
+            "Kobold"
+          ]
+        },
+        "description": "Every class twice: 18 fresh seeds, 100,000 engine turns, classes dealt and races cycled as in classes-1800. A smoke suite for assigned births.",
+        "role": "pilot",
+        "saves": false,
+        "seed_rule": {
+          "count": 18,
+          "generator": "sha256-v1"
+        },
+        "seeds": [
+          1085222502,
+          1548306106,
+          102023799,
+          1569794094,
+          300036923,
+          766958386,
+          1502695781,
+          226104090,
+          1472012981,
+          1019921749,
+          801785300,
+          934061548,
+          592068863,
+          1574344917,
+          661409606,
+          1381972077,
+          1739161339,
+          888896726
+        ],
+        "stall_seconds": 90,
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-11-30 01:48 UTC",
+  "environment": {
+    "arg_orders": [],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-bbc-m15",
+    "control_profile": "normal",
+    "definition": "definitions/c-v15-v16-modes-pilot.yaml",
+    "description": "How do the v16 official import and carried C Borg fixes change survival and progress compared with v15 in each explicit mode profile? Generated from definitions/c-v15-v16-modes-pilot.yaml: 4 arms on 4.2.6-bbc-m15, 4.2.6-bbc-m16, suite classes-18.",
+    "issue": 846,
+    "name": "c-v15-v16-modes-pilot",
+    "prespecified": "Pilot on classes-18, the first 18 assigned starts in the v15 class suite.\nCompare v16 with v15 within each profile at 100,000 engine turns. Report\nmatched starts, alive at cap, deaths, stalls, timeouts and invalid results,\npaired rescues and newly killed starts, and depth and character level per\nprofile. Count native Munchkin and Lunal action notes per cell, separate from\nconfigured permission. Mark a mode without observed action as unexercised.\nThis estimates the combined milestone, including the upstream import.\nNo larger tier follows without approval.",
+    "profiles": [
+      "normal",
+      "c-munchkin-only",
+      "lunal",
+      "c-unrestricted"
+    ],
+    "question": "How do the v16 official import and carried C Borg fixes change survival and progress compared with v15 in each explicit mode profile?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-bbc-m15",
+      "4.2.6-bbc-m16"
+    ],
+    "suites": [
+      "classes-18"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "46334985679-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/46334985679",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "eed94c30b617633e246898ea7213003f7df3083a"
+}
