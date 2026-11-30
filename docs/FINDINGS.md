@@ -1,5 +1,27 @@
 # Findings
 
+## Track P item and shopping pilots, 2026-11-30
+
+- **Home replacement scoring (#848).** All 54 games archived. All 18 early
+  pairs matched keys. Six of nine long pairs diverged, with the same poison
+  death in both arms. The candidate Blackguard dropped nine Phase Door
+  scrolls at the first divergent action sequence and reached DL10 versus
+  DL20 before. [Paired outcomes and Home stocks](https://github.com/diegoami/borg-zoo/issues/848#issuecomment-7265878125).
+- **Phase Door reserve (#858).** All 36 games reached 200,000 turns. Buying fell
+  from 96 to 68 scrolls. The six Priest, Ranger and Blackguard games changed
+  play but never logged a dungeon read. The 6,000-gold threshold was never
+  reached. [Purchases and departure stacks](https://github.com/diegoami/borg-zoo/issues/858#issuecomment-7265629546).
+- **Dragon’s Breath and Dispel Undead (#854).** On one matched level-15 Warrior
+  start, the wand arm reached the cap and the disabled arm died to a wolf.
+  No Dispel Undead use was recorded. [Per-class outcomes](https://github.com/diegoami/borg-zoo/issues/854#issuecomment-7265522279).
+- **Mushrooms (#855).** Second Sight changed two of six matched starts. All
+  arms had six deaths. No Emergency use or verified rod drain was observed.
+  [Matched cases](https://github.com/diegoami/borg-zoo/issues/855#issuecomment-7265522053).
+- **Confusion cures (#856).** With staff use disabled, the level-15 Ranger
+  dropped the charged staff at the first divergent turn. The enabled game
+  carried it unused and reached the cap, while the disabled game died.
+  [Outcome and divergence](https://github.com/diegoami/borg-zoo/issues/856#issuecomment-7265571423).
+
 - **#837, advanced Blackguard wallets.** All eight CL5 and CL10 cases verified
   their matched opening stock and kit and entered DL1. A 125-gold reserve left
   more gold at all four wallets and increased verified Recall purchases by one
