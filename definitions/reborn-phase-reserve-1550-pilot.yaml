@@ -1,0 +1,35 @@
+name: reborn-phase-reserve-1550-pilot
+issue: 858
+question: >-
+  With the Phase Door reserve at 3 for every class and no extra copies for a rich Borg (as shipped by
+  borg-reborn-rs #1553), does the Borg run out of Phase Door in the dungeon more often than with the old
+  class reserves (Priest 8, Ranger 10, Blackguard 10) and the purse's 3 extra copies, and what does the
+  gold go to instead?
+tier: pilot
+suite: classes-1800-200k-pilot
+specimen:
+  name: 4.2.6-reborn-rust-trackp-57fefae8
+  repository: diegoami/borg-reborn-rs
+  ref: 57fefae866167f4cba6af3ae1e2c4ee446f02731
+  label: "Track P 57fefae8 (#1553: Phase Door reserve 3 for every class, base-reserve gates), shipped borg-rs core."
+  scary_lists:
+    scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+arms:
+  ship: {}
+  old: {borg_param_town_phase_reserve__priest: 8, borg_param_town_phase_reserve__ranger: 10, borg_param_town_phase_reserve__blackguard: 10, borg_param_town_wealth_escape_copies: 3}
+control: [old]
+extra: {retain_evidence: true, town_dump: true}
+prespecified: |
+  Descriptive pilot (RULES 14), ship against old, paired by start, reported per class and in all. Verify all
+  36 cells, their effective settings, one binary and populated town-plan receipts.
+  Primary: the number of times per game the Phase Door stack hits zero in the dungeon (count it as #863 did:
+  carried Phase Door going from 1 or more to 0 away from town), and the games with any.
+  Secondary, per game: Phase Door carried at each departure from town (median, minimum, and the share of
+  departures with 5 or fewer and with 2 or fewer); Phase Door bought (copies and gold); Phase Door read in
+  the dungeon; what else was bought with the gold (by resolved kind, in particular healing potions and
+  Cure Serious/Critical Wounds); outcome at the cap (alive / death with cause / borg_stopped), max CL
+  (ledger) and max DL; the first turn the game diverges from its old twin and what it was doing.
+  Report separately the departures where the purse after urgent needs was at least 6,000 gold (where
+  town_wealth_escape_copies acts) and say how many there were.
+  Gate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.

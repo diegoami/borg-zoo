@@ -14577,6 +14577,26 @@
         "borg_town_plan": 1,
         "borg_param_town_confusion_cure_reserve": 1
       }
+    },
+    "reborn-phase-reserve-1550-pilot-ship": {
+      "description": "borg-zoo#858 (reborn-phase-reserve-1550-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-phase-reserve-1550-pilot-old": {
+      "description": "borg-zoo#858 (reborn-phase-reserve-1550-pilot.yaml): arm old.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_phase_reserve__priest": 8,
+        "borg_param_town_phase_reserve__ranger": 10,
+        "borg_param_town_phase_reserve__blackguard": 10,
+        "borg_param_town_wealth_escape_copies": 3
+      }
     }
   }
 }
