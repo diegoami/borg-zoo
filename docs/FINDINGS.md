@@ -1,5 +1,15 @@
 # Findings
 
+## Native C v15 versus v16, 2026-11-30
+
+**#846, paired four-profile pilot.** All 144 games were archived with verified
+settings under the same observer. Normal-only deaths fell from eight to six.
+Munchkin-only deaths rose from eight to ten, and unrestricted had two v16
+stalls alongside one fewer death. All five stalls were Blackguard Munchkin
+stair loops. Seed 888896726 stalled at turn 10,229 under two v16 profiles.
+No Lunal action was observed. The pilot matches the #432 assignment pattern
+using its own 18 seeds. [Paired results and replay target](https://github.com/diegoami/borg-zoo/issues/846#issuecomment-7266474391).
+
 ## Track P item and shopping pilots, 2026-11-30
 
 - **Home replacement scoring (#848).** All 54 games archived. All 18 early
