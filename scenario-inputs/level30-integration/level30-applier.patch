@@ -1,0 +1,93 @@
+--- a/engine/frontend/synthetic-build.c
++++ b/engine/frontend/synthetic-build.c
+@@ -24,6 +24,7 @@
+ 
+ #define BUILD_LIMIT 16384
+ #define ITEMS_LIMIT 48
++#define APPLIED_LEVEL_LIMIT 30
+ #define ENGINE_PIN SYNTHETIC_ENGINE_PIN
+ 
+ static void fail(void) { quit("borgh: invalid or unsupported synthetic character build"); }
+@@ -167,7 +168,7 @@
+      * points and mana are then replaced and checked against the native
+      * calculation). Spell knowledge is not restored. */
+     if (identity[0] != player->race->ridx || identity[1] != player->class->cidx ||
+-        identity[2] < 1 || identity[2] > 15 || player->body.count > 64 ||
++        identity[2] < 1 || identity[2] > APPLIED_LEVEL_LIMIT || player->body.count > 64 ||
+         vitals[0] < 0 || vitals[0] > 100000000 || vitals[1] < 0 || vitals[1] > 100000000 ||
+         vitals[2] < 1 || vitals[2] > 10000 || vitals[3] < 0 || vitals[3] > 10000 || observed[0] < 0 ||
+         observed[1] < 0 || observed[1] > vitals[2] || observed[2] < 0 || observed[2] > vitals[3]) fail();
+--- a/harness/capabilities.json
++++ b/harness/capabilities.json
+@@ -6,7 +6,7 @@
+   "character_build_support": {
+     "race_idx": 0,
+     "class_idx": 0,
+-    "maximum_level": 15,
++    "maximum_level": 30,
+     "maximum_bytes": 16384,
+     "items": "mundane base-kind properties with combat bonuses, charges, fuel and awareness",
+     "unsupported": ["artifacts", "egos", "curses", "brands", "slays", "nonzero item stat modifiers", "nondefault kind flags or elements"]
+--- a/harness/README.md
++++ b/harness/README.md
+@@ -203,8 +203,7 @@
+ The P1 native adapter is restricted to the character the run started (the
+ record's race and class must be the ones the harness birthed, any of them;
+ #1378 lifted the Human Warrior limit for applying a record, with Ranger and
+-Necromancer fixtures; capture from play is still Human Warrior only), levels
+-1..15, and mundane base-kind items with their observed quantities, combat
++Necromancer fixtures). It applies levels 1..30 and mundane base-kind items with their observed quantities, combat
+ bonuses, charges/fuel, equipped slots and kind awareness. It does not
+ restore spell knowledge. It rejects artifacts,
+ egos, curses, brands/slays, nonzero item modifiers, changed kind flags/elements,
+@@ -221,7 +220,8 @@
+ an exact copy of the source game's state. The engine records initial level and
+ maximum HP/SP so the suite can check the actual application.
+ 
+-Capture a tier from ordinary measured play with:
++Capture from ordinary measured play is limited to Human Warriors at levels
++1..15. For a supported capture, use:
+ 
+ ```sh
+ RUN_TIMEOUT_SECONDS=30 harness/run.sh /tmp/tier-source 101 0 0 20000 menu \
+--- a/engine/tests/test_character_build.py
++++ b/engine/tests/test_character_build.py
+@@ -53,6 +53,38 @@
+         for name in ('keys.log', 'state.log', 'messages.log'):
+             self.assertEqual((runs[0] / name).read_bytes(), (runs[1] / name).read_bytes())
+         self.assertFalse((self.base / 'natural').exists())
++
++    def test_declared_level30_starts_with_native_vitals_on_both_cores(self):
++        record = self.base / 'warrior-level30.build'
++        # A declared tier, using the observed fixture's kit, stats and HP rolls.
++        original = FIXTURE.read_text()
++        level30 = original.replace('identity:0:0:5', 'identity:0:0:30')
++        level30 = level30.replace('observed:18057:58:0', 'observed:18057:366:0')
++        level30 = level30.replace('vitals:70:84:72:0', 'vitals:75000:84:366:0')
++        record.write_text(level30)
++        digest = hashlib.sha256(record.read_bytes()).hexdigest()
++        for core in ('reborn', 'borg-rs'):
++            with self.subTest(core=core):
++                self.env['BORG_CORE'] = core
++                out, result = self.launch(core, extra=('-start-build', str(record)), turns=200)
++                self.assertEqual(result.returncode, 0, result.stderr)
++                summary = json.loads((out / 'summary.json').read_text())
++                self.assertIs(summary['synthetic'], True)
++                self.assertIs(summary['loaded'], False)
++                self.assertEqual(summary['initial_cave_depth'], 10)
++                self.assertEqual(summary['start_build_sha256'], digest)
++                self.assertEqual((summary['initial_clevel'], summary['initial_max_hp'],
++                                  summary['initial_max_sp']), (30, 366, 0))
++                self.assertIn('hp366/366', (out / 'state.log').read_text().splitlines()[0])
++
++        level31 = level30.replace('identity:0:0:30', 'identity:0:0:31')
++        level31 = level31.replace('observed:18057:366:0', 'observed:18057:378:0')
++        level31 = level31.replace('vitals:75000:84:366:0', 'vitals:100000:84:378:0')
++        record.write_text(level31)
++        out, result = self.launch('above-bound', extra=('-start-build', str(record)), turns=200)
++        self.assertNotEqual(result.returncode, 0)
++        self.assertIn('invalid or unsupported synthetic character build', (out / 'stderr.log').read_text())
++        self.assertFalse((out / 'summary.json').exists())
+ 
+     def test_capture_is_a_read_only_diagnostic_with_an_engine_digest(self):
+         record = self.base / 'observed.build'

@@ -1,0 +1,32 @@
+name: Level-30 native start integration proof
+on:
+  pull_request:
+    paths:
+      - .github/workflows/level30-integration.yml
+      - scenario-inputs/level30-integration/**
+permissions:
+  contents: read
+jobs:
+  level30:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 42d4ea407a10475d596e63c991667f4af46eb034
+          path: source
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Apply the integration patch and test native starts
+        working-directory: source
+        run: |
+          git apply --check ../scenario-inputs/level30-integration/level30-applier.patch
+          git apply ../scenario-inputs/level30-integration/level30-applier.patch
+          BORG_IMPL=rust harness/build.sh
+          python3 -m unittest discover -s engine/tests -p test_character_build.py -k declared_level30
+          python3 -m unittest discover -s engine/tests -p test_character_build.py -k observed_tier
