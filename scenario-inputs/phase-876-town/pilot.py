@@ -59,7 +59,7 @@ def build_environment(source, root):
 
 
 def run_visit(arm, source, root, saved, case, env):
-    start, end = case['turn'], case['turn'] + 20000
+    start, end = case['turn'], case['turn'] + case.get('turn_budget', 20000)
     seed, race, cls = case['seed'], case['race_idx'], case['class_idx']
     gold, level = case['gold'], case['level']
     out = root/'run'

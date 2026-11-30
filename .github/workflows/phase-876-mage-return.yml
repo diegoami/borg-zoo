@@ -1,0 +1,54 @@
+name: Phase Door from a natural town return (#876)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/phase-876-mage-return.yml
+      - scenario-inputs/phase-876-town/mage_return.py
+permissions:
+  contents: read
+jobs:
+  mage-return:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 42d4ea407a10475d596e63c991667f4af46eb034
+          path: source-control
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 5bda48150a0b919b55a876c0c2fb89bbe788c03d
+          path: source-candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: 95ad88a5b0844cb2c186929e76d0cb312b191dca
+          path: cemetery-save
+          persist-credentials: false
+          sparse-checkout: characters/saves/371853485d5117d8e9fed6108149d6a284bb91bf52cd8dc232421686bb0375ba.save.gz
+          sparse-checkout-cone-mode: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Compare from a verified natural town return
+        run: >-
+          PYTHONPATH=. python3 scenario-inputs/phase-876-town/mage_return.py
+          source-control source-candidate cemetery-save "$RUNNER_TEMP/phase-876-mage-return"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-876-mage-return
+          path: ${{ runner.temp }}/phase-876-mage-return/
+          retention-days: 30
