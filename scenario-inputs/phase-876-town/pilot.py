@@ -16,7 +16,7 @@ NATIVE = runpy.run_path(str(ROOT / 'scenario-inputs/wallet-837/pilot.py'))
 SOURCE_SHA = 'f4a7bcc2656c6452b3ee1d576995f24382e0da5b6132ecdfa7a7ac473eec1ded'
 PINS = {'control': '42d4ea407a10475d596e63c991667f4af46eb034',
         'candidate': '5bda48150a0b919b55a876c0c2fb89bbe788c03d'}
-START, END = 841228, 861228
+START = 841228
 GOLD = 1641
 READ = re.compile(r'^# Reading Scrolls? of Phase Door\b')
 REMAINING = re.compile(r'^You have (?:no more|\d+|an?) Scrolls? of Phase Door\b')

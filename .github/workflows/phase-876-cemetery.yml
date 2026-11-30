@@ -50,3 +50,28 @@ jobs:
           name: phase-876-cemetery-${{ matrix.arm }}
           path: ${{ runner.temp }}/phase-876-cemetery/
           retention-days: 30
+  pair:
+    needs: town
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phase-876-cemetery-*
+          path: paired
+      - name: Verify identical starting state across both builds
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          def cells(arm):
+              path = Path('paired') / f'phase-876-cemetery-{arm}' / 'cells.jsonl'
+              rows = [json.loads(line) for line in path.read_text().splitlines()]
+              return {row['case']['id']: row for row in rows}
+          control, candidate = cells('control'), cells('candidate')
+          assert control.keys() == candidate.keys() and len(control) == 4
+          for name, a in control.items():
+              b = candidate[name]
+              assert all(a[k] == b[k] for k in ('case','first_state','opening_town')), name
+          print('Matched all four original saves, wallets, kits and store stocks.')
+          PY
