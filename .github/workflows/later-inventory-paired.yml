@@ -1,0 +1,52 @@
+name: Later-start quiver and digger pilots (#891, #892)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/later-inventory-paired.yml
+      - scenario-inputs/later-inventory-paired/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: later-inventory-paired-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {issue: 891, shard: 0, pin: c397a7fa9c12142bb899f4b01db78d518348cb36}
+          - {issue: 892, shard: 0, pin: 1b25940313fd34d5768b5c5ac579e144620271e1}
+          - {issue: 892, shard: 1, pin: 1b25940313fd34d5768b5c5ac579e144620271e1}
+          - {issue: 892, shard: 2, pin: 1b25940313fd34d5768b5c5ac579e144620271e1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: ${{ matrix.pin }}
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Run both settings from the same original saves
+        run: >-
+          PYTHONPATH=. python3 scenario-inputs/later-inventory-paired/run.py
+          ${{ matrix.issue }} ${{ matrix.shard }} source "$RUNNER_TEMP/later-inventory-paired"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: later-inventory-${{ matrix.issue }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/later-inventory-paired/
+          retention-days: 90
