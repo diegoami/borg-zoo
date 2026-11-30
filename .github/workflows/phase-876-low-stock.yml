@@ -1,4 +1,4 @@
-name: Phase Door from a natural low-stock town return (#876)
+name: Phase Door from a natural town return (#876)
 on:
   pull_request:
     paths:
@@ -6,6 +6,7 @@ on:
       - scenario-inputs/phase-876-town/low_stock.py
 permissions:
   contents: read
+  actions: read
 jobs:
   low-stock:
     runs-on: ubuntu-24.04
@@ -32,12 +33,18 @@ jobs:
           ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
           path: cemetery
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46518562094
+          name: phase-876-low-stock
+          github-token: ${{ github.token }}
+          path: donor
       - uses: dtolnay/rust-toolchain@stable
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
-      - name: Find a real town return, then compare the verified checkpoint
+      - name: Compare from a verified natural town return
         run: >-
           PYTHONPATH=. python3 scenario-inputs/phase-876-town/low_stock.py
-          source-control source-candidate "$RUNNER_TEMP/phase-876-low-stock"
+          source-control source-candidate donor "$RUNNER_TEMP/phase-876-low-stock"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

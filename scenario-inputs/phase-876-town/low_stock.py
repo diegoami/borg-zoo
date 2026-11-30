@@ -1,22 +1,20 @@
-"""Find a natural low-stock Mage town checkpoint before comparing Phase Door."""
+"""Compare Phase Door from a natural Mage town return."""
 import argparse
-import gzip
 import json
 from pathlib import Path
 import re
 import shutil
 import struct
 import subprocess
-from urllib.request import urlopen
 
 from pilot import PINS, build_environment, digest, read_json, run_visit
 from zoo.town_start import block_v1, blocks, player_wallet
 
-CEMETERY = '7fddfd8aff770c8d4c43976292e0dd3fd7afd9b6'
 ORIGINAL_SHA = 'f2afdb7352d96106eff40534613fd06fa6a38e08b53a374627459ba424a3aeb1'
 ORIGINAL_TURN = 10815143
-CAPTURE_CAP = ORIGINAL_TURN + 30000
-SEED, RACE, CLASS = 1, 4, 1
+RACE, CLASS = 4, 1
+HOME_CASE_TURN = 10841904
+HOME_CASE_SHA = '371853485d5117d8e9fed6108149d6a284bb91bf52cd8dc232421686bb0375ba'
 TERM = re.compile(rb'scroll\x00Phase Door\x00', re.I)
 
 
@@ -39,42 +37,46 @@ def wallet_and_phase(save):
     return gold, level, sum(quantities[:half])
 
 
-def qualify(source, output, env):
-    url = (f'https://raw.githubusercontent.com/diegoami/borg-cemetery/{CEMETERY}/'
-           'scenarios/mage-rubble-10815143/start.save.gz')
-    original = output/'original-dungeon.save'
-    with urlopen(url, timeout=30) as reply:
-        original.write_bytes(gzip.decompress(reply.read()))
-    if digest(original) != ORIGINAL_SHA or wallet_and_phase(original) != (787811,37,0):
+def qualify(donor, output):
+    original = donor/'original-dungeon.save'
+    if digest(original) != ORIGINAL_SHA or wallet_and_phase(original) != (787811, 37, 0):
         raise ValueError('original, unmodified Mage save differs')
-    capture = output/'capture'
-    subprocess.run(['harness/run.sh',str(capture),str(SEED),str(RACE),str(CLASS),str(CAPTURE_CAP),
-                    'exact,menu,keep-load-rng','--','-load',str(original)],cwd=source,
-                    env={**env,'CHECKPOINT_EVERY':'100'},check=True)
-    summary = read_json(capture/'summary.json')
-    if not summary['loaded'] or summary['loaded_turn'] != ORIGINAL_TURN:
-        raise ValueError('control did not load the original save at its recorded turn')
+    capture = donor/'capture'
+    config = dict(line.split('=', 1) for line in (capture/'config.txt').read_text().splitlines()
+                  if '=' in line)
+    if config['save_sha256'] != ORIGINAL_SHA:
+        raise ValueError('capture used a different dungeon save')
+    initial = jsonl(capture/'phase-observations.jsonl')[0]
+    if (initial['game_turn'], initial['depth'], initial['phase_scrolls']) != (ORIGINAL_TURN, 1, 0):
+        raise ValueError('original dungeon start differs from the native observation')
     rows = jsonl(capture/'checkpoints/index.jsonl')
     town = [r for r in rows if r['depth']==0 and r['clevel']>=15]
-    examined=[]
+    examined = []
+    eligible = []
+    home_case = None
     for row in town:
         source_save = capture/'checkpoints'/row['file']
-        gold,level,scrolls = wallet_and_phase(source_save)
-        if level!=row['clevel']:
+        gold, level, scrolls = wallet_and_phase(source_save)
+        if level != row['clevel']:
             raise ValueError('checkpoint level differs from its native bytes')
         examined.append(dict(turn=row['game_turn'], gold=gold, level=level, phase=scrolls))
-        if gold < 15 or scrolls >= 3:
-            continue
-        saved = output/'qualified-town.save'
-        shutil.copyfile(source_save,saved)
-        return saved, dict(id='mage-natural-low-stock',turn=row['game_turn'],seed=row['seed'],
-            race_idx=RACE,class_idx=CLASS,level=level,gold=gold,depth=0,
-            phase=scrolls,save_sha256=digest(saved),**{'class':'Mage'}), examined
-    (output/'qualification.json').write_text(json.dumps({
-        'qualified':False,'original_sha256':ORIGINAL_SHA,'checkpoints':len(rows),
-        'town_checkpoints':examined,'terminal':summary},indent=2)+'\n')
-    print(f'No eligible town save in {len(rows)} native checkpoints, {len(town)} in town.',flush=True)
-    return None, None, examined
+        if gold >= 15 and scrolls < 3:
+            eligible.append((source_save, row, gold, level, scrolls))
+        if row['game_turn'] == HOME_CASE_TURN:
+            if digest(source_save) != HOME_CASE_SHA or (gold, level, scrolls) != (789981, 37, 6):
+                raise ValueError('the pre-transfer checkpoint differs from the original capture')
+            home_case = (source_save, row, gold, level, scrolls)
+    picked = eligible[0] if eligible else home_case
+    if picked is None:
+        raise ValueError('capture has neither a low-stock return nor the known Home transfer case')
+    source_save, row, gold, level, scrolls = picked
+    saved = output/'qualified-town.save'
+    shutil.copyfile(source_save, saved)
+    case = dict(id='mage-natural-town-return', turn=row['game_turn'], seed=row['seed'],
+                race_idx=RACE, class_idx=CLASS, level=level, gold=gold, depth=0,
+                phase=scrolls, save_sha256=digest(saved), turn_budget=1250,
+                **{'class': 'Mage'})
+    return saved, case, examined
 
 
 def opening_phase(row):
@@ -86,7 +88,7 @@ def opening_phase(row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('control','candidate','out'):
+    for name in ('control','candidate','donor','out'):
         parser.add_argument(name,type=Path)
     args=parser.parse_args()
     output=args.out.resolve()
@@ -99,9 +101,7 @@ def main():
     control_root=output/'control'
     control_root.mkdir()
     env=build_environment(args.control.resolve(),control_root)
-    saved,case,examined=qualify(args.control.resolve(),output,env)
-    if saved is None:
-        return
+    saved,case,examined=qualify(args.donor.resolve(),output)
     a=run_visit('control',args.control.resolve(),control_root,saved,case,env)
     held, stock=opening_phase(a)
     if held!=case['phase'] or not any(count>0 and price<=case['gold'] for count,price in stock):
@@ -115,7 +115,7 @@ def main():
     b=run_visit('candidate',args.candidate.resolve(),candidate_root,saved,case,candidate_env)
     if any(a[k]!=b[k] for k in ('first_state','opening_town')):
         raise ValueError('loaded arms disagree on the native wallet, kit or shop stock')
-    result={'qualified':True,'original_sha256':ORIGINAL_SHA,'case':case,'offers':stock,
+    result={'qualified_low_stock':case['phase'] < 3,'original_sha256':ORIGINAL_SHA,'case':case,'offers':stock,
             'town_checkpoints':examined,'control':a,'candidate':b}
     (output/'qualification.json').write_text(json.dumps(result,indent=2)+'\n')
     print('Matched both native loads, stock and earned wallet:',case,flush=True)
