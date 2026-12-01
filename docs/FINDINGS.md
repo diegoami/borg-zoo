@@ -1,5 +1,25 @@
 # Findings
 
+## Calibration of town buying and dungeon shedding
+
+- **#895, carry and shedding.** The 108 fresh-birth cells on `6934e683`
+  all reached the cap with zero slowed-drop decisions. Removing loot room
+  changed all 18 paired games. In 18 follow-up cells on three original
+  characters, slack zero shed 52 items, while slack 20 and 40 shed zero and
+  played identically on all 21 combined starts. The 20/50 price pair bought
+  20 fewer oil flasks on the Priest and two more on the Warrior.
+  [Fresh and saved results](https://github.com/diegoami/borg-zoo/issues/895#issuecomment-7311594820).
+- **#896, buying controls on `e1ce7490`.** Same-visit reacquisitions of
+  supply kinds were 27 with both settings off, 11 with the slot fix alone,
+  10 with the guard alone, and nine with both. Turning only the guard off
+  changed two of 18 games, including a Mage's oil repurchase. All 72 cells
+  reached the cap alive. [Four-arm findings](https://github.com/diegoami/borg-zoo/issues/896#issuecomment-7311519160).
+- **#897, eight original saves on `e1ce7490`.** The shipped settings removed
+  all six observed same-visit reacquisitions. All 16 cells reached their
+  caps alive and every character entered the dungeon. The CL24 Druid
+  still bought Recharging and left by the stairs with two Recall scrolls.
+  [Saved-start findings](https://github.com/diegoami/borg-zoo/issues/897#issuecomment-7311183863).
+
 ## Paired digger and quiver pilots from original later-game saves
 
 - **#892, one digger on `1b259403`.** Across 11 paired starts, the setting
