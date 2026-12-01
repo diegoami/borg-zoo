@@ -1,0 +1,30 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-hopeless-fight-1678-pilot",
+  "issue": 904,
+  "definition": "definitions/reborn-hopeless-fight-1678-pilot.yaml",
+  "question": "On borg-reborn-rs#1679 (80acb80b), does the hopeless-fight branch (hopeless_fight 1) change deaths, and how often does it fire in ordinary play, how often on fights the ship twin survives, and what do its early Recall trips cost in depth and level? The race-only arm (the horde verdict disabled by hopeless_min_attackers 100) isolates the optimistic #759 race trigger.",
+  "description": "On borg-reborn-rs#1679 (80acb80b), does the hopeless-fight branch (hopeless_fight 1) change deaths, and how often does it fire in ordinary play, how often on fights the ship twin survives, and what do its early Recall trips cost in depth and level? The race-only arm (the horde verdict disabled by hopeless_min_attackers 100) isolates the optimistic #759 race trigger. Generated from definitions/reborn-hopeless-fight-1678-pilot.yaml: 3 arms on 4.2.6-reborn-rust-trackp-hopeless-80acb80b, suite classes-1800-200k-pilot.",
+  "prespecified": "Descriptive pilot (RULES 14): each arm against ship, paired by start, per class and in all. No claim of\nimprovement. Verify every cell, its effective settings (ship: hopeless_fight 0; the other arms differ only in their\nlisted values) and one binary.\nPrimary, per game: outcome at the cap (alive / death with cause / borg_stopped), max CL (ledger) and max DL.\nAlso report, per game, from messages.log notes tagged (#1678):\n- fires: \"# Hopeless fight (\" notes, by trigger (horde verdict lost / optimistic race lost), per 1,000 dungeon game turns;\n- horde verdicts: \"# Horde verdict:\" notes, lost and won, with their attacker counts;\n- escapes: \"teleporting out\", \"reading Recall\" (with the #758 forecast \"allows\" / \"refuses: overridden\"),\n  \"walking to a reachable staircase\", \"surrounded ... Phase Door\", \"cure at\", \"safe, holding a turn\";\n- town visits and game turns spent in town;\n- false alarms: fires whose ship twin, at the same start, did not die within 5,000 game turns of that fire's turn;\n- for every ship death, whether the hopeless twin fired before that death's turn, and its outcome;\n- identical games (the branch never fired), and the first turn a game diverges from its ship twin.\nGate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-hopeless-80acb80b"
+  ],
+  "profiles": [
+    "reborn-hopeless-fight-1678-pilot-ship",
+    "reborn-hopeless-fight-1678-pilot-hopeless",
+    "reborn-hopeless-fight-1678-pilot-race-only"
+  ],
+  "suites": [
+    "classes-1800-200k-pilot"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-hopeless-80acb80b",
+  "control_profile": "reborn-hopeless-fight-1678-pilot-ship",
+  "retain_evidence": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-hopeless-80acb80b": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 3
+  }
+}

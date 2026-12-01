@@ -14829,6 +14829,71 @@
         "borg_town_plan": 1,
         "borg_param_town_partial_no_slot_cost": 0
       }
+    },
+    "reborn-hopeless-fight-1678-pilot-ship": {
+      "description": "borg-zoo#904 (reborn-hopeless-fight-1678-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-hopeless-fight-1678-pilot-hopeless": {
+      "description": "borg-zoo#904 (reborn-hopeless-fight-1678-pilot.yaml): arm hopeless.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_hopeless_fight": 1
+      }
+    },
+    "reborn-hopeless-fight-1678-pilot-race-only": {
+      "description": "borg-zoo#904 (reborn-hopeless-fight-1678-pilot.yaml): arm race-only.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_hopeless_fight": 1,
+        "borg_param_hopeless_min_attackers": 100
+      }
+    },
+    "reborn-carry-speed-1680-pilot-ship": {
+      "description": "borg-zoo#905 (reborn-carry-speed-1680-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-carry-speed-1680-pilot-old": {
+      "description": "borg-zoo#905 (reborn-carry-speed-1680-pilot.yaml): arm old.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_junk_slow_shed_slack_points": -1,
+        "borg_param_town_carry_speed_percent": 10,
+        "borg_param_town_carry_speed_growth": 200
+      }
+    },
+    "reborn-carry-speed-1680-pilot-slack-only": {
+      "description": "borg-zoo#905 (reborn-carry-speed-1680-pilot.yaml): arm slack-only.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_carry_speed_percent": 10,
+        "borg_param_town_carry_speed_growth": 200
+      }
+    },
+    "reborn-carry-speed-1680-pilot-price-only": {
+      "description": "borg-zoo#905 (reborn-carry-speed-1680-pilot.yaml): arm price-only.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_junk_slow_shed_slack_points": -1
+      }
     }
   }
 }

@@ -1,0 +1,44 @@
+name: reborn-hopeless-fight-1678-pilot
+question: >-
+  On borg-reborn-rs#1679 (80acb80b), does the hopeless-fight branch (hopeless_fight 1) change deaths, and how often
+  does it fire in ordinary play, how often on fights the ship twin survives, and what do its early Recall trips cost
+  in depth and level? The race-only arm (the horde verdict disabled by hopeless_min_attackers 100) isolates the
+  optimistic #759 race trigger.
+issue: 904
+tier: pilot
+suite: classes-1800-200k-pilot
+specimen:
+  name: 4.2.6-reborn-rust-trackp-hopeless-80acb80b
+  repository: diegoami/borg-reborn-rs
+  ref: 80acb80b475744eefe29a3065ce06029abb95316
+  label: "PR #1679 head 80acb80b: the hopeless-fight branch (#1678), off by default; shipped borg-rs core."
+  scary_lists:
+    scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+arms:
+  ship: {}
+  hopeless:
+    borg_param_hopeless_fight: 1
+  race-only:
+    borg_param_hopeless_fight: 1
+    borg_param_hopeless_min_attackers: 100
+control: [ship]
+extra:
+  retain_evidence: true
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-hopeless-80acb80b: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 3}
+prespecified: |
+  Descriptive pilot (RULES 14): each arm against ship, paired by start, per class and in all. No claim of
+  improvement. Verify every cell, its effective settings (ship: hopeless_fight 0; the other arms differ only in their
+  listed values) and one binary.
+  Primary, per game: outcome at the cap (alive / death with cause / borg_stopped), max CL (ledger) and max DL.
+  Also report, per game, from messages.log notes tagged (#1678):
+  - fires: "# Hopeless fight (" notes, by trigger (horde verdict lost / optimistic race lost), per 1,000 dungeon game turns;
+  - horde verdicts: "# Horde verdict:" notes, lost and won, with their attacker counts;
+  - escapes: "teleporting out", "reading Recall" (with the #758 forecast "allows" / "refuses: overridden"),
+    "walking to a reachable staircase", "surrounded ... Phase Door", "cure at", "safe, holding a turn";
+  - town visits and game turns spent in town;
+  - false alarms: fires whose ship twin, at the same start, did not die within 5,000 game turns of that fire's turn;
+  - for every ship death, whether the hopeless twin fired before that death's turn, and its outcome;
+  - identical games (the branch never fired), and the first turn a game diverges from its ship twin.
+  Gate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.
