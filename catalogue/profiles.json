@@ -14966,6 +14966,23 @@
         "borg_reborn_core": "borg-rs",
         "borg_reborn_errand": "none"
       }
+    },
+    "reborn-horde-wait-1678-pilot-ship": {
+      "description": "borg-zoo#917 (reborn-horde-wait-1678-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-horde-wait-1678-pilot-horde-wait-off": {
+      "description": "borg-zoo#917 (reborn-horde-wait-1678-pilot.yaml): arm horde-wait-off.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_caution_recall_horde_wait": 0
+      }
     }
   }
 }

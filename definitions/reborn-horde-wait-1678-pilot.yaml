@@ -1,0 +1,41 @@
+name: reborn-horde-wait-1678-pilot
+question: >-
+  On borg-reborn-rs track-p (122ca211), with caution_recall_horde_wait shipped on, how often does the rule fire in
+  ordinary play, what do its Phase Doors and cures cost, and does it change deaths against the same build with the
+  rule off?
+issue: 917
+tier: pilot
+suite: classes-1800-200k-pilot
+specimen:
+  name: 4.2.6-reborn-rust-trackp-122ca211
+  repository: diegoami/borg-reborn-rs
+  ref: 122ca21134e124ae1c0e3cd4e91a6e0a775eb15b
+  label: "track-p 122ca211: caution_recall_horde_wait shipped on (#1691); the hopeless-fight branch reverted (#1690); shipped borg-rs core."
+  scary_lists:
+    scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+arms:
+  ship: {}
+  horde-wait-off:
+    borg_param_caution_recall_horde_wait: 0
+control: [horde-wait-off]
+extra:
+  retain_evidence: true
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-122ca211: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 3}
+prespecified: |
+  Descriptive pilot (RULES 14): ship against horde-wait-off, paired by start, per class and in all. No claim of
+  improvement. Verify every cell, its effective settings (ship: caution_recall_horde_wait 1, count 7, radius 3,
+  area_hits 2; horde-wait-off: caution_recall_horde_wait 0, all else equal) and one binary.
+  Primary, per game: outcome at the cap (alive / death with cause / borg_stopped), max CL (ledger) and max DL.
+  Also report, per game, from messages.log:
+  - fires: "# Horde waiting for Recall:" notes (#1678), per 1,000 dungeon game turns, with the monster count and
+    "best hits" they print, and the number of distinct Recall waits that had at least one;
+  - what the fires did: the "# Buying time waiting for Recall.(1)"-"(4)" notes on the same turn as a fire
+    (1 mana, 2 Phase Door, 3 wound cure, 4 big heal), and the potions and scrolls used (their "You have ... (x)" lines);
+  - deaths with Recall pending (the death turn falls inside a countdown), in both arms; for each, whether the ship
+    twin fired, and its outcome;
+  - for every fire, whether the off twin at the same start reached town by that Recall, died before it, or diverged
+    earlier (report the first turn each pair diverges);
+  - supply cost: cure potions and Phase Doors used per game, and town visits per game.
+  Gate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.
