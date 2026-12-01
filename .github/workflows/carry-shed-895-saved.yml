@@ -1,0 +1,42 @@
+name: Carry and shedding on original saved starts (#895)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/carry-shed-895-saved.yml
+      - scenario-inputs/carry-shed-895-saved/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: carry-shed-895-saved-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired-saved-visits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 6934e683ba8b5c4b621f2e6bf238d5db13142f5b
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Replay the six settings on the original saves
+        run: PYTHONPATH=. python3 scenario-inputs/carry-shed-895-saved/pilot.py source "$RUNNER_TEMP/carry-shed-895-saved"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carry-shed-895-saved
+          path: ${{ runner.temp }}/carry-shed-895-saved/
+          retention-days: 90
