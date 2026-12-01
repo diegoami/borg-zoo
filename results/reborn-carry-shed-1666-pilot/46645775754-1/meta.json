@@ -1,0 +1,264 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "reborn-carry-shed-1666-pilot-off": {
+        "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm off.",
+        "settings": {
+          "borg_param_flow_take_carry_cost": 0,
+          "borg_param_junk_slow_shed_slack": 0,
+          "borg_param_town_carry_loot_room": 0,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1
+        },
+        "sha256": "3c9be03403b883441bf9edf1c105c968893cf1ba6fbe5665d9213f05a7b82ee7"
+      },
+      "reborn-carry-shed-1666-pilot-pair": {
+        "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm pair.",
+        "settings": {
+          "borg_param_junk_slow_shed_percent": 50,
+          "borg_param_town_carry_speed_percent": 20,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1
+        },
+        "sha256": "115c6b28957a1f3447f5522c6480a45e392c5cbee5738121a9e22360b0627f5d"
+      },
+      "reborn-carry-shed-1666-pilot-room0": {
+        "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm room0.",
+        "settings": {
+          "borg_param_town_carry_loot_room": 0,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1
+        },
+        "sha256": "1339cf425404b8ed101c956dcf4cc3d7b7b18d5c5f5f4b22635e1887ce4b98f7"
+      },
+      "reborn-carry-shed-1666-pilot-ship": {
+        "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm ship.",
+        "settings": {
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1
+        },
+        "sha256": "23605a2297f89819289cc927b543ac0d2657470dd6eb2263032ec52394f0d35f"
+      },
+      "reborn-carry-shed-1666-pilot-slack0": {
+        "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm slack0.",
+        "settings": {
+          "borg_param_junk_slow_shed_slack": 0,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1
+        },
+        "sha256": "5f87589dfe795bc329b82738037c747415ff4a09f1862a053719a1b0c1070816"
+      },
+      "reborn-carry-shed-1666-pilot-slack20": {
+        "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm slack20.",
+        "settings": {
+          "borg_param_junk_slow_shed_slack": 20,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1
+        },
+        "sha256": "f50625574e6cba3897a5d7169cb08e79dbdb9018c9e0cac13dac24601a22666f"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-trackp-6934e683": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "track-p 6934e683: loot room, departure slack and priced pickups (#1667, PR #1675), shipped borg-rs core.",
+        "ref": "6934e683ba8b5c4b621f2e6bf238d5db13142f5b",
+        "repository": "diegoami/borg-reborn-rs",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+        }
+      }
+    },
+    "suites": {
+      "classes-1800-200k-pilot": {
+        "assigned_characters": {
+          "1014921445": [
+            "Human",
+            "Paladin"
+          ],
+          "1081932283": [
+            "Human",
+            "Druid"
+          ],
+          "1099358304": [
+            "Human",
+            "Necromancer"
+          ],
+          "1210117398": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "1495840531": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1752703907": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "1787011608": [
+            "Human",
+            "Blackguard"
+          ],
+          "1857963368": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "24260605": [
+            "Human",
+            "Mage"
+          ],
+          "269700826": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "276305624": [
+            "Human",
+            "Rogue"
+          ],
+          "484985523": [
+            "Human",
+            "Warrior"
+          ],
+          "515721089": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "536792942": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "680357177": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "701310502": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "715959297": [
+            "Human",
+            "Priest"
+          ],
+          "960560576": [
+            "Human",
+            "Ranger"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 200000,
+        "description": "The first 18 starts of classes-1800-200k (2 per class), 200,000 engine turns: a pilot for questions that need longer games, e.g. casters past CL 8 (borg-zoo#350).",
+        "role": "pilot",
+        "saves": false,
+        "seeds": [
+          484985523,
+          24260605,
+          1081932283,
+          715959297,
+          1099358304,
+          1014921445,
+          276305624,
+          960560576,
+          1787011608,
+          269700826,
+          680357177,
+          701310502,
+          515721089,
+          1210117398,
+          1857963368,
+          536792942,
+          1495840531,
+          1752703907
+        ],
+        "stall_seconds": 120,
+        "subset": {
+          "range": [
+            0,
+            18
+          ],
+          "suite": "classes-1800-200k"
+        },
+        "wall_seconds": 1800
+      }
+    }
+  },
+  "completed": "2026-12-01 12:38 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-trackp-6934e683",
+    "control_profile": "reborn-carry-shed-1666-pilot-ship",
+    "definition": "definitions/reborn-carry-shed-1666-pilot.yaml",
+    "description": "On track-p 6934e683 (borg-reborn-rs#1675), do the town's loot room, the dungeon's slack past the departure load and the priced pickups keep the Borg from shedding supplies it paid for, and do the price pair at 20 / 50, room 0, slack 0 or 20, or all three off shed more, buy differently, or shift deaths, depth or level? Generated from definitions/reborn-carry-shed-1666-pilot.yaml: 6 arms on 4.2.6-reborn-rust-trackp-6934e683, suite classes-1800-200k-pilot.",
+    "issue": 895,
+    "name": "reborn-carry-shed-1666-pilot",
+    "prespecified": "Descriptive pilot (RULES 14): every arm against ship, paired by start, reported per class and in all. No claim\nof improvement. Verify every cell, its effective settings (ship: town_carry_speed_percent 10,\njunk_slow_shed_percent 100, town_carry_loot_room 50, junk_slow_shed_slack 40, flow_take_carry_cost 1; each\nother arm differs only in its listed values), one binary, and populated town-plan receipts.\nPrimary, per game: supply copies dropped by the slowed drop (\"# Dropping surplus <kind> (<n> copies)\" notes in\nmessages.log at a borg_drop_slow turn), and their waste in gold: the copies times the price per copy of the\nlast \"You bought\" of that kind before the drop.\nAlso report, per game:\n- slowed-drop count and copies by kind (oil, Cure Light Wounds, food, ammunition, others);\n- supplies bought (copies and gold) by kind: oil, Cure Light Wounds, food;\n- same-visit buy-backs: a kind sold, dropped or stored in a town visit and bought again in the same visit;\n- town visits;\n- outcome at the cap (alive / death with cause / borg_stopped), max CL (ledger) and max DL;\n- identical games (the arm's settings never fired), and the first turn a game diverges from its ship twin\n  and what it was doing.\nGate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.",
+    "profiles": [
+      "reborn-carry-shed-1666-pilot-ship",
+      "reborn-carry-shed-1666-pilot-off",
+      "reborn-carry-shed-1666-pilot-pair",
+      "reborn-carry-shed-1666-pilot-room0",
+      "reborn-carry-shed-1666-pilot-slack0",
+      "reborn-carry-shed-1666-pilot-slack20"
+    ],
+    "question": "On track-p 6934e683 (borg-reborn-rs#1675), do the town's loot room, the dungeon's slack past the departure load and the priced pickups keep the Borg from shedding supplies it paid for, and do the price pair at 20 / 50, room 0, slack 0 or 20, or all three off shed more, buy differently, or shift deaths, depth or level?",
+    "resource_budget": {
+      "max_parallel_jobs": 3,
+      "processes_per_job": 3
+    },
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "shards_by_specimen": {
+      "4.2.6-reborn-rust-trackp-6934e683": 3
+    },
+    "specimens": [
+      "4.2.6-reborn-rust-trackp-6934e683"
+    ],
+    "suites": [
+      "classes-1800-200k-pilot"
+    ],
+    "town_dump": true
+  },
+  "missing_cells": 0,
+  "run_id": "46645775754-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/46645775754",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "98c3d7d66307136c592269638b41611174efee68"
+}
