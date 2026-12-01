@@ -1,0 +1,42 @@
+name: Group cuts and spare books on original saves (#909)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/shedding-factor-909.yml
+      - scenario-inputs/shedding-factor-909/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shedding-factor-909-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired-saved-visits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: c69c8ca7ee71dd4136e21c7b70f190901941ae92
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Replay four settings on the original saves
+        run: PYTHONPATH=. python3 scenario-inputs/shedding-factor-909/pilot.py source "$RUNNER_TEMP/shedding-factor-909"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shedding-factor-909
+          path: ${{ runner.temp }}/shedding-factor-909/
+          retention-days: 90
