@@ -1,0 +1,22 @@
+name: reborn-trackp-9f319641-long-save
+issue: 805
+question: What failures and progression do retained long games expose on shipped Track P 9f319641?
+tier: pilot
+suite: classes-9-full-3m
+specimen: 4.2.6-reborn-rust-trackp-9f319641
+profiles: [reborn-trackp-9f319641-save-ship]
+control_profile: reborn-trackp-9f319641-save-ship
+extra:
+  retain_evidence: true
+  town_dump: true
+  checkpoint_every: 500000
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-9f319641: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 1}
+prespecified: |
+  One start per class to death or an exact cap of 3,000,000 engine turns.
+  Run after the published exact-head smoke's evidence gate. Retain native
+  checkpoints at 500,000-turn intervals, town snapshots, full core decision
+  traces and configuration receipts. Report all outcomes, terminal and
+  maximum CL, maximum DL, death causes, abnormal stops and the latest
+  usable checkpoints. List reproducible loops, stalls or failed
+  preparedness checks for investigation. Descriptive bug-hunting pilot.
