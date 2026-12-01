@@ -1,5 +1,19 @@
 # Findings
 
+## Hopeless fights and the carry-speed retune
+
+- **#904, hopeless-fight pilot on `80acb80b`.** All 54 games reached
+  200,000 turns alive. The full setting fired four times and changed two
+  games. The Warrior and Priest each completed Recall. Every shipped
+  twin survived the 5,000 turns after the corresponding fire.
+  [Trigger and progression findings](https://github.com/diegoami/borg-zoo/issues/904#issuecomment-7312134591).
+- **#905, carry speed on `f4d171b9`.** All 72 games reached the cap
+  alive, with zero slowed-drop decisions. Only the price change
+  affected play, on 16 of 18 starts. Under the steeper price, oil
+  purchases fell from 2,691 to 2,449, light-cure sales fell from 394
+  to 210, and Speed sales went from 16 to 15.
+  [Buying and disposal findings](https://github.com/diegoami/borg-zoo/issues/905#issuecomment-7312189182).
+
 ## Calibration of town buying and dungeon shedding
 
 - **#895, carry and shedding.** The 108 fresh-birth cells on `6934e683`
