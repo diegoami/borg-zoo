@@ -14737,6 +14737,62 @@
         "borg_reborn_core": "borg-rs",
         "borg_reborn_errand": "none"
       }
+    },
+    "reborn-carry-shed-1666-pilot-ship": {
+      "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-carry-shed-1666-pilot-off": {
+      "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm off.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_carry_loot_room": 0,
+        "borg_param_junk_slow_shed_slack": 0,
+        "borg_param_flow_take_carry_cost": 0
+      }
+    },
+    "reborn-carry-shed-1666-pilot-pair": {
+      "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm pair.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_carry_speed_percent": 20,
+        "borg_param_junk_slow_shed_percent": 50
+      }
+    },
+    "reborn-carry-shed-1666-pilot-room0": {
+      "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm room0.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_carry_loot_room": 0
+      }
+    },
+    "reborn-carry-shed-1666-pilot-slack0": {
+      "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm slack0.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_junk_slow_shed_slack": 0
+      }
+    },
+    "reborn-carry-shed-1666-pilot-slack20": {
+      "description": "borg-zoo#895 (reborn-carry-shed-1666-pilot.yaml): arm slack20.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_junk_slow_shed_slack": 20
+      }
     }
   }
 }
