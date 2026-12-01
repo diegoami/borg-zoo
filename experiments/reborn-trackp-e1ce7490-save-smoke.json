@@ -1,0 +1,30 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-trackp-e1ce7490-save-smoke",
+  "issue": 805,
+  "definition": "definitions/reborn-trackp-e1ce7490-save-smoke.yaml",
+  "question": "Does current Track P reach its early endpoints and retain usable checkpoint evidence for the long-game bug hunt?",
+  "description": "Does current Track P reach its early endpoints and retain usable checkpoint evidence for the long-game bug hunt? Generated from definitions/reborn-trackp-e1ce7490-save-smoke.yaml: 1 arms on 4.2.6-reborn-rust-trackp-e1ce7490, suite classes-18.",
+  "prespecified": "Current-head cloud smoke. Verify the 18 planned starts, one binary, the native\nresolved settings and YAML hashes, every outcome accounted for, and no runner\nfailures, misapplied settings or unexplained frozen-turn bursts. Check the\ncheckpoint index and saved bytes for every capped game and confirm town dump\nand core trace retention. Report CL5 by 100,000, deaths and unfinished\nattempts separately before dispatching the long pilot.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-e1ce7490"
+  ],
+  "profiles": [
+    "reborn-trackp-e1ce7490-save-ship"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-e1ce7490",
+  "control_profile": "reborn-trackp-e1ce7490-save-ship",
+  "retain_evidence": true,
+  "town_dump": true,
+  "checkpoint_every": 50000,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-e1ce7490": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 3
+  }
+}
