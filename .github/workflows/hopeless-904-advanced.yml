@@ -1,0 +1,46 @@
+name: Hopeless fights at higher character levels (#904)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/hopeless-904-advanced.yml
+      - scenario-inputs/hopeless-904-advanced/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hopeless-904-advanced-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired-saved-visits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 9f319641a3a65dd09c625206d629c5814b7e5ab1
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Replay all three settings on original higher-level saves
+        run: PYTHONPATH=. python3 scenario-inputs/hopeless-904-advanced/pilot.py ${{ matrix.shard }} source "$RUNNER_TEMP/hopeless-904-advanced"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hopeless-904-advanced-${{ matrix.shard }}
+          path: ${{ runner.temp }}/hopeless-904-advanced/
+          retention-days: 90
