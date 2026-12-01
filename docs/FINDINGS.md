@@ -1,5 +1,13 @@
 # Findings
 
+## Recall horde wait on Track P 122ca211
+
+All 36 ordinary-play cells reached 200,000 turns alive, and all ten
+CL24–37 saved-start cells reached 150,000 turns alive. All 23 pairs
+played identical keys. The rule recorded zero fires across 63 Recall
+countdowns per arm. Each arm used 121 cure potions and four Phase Door
+scrolls across both cohorts. [Per-start findings](https://github.com/diegoami/borg-zoo/issues/917#issuecomment-7328904159).
+
 ## Track P 9f319641 long saves
 
 Seven of nine characters reached 3,000,000 turns. The CL11 Warrior died
