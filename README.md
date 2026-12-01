@@ -13,7 +13,7 @@ settings, with early-game survival first?**
 | Piece | What it is |
 | --- | --- |
 | [Specimens](catalogue/specimens.json) | A Borg version: the game and Borg source at a pinned commit. The catalogue includes the original C Borg, better-borg-c milestones, borg-rs and borg-reborn-rs builds, and Neo/Mandos lanes. |
-| [Profiles](catalogue/profiles.json) | A configuration: the `borg.txt` settings a run uses. Validation is harness- and specimen-specific. Cells can carry the written configuration, native settings and a core resolution receipt. |
+| [Profiles](catalogue/profiles.json) · [Request a run](docs/PROFILES.md) | A configuration: the `borg.txt` settings a run uses. Validation is harness- and specimen-specific. Cells can carry the written configuration, native settings and a core resolution receipt. |
 | [Suites](catalogue/suites.json) | Frozen seed lists with a turn cap, time limits and a birth rule. |
 | [Experiments](experiments/) | Specimens × profiles × suites, with a control arm for paired comparison. |
 | Runner | The specimen selects a runner. The [design](docs/DESIGN.md) describes the C observer, the Rust headless adapter and the Neo/Mandos adapters. |
