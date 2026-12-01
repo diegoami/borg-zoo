@@ -1,5 +1,16 @@
 # Findings
 
+## Orc packs during Recall waits on Track P 122ca211
+
+The orc-hordes-x4 world favours five native orc pack leaders, preserving
+their original groups and depths. At DL12 the five races' share of
+eligible allocation weight rose from 1.58% to 6.07%. Across three
+CL24–27 saves, favoured-orc detections rose from 165 to 571 and scans
+showing at least seven favoured orcs rose from six to 17. All six
+world runs reached their turn cap alive. The on/off pairs played
+identically over 27 Recall countdowns per arm, with zero rule fires.
+[World and per-save findings](https://github.com/diegoami/borg-zoo/issues/917#issuecomment-7329910875).
+
 ## Recall horde wait on Track P 122ca211
 
 All 36 ordinary-play cells reached 200,000 turns alive, and all ten
