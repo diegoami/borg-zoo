@@ -1,5 +1,15 @@
 # Findings
 
+## Track P 9f319641 long saves
+
+Seven of nine characters reached 3,000,000 turns. The CL11 Warrior died
+to a tengu on DL5 at turn 427,206. The CL22 Blackguard died to a
+blackguard on DL17 at turn 1,347,311 after the restock routine failed to
+find a route up. No game stalled. Both death replays matched and 37
+native checkpoints were indexed. Cemetery retained 18 selected living
+checkpoints and the two death dossiers.
+[Per-character findings](https://github.com/diegoami/borg-zoo/issues/805#issuecomment-7318661896).
+
 ## Hopeless fights from CL24–37 on Track P 9f319641
 
 All 15 original-save continuations reached the 150,000-turn cap alive.
