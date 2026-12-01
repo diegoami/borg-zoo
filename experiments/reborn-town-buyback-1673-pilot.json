@@ -1,0 +1,32 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-town-buyback-1673-pilot",
+  "issue": 896,
+  "definition": "definitions/reborn-town-buyback-1673-pilot.yaml",
+  "question": "On track-p e1ce7490 (borg-reborn-rs#1674), does charging no pack slot to the copies above a stack's floor stop the town giving supplies away and buying them back, does the same-visit buy-back guard still fire with it, and does either shift what the Borg buys, its town visits, deaths, depth or level?",
+  "description": "On track-p e1ce7490 (borg-reborn-rs#1674), does charging no pack slot to the copies above a stack's floor stop the town giving supplies away and buying them back, does the same-visit buy-back guard still fire with it, and does either shift what the Borg buys, its town visits, deaths, depth or level? Generated from definitions/reborn-town-buyback-1673-pilot.yaml: 4 arms on 4.2.6-reborn-rust-trackp-e1ce7490, suite classes-1800-200k-pilot.",
+  "prespecified": "Descriptive pilot (RULES 14): every arm against ship, paired by start, reported per class and in all. No claim\nof improvement. Verify every cell, its effective settings (ship: town_partial_no_slot_cost 1,\ntown_visit_no_buyback 1; each other arm differs only in its listed values), one binary, and populated\ntown-plan receipts.\nPrimary, per game: town disposals of supplies (potions, scrolls, flasks, food, books, ammunition): a\n\"# Town plan executing action\" with code 3 (sell), 5 (store at Home), 6 (drop) or -4 (drop surplus),\nfollowed by its \"# Selling\" / \"You drop\" line; and buy-backs: a \"# Buying\" of the same item (books by title)\nin the same town visit, and on a later visit.\nAlso report, per game:\n- disposals and buy-backs by kind (oil, Cure Light Wounds, Cure Serious Wounds, Phase Door, food, books, others);\n- supplies bought (copies and gold) by kind;\n- \"# Town plan: the purchase would buy back what this visit disposed of\" and \"# Town plan: taking N instead\n  of M\" notes (the guard firing), per arm;\n- town visits;\n- outcome at the cap (alive / death with cause / borg_stopped), max CL (ledger) and max DL;\n- identical games (the arm's settings never fired), and the first turn a game diverges from its ship twin\n  and what it was doing.\nGate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-e1ce7490"
+  ],
+  "profiles": [
+    "reborn-town-buyback-1673-pilot-ship",
+    "reborn-town-buyback-1673-pilot-off",
+    "reborn-town-buyback-1673-pilot-slot_only",
+    "reborn-town-buyback-1673-pilot-guard_only"
+  ],
+  "suites": [
+    "classes-1800-200k-pilot"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-e1ce7490",
+  "control_profile": "reborn-town-buyback-1673-pilot-ship",
+  "retain_evidence": true,
+  "town_dump": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-e1ce7490": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 3
+  }
+}

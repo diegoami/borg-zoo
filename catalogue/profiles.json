@@ -14793,6 +14793,42 @@
         "borg_town_plan": 1,
         "borg_param_junk_slow_shed_slack": 20
       }
+    },
+    "reborn-town-buyback-1673-pilot-ship": {
+      "description": "borg-zoo#896 (reborn-town-buyback-1673-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-town-buyback-1673-pilot-off": {
+      "description": "borg-zoo#896 (reborn-town-buyback-1673-pilot.yaml): arm off.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_partial_no_slot_cost": 0,
+        "borg_param_town_visit_no_buyback": 0
+      }
+    },
+    "reborn-town-buyback-1673-pilot-slot_only": {
+      "description": "borg-zoo#896 (reborn-town-buyback-1673-pilot.yaml): arm slot_only.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_visit_no_buyback": 0
+      }
+    },
+    "reborn-town-buyback-1673-pilot-guard_only": {
+      "description": "borg-zoo#896 (reborn-town-buyback-1673-pilot.yaml): arm guard_only.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_town_partial_no_slot_cost": 0
+      }
     }
   }
 }
