@@ -1,5 +1,29 @@
 # Findings
 
+## Reviewed fight and carry follow-ups
+
+- **#904 on `69f12883`.** All 54 reached the cap alive. The corrected
+  horde model logged 129 wins and no losses. One Priest changed play
+  under both enabled arms, using Recall against Fang while the shipped
+  twin left by stairs. [Reviewed combat findings](https://github.com/diegoami/borg-zoo/issues/904#issuecomment-7316159751).
+- **#905 on `08c91230`.** All 72 reached the cap alive and matched the
+  earlier pilot's keys. Steeper pricing changed 16 starts. Zero slowed
+  drops left the corrected Strength-drain path unexercised.
+  [Reviewed carry findings](https://github.com/diegoami/borg-zoo/issues/905#issuecomment-7316160292).
+- **#909 on `c69c8ca7`.** All eight original-save runs reached the cap
+  alive. Group cuts alone matched off. Books alone shed two spare books
+  on the Mage. Both settings shed them 25,457 turns earlier and left
+  nine Phase Doors after the first group cut. The Priest matched in
+  all four arms. [Saved-start findings](https://github.com/diegoami/borg-zoo/issues/909#issuecomment-7315990385).
+
+## Track P e1ce7490 long saves
+
+Eight of nine characters reached 3,000,000 turns. The Rogue died to an
+umber hulk at turn 1,926,215 on DL20. There were zero stalls and 43
+indexed checkpoints. The death replay matched and is retained in
+[Cemetery](https://github.com/diegoami/borg-cemetery/blob/main/deaths/D-1393cfe4fd1ac3be336374b3d59deac983d61972da0eba037f642d4a87ea3a2e/README.md).
+[Long-save findings](https://github.com/diegoami/borg-zoo/issues/805#issuecomment-7315954852).
+
 ## Hopeless fights and the carry-speed retune
 
 - **#904, hopeless-fight pilot on `80acb80b`.** All 54 games reached
