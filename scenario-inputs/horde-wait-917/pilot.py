@@ -34,6 +34,16 @@ def replay(source, output, case, cap, saved, gold, arm, env):
                                        if row['name'] in (*CONDITIONS,WAIT)}
         if any(result['horde_wait_settings'].get(k)!=v for k,v in {**CONDITIONS,WAIT:expected}.items()):
             result['error'] = 'observed native overrides differ'
+    if 'BORG_WORLD' in env and 'error' not in result:
+        config = dict(line.split('=', 1) for line in (trace/'config.txt').read_text().splitlines()
+                      if '=' in line)
+        world = Path(env['BORG_WORLD'])
+        result['world'] = {key: config.get(key) for key in
+                           ('borg_world', 'borg_world_sha256', 'borg_world_data_sha256')}
+        if (result['world']['borg_world'] != world.stem
+                or result['world']['borg_world_sha256'] != NATIVE['digest'](world)
+                or not result['world']['borg_world_data_sha256']):
+            result['error'] = 'observed native world differs'
     return result
 
 
@@ -42,18 +52,31 @@ def main():
     parser.add_argument('shard', type=int, choices=(0,1))
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--world', type=Path)
+    parser.add_argument('--world-sha256')
+    parser.add_argument('--minimum-depth', type=int, default=0)
     args = parser.parse_args()
     source, output = args.source.resolve(), args.output.resolve()
     study = NATIVE['read_json'](HERE/'cohort.json')
     if subprocess.check_output(['git','rev-parse','HEAD'], cwd=source, text=True).strip()!=study['source']:
         raise ValueError('wrong specimen checkout')
+    if (args.world is None) != (args.world_sha256 is None):
+        parser.error('--world and --world-sha256 must be supplied together')
+    world = args.world.resolve() if args.world is not None else None
+    if world is not None and NATIVE['digest'](world) != args.world_sha256:
+        raise ValueError('world config differs from the requested hash')
+    cases = [case for case in study['cases'] if case['depth'] >= args.minimum_depth]
+    if not cases:
+        raise ValueError('no original starts meet the depth limit')
     output.mkdir()
     env = NATIVE['build_environment'](source, output)
     env.update(RUN_TIMEOUT_SECONDS='1050', STALL_TIMEOUT_SECONDS='120')
+    if world is not None:
+        env['BORG_WORLD'] = str(world)
     failures = []
     with (output/'cells.jsonl').open('x') as ledger, ThreadPoolExecutor(max_workers=2) as pool:
         futures = {}
-        for case in study['cases'][args.shard::2]:
+        for case in cases[args.shard::2]:
             saved = output/f'{case["id"]}.save'
             gold = RUNNER['download'](case, saved)
             for arm in ARMS:

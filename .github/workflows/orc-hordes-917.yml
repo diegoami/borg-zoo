@@ -1,0 +1,50 @@
+name: Recall waits in the orc horde world (#917)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/orc-hordes-917.yml
+      - scenario-inputs/worlds/orc-hordes-x4.txt
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orc-hordes-917-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired-saved-visits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 122ca21134e124ae1c0e3cd4e91a6e0a775eb15b
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Replay both settings on original deep saves in the same orc world
+        run: >-
+          PYTHONPATH=. python3 scenario-inputs/horde-wait-917/pilot.py ${{ matrix.shard }} source "$RUNNER_TEMP/orc-hordes-917"
+          --world scenario-inputs/worlds/orc-hordes-x4.txt
+          --world-sha256 723810adede1bb6d095c3458db4e0eaca7e91d992711430c2374177b70a77e6c
+          --minimum-depth 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orc-hordes-917-${{ matrix.shard }}
+          path: ${{ runner.temp }}/orc-hordes-917/
+          retention-days: 90
