@@ -1,0 +1,32 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-carry-speed-1680-pilot",
+  "issue": 905,
+  "definition": "definitions/reborn-carry-speed-1680-pilot.yaml",
+  "question": "On borg-reborn-rs#1682 (f4d171b9), do the dungeon slack in speed points (junk_slow_shed_slack_points 1) and the steeper town price (town_carry_speed_percent 30, growth 300) change deaths, depth or level against the earlier values (percent slack 40, price 10 / 200), and how do the slack and the price act alone? How often does the Borg sell or drop Potions of Speed and cure potions for weight (borg-reborn-rs#1681)?",
+  "description": "On borg-reborn-rs#1682 (f4d171b9), do the dungeon slack in speed points (junk_slow_shed_slack_points 1) and the steeper town price (town_carry_speed_percent 30, growth 300) change deaths, depth or level against the earlier values (percent slack 40, price 10 / 200), and how do the slack and the price act alone? How often does the Borg sell or drop Potions of Speed and cure potions for weight (borg-reborn-rs#1681)? Generated from definitions/reborn-carry-speed-1680-pilot.yaml: 4 arms on 4.2.6-reborn-rust-trackp-carry-f4d171b9, suite classes-1800-200k-pilot.",
+  "prespecified": "Descriptive pilot (RULES 14): every arm against old, paired by start, per class and in all. No claim of improvement.\nVerify every cell, its effective settings (ship: junk_slow_shed_slack_points 1, town_carry_speed_percent 30,\ntown_carry_speed_growth 300; old: -1, 10, 200; each other arm differs from ship only in its listed values), one\nbinary, and populated town-plan receipts.\nPrimary, per game: outcome at the cap (alive / death with cause / borg_stopped), max CL (ledger) and max DL.\nAlso report, per game:\n- slowed-drop copies by kind (oil, Cure Light Wounds, food, ammunition, others), as in #895;\n- Potions of Speed and cure potions sold or dropped (\"# Selling\" / \"# Dropping\" notes), for borg-reborn-rs#1681;\n- supplies bought by kind (copies and gold), town visits, and same-visit buy-backs;\n- identical games, and the first turn a game diverges from its old twin.\nGate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-carry-f4d171b9"
+  ],
+  "profiles": [
+    "reborn-carry-speed-1680-pilot-ship",
+    "reborn-carry-speed-1680-pilot-old",
+    "reborn-carry-speed-1680-pilot-slack-only",
+    "reborn-carry-speed-1680-pilot-price-only"
+  ],
+  "suites": [
+    "classes-1800-200k-pilot"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-carry-f4d171b9",
+  "control_profile": "reborn-carry-speed-1680-pilot-old",
+  "retain_evidence": true,
+  "town_dump": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-carry-f4d171b9": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 3
+  }
+}
