@@ -1,5 +1,15 @@
 # Findings
 
+## Hopeless fights from CL24–37 on Track P 9f319641
+
+All 15 original-save continuations reached the 150,000-turn cap alive.
+The full setting fired ten times across the Druid, Rogue and Dunadan
+Mage, including five completed Recalls. Race-only fired four times
+across the Rogue and Dunadan Mage. The Warrior and Gnome Mage played
+identically in all three arms. Every shipped twin survived the next
+5,000 turns after the corresponding full-arm fire.
+[Per-save findings](https://github.com/diegoami/borg-zoo/issues/904#issuecomment-7317511969).
+
 ## Reviewed fight and carry follow-ups
 
 - **#904 on `69f12883`.** All 54 reached the cap alive. The corrected
