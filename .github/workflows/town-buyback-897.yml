@@ -1,0 +1,42 @@
+name: Later-game town buy-backs (#897)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/town-buyback-897.yml
+      - scenario-inputs/town-buyback-897/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: town-buyback-897-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired-saved-visits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: e1ce74903424b381a5d49f08bb1416b036204fb7
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Replay both settings on the original saves
+        run: PYTHONPATH=. python3 scenario-inputs/town-buyback-897/pilot.py source "$RUNNER_TEMP/town-buyback-897"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: town-buyback-897
+          path: ${{ runner.temp }}/town-buyback-897/
+          retention-days: 90
