@@ -1,0 +1,38 @@
+name: reborn-blind-1714-pilot
+issue: 946
+question: 'On borg-reborn-rs 4baaf18c (#1714, #1712, #1713), in the blinders-x8 world and in the normal world, does healing
+  first while blind (3 rounds of observed damage), the Rod of Curing first, and the unseen-blow Phase rule change deaths,
+  blind deaths and depth in full games?'
+tier: pilot
+suite: classes-9-full-3m
+specimen:
+  name: 4.2.6-reborn-rust-blind-4baaf18c
+  repository: diegoami/borg-reborn-rs
+  ref: 4baaf18cbfcdf23f0c51f38057dcf80bb1573699
+  label: 'branch claude/inspiring-knuth-sp7ie9 4baaf18c on track-p ea2e855d: blind_heal_rounds, caution_blind_rod_curing,
+    escape_phase_unseen_adjacent, all shipped 0; worlds blinders-x4/x8.'
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+  worlds: {blinders-x8: cf0573d08b1fe49275959feb7faf9d963d938e3bdbe4a9c7e3ce953b92f2f050}
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+arms:
+  ship: {}
+  blind: {borg_param_blind_heal_rounds: 3, borg_param_caution_blind_rod_curing: 1, borg_param_escape_phase_unseen_adjacent: 1}
+  ship-x8: {borg_world: blinders-x8}
+  blind-x8: {borg_world: blinders-x8, borg_param_blind_heal_rounds: 3, borg_param_caution_blind_rod_curing: 1, borg_param_escape_phase_unseen_adjacent: 1}
+control: [ship]
+extra:
+  retain_evidence: true
+  checkpoint_every: 500000
+  shards_by_specimen: {4.2.6-reborn-rust-blind-4baaf18c: 12}
+  resource_budget: {max_parallel_jobs: 12, processes_per_job: 1}
+prespecified: "Descriptive pilot (RULES 14, 16, 21): blind against ship in the normal world, blind-x8 against ship-x8 in the\n\
+  blinders world, paired by start. No claim of improvement. Each world has its own control.\nGate: one binary; no config_error;\
+  \ effective settings per arm (blind_heal_rounds 3 / 0, caution_blind_rod_curing\n1 / 0, escape_phase_unseen_adjacent 1 /\
+  \ 0, blind_damage_window 30, escape_phase_unseen_blow_turns 20); the x8 cells\nrecord blinders-x8 with one borg_world_data_sha256;\
+  \ every cell ends in death, turn_cap or borg_stopped. ship and\nship-x8 must play the specimen's shipped game (the switches\
+  \ are 0).\nPrimary, per game: outcome at the cap (alive / death with cause, DL and CL), max CL and max DL.\nAlso per game,\
+  \ from messages.log and state.log:\n- blindness: \"You are blind\" count; game turns spent blind; deaths while blind (blind\
+  \ at the last state.log line);\n- the new notes: \"# Blind: observed\", \"# Blind: healing with\" (by potion), the two \"\
+  # Blind: …\" escapes,\n  \"(Rod of Curing, #1712)\", \"an unseen attacker on an adjacent square (#1713)\";\n- \"# Fixing\
+  \ Blindness.\" count and the potion drunk; \"# Healing Level\" notes while blind;\n- at each death: cure potions and Rod\
+  \ of Curing carried;\n- identical games, and the first turn each game diverges from its control twin."

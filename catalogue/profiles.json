@@ -15052,6 +15052,62 @@
         "borg_reborn_errand": "none",
         "borg_town_plan": 1
       }
+    },
+    "reborn-stranded-no-upstair-1711-pilot-ship": {
+      "description": "borg-zoo#944 (reborn-stranded-no-upstair-1711-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-stranded-no-upstair-1711-deaths-ship": {
+      "description": "borg-zoo#944 (reborn-stranded-no-upstair-1711-deaths.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-blind-1714-pilot-ship": {
+      "description": "borg-zoo#946 (reborn-blind-1714-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-blind-1714-pilot-blind": {
+      "description": "borg-zoo#946 (reborn-blind-1714-pilot.yaml): arm blind.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_blind_heal_rounds": 3,
+        "borg_param_caution_blind_rod_curing": 1,
+        "borg_param_escape_phase_unseen_adjacent": 1
+      }
+    },
+    "reborn-blind-1714-pilot-ship-x8": {
+      "description": "borg-zoo#946 (reborn-blind-1714-pilot.yaml): arm ship-x8.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_world": "blinders-x8"
+      }
+    },
+    "reborn-blind-1714-pilot-blind-x8": {
+      "description": "borg-zoo#946 (reborn-blind-1714-pilot.yaml): arm blind-x8.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_world": "blinders-x8",
+        "borg_param_blind_heal_rounds": 3,
+        "borg_param_caution_blind_rod_curing": 1,
+        "borg_param_escape_phase_unseen_adjacent": 1
+      }
     }
   }
 }
