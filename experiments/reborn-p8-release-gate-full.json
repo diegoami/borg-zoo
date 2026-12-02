@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-release-gate-full",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-release-gate-full.yaml",
+  "question": "Does the frozen Track P candidate meet the P8 survival gate and how does its early progress compare with main?",
+  "description": "Does the frozen Track P candidate meet the P8 survival gate and how does its early progress compare with main? Generated from definitions/reborn-p8-release-gate-full.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-37e070d7, suite classes-1800-full.",
+  "prespecified": "Run the same 900 starts per build as the classes-1800 full block of run 45028029063,\nwith matched births in the normal world, to 100,000 exact engine turns. Use GCC\nright-to-left argument evaluation and the same pinned builds and shipped settings,\nprofiles, scary lists and plans as release pilot 46776325906, with zero overrides.\nVerify the pins, birth tuples, turn caps and cell coverage before reading the outcomes.\nCount every start. Report deaths and causes, rescued and newly killed pairs, and\nunfinished outcomes with reasons. The safety gate requires no more deaths than main,\nno new leading killer, and no open ship blocker under the Track P PLAN.md.\nThe primary progress endpoint is CL5 reached by 100,000 engine turns inclusive, with\nknown attainment out of all starts and paired progress among known pairs. Report\nalive at the cap with CL5 separately. Include per-class character levels and dungeon\ndepths, and keep DL5 as a diagnostic. Report this block as a release comparison.\nAny confirmation claim requires a separate unopened block.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c75c62e6",
+    "4.2.6-reborn-rust-trackp-37e070d7"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-1800-full"
+  ],
+  "control": "4.2.6-reborn-rust-main-c75c62e6",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-02, after inspection of the passed build and configuration pilot (run 46776325906), the owner authorized starting #756 on the specified 900-start block.",
+  "retain_evidence": false
+}
