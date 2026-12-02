@@ -1,0 +1,32 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-level-feeling-1701-threshold-pilot",
+  "issue": 929,
+  "definition": "definitions/reborn-level-feeling-1701-threshold-pilot.yaml",
+  "question": "On track-p 3916bf7f (borg-reborn-rs#1701), how does fleeing a level for its announced danger feeling change deaths, depth and level in full games, at thresholds 0 (off: the earlier play), 1 (Omens of death), 2 (also murderous) and 3 (also terribly dangerous, shipped)? How often does each fire?",
+  "description": "On track-p 3916bf7f (borg-reborn-rs#1701), how does fleeing a level for its announced danger feeling change deaths, depth and level in full games, at thresholds 0 (off: the earlier play), 1 (Omens of death), 2 (also murderous) and 3 (also terribly dangerous, shipped)? How often does each fire? Generated from definitions/reborn-level-feeling-1701-threshold-pilot.yaml: 4 arms on 4.2.6-reborn-rust-trackp-3916bf7f, suite classes-9-full-3m.",
+  "prespecified": "Descriptive pilot (RULES 14): each arm against off, paired by start, per class and in all. No claim of improvement.\nVerify every cell and its effective settings (off: level_feeling_leave_max 0; omens 1; murderous 2; ship 3; all\nlevel_feeling_leave_max_clevel 51), and that there is one binary.\nPrimary, per game: outcome at the cap (alive / death with cause, DL and CL / borg_stopped), max CL and max DL, and\nthe game turn of the first arrival at DL10, DL20 and DL30.\nAlso report, per game, from messages.log:\n- level arrivals in the dungeon (\"# FEELING_DANGER:N (+)\"), by feeling 0-9;\n- flights for the feeling (\"# Fleeing (level feeling\"), by feeling; per 1,000 arrivals; and which staircase was\n  taken (up / down) or whether Recall was read;\n- repeated flights: arrivals where the next level also triggers a flight, and the longest such chain;\n- for every death in any arm: the death level's feeling, and whether its twins at the same start fled that level;\n- identical games (no flight), and the first turn each game diverges from its off twin.\nGate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-3916bf7f"
+  ],
+  "profiles": [
+    "reborn-level-feeling-1701-threshold-pilot-off",
+    "reborn-level-feeling-1701-threshold-pilot-omens",
+    "reborn-level-feeling-1701-threshold-pilot-murderous",
+    "reborn-level-feeling-1701-threshold-pilot-ship"
+  ],
+  "suites": [
+    "classes-9-full-3m"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-3916bf7f",
+  "control_profile": "reborn-level-feeling-1701-threshold-pilot-off",
+  "retain_evidence": true,
+  "checkpoint_every": 500000,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-3916bf7f": 9
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 9,
+    "processes_per_job": 1
+  }
+}
