@@ -72,7 +72,7 @@ def replay(source, output, case, cap, saved, gold, arm, env):
         'walk_away_stairs': text.count(' on a staircase, leaving '),
         'walk_away_cornered': text.count('with no square out of its reach'),
         'held_cure_immobile_confuser': text.count('Not fixing Confusion next to an immobile confuser'),
-        'stair_bounces': text.count('# Stair bounce: down') + text.count('# Diving by the down stair underfoot'),
+        'stair_bounces': text.count('# No up stairs known: down and straight back up'),
         'stair_bounces_back': text.count('# Stair bounce: back up'),
         'molds_created': sum(text.count(f"# Creating a monster '{name}'") for name in (
             'grey mold', 'yellow mold', 'brown mold', 'green mold', 'disenchanter mold', 'hairy mold',
