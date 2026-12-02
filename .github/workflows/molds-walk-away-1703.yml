@@ -14,7 +14,7 @@ concurrency:
 jobs:
   paired-saved-visits:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: diegoami/borg-reborn-rs
-          ref: 64a96126504bbf0e3fb6df3995b80ce1471273c6
+          ref: 577716da8665a50152dcb06182a784aec849ae3f
           path: source
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -37,7 +37,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
-      - name: Replay the three arms on original higher-level saves in the all-molds world
+      - name: Replay the four arms on original higher-level saves in the all-molds world
         run: >-
           PYTHONPATH=. python3 scenario-inputs/molds-walk-away-1703/pilot.py ${{ matrix.shard }} source "$RUNNER_TEMP/molds-walk-away-1703"
           --world scenario-inputs/worlds/allmolds-x8.txt

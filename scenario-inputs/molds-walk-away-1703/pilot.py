@@ -1,5 +1,6 @@
-"""Measure borg-reborn-rs #1703 (walk away from never-moving monsters) on
-original higher-level dungeon saves in a world of molds."""
+"""Measure borg-reborn-rs #1703 (walk away from never-moving monsters) and
+#1705 (the stair bounce) on original higher-level dungeon saves in a world of
+molds."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
@@ -12,15 +13,18 @@ RUNNER = runpy.run_path(str(HERE.parent/'later-inventory-paired'/'run.py'))
 NATIVE = RUNNER['REPLAY']
 UNLISTED = 'caution_walk_away_unlisted'
 WALK_AWAY = 'caution_walk_away_immobile'
+BOUNCE = 'stairs_bounce_without_upstair'
 BEFORE_LIST = HERE/'before'/'scary_monsters.txt'
 BEFORE_LIST_SHA256 = 'f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c'
-# ship: the PR as shipped (the four molds on the list, unlisted never-movers on).
-# listonly: the molds on the list, no unlisted rule.
-# before: the play of track-p 3916bf7f (its list, no unlisted rule).
+# ship: the PR as shipped (the four molds listed, unlisted never-movers, the bounce).
+# nobounce: as shipped without the stair bounce (#1705).
+# listonly: the molds listed, no unlisted rule (the bounce on).
+# before: the play of track-p 3916bf7f (its list, no unlisted rule, no bounce).
 ARMS = {
     'ship': {'set': {}, 'list': None},
+    'nobounce': {'set': {BOUNCE: 0}, 'list': None},
     'listonly': {'set': {UNLISTED: 0}, 'list': None},
-    'before': {'set': {UNLISTED: 0}, 'list': BEFORE_LIST},
+    'before': {'set': {UNLISTED: 0, BOUNCE: 0}, 'list': BEFORE_LIST},
 }
 
 
@@ -42,8 +46,8 @@ def replay(source, output, case, cap, saved, gold, arm, env):
     if 'error' in result:
         return result
     params = {row['name']: row['value'] for row in NATIVE['read_json'](trace/'params-core.json')}
-    result['walk_away_settings'] = {key: params.get(key) for key in (WALK_AWAY, UNLISTED)}
-    if result['walk_away_settings'] != {WALK_AWAY: 1, UNLISTED: expected}:
+    result['walk_away_settings'] = {key: params.get(key) for key in (WALK_AWAY, UNLISTED, BOUNCE)}
+    if result['walk_away_settings'] != {WALK_AWAY: 1, UNLISTED: expected, BOUNCE: spec['set'].get(BOUNCE, 1)}:
         result['error'] = 'observed native walk-away settings differ'
         return result
     config = dict(line.split('=', 1) for line in (trace/'config.txt').read_text().splitlines() if '=' in line)
@@ -68,6 +72,8 @@ def replay(source, output, case, cap, saved, gold, arm, env):
         'walk_away_stairs': text.count(' on a staircase, leaving '),
         'walk_away_cornered': text.count('with no square out of its reach'),
         'held_cure_immobile_confuser': text.count('Not fixing Confusion next to an immobile confuser'),
+        'stair_bounces': text.count('# Stair bounce: down') + text.count('# Diving by the down stair underfoot'),
+        'stair_bounces_back': text.count('# Stair bounce: back up'),
         'molds_created': sum(text.count(f"# Creating a monster '{name}'") for name in (
             'grey mold', 'yellow mold', 'brown mold', 'green mold', 'disenchanter mold', 'hairy mold',
             'red mold', 'shimmering mold', 'death mold')),
