@@ -4203,6 +4203,45 @@
       "scary_lists": {
         "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
       }
+    },
+    "4.2.6-reborn-rust-main-c75c62e6": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "c75c62e6f7dc5275136cfbfb9799795eacf4baec",
+      "label": "Contemporaneous main at the P8 freeze, with its own shipped settings and engine.",
+      "scary_lists": {
+        "scary_monsters.txt": "b863ac5f18fc49e9ade9ee34b11ba72d693eb7c684498ce6396bc856188bc7bf"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-37e070d7": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "37e070d7959a7dc6d67ec8d74db79d9d20c7f0f2",
+      "label": "Track P after the settings-layering and compiled-defaults merges.",
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-b1b8134b": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "b1b8134b8665a657e0a8e06d041db64781852c64",
+      "label": "Track P after the settings-layering merge and before compiling the defaults.",
+      "scary_lists": {
+        "scary_monsters.txt": "f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c"
+      }
     }
   }
 }

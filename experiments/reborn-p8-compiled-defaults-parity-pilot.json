@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-compiled-defaults-parity-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-compiled-defaults-parity-pilot.yaml",
+  "question": "Does compiling the shipped profile preserve play on paired starts after the Track P settings merge?",
+  "description": "Does compiling the shipped profile preserve play on paired starts after the Track P settings merge? Generated from definitions/reborn-p8-compiled-defaults-parity-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-b1b8134b, 4.2.6-reborn-rust-trackp-37e070d7, suite classes-18.",
+  "prespecified": "Run 18 identical birth tuples per arm in the normal world, to 100,000 exact engine turns.\nUse GCC right-to-left argument evaluation and the same shipped PBorg settings and scary\nlist with zero overrides. Require 36 terminal cells and zero configuration or harness\nerrors. Compare effective parameter values, including class and race values. Ignore\nthe origin fields and account for the different compiled baseline in the sparse receipt.\nCompare paired keys, messages, state, outcomes and death causes. Record the first\ndivergence for every differing pair. The expected result is identical play.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-b1b8134b",
+    "4.2.6-reborn-rust-trackp-37e070d7"
+  ],
+  "profiles": [
+    "reborn-p8-compiled-defaults-parity-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-b1b8134b",
+  "control_profile": "reborn-p8-compiled-defaults-parity-pilot-shipped",
+  "retain_evidence": true
+}
