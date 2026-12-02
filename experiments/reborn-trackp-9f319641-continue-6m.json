@@ -1,0 +1,30 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-trackp-9f319641-continue-6m",
+  "issue": 805,
+  "definition": "definitions/reborn-trackp-9f319641-continue-6m.yaml",
+  "question": "What do the seven Track P 9f319641 lives that were alive at 3,000,000 turns do in the next 3,000,000?",
+  "description": "What do the seven Track P 9f319641 lives that were alive at 3,000,000 turns do in the next 3,000,000? Generated from definitions/reborn-trackp-9f319641-continue-6m.yaml: 1 arms on 4.2.6-reborn-rust-trackp-9f319641, suite classes-7-alive-6m.",
+  "prespecified": "Owner request (2026-12-02): continue the seven characters of run 46690175195\nthat reached the 3,000,000-turn cap alive, for another 3,000,000 turns. Same\nbuild, profile and seeds as the original run, played from birth to death or an\nexact cap of 6,000,000 engine turns. The engine is deterministic, so the first\n3,000,000 turns must replay the original lives; this keeps the Borg's private\nmemory, which a loaded checkpoint would reset.\nQualify the replay before reading the extension: each game's checkpoints at\n500,000 to 2,500,000 turns must hash identically to the original run's\nindexed checkpoints (those at 2,500,000 are in borg-cemetery characters/).\nReport any life that diverges before 3,000,000. Retain native checkpoints at\n500,000-turn intervals, town snapshots, full core decision traces and\nconfiguration receipts. Report all outcomes, terminal and maximum CL, maximum\nDL, death causes, abnormal stops and the latest usable checkpoints, with turns\n3,000,000 to 6,000,000 read separately from the replayed part. List\nreproducible loops, stalls or failed preparedness checks. Descriptive\nbug-hunting continuation of #805, not a comparison.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-9f319641"
+  ],
+  "profiles": [
+    "reborn-trackp-9f319641-save-ship"
+  ],
+  "suites": [
+    "classes-7-alive-6m"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-9f319641",
+  "control_profile": "reborn-trackp-9f319641-save-ship",
+  "retain_evidence": true,
+  "town_dump": true,
+  "checkpoint_every": 500000,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-9f319641": 3
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 3,
+    "processes_per_job": 1
+  }
+}
