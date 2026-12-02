@@ -1,0 +1,31 @@
+name: reborn-p8-release-post1707-full
+issue: 756
+question: Does Track P with the Dispel Life reach fix (PR 1707, with PR 1704) meet the P8 survival gate and how does its early progress compare with main?
+tier: full
+specimens:
+- 4.2.6-reborn-rust-main-c75c62e6
+- 4.2.6-reborn-rust-trackp-ea2e855d
+profiles:
+- reborn-p8-release-gate-pilot-shipped
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: >-
+  2026-12-02, after inspection of the passed exact-build pilot (run 46952523242),
+  the owner approved the full 900-start repeat on the post-1707 candidate (Track P ea2e855d).
+extra:
+  retain_evidence: false
+prespecified: |
+  Run the same 900 starts per build as the classes-1800 full block used by pre-fix release run 46779619596,
+  with matched births in the normal world, to 100,000 exact engine turns. Use GCC
+  right-to-left argument evaluation and the same pinned builds and shipped settings,
+  profiles, scary lists and plans as post-1707 release pilot 46952523242, with zero overrides. Verify the candidate
+  applies the shipped danger-feeling threshold of 3, character-level cutoff of 51 and attack_necromancer_spell_scoring 1.
+  Verify the pins, birth tuples, turn caps and cell coverage before reading the outcomes.
+  Count every start. Report deaths and causes, rescued and newly killed pairs, and
+  unfinished outcomes with reasons. The safety gate requires no more deaths than main,
+  no new leading killer, and no open ship blocker under the Track P PLAN.md.
+  The primary progress endpoint is CL5 reached by 100,000 engine turns inclusive, with
+  known attainment out of all starts and paired progress among known pairs. Report
+  alive at the cap with CL5 separately. Include per-class character levels and dungeon
+  depths, and keep DL5 as a diagnostic. Report this block as a release comparison.
+  Any confirmation claim requires a separate unopened block.
