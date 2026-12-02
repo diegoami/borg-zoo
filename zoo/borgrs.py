@@ -49,6 +49,11 @@ Limits compared with the better-borg-c observer, recorded per cell:
   -dpref, -dhelp and -dscreens as harness/run.sh does. The borg_world line
   never reaches the Borg; the cell records {name, sha256, data_sha256}, and
   world/ is removed after play (the pinned config and tool remake it).
+  "worlds_from": {"repository": R, "ref": COMMIT} takes the world configs and
+  make-world.py from that commit instead of the specimen's own (borg-zoo#945),
+  so a control that predates a world plays the same world data as the build
+  that introduced it. The build checks the extra checkout is at that commit and
+  records "worlds_from" in build.json.
 - a specimen with "loop_checks": true (and every plan specimen) gets the
   frozen-turn stall and the key-outlier flag without carrying plans.
 - every inherited BORG_* environment variable is cleared before a cell.
@@ -383,7 +388,7 @@ def ship_plan(spec, manifest, build_dir, out, name):
     return digest
 
 
-def build(spec, source, out):
+def build(spec, source, out, worlds_source=None):
     """Build a borg-rs checkout (at spec['ref']) and keep the game dir."""
     source = Path(source).resolve()
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
@@ -421,7 +426,7 @@ def build(spec, source, out):
     scary = copy_scary_lists(spec, source, out)
     if (out / 'worlds').exists():
         shutil.rmtree(out / 'worlds')
-    worlds, world_tool = copy_worlds(spec, source, out)
+    worlds, world_tool = copy_worlds(spec, source, out, worlds_source)
     build_id = dict(line.split('=', 1) for line in (source / 'build' / impl / 'BUILD_ID').read_text().splitlines()
                     if '=' in line)
     manifest = {'kind': 'borg-rs', 'impl': impl, 'source_commit': head,
@@ -449,6 +454,8 @@ def build(spec, source, out):
     if worlds:
         manifest['worlds'] = worlds
         manifest['world_tool_sha256'] = world_tool
+        if spec.get('worlds_from'):
+            manifest['worlds_from'] = spec['worlds_from']
     if build_id.get('binary_sha256') != manifest['binary_sha256']:
         raise ValueError('copied binary does not match BUILD_ID')
     (out / 'build.json').write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n')
@@ -529,17 +536,39 @@ def retain_legacy_config(out, text, yaml_sha):
         (out / 'user/borg.txt').write_text(text)
 
 
-def copy_worlds(spec, source, out):
+def worlds_checkout(spec, source, worlds_source):
+    """The checkout a specimen's worlds and world tool come from: its own, or
+    the one pinned by "worlds_from": {"repository": R, "ref": 40-hex commit}
+    (borg-zoo#945). The pin lets a build that predates a world, such as a
+    control, play the same world data as the build that introduced it."""
+    pin = spec.get('worlds_from')
+    if not pin:
+        return Path(source), spec['ref']
+    if not (isinstance(pin, dict) and isinstance(pin.get('repository'), str) and pin['repository']
+            and re.fullmatch(r'[0-9a-f]{40}', str(pin.get('ref', '')))):
+        raise ValueError('worlds_from must be {"repository": NAME, "ref": a 40-character commit}')
+    if worlds_source is None or not Path(worlds_source).is_dir():
+        raise ValueError(f'specimen takes its worlds from {pin["repository"]} at {pin["ref"]}, '
+                         'but no worlds checkout was given (--worlds-source)')
+    head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=worlds_source, text=True).strip()
+    if head != pin['ref']:
+        raise ValueError(f'worlds checkout is at {head}, specimen worlds_from wants {pin["ref"]}')
+    return Path(worlds_source), pin['ref']
+
+
+def copy_worlds(spec, source, out, worlds_source=None):
     """Copy the specimen's pinned world configs (harness/worlds/NAME.txt) and
-    scripts/make-world.py into the build; ({name: sha256}, tool sha256)."""
+    scripts/make-world.py into the build; ({name: sha256}, tool sha256). They
+    come from the specimen's checkout, or from the one "worlds_from" pins."""
     worlds = {}
     pins = spec.get('worlds') or {}
     if not pins:
         return worlds, None
+    source, at = worlds_checkout(spec, source, worlds_source)
     for name, digest in sorted(pins.items()):
         src = Path(source) / 'harness/worlds' / f'{plan_name(name)}.txt'
         if not src.is_file():
-            raise ValueError(f'specimen world {name} is not in harness/worlds at {spec["ref"]}')
+            raise ValueError(f'specimen world {name} is not in harness/worlds at {at}')
         if sha256(src) != digest:
             raise ValueError(f'specimen world {name} has sha256 {sha256(src)}, catalogue pins {digest}')
         (out / 'worlds').mkdir(exist_ok=True)
@@ -547,7 +576,7 @@ def copy_worlds(spec, source, out):
         worlds[name] = digest
     tool = Path(source) / 'scripts' / WORLD_TOOL
     if not tool.is_file():
-        raise ValueError(f'specimen pins worlds but scripts/{WORLD_TOOL} is not at {spec["ref"]}')
+        raise ValueError(f'specimen pins worlds but scripts/{WORLD_TOOL} is not at {at}')
     (out / 'tools').mkdir(exist_ok=True)
     shutil.copy(tool, out / 'tools' / WORLD_TOOL)
     return worlds, sha256(tool)

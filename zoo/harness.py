@@ -38,7 +38,7 @@ def check_harness(harness, expected_commit):
     return head
 
 
-def build(specimen_name, harness, out, cat=None, source=None, engine=None, toolkit=None):
+def build(specimen_name, harness, out, cat=None, source=None, engine=None, toolkit=None, worlds_source=None):
     cat = cat or cat_mod.catalogue()
     specimens = cat['specimens']
     spec = specimens['specimens'][specimen_name]
@@ -47,7 +47,7 @@ def build(specimen_name, harness, out, cat=None, source=None, engine=None, toolk
         return neo_original.build(spec, source, engine, toolkit, out)
     if spec.get('kind') == 'borg-rs':
         from . import borgrs
-        return borgrs.build(spec, source, out)
+        return borgrs.build(spec, source, out, worlds_source)
     if spec.get('kind') == 'mandos':
         from . import mandos
         return mandos.build(spec, source, out)

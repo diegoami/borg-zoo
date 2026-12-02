@@ -136,3 +136,16 @@ to read a pilot's deaths from its original build. Specify the selection
 in the request or on its issue. A replay whose keys differ from the
 recorded hash still needs investigation before it can be used as evidence.
 The cemetery PR is the owner's to review and merge.
+
+## A world for a build that predates it
+
+A specimen's `worlds` are copied from its own checkout (`harness/worlds/NAME.txt`
+and `scripts/make-world.py`). A control built before a world existed has neither.
+Give that specimen the same `worlds` pin and add
+`worlds_from: {repository: diegoami/borg-reborn-rs, ref: <40-character commit>}`,
+naming the commit that carries the world. The build job then checks that commit
+out as well, takes the world config and the world tool from it, and records
+`worlds_from` in the build manifest. Both builds make the same world data from
+their own `lib/`, and each cell records the data's sha256, so the pair can be
+checked for equal data. Use a separate specimen name: an existing entry is never
+changed (borg-zoo#945).
