@@ -65,7 +65,7 @@ def replay(source, output, case, cap, saved, gold, arm, env):
     text = messages.read_text(errors='replace') if messages.exists() else ''
     result['notes'] = {
         'walk_away_steps': text.count('# Walk-away step from the '),
-        'walk_away_stairs': text.count('# Walk-away: next to the '),
+        'walk_away_stairs': text.count(' on a staircase, leaving '),
         'walk_away_cornered': text.count('with no square out of its reach'),
         'held_cure_immobile_confuser': text.count('Not fixing Confusion next to an immobile confuser'),
         'molds_created': sum(text.count(f"# Creating a monster '{name}'") for name in (
