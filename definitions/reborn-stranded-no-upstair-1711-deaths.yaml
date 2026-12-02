@@ -1,0 +1,20 @@
+name: reborn-stranded-no-upstair-1711-deaths
+issue: 944
+question: 'Do the two Track P ea2e855d release deaths (Elf Paladin 1194051723, Elf Druid 799968561), played again from birth,
+  live to 100,000 turns on 9c0a3865 (#1711, no up staircase known: every leash off, C exploration)? When does each game first
+  diverge?'
+tier: pilot
+suite: classes-2-1711-deaths
+specimens: [4.2.6-reborn-rust-trackp-ea2e855d, 4.2.6-reborn-rust-trackp-1711-9c0a3865]
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+arms:
+  ship: {}
+control: [ship]
+control_specimen: 4.2.6-reborn-rust-trackp-ea2e855d
+extra: {retain_evidence: true}
+prespecified: 'The two #1711 deaths from birth on both specimens, shipped settings, normal world, 100,000 exact turns (classes-1800-full
+  starts of run 46960055294). The ea2e855d cells must replay that run''s keys (3dbb9b29... for Paladin 1194051723, 19a02dba...
+  for Druid 799968561): that checks the control. Verify one binary per specimen, no config_error, explore_stair_exit_stranded
+  1 in both. Report per game the outcome at 100,000 turns (alive / death with cause, DL, CL), the first turn it diverges from
+  its ea2e855d twin, and the count of ''# Stranded (teleported, or no known up staircase reachable)'' and ''# Stair bounce''
+  notes. Two games are an anecdote, not a rate. Survival at DL20 and deeper is out of scope.'

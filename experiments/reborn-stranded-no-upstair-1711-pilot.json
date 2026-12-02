@@ -1,0 +1,30 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-stranded-no-upstair-1711-pilot",
+  "issue": 944,
+  "definition": "definitions/reborn-stranded-no-upstair-1711-pilot.yaml",
+  "question": "In the normal world, does stranding the Borg while no up staircase is known (borg-reborn-rs #1711 at 9c0a3865: every leash off, C's exploration) change deaths, CL5 by 100,000 turns, the games that never go below DL1 and time on DL1, against track-p ea2e855d, both at shipped settings?",
+  "description": "In the normal world, does stranding the Borg while no up staircase is known (borg-reborn-rs #1711 at 9c0a3865: every leash off, C's exploration) change deaths, CL5 by 100,000 turns, the games that never go below DL1 and time on DL1, against track-p ea2e855d, both at shipped settings? Generated from definitions/reborn-stranded-no-upstair-1711-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-ea2e855d, 4.2.6-reborn-rust-trackp-1711-9c0a3865, suite classes-18.",
+  "prespecified": "Descriptive pilot (RULES 14): 9c0a3865 against ea2e855d, same arm, paired by start, per class and in all. No claim of\nimprovement. Gate: one binary per specimen; no config_error; every cell ends in death, turn_cap or borg_stopped;\nexplore_stair_exit_stranded 1 in both.\nPrimary, per game: outcome at 100,000 turns (alive / death with cause, DL and CL), max CL, max DL; CL5 by 100,000 turns.\nAlso: the share of games that never go below DL1; game turns on DL1; the first turn each game diverges from its\nea2e855d twin; per 9c0a3865 game, the count of '# Stranded (teleported, or no known up staircase reachable)' notes and\nof '# Stair bounce' notes (#1705); for every death on either specimen, the twin's outcome at the same start.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-ea2e855d",
+    "4.2.6-reborn-rust-trackp-1711-9c0a3865"
+  ],
+  "profiles": [
+    "reborn-stranded-no-upstair-1711-pilot-ship"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-ea2e855d",
+  "control_profile": "reborn-stranded-no-upstair-1711-pilot-ship",
+  "retain_evidence": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-ea2e855d": 2,
+    "4.2.6-reborn-rust-trackp-1711-9c0a3865": 2
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 4,
+    "processes_per_job": 3
+  }
+}

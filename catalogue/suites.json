@@ -3278,6 +3278,18 @@
       "wall_seconds": 21600,
       "stall_seconds": 180,
       "saves": false
+    },
+    "classes-2-1711-deaths": {
+      "description": "The two Track P ea2e855d release deaths of run 46960055294 (Elf Paladin 1194051723, Elf Druid 799968561), same births, 100,000 exact turns, to test borg-reborn-rs#1711 from birth (borg-zoo#944).",
+      "role": "pilot",
+      "subset": {
+        "suite": "classes-1800-full",
+        "seeds": [1194051723, 799968561]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
     }
   }
 }

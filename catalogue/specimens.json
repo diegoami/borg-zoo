@@ -4268,6 +4268,38 @@
       "scary_lists": {
         "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
       }
+    },
+    "4.2.6-reborn-rust-trackp-1711-9c0a3865": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "9c0a38659865c2ff9bc22c86aae7686768843de4",
+      "label": "borg-reborn-rs PR #1715 head 9c0a3865 (track-p ea2e855d + #1711): explore_stair_exit_stranded also strands with no up staircase known; teleport-traps-x8 world added; shipped borg-rs core.",
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      },
+      "worlds": {
+        "teleport-traps-x8": "1fc7e1782bcc7ff28c4361cfed0dae6b7bd9248e558dfbb67e4af4e9024b1be3"
+      }
+    },
+    "4.2.6-reborn-rust-blind-4baaf18c": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "4baaf18cbfcdf23f0c51f38057dcf80bb1573699",
+      "label": "branch claude/inspiring-knuth-sp7ie9 4baaf18c on track-p ea2e855d: blind_heal_rounds, caution_blind_rod_curing, escape_phase_unseen_adjacent, all shipped 0; worlds blinders-x4/x8.",
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      },
+      "worlds": {
+        "blinders-x8": "cf0573d08b1fe49275959feb7faf9d963d938e3bdbe4a9c7e3ce953b92f2f050"
+      }
     }
   }
 }
