@@ -1,0 +1,38 @@
+name: reborn-level-feeling-1701-clevel-cap-pilot
+issue: 930
+question: On track-p 3916bf7f (borg-reborn-rs#1701), with level_feeling_leave_max 3, does letting characters at or above CL30
+  or CL20 stay on a level announced as dangerous (level_feeling_leave_max_clevel 30, 20) change deaths, depth and level in
+  full games, against always fleeing (51, shipped)?
+tier: pilot
+suite: classes-9-full-3m
+specimen: 4.2.6-reborn-rust-trackp-3916bf7f
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+arms:
+  ship: {}
+  cap30: {borg_param_level_feeling_leave_max_clevel: 30}
+  cap20: {borg_param_level_feeling_leave_max_clevel: 20}
+control: [ship]
+extra:
+  retain_evidence: true
+  checkpoint_every: 500000
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-3916bf7f: 9}
+  resource_budget: {max_parallel_jobs: 9, processes_per_job: 1}
+prespecified: 'Descriptive pilot (RULES 14): each arm against ship, paired by start, per class and in all. No claim of improvement.
+
+  The ship arm is the threshold request''s ship arm (same specimen, suite and settings). Reuse its cells if they
+
+  verify. Verify every cell and its effective settings (level_feeling_leave_max 3 everywhere;
+
+  level_feeling_leave_max_clevel 51 / 30 / 20), and that there is one binary.
+
+  Primary, per game: outcome at the cap (alive / death with cause, DL and CL / borg_stopped), max CL and max DL.
+
+  Also report, per game: arrivals on levels with feeling 1-3 at or above the arm''s cap (the levels it keeps), and the
+
+  outcome on each (left later, died there, or how many turns it stayed); for every death on such a level, the ship
+
+  twin''s play at the same start; and the first turn each game diverges from its ship twin. A game that never reaches
+
+  the cap on a level with feeling 1-3 plays as ship.
+
+  Gate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.'

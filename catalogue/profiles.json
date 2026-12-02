@@ -14991,6 +14991,67 @@
     "reborn-p8-compiled-defaults-parity-pilot-shipped": {
       "description": "borg-zoo#756 (reborn-p8-compiled-defaults-parity-pilot.yaml): arm shipped.",
       "settings": {}
+    },
+    "reborn-level-feeling-1701-clevel-cap-pilot-ship": {
+      "description": "borg-zoo#930 (reborn-level-feeling-1701-clevel-cap-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-level-feeling-1701-clevel-cap-pilot-cap30": {
+      "description": "borg-zoo#930 (reborn-level-feeling-1701-clevel-cap-pilot.yaml): arm cap30.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_level_feeling_leave_max_clevel": 30
+      }
+    },
+    "reborn-level-feeling-1701-clevel-cap-pilot-cap20": {
+      "description": "borg-zoo#930 (reborn-level-feeling-1701-clevel-cap-pilot.yaml): arm cap20.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_level_feeling_leave_max_clevel": 20
+      }
+    },
+    "reborn-level-feeling-1701-threshold-pilot-off": {
+      "description": "borg-zoo#929 (reborn-level-feeling-1701-threshold-pilot.yaml): arm off.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_level_feeling_leave_max": 0
+      }
+    },
+    "reborn-level-feeling-1701-threshold-pilot-omens": {
+      "description": "borg-zoo#929 (reborn-level-feeling-1701-threshold-pilot.yaml): arm omens.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_level_feeling_leave_max": 1
+      }
+    },
+    "reborn-level-feeling-1701-threshold-pilot-murderous": {
+      "description": "borg-zoo#929 (reborn-level-feeling-1701-threshold-pilot.yaml): arm murderous.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_level_feeling_leave_max": 2
+      }
+    },
+    "reborn-level-feeling-1701-threshold-pilot-ship": {
+      "description": "borg-zoo#929 (reborn-level-feeling-1701-threshold-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
     }
   }
 }
