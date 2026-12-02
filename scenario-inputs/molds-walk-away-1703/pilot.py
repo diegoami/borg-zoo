@@ -83,14 +83,20 @@ def replay(source, output, case, cap, saved, gold, arm, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('shard', type=int, choices=(0, 1))
+    parser.add_argument('shard', type=int)
+    parser.add_argument('--shards', type=int, default=2)
+    parser.add_argument('--cohort', default='cohort.json')
+    parser.add_argument('--arms', default=','.join(ARMS))
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--world', type=Path, required=True)
     parser.add_argument('--world-sha256', required=True)
     args = parser.parse_args()
     source, output = args.source.resolve(), args.output.resolve()
-    study = NATIVE['read_json'](HERE/'cohort.json')
+    study = NATIVE['read_json'](HERE/args.cohort)
+    arms = args.arms.split(',')
+    if not set(arms) <= set(ARMS) or not 0 <= args.shard < args.shards:
+        raise ValueError('unknown arm or shard')
     if subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip() != study['source']:
         raise ValueError('wrong specimen checkout')
     if NATIVE['digest'](BEFORE_LIST) != BEFORE_LIST_SHA256:
@@ -104,10 +110,10 @@ def main():
     failures = []
     with (output/'cells.jsonl').open('x') as ledger, ThreadPoolExecutor(max_workers=2) as pool:
         futures = {}
-        for case in study['cases'][args.shard::2]:
+        for case in study['cases'][args.shard::args.shards]:
             saved = output/f'{case["id"]}.save'
             gold = RUNNER['download'](case, saved)
-            for arm in ARMS:
+            for arm in arms:
                 job = pool.submit(replay, source, output, case, study['turn_budget'], saved, gold, arm, env)
                 futures[job] = case, arm
         for future in as_completed(futures):
