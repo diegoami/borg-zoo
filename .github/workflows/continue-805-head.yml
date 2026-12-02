@@ -1,0 +1,40 @@
+name: Continue the seven 9f319641 long-game lives on the current Track P head (#805)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/continue-805-head.yml
+      - scenario-inputs/continue-805-head/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: continue-805-head-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  continue-saved-lives:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 3916bf7f2160f04ef361008bfd6b5f4c1d5fad6a
+          path: source
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Load one retained life and play 3,000,000 more turns
+        run: PYTHONPATH=. python3 scenario-inputs/continue-805-head/pilot.py ${{ matrix.shard }} source "$RUNNER_TEMP/continue-805-head"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continue-805-head-${{ matrix.shard }}
+          path: ${{ runner.temp }}/continue-805-head/
+          retention-days: 90
