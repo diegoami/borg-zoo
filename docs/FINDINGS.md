@@ -1,5 +1,22 @@
 # Findings
 
+## P8 release gate after the danger-feeling fix
+
+The [Zoo #756 repeat](https://github.com/diegoami/borg-zoo/issues/756) compared
+Track P `3916bf7f` with frozen main `c75c62e6` on the same 900 starts per build
+at 100,000 engine turns. Track P recorded 2 deaths against 11, reached CL5 in
+806 against 883 starts, and finished alive at the cap with CL5 in 804 against
+878. Main had a stall and a wall timeout. Track P completed all 900 starts as
+cap completions or deaths. It survived all 11 starts where main died and died
+in two starts main completed, one to poison and one to a brown mold on DL2.
+
+All 900 Track P key hashes, outcomes, causes, and level and depth arrival
+records matched the prior `37e070d7` release-gate run. No Track P game reached
+DL5 in this block. The brown-mold death was already present before #1701 and
+is tied with poison for the most frequent cause. The milestone review needs
+to interpret the no-new-leading-killer criterion against main. See the issue
+for the class breakdown and the [published result records](https://github.com/diegoami/borg-zoo/tree/results/results/reborn-p8-release-post1701-full/46866994157-1).
+
 ## Orc packs during Recall waits on Track P 122ca211
 
 The orc-hordes-x4 world favours five native orc pack leaders, preserving
