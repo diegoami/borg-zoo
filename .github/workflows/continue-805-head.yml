@@ -28,6 +28,12 @@ jobs:
           ref: 3916bf7f2160f04ef361008bfd6b5f4c1d5fad6a
           path: source
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
       - name: Load one retained life and play 3,000,000 more turns
