@@ -116,6 +116,14 @@ jobs:
           repository: ${{ matrix.repository }}
           ref: ${{ matrix.ref }}
           path: source
+      - if: matrix.kind == 'borg-rs' && matrix.worlds_ref != ''
+        # A specimen with "worlds_from" takes its world configs and world tool
+        # from this commit, not from its own checkout (borg-zoo#945).
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.worlds_repository }}
+          ref: ${{ matrix.worlds_ref }}
+          path: worlds-source
       - if: matrix.kind == 'mandos' || matrix.kind == 'neo-original'
         uses: actions/setup-node@v4
         with:
@@ -130,7 +138,7 @@ jobs:
       - if: matrix.kind == 'borg-rs'
         run: rustup toolchain install stable --profile minimal && cargo --version && rustc --version
       - name: Build specimen
-        run: python3 -m zoo build --specimen "${{ matrix.specimen }}" --harness harness --source source --engine engine --toolkit neo-toolkit --out "$GITHUB_WORKSPACE/specimens/${{ matrix.specimen }}"
+        run: python3 -m zoo build --specimen "${{ matrix.specimen }}" --harness harness --source source --engine engine --toolkit neo-toolkit --worlds-source worlds-source --out "$GITHUB_WORKSPACE/specimens/${{ matrix.specimen }}"
       - name: Seal original native source instrumentation
         if: matrix.kind == 'better-borg-c' && needs.plan.outputs.retain_evidence == 'true'
         run: python3 toolkit/native/native-source-seal.py --build "$GITHUB_WORKSPACE/specimens/${{ matrix.specimen }}" --out "$GITHUB_WORKSPACE/specimens/${{ matrix.specimen }}/source-proof"

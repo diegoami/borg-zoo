@@ -576,7 +576,9 @@ def plan(exp, shards, cat=None):
                'engine_repository': specimens[s].get('engine_repository', ''),
                'engine_ref': specimens[s].get('engine_ref', ''),
                'toolkit_repository': specimens[s].get('toolkit_repository', ''),
-               'toolkit_ref': specimens[s].get('toolkit_ref', '')}
+               'toolkit_ref': specimens[s].get('toolkit_ref', ''),
+               'worlds_repository': (specimens[s].get('worlds_from') or {}).get('repository', ''),
+               'worlds_ref': (specimens[s].get('worlds_from') or {}).get('ref', '')}
               for s in exp['specimens']]
     runs = []
     for b in builds:

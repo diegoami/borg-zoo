@@ -44,7 +44,8 @@ def cmd_plan(args):
 
 
 def cmd_build(args):
-    manifest = harness.build(args.specimen, args.harness, args.out, source=args.source, engine=args.engine, toolkit=args.toolkit)
+    manifest = harness.build(args.specimen, args.harness, args.out, source=args.source, engine=args.engine, toolkit=args.toolkit,
+                             worlds_source=args.worlds_source)
     print(json.dumps({'specimen': args.specimen, 'binary_sha256': manifest['binary_sha256'],
                       'compiler': manifest['compiler']}))
 
@@ -241,6 +242,7 @@ def main(argv=None):
     s.add_argument('--harness', default=None, help='better-borg-c checkout at the pinned harness commit')
     s.add_argument('--source', default=None, help='borg-rs or Mandos checkout at the specimen ref')
     s.add_argument('--out', required=True)
+    s.add_argument('--worlds-source', default=None, help='checkout at the specimen\'s worlds_from ref (borg-zoo#945)')
     s.add_argument('--engine', default=None, help='official Neo engine checkout for neo-original')
     s.add_argument('--toolkit', default=None, help='pinned original-Neo measurement toolkit checkout')
     s = sub.add_parser('run')

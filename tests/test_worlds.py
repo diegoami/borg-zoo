@@ -74,3 +74,89 @@ class WorldTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WorldsFromTest(unittest.TestCase):
+    """A specimen can take its worlds and world tool from another commit (borg-zoo#945)."""
+
+    def git_repo(self, path, files):
+        import subprocess
+        path.mkdir(parents=True)
+        for rel, text in files.items():
+            (path / rel).parent.mkdir(parents=True, exist_ok=True)
+            (path / rel).write_text(text)
+        env = {'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@t', 'GIT_COMMITTER_NAME': 't',
+               'GIT_COMMITTER_EMAIL': 't@t', 'PATH': __import__('os').environ['PATH'], 'HOME': str(path)}
+        for cmd in (['init', '-q'], ['add', '-A'], ['commit', '-q', '-m', 'x']):
+            subprocess.run(['git', *cmd], cwd=path, env=env, check=True)
+        return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=path, text=True).strip()
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.own = self.root / 'own'
+        self.own.mkdir()
+        self.worlds = self.root / 'worlds-source'
+        self.ref = self.git_repo(self.worlds, {'harness/worlds/tele-x8.txt': 'trap_favour_weight = 8\n',
+                                               'scripts/make-world.py': FAKE_TOOL})
+        self.pin = borgrs.sha256(self.worlds / 'harness/worlds/tele-x8.txt')
+        self.spec = {'ref': 'abc', 'worlds': {'tele-x8': self.pin},
+                     'worlds_from': {'repository': 'o/r', 'ref': self.ref}}
+        self.out = self.root / 'out'
+        self.out.mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_world_and_tool_come_from_the_pinned_commit_not_the_specimens_own_checkout(self):
+        worlds, tool = borgrs.copy_worlds(self.spec, self.own, self.out, self.worlds)
+        self.assertEqual(worlds, {'tele-x8': self.pin})
+        self.assertEqual((self.out / 'worlds/tele-x8.txt').read_text(), 'trap_favour_weight = 8\n')
+        self.assertEqual(tool, borgrs.sha256(self.worlds / 'scripts/make-world.py'))
+        self.assertTrue((self.out / 'tools/make-world.py').is_file())
+
+    def test_without_worlds_from_the_specimens_own_checkout_is_used_as_before(self):
+        spec = {k: v for k, v in self.spec.items() if k != 'worlds_from'}
+        with self.assertRaises(ValueError):
+            borgrs.copy_worlds(spec, self.own, self.out)
+        worlds, _ = borgrs.copy_worlds(spec, self.worlds, self.out)
+        self.assertEqual(worlds, {'tele-x8': self.pin})
+
+    def test_a_worlds_checkout_at_another_commit_is_refused(self):
+        spec = {**self.spec, 'worlds_from': {'repository': 'o/r', 'ref': '0' * 40}}
+        with self.assertRaises(ValueError) as caught:
+            borgrs.copy_worlds(spec, self.own, self.out, self.worlds)
+        self.assertIn('worlds checkout is at', str(caught.exception))
+
+    def test_a_missing_worlds_checkout_is_refused(self):
+        with self.assertRaises(ValueError) as caught:
+            borgrs.copy_worlds(self.spec, self.own, self.out, None)
+        self.assertIn('--worlds-source', str(caught.exception))
+        with self.assertRaises(ValueError):
+            borgrs.copy_worlds(self.spec, self.own, self.out, self.root / 'nowhere')
+
+    def test_a_malformed_pin_is_refused(self):
+        for pin in ({'repository': 'o/r', 'ref': 'main'}, {'ref': self.ref}, 'abc', {'repository': '', 'ref': self.ref}):
+            with self.assertRaises(ValueError):
+                borgrs.copy_worlds({**self.spec, 'worlds_from': pin}, self.own, self.out, self.worlds)
+
+    def test_a_world_whose_config_differs_from_the_catalogue_pin_is_refused(self):
+        spec = {**self.spec, 'worlds': {'tele-x8': '1' * 64}}
+        with self.assertRaises(ValueError):
+            borgrs.copy_worlds(spec, self.own, self.out, self.worlds)
+
+
+class WorldsFromPlanTest(unittest.TestCase):
+    def test_the_plan_gives_only_the_specimen_with_worlds_from_a_second_checkout(self):
+        from zoo import catalogue as cat_mod
+        cat = cat_mod.catalogue()
+        exp = cat_mod.load_experiment('experiments/reborn-stranded-no-upstair-1711-teleport-x8-pilot.json', None, cat)
+        builds = {b['specimen']: b for b in cat_mod.plan(exp, 2, cat)['builds']}
+        control = builds['4.2.6-reborn-rust-trackp-ea2e855d-tx8']
+        candidate = builds['4.2.6-reborn-rust-trackp-1711-9c0a3865']
+        self.assertEqual(control['worlds_ref'], candidate['ref'])
+        self.assertEqual(control['worlds_repository'], 'diegoami/borg-reborn-rs')
+        self.assertEqual((candidate['worlds_repository'], candidate['worlds_ref']), ('', ''))
+        specimens = cat['specimens']['specimens']
+        self.assertEqual(specimens['4.2.6-reborn-rust-trackp-ea2e855d-tx8']['worlds'],
+                         specimens['4.2.6-reborn-rust-trackp-1711-9c0a3865']['worlds'])
