@@ -1,0 +1,31 @@
+name: reborn-trackp-9f319641-continue-6m
+issue: 805
+question: What do the seven Track P 9f319641 lives that were alive at 3,000,000 turns do in the next 3,000,000?
+tier: pilot
+suite: classes-7-alive-6m
+specimen: 4.2.6-reborn-rust-trackp-9f319641
+profiles: [reborn-trackp-9f319641-save-ship]
+control_profile: reborn-trackp-9f319641-save-ship
+extra:
+  retain_evidence: true
+  town_dump: true
+  checkpoint_every: 500000
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-9f319641: 3}
+  resource_budget: {max_parallel_jobs: 3, processes_per_job: 1}
+prespecified: |
+  Owner request (2026-12-02): continue the seven characters of run 46690175195
+  that reached the 3,000,000-turn cap alive, for another 3,000,000 turns. Same
+  build, profile and seeds as the original run, played from birth to death or an
+  exact cap of 6,000,000 engine turns. The engine is deterministic, so the first
+  3,000,000 turns must replay the original lives; this keeps the Borg's private
+  memory, which a loaded checkpoint would reset.
+  Qualify the replay before reading the extension: each game's checkpoints at
+  500,000 to 2,500,000 turns must hash identically to the original run's
+  indexed checkpoints (those at 2,500,000 are in borg-cemetery characters/).
+  Report any life that diverges before 3,000,000. Retain native checkpoints at
+  500,000-turn intervals, town snapshots, full core decision traces and
+  configuration receipts. Report all outcomes, terminal and maximum CL, maximum
+  DL, death causes, abnormal stops and the latest usable checkpoints, with turns
+  3,000,000 to 6,000,000 read separately from the replayed part. List
+  reproducible loops, stalls or failed preparedness checks. Descriptive
+  bug-hunting continuation of #805, not a comparison.
