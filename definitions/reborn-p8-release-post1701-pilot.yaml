@@ -1,0 +1,28 @@
+name: reborn-p8-release-post1701-pilot
+issue: 756
+question: Do the Track P build with the dangerous-level departure fix and frozen main clear the build and configuration gate for the P8 repeat?
+tier: pilot
+specimens:
+- 4.2.6-reborn-rust-main-c75c62e6
+- name: 4.2.6-reborn-rust-trackp-3916bf7f
+  repository: diegoami/borg-reborn-rs
+  ref: 3916bf7f2160f04ef361008bfd6b5f4c1d5fad6a
+  label: Track P after merging the dangerous-level departure fix (borg-reborn-rs PR 1702).
+  scary_lists:
+    scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
+profiles:
+- reborn-p8-release-gate-pilot-shipped
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+extra:
+  retain_evidence: true
+prespecified: |
+  Run 18 matched birth tuples per build in the normal world at 100,000 exact engine
+  turns using GCC right-to-left argument evaluation. Use each build's shipped PBorg
+  settings, class profiles, scary list and plans with zero profile overrides. Verify
+  all 36 cells and the expected source and engine pins, births, exact cap and applied
+  configurations. On Track P, verify the shipped level-feeling threshold of 3 and
+  character-level cutoff of 51. Require zero configuration or harness errors and
+  report any abnormal outcome with its reason. Report deaths and causes, CL5 reached
+  by the cap, and alive at the cap with CL5. This is the build and configuration gate
+  for the owner-authorized repeat of run 46779619596 on the same 900-start block.

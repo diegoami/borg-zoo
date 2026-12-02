@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-release-post1701-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-release-post1701-pilot.yaml",
+  "question": "Do the Track P build with the dangerous-level departure fix and frozen main clear the build and configuration gate for the P8 repeat?",
+  "description": "Do the Track P build with the dangerous-level departure fix and frozen main clear the build and configuration gate for the P8 repeat? Generated from definitions/reborn-p8-release-post1701-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-3916bf7f, suite classes-18.",
+  "prespecified": "Run 18 matched birth tuples per build in the normal world at 100,000 exact engine\nturns using GCC right-to-left argument evaluation. Use each build's shipped PBorg\nsettings, class profiles, scary list and plans with zero profile overrides. Verify\nall 36 cells and the expected source and engine pins, births, exact cap and applied\nconfigurations. On Track P, verify the shipped level-feeling threshold of 3 and\ncharacter-level cutoff of 51. Require zero configuration or harness errors and\nreport any abnormal outcome with its reason. Report deaths and causes, CL5 reached\nby the cap, and alive at the cap with CL5. This is the build and configuration gate\nfor the owner-authorized repeat of run 46779619596 on the same 900-start block.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c75c62e6",
+    "4.2.6-reborn-rust-trackp-3916bf7f"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-c75c62e6",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "retain_evidence": true
+}
