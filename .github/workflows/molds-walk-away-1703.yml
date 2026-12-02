@@ -1,0 +1,50 @@
+name: Walk-away from molds at higher character levels (#936, borg-reborn-rs #1703)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/molds-walk-away-1703.yml
+      - scenario-inputs/molds-walk-away-1703/**
+      - scenario-inputs/worlds/allmolds-x8.txt
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: molds-walk-away-1703-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired-saved-visits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-reborn-rs
+          ref: 577716da8665a50152dcb06182a784aec849ae3f
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: diegoami/borg-cemetery
+          ref: c102319ddbf6f2d777db4d4ad5d258b45d5deae2
+          path: cemetery
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential cmake libssl-dev
+      - name: Replay the four arms on original higher-level saves in the all-molds world
+        run: >-
+          PYTHONPATH=. python3 scenario-inputs/molds-walk-away-1703/pilot.py ${{ matrix.shard }} source "$RUNNER_TEMP/molds-walk-away-1703"
+          --world scenario-inputs/worlds/allmolds-x8.txt
+          --world-sha256 2b104d9fd70bf955419c55fbe8ecadf11025b16037c3ebe34b31c1616a0e4d70
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: molds-walk-away-1703-${{ matrix.shard }}
+          path: ${{ runner.temp }}/molds-walk-away-1703/
+          retention-days: 90
