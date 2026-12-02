@@ -1,0 +1,29 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-horde-wait-1678-medium",
+  "issue": 923,
+  "definition": "definitions/reborn-horde-wait-1678-medium.yaml",
+  "question": "How often does the shipped Recall-horde rule activate in ordinary play at Track P 122ca211, what does it spend, and how do matched lives end with the rule shipped on or off? This tier adds starts 91\u2013360.",
+  "description": "How often does the shipped Recall-horde rule activate in ordinary play at Track P 122ca211, what does it spend, and how do matched lives end with the rule shipped on or off? This tier adds starts 91\u2013360. Generated from definitions/reborn-horde-wait-1678-medium.yaml: 2 arms on 4.2.6-reborn-rust-trackp-122ca211, suite classes-1800-200k-medium.",
+  "prespecified": "Before dispatch, clear the small-tier gate and obtain owner approval for this tier (RULES 14).\nReproduce the pinned sanity pairs. Run 270 new assigned births, paired\non the same starts and build, to the 200,000 engine-turn cap per cell.\nVerify one binary, the exact roster, and native effective settings.\nShip has horde wait 1 and control 0. Both use a count of 7, a radius of 3,\nand a group-hit threshold of 2. All other native settings match per pair.\nReport every planned cell, including missing and abnormal outcomes.\nThe tier passes when all 540 cells end in death, turn_cap, or borg_stopped,\nwith complete inventoried evidence and no configuration errors.\nReview every new paired death and any sanity or evidence mismatch before\nproceeding. Zero observed fires is a valid result.\n\nPer cell report cap outcome or death and cause, max CL and DL, known CL5\nattainment by 100,000 turns, and sampled dungeon turns and observed fights\nby class and depth. Report Recall countdowns, town arrivals, cure potions\nand Phase Door scrolls used, and observed town entries.\nCount native horde activation notes and distinct countdowns with a fire.\nReport first fires and all fires per 1,000 sampled dungeon turns.\nFor each fire link the native note, the same-turn buy-time note, the\nqueued keys, and the engine-confirmed effect and supply cost, if observed.\nFor both arms report deaths inside an observed Recall countdown.\nRecord identical pairs and the first divergent turn for changed pairs.\nAfter divergence report the control outcome and any censoring. Assign a\nmatched combat win only when the evidence establishes the same fight.\nKeep total predicate-true and hook-reached counts unknown where the traces\nlack those inputs. Keep save starts and constructed or orc-world trials\noutside the ordinary denominators.\n\nPublish the tier and cumulative 360-start coverage, with exposure,\nobserved fires and paired outcomes by class and overall. Report uncertainty by\nindependent life and freeze the criterion before any further expansion.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-122ca211"
+  ],
+  "profiles": [
+    "reborn-horde-wait-1678-pilot-ship",
+    "reborn-horde-wait-1678-pilot-horde-wait-off"
+  ],
+  "suites": [
+    "classes-1800-200k-medium"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-122ca211",
+  "control_profile": "reborn-horde-wait-1678-pilot-horde-wait-off",
+  "retain_evidence": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-122ca211": 12
+  },
+  "resource_budget": {
+    "max_parallel_jobs": 12,
+    "processes_per_job": 3
+  }
+}
