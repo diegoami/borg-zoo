@@ -3,6 +3,61 @@
 The [Track P play-style candidate index](PLAY-STYLE-CANDIDATES.md) lists
 plausible changes and neutral settings available to adopt for play style.
 
+## Pickup after the 2026-12-01 Track P session
+
+**Start with [FINDINGS.md](FINDINGS.md) and the live Zoo queue.** At the
+handover check, there were no gameplay jobs running or queued. Pages was
+publishing completed reports. Zoo #875 is a level-30 integration draft.
+Track P was `b1b8134b`, which includes the settings-layering merge #1651.
+Recheck the live head before choosing a pin for a new study.
+
+### Ordinary Recall-horde coverage
+
+- [#922](https://github.com/diegoami/borg-zoo/issues/922) is the next tier
+  request. It adds 72 ordinary starts (19–90), 144 cells across the two
+  existing #917 profiles. Start only after the owner approves. First
+  reproduce both sanity pairs listed in the request, compare their key hashes
+  with the pilot, verify the pinned fight-library roster, and size shards
+  from the published pilot's timings and archive sizes.
+- [#923](https://github.com/diegoami/borg-zoo/issues/923) adds starts 91–360
+  (270 births, 540 cells). It follows review of #922's evidence and paired
+  results and requires owner approval for that tier.
+- Keep this cumulative ladder on `122ca211`. The [#917 normal-world pilot
+  and higher-level replay](https://github.com/diegoami/borg-zoo/issues/917#issuecomment-7328904159)
+  passed. Count only the 18 ordinary births toward the tier denominators.
+  Keep native saved starts, constructed hordes and enriched-world trials
+  outside those totals. Count observed trigger notes, and report predicate
+  exposure as unknown when the traces lack the required inputs. A control
+  that leaves by stairs records an escape. A matched combat win needs
+  evidence of the same encounter and its outcome.
+
+### Saved starts and current-head bug hunting
+
+- The [orc-world trial](https://github.com/diegoami/borg-zoo/issues/917#issuecomment-7329910875)
+  verified higher orc exposure but yielded zero Recall-wait fires. Reuse
+  [the pinned world config](../scenario-inputs/worlds/orc-hordes-x4.txt)
+  through the [saved-start workflow](../.github/workflows/orc-hordes-917.yml).
+  The harness stages the world for later level generation while the loaded
+  dungeon keeps its original state and RNG. Seven detections in a scan do
+  not establish seven awake neighbours within three grids during Recall.
+  The constructed horde evidence linked from #917 is the positive-trigger
+  benchmark.
+- The [last long study](https://github.com/diegoami/borg-zoo/issues/805#issuecomment-7318661896)
+  tested `9f319641` at nine starts to 3M turns. Its [two verified death
+  replays](https://github.com/diegoami/borg-cemetery/blob/main/runs/zoo-reborn-trackp-9f319641-long-save-46690175195/README.md)
+  and 18 original living checkpoints are in Cemetery. It is an earlier pin
+  than the current head. For a successor authorized by the owner, run the
+  hosted exact-head 18-game checkpoint smoke and verify its native evidence
+  before launching the nine long games on three shards. No successor is
+  queued at this handover check.
+- #904 is historical evidence for the reverted hopeless-fight branch.
+  [#917](https://github.com/diegoami/borg-zoo/issues/917) measures the
+  shipped Recall-horde rule. The
+  [spare-book comparison](https://github.com/diegoami/borg-zoo/issues/909#issuecomment-7315990385)
+  tested surplus copies, including the Mage that kept one First Spells.
+  Read [FINDINGS.md](FINDINGS.md) and the exact issue comments for the
+  carry, buying and dropping measurements.
+
 ## Traps for a new session
 
 - Claim the study after checking issue comments, branches, PRs and active
@@ -37,7 +92,7 @@ track-p does not have). A result is tied to its exact source, so "the current bu
 
 - **Baselines.** A full ladder on track-p (pilot 45, small-rest 45, medium 270, big 540, full 900; one arm, shipped settings, classes-1800,
   100,000 turns) after every milestone and whenever the head has moved by several merged PRs; a lighter one on main (pilot, small-rest,
-  medium = 360 starts) as an update. Current: track-p `9085c266` (#645) and main `b34196c5` (#645); earlier on main: `ed52fec1` (#601),
+  medium = 360 starts) as an update. Pins recorded on 2026-11-22: track-p `9085c266` (#645) and main `b34196c5` (#645); earlier on main: `ed52fec1` (#601),
   `ab775d48` (#609), `f57499d0` (#623, the merge base of the two lines, so valid for both as a baseline and for neither's later PRs).
 - **Experiments.** Development experiments pin the track-p head (or the requester's branch, which is built on it); the specimen label names
   the line and the merge base. A lead measured on one line is re-run on the working line before anyone ships it (kit_leash: #589 on
@@ -45,9 +100,9 @@ track-p does not have). A result is tied to its exact source, so "the current bu
 - **Tool.** `python3 -m zoo.lines` prints the two heads and where each specimen stands against them (docs/LINES.md is the generated list).
   `/next-experiments` checks the head of the specimen's line before proposing a next tier.
 
-## Status checked 2026-11-24 (handover: gates read, six runs in flight)
+## Historical queue snapshot, 2026-11-24
 
-**In flight** (all `compare`, dispatched 2026-11-24 on the owner's "start them all",
+**In flight at that check** (all `compare`, dispatched 2026-11-24 on the owner's "start them all",
 after each gate was read):
 
 - #742 `reborn-guards-small` (450 cells, classes-1800 starts 1-90): run
