@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-recall-stairs-first-1725-rogue",
+  "issue": 957,
+  "definition": "definitions/reborn-recall-stairs-first-1725-rogue.yaml",
+  "question": "Does the Half-Troll Rogue 997402916 (died at 14,659 on track-p d6a9412c), played again from birth on track-p 52481052, live to 100,000 turns with recall_stairs_first 1, and replay the death with it at 0?",
+  "description": "Does the Half-Troll Rogue 997402916 (died at 14,659 on track-p d6a9412c), played again from birth on track-p 52481052, live to 100,000 turns with recall_stairs_first 1, and replay the death with it at 0? Generated from definitions/reborn-recall-stairs-first-1725-rogue.yaml: 2 arms on 4.2.6-reborn-rust-trackp-52481052, suite classes-1-1725-rogue.",
+  "prespecified": "One start from birth, both arms, normal world, 100,000 exact turns. Gate as in reborn-recall-stairs-first-1725-pilot. Expected from the local runs: off dies at 14,659 with the keys of the d6a9412c cell (report whether they match); ship notes '# Taking the up staircase underfoot instead of Recall (#1725)' at 11,471 and is alive at the cap, CL7, DL2. Report the outcome, the first turn ship diverges from off, and the (#1725) notes. One game is an anecdote.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-52481052"
+  ],
+  "profiles": [
+    "reborn-recall-stairs-first-1725-off",
+    "reborn-recall-stairs-first-1725-ship"
+  ],
+  "suites": [
+    "classes-1-1725-rogue"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-52481052",
+  "control_profile": "reborn-recall-stairs-first-1725-off",
+  "retain_evidence": true
+}

@@ -4399,6 +4399,23 @@
         "repository": "diegoami/borg-reborn-rs",
         "ref": "34ae06679a07ebb98fea159bbae475f252764894"
       }
+    },
+    "4.2.6-reborn-rust-trackp-52481052": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "52481052984190d4c3b3801b9e40188e15f5feda",
+      "label": "track-p 52481052: merge of borg-reborn-rs PR 1731 (#1725, a reachable staircase before a stuck Word of Recall, recall_stairs_first shipped 1) on d6a9412c; shipped borg-rs core.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      },
+      "worlds": {
+        "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
+      }
     }
   }
 }
