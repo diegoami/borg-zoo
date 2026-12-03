@@ -15172,6 +15172,46 @@
       "settings": {
         "borg_world": "breeders-x8"
       }
+    },
+    "reborn-blind-ship-946-pilot-ship": {
+      "description": "borg-zoo#946 (reborn-blind-ship-946-pilot.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1
+      }
+    },
+    "reborn-blind-ship-946-pilot-off": {
+      "description": "borg-zoo#946 (reborn-blind-ship-946-pilot.yaml): arm off.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_param_blind_heal_rounds": 0,
+        "borg_param_caution_blind_rod_curing": 0,
+        "borg_param_escape_phase_unseen_adjacent": 0
+      }
+    },
+    "reborn-blind-ship-946-pilot-ship-x8": {
+      "description": "borg-zoo#946 (reborn-blind-ship-946-pilot.yaml): arm ship-x8.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_world": "blinders-x8"
+      }
+    },
+    "reborn-blind-ship-946-pilot-off-x8": {
+      "description": "borg-zoo#946 (reborn-blind-ship-946-pilot.yaml): arm off-x8.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_town_plan": 1,
+        "borg_world": "blinders-x8",
+        "borg_param_blind_heal_rounds": 0,
+        "borg_param_caution_blind_rod_curing": 0,
+        "borg_param_escape_phase_unseen_adjacent": 0
+      }
     }
   }
 }
