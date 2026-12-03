@@ -1,0 +1,590 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "reborn-p8-6bac-bl-p2": {
+        "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-lost-pilot.yaml): arm p2.",
+        "settings": {
+          "borg_param_caution_breeder_policy": 2,
+          "borg_param_escape_phase_lost_poison_pending": 1
+        },
+        "sha256": "e1d7f9a27a304bca1c603cb88086ac665e03474434573435a3c2dc816a710a63"
+      },
+      "reborn-p8-6bac-bl-p2-x8": {
+        "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-lost-pilot.yaml): arm p2-x8.",
+        "settings": {
+          "borg_param_caution_breeder_policy": 2,
+          "borg_param_escape_phase_lost_poison_pending": 1,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "285266ff475f2daad353d51685e17b2fdda3243503b2de8cbbb479dd0d303367"
+      },
+      "reborn-p8-6bac-bl-p3": {
+        "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-lost-pilot.yaml): arm p3.",
+        "settings": {
+          "borg_param_escape_phase_lost_poison_pending": 1
+        },
+        "sha256": "c1c6d8249198d91cf9ec561c3764c2fa828872a50e062cfbdbc30bc85896dbab"
+      },
+      "reborn-p8-6bac-bl-p3-x8": {
+        "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-lost-pilot.yaml): arm p3-x8.",
+        "settings": {
+          "borg_param_escape_phase_lost_poison_pending": 1,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "32f49797b80a0f9cc8a28414c220d4c3bdccd261cd9dee651c1bb61b1fdbb307"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-trackp-6bac5b6f-worlds": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Track P 6bac5b6f with its breeders-x8 world pinned (the same build as 4.2.6-reborn-rust-trackp-6bac5b6f, which has no worlds pin): d6a9412c plus PR 1731, 1730, 1734, 1733 and 1735, all shipped on; shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6",
+        "repository": "diegoami/borg-reborn-rs",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
+        }
+      }
+    },
+    "suites": {
+      "classes-1800-small": {
+        "assigned_characters": {
+          "102088710": [
+            "Elf",
+            "Rogue"
+          ],
+          "1028557754": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "1042834709": [
+            "Gnome",
+            "Rogue"
+          ],
+          "10488336": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "1058178192": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "1071405808": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "1086352478": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1112777834": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "1149332291": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "1169386844": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "1199401383": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "1217781050": [
+            "Human",
+            "Priest"
+          ],
+          "1236782037": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "1248006956": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "1269315224": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "1272553636": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "1277697136": [
+            "Human",
+            "Rogue"
+          ],
+          "1285833235": [
+            "Gnome",
+            "Paladin"
+          ],
+          "129607500": [
+            "Human",
+            "Ranger"
+          ],
+          "1303043906": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1304510506": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "1326666591": [
+            "Gnome",
+            "Warrior"
+          ],
+          "1356248624": [
+            "Elf",
+            "Warrior"
+          ],
+          "1370868461": [
+            "Dwarf",
+            "Mage"
+          ],
+          "1417651640": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "1429594888": [
+            "Dunadan",
+            "Mage"
+          ],
+          "1478804878": [
+            "Elf",
+            "Priest"
+          ],
+          "1484503304": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "1515505937": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "1516096046": [
+            "Gnome",
+            "Druid"
+          ],
+          "1545553111": [
+            "High-Elf",
+            "Mage"
+          ],
+          "1552244183": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "1584060551": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "1629166764": [
+            "High-Elf",
+            "Druid"
+          ],
+          "167240942": [
+            "Gnome",
+            "Ranger"
+          ],
+          "1678303796": [
+            "Dunadan",
+            "Druid"
+          ],
+          "1678765969": [
+            "Elf",
+            "Druid"
+          ],
+          "1705599023": [
+            "Dwarf",
+            "Druid"
+          ],
+          "1751715076": [
+            "Human",
+            "Blackguard"
+          ],
+          "1758620521": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1759555484": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "176707408": [
+            "Human",
+            "Necromancer"
+          ],
+          "1834235471": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "1852741500": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1859521195": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "1956591784": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "2002578196": [
+            "Hobbit",
+            "Druid"
+          ],
+          "200986077": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "2022908874": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "2041201968": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "2093434235": [
+            "Gnome",
+            "Mage"
+          ],
+          "2097768768": [
+            "Human",
+            "Mage"
+          ],
+          "2109297965": [
+            "Human",
+            "Druid"
+          ],
+          "234773070": [
+            "Elf",
+            "Mage"
+          ],
+          "247227001": [
+            "High-Elf",
+            "Priest"
+          ],
+          "247597266": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "25404286": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "255960706": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "300461652": [
+            "Hobbit",
+            "Mage"
+          ],
+          "352388688": [
+            "Human",
+            "Paladin"
+          ],
+          "384988836": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "399497898": [
+            "Dunadan",
+            "Priest"
+          ],
+          "406779093": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "412975293": [
+            "Elf",
+            "Necromancer"
+          ],
+          "446353753": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "507571350": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "572215387": [
+            "Elf",
+            "Ranger"
+          ],
+          "584077430": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "60792140": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "63257248": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "652511567": [
+            "Gnome",
+            "Priest"
+          ],
+          "655965451": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "674811104": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "710244031": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "736866367": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "740860644": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "765432699": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "797610775": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "807773433": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "818961361": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "826156836": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "869093144": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "884072154": [
+            "Human",
+            "Warrior"
+          ],
+          "892923114": [
+            "Hobbit",
+            "Priest"
+          ],
+          "904568879": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "920137153": [
+            "Elf",
+            "Paladin"
+          ],
+          "926210318": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "957287853": [
+            "Elf",
+            "Blackguard"
+          ],
+          "979002123": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "99115049": [
+            "High-Elf",
+            "Ranger"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 100000,
+        "description": "Tier small of classes-1800 (RULES 14): starts 1-90 (10 per class), with each seed's classes-1800 character. The four tiers are disjoint and together are exactly classes-1800.",
+        "role": "development",
+        "saves": false,
+        "seeds": [
+          884072154,
+          2097768768,
+          2109297965,
+          1217781050,
+          176707408,
+          352388688,
+          1277697136,
+          129607500,
+          1751715076,
+          1859521195,
+          247597266,
+          507571350,
+          584077430,
+          1199401383,
+          1584060551,
+          1759555484,
+          1758620521,
+          446353753,
+          1356248624,
+          234773070,
+          1678765969,
+          1478804878,
+          412975293,
+          920137153,
+          102088710,
+          572215387,
+          957287853,
+          1515505937,
+          300461652,
+          2002578196,
+          892923114,
+          384988836,
+          765432699,
+          826156836,
+          1248006956,
+          2022908874,
+          1326666591,
+          2093434235,
+          1516096046,
+          652511567,
+          1236782037,
+          1285833235,
+          1042834709,
+          167240942,
+          1552244183,
+          736866367,
+          1370868461,
+          1705599023,
+          1303043906,
+          10488336,
+          797610775,
+          2041201968,
+          807773433,
+          25404286,
+          1058178192,
+          200986077,
+          1169386844,
+          1852741500,
+          1417651640,
+          674811104,
+          1269315224,
+          1071405808,
+          1304510506,
+          1028557754,
+          63257248,
+          869093144,
+          1086352478,
+          1112777834,
+          1956591784,
+          926210318,
+          60792140,
+          1484503304,
+          740860644,
+          1429594888,
+          1678303796,
+          399497898,
+          904568879,
+          818961361,
+          979002123,
+          1834235471,
+          255960706,
+          655965451,
+          1545553111,
+          1629166764,
+          247227001,
+          1272553636,
+          1149332291,
+          710244031,
+          99115049,
+          406779093
+        ],
+        "stall_seconds": 90,
+        "subset": {
+          "range": [
+            0,
+            90
+          ],
+          "suite": "classes-1800"
+        },
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-03 22:29 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-trackp-6bac5b6f-worlds",
+    "control_profile": "reborn-p8-6bac-bl-p3",
+    "definition": "definitions/reborn-p8-6bac5b6f-breeder-lost-pilot.yaml",
+    "description": "On Track P 6bac5b6f with escape_phase_lost_poison_pending 1 (shipped on track-p da1e83a1), in the normal world and in breeders-x8, does caution_breeder_policy 2 (no caution_breeder_stoppable: no kill-first at any count, no lost-level latch, no lost-level Recall) change deaths, CL5 by 100,000 turns and depth against the shipped policy 3? Each world has its own control. Generated from definitions/reborn-p8-6bac5b6f-breeder-lost-pilot.yaml: 4 arms on 4.2.6-reborn-rust-trackp-6bac5b6f-worlds, suite classes-1800-small.",
+    "issue": 756,
+    "name": "reborn-p8-6bac5b6f-breeder-lost-pilot",
+    "owner_authorization": "2026-12-03, owner: \"yes let us test it\" (policy 2 against policy 3, normal world and breeders-x8), after the lost-level analysis of Paladin 1285833235 (borg-zoo#756, borg-reborn-rs#1740).",
+    "pilot": true,
+    "prespecified": "Fixed 2026-12-03 before any result of this run. caution_breeder_policy 3 (shipped) against 2 on Track P 6bac5b6f, both with\nescape_phase_lost_poison_pending 1 (as shipped on track-p da1e83a1, whose only change from 6bac5b6f is that value), in the\nnormal world and breeders-x8: four profiles, classes-1800 starts 1-90, 100,000 exact turns, one binary. Policy 2 is policy 3\nwithout caution_breeder_stoppable, so it has no lost-level state. Arms are compared only within a world (p3 and p3-x8 are the\ncontrols). The p3 arms play the same settings as p3-ph1 and p3-ph1-x8 of run 47159371704 and should have their play hashes.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; effective caution_breeder_policy and\ncaution_breeder_stoppable as each arm names; the same borg_world_data_sha256 in both x8 arms.\nReport per arm and class: deaths and causes, CL at death, max level, deepest level, CL5 by 100,000 turns; paired rescued and\nnewly killed against the world's control (exact McNemar), identical plays; the count of \"the level is lost\" notes is not\navailable at this tier (evidence not retained). Descriptive.",
+    "profiles": [
+      "reborn-p8-6bac-bl-p3",
+      "reborn-p8-6bac-bl-p2",
+      "reborn-p8-6bac-bl-p3-x8",
+      "reborn-p8-6bac-bl-p2-x8"
+    ],
+    "question": "On Track P 6bac5b6f with escape_phase_lost_poison_pending 1 (shipped on track-p da1e83a1), in the normal world and in breeders-x8, does caution_breeder_policy 2 (no caution_breeder_stoppable: no kill-first at any count, no lost-level latch, no lost-level Recall) change deaths, CL5 by 100,000 turns and depth against the shipped policy 3? Each world has its own control.",
+    "retain_evidence": false,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-trackp-6bac5b6f-worlds"
+    ],
+    "suites": [
+      "classes-1800-small"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47214350835-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47214350835",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "44b8a07c7b0e4e141f1f6fad6550c620b0ea25c0"
+}
