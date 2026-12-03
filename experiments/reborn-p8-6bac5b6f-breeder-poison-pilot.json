@@ -1,0 +1,34 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-6bac5b6f-breeder-poison-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-6bac5b6f-breeder-poison-pilot.yaml",
+  "question": "On Track P 6bac5b6f, in the normal world and in breeders-x8, do the stricter breeder policies (caution_breeder_policy 4: paths avoid colonies; 5: also walk out of a breeder room to a chokepoint) and the Phase Door rule that counts pending poison (escape_phase_lost_poison_pending 1) change deaths, CL5 by 100,000 turns and depth against the shipped settings (policy 3, poison-pending 0)? Each world has its own control.",
+  "description": "On Track P 6bac5b6f, in the normal world and in breeders-x8, do the stricter breeder policies (caution_breeder_policy 4: paths avoid colonies; 5: also walk out of a breeder room to a chokepoint) and the Phase Door rule that counts pending poison (escape_phase_lost_poison_pending 1) change deaths, CL5 by 100,000 turns and depth against the shipped settings (policy 3, poison-pending 0)? Each world has its own control. Generated from definitions/reborn-p8-6bac5b6f-breeder-poison-pilot.yaml: 12 arms on 4.2.6-reborn-rust-trackp-6bac5b6f-worlds, suite classes-1800-small.",
+  "prespecified": "Fixed 2026-12-03 before any result of this run. Screen of two switches (RULES 16 exception: classes-1800-small, starts 1-90,\npilot: true) on Track P 6bac5b6f: caution_breeder_policy 3 (shipped) / 4 / 5 crossed with escape_phase_lost_poison_pending\n0 (shipped) / 1, in the normal world and in breeders-x8 (RULES 21): twelve profiles, 90 starts each, 100,000 exact turns,\none binary. Arms are compared only within a world: ctl is the normal-world control, ctl-x8 the breeders-x8 control; the\nbreeder world is a stress test, a lead there needs the normal world before any shipped value changes.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; effective settings\ncaution_breeder_policy and escape_phase_lost_poison_pending as each arm names; the same borg_world_data_sha256 in every\nx8 arm. A normal-world ctl cell whose start was also played by the shipped arm of run 47122368367 has the same play hash.\nReport per arm and class: deaths and causes, CL at death, final and maximum level, deepest level, CL5 by 100,000 turns;\npaired rescued and newly killed against the world's control (exact McNemar), identical plays; a RULES 18 bin. Descriptive;\nevidence is not retained at this tier.",
+  "pilot": true,
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-6bac5b6f-worlds"
+  ],
+  "profiles": [
+    "reborn-p8-6bac-bp-ctl",
+    "reborn-p8-6bac-bp-p3-ph1",
+    "reborn-p8-6bac-bp-p4-ph0",
+    "reborn-p8-6bac-bp-p4-ph1",
+    "reborn-p8-6bac-bp-p5-ph0",
+    "reborn-p8-6bac-bp-p5-ph1",
+    "reborn-p8-6bac-bp-ctl-x8",
+    "reborn-p8-6bac-bp-p3-ph1-x8",
+    "reborn-p8-6bac-bp-p4-ph0-x8",
+    "reborn-p8-6bac-bp-p4-ph1-x8",
+    "reborn-p8-6bac-bp-p5-ph0-x8",
+    "reborn-p8-6bac-bp-p5-ph1-x8"
+  ],
+  "suites": [
+    "classes-1800-small"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-6bac5b6f-worlds",
+  "control_profile": "reborn-p8-6bac-bp-ctl",
+  "owner_authorization": "2026-12-03, owner on the 6bac5b6f death report: \"ok let us run the zoo with 6 arms then . caution_breeder_policy 4,5 and escape_phase_lost_poison_pending 0,1, and both in a normal world and in a breeder world. Now\". Policy 3 is the shipped value and the control.",
+  "retain_evidence": false
+}

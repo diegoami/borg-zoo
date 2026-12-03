@@ -15213,18 +15213,83 @@
         "borg_param_escape_phase_unseen_adjacent": 0
       }
     },
-    "reborn-walk-away-dead-end-1727-rogue-stairs0-off": {
-      "description": "borg-zoo#960 (reborn-walk-away-dead-end-1727-rogue.yaml): arm stairs0-off.",
+    "reborn-p8-6bac-bp-ctl": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm ctl.",
+      "settings": {}
+    },
+    "reborn-p8-6bac-bp-p3-ph1": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p3-ph1.",
       "settings": {
-        "borg_param_recall_stairs_first": 0,
-        "borg_param_caution_walk_away_dead_end": 0,
-        "borg_param_caution_walk_away_no_bypass": 0
+        "borg_param_escape_phase_lost_poison_pending": 1
       }
     },
-    "reborn-walk-away-dead-end-1727-rogue-stairs0": {
-      "description": "borg-zoo#960 (reborn-walk-away-dead-end-1727-rogue.yaml): arm stairs0.",
+    "reborn-p8-6bac-bp-p4-ph0": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p4-ph0.",
       "settings": {
-        "borg_param_recall_stairs_first": 0
+        "borg_param_caution_breeder_policy": 4
+      }
+    },
+    "reborn-p8-6bac-bp-p4-ph1": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p4-ph1.",
+      "settings": {
+        "borg_param_caution_breeder_policy": 4,
+        "borg_param_escape_phase_lost_poison_pending": 1
+      }
+    },
+    "reborn-p8-6bac-bp-p5-ph0": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p5-ph0.",
+      "settings": {
+        "borg_param_caution_breeder_policy": 5
+      }
+    },
+    "reborn-p8-6bac-bp-p5-ph1": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p5-ph1.",
+      "settings": {
+        "borg_param_caution_breeder_policy": 5,
+        "borg_param_escape_phase_lost_poison_pending": 1
+      }
+    },
+    "reborn-p8-6bac-bp-ctl-x8": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm ctl-x8.",
+      "settings": {
+        "borg_world": "breeders-x8"
+      }
+    },
+    "reborn-p8-6bac-bp-p3-ph1-x8": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p3-ph1-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_escape_phase_lost_poison_pending": 1
+      }
+    },
+    "reborn-p8-6bac-bp-p4-ph0-x8": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p4-ph0-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_policy": 4
+      }
+    },
+    "reborn-p8-6bac-bp-p4-ph1-x8": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p4-ph1-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_policy": 4,
+        "borg_param_escape_phase_lost_poison_pending": 1
+      }
+    },
+    "reborn-p8-6bac-bp-p5-ph0-x8": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p5-ph0-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_policy": 5
+      }
+    },
+    "reborn-p8-6bac-bp-p5-ph1-x8": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-poison-pilot.yaml): arm p5-ph1-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_policy": 5,
+        "borg_param_escape_phase_lost_poison_pending": 1
       }
     },
     "reborn-walk-away-dead-end-1727-ex8-off": {
@@ -15239,6 +15304,20 @@
       "description": "borg-zoo#960 (reborn-walk-away-dead-end-1727-pilot.yaml): arm ship.",
       "settings": {
         "borg_world": "eyes-x8"
+      }
+    },
+    "reborn-walk-away-dead-end-1727-rogue-stairs0-off": {
+      "description": "borg-zoo#960 (reborn-walk-away-dead-end-1727-rogue.yaml): arm stairs0-off.",
+      "settings": {
+        "borg_param_recall_stairs_first": 0,
+        "borg_param_caution_walk_away_dead_end": 0,
+        "borg_param_caution_walk_away_no_bypass": 0
+      }
+    },
+    "reborn-walk-away-dead-end-1727-rogue-stairs0": {
+      "description": "borg-zoo#960 (reborn-walk-away-dead-end-1727-rogue.yaml): arm stairs0.",
+      "settings": {
+        "borg_param_recall_stairs_first": 0
       }
     }
   }

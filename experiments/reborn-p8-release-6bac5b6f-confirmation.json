@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-release-6bac5b6f-confirmation",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-release-6bac5b6f-confirmation.yaml",
+  "question": "Does Track P 6bac5b6f hold up on the 900 starts of the release confirmation block, where d6a9412c lost the Rogue and the Priest its fixes target?",
+  "description": "Does Track P 6bac5b6f hold up on the 900 starts of the release confirmation block, where d6a9412c lost the Rogue and the Priest its fixes target? Generated from definitions/reborn-p8-release-6bac5b6f-confirmation.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-6bac5b6f, suite classes-900-p8-release-confirmation.",
+  "prespecified": "Run the 900 starts of classes-900-p8-release-confirmation (run 47013395228,\nthe d6a9412c confirmation block) per build in the normal world, 100 starts\nper class, to an exact 100,000 engine-turn cap. Use the frozen commits,\nshipped settings, scary lists and plans of run 47122368367, GCC\nright-to-left argument evaluation and zero profile overrides. Verify the\nsource and engine pins, assigned births, applied settings (the 6bac5b6f\nsettings at their shipped values, explore_mixed_not_in_stair_scum 1\nincluded), cell coverage and cap. Check that main's games are byte-identical\nto main's in run 47013395228.\n\nCount every start. Report deaths with causes, unfinished games by reason and\npaired outcomes against main. Report whether the two d6a9412c deaths of this\nblock recur (Rogue 997402916, a floating eye; Priest 514583778, stat drain\nfrom a chest needle), and Track P against d6a9412c on this block (2 deaths).\nThe P8 safety gate requires no more deaths than main, no new leading killer\nand no open ship blocker. Report CL5 by the cutoff, alive at the cutoff with\nCL5, and per-class character level and dungeon depth; DL5 is diagnostic.\nThis block was already read for d6a9412c: report it as a release comparison,\nnot as an unopened confirmation.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c75c62e6",
+    "4.2.6-reborn-rust-trackp-6bac5b6f"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-900-p8-release-confirmation"
+  ],
+  "control": "4.2.6-reborn-rust-main-c75c62e6",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "On 2026-12-03, after the death report of run 47122368367 (2 Track P deaths in 900, a wild cat and poison), the owner kept the shipped settings of 6bac5b6f (\"keep the flag\") and asked for another batch.",
+  "retain_evidence": false
+}
