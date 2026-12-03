@@ -1,0 +1,26 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-6bac5b6f-breeder-lost-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-6bac5b6f-breeder-lost-pilot.yaml",
+  "question": "On Track P 6bac5b6f with escape_phase_lost_poison_pending 1 (shipped on track-p da1e83a1), in the normal world and in breeders-x8, does caution_breeder_policy 2 (no caution_breeder_stoppable: no kill-first at any count, no lost-level latch, no lost-level Recall) change deaths, CL5 by 100,000 turns and depth against the shipped policy 3? Each world has its own control.",
+  "description": "On Track P 6bac5b6f with escape_phase_lost_poison_pending 1 (shipped on track-p da1e83a1), in the normal world and in breeders-x8, does caution_breeder_policy 2 (no caution_breeder_stoppable: no kill-first at any count, no lost-level latch, no lost-level Recall) change deaths, CL5 by 100,000 turns and depth against the shipped policy 3? Each world has its own control. Generated from definitions/reborn-p8-6bac5b6f-breeder-lost-pilot.yaml: 4 arms on 4.2.6-reborn-rust-trackp-6bac5b6f-worlds, suite classes-1800-small.",
+  "prespecified": "Fixed 2026-12-03 before any result of this run. caution_breeder_policy 3 (shipped) against 2 on Track P 6bac5b6f, both with\nescape_phase_lost_poison_pending 1 (as shipped on track-p da1e83a1, whose only change from 6bac5b6f is that value), in the\nnormal world and breeders-x8: four profiles, classes-1800 starts 1-90, 100,000 exact turns, one binary. Policy 2 is policy 3\nwithout caution_breeder_stoppable, so it has no lost-level state. Arms are compared only within a world (p3 and p3-x8 are the\ncontrols). The p3 arms play the same settings as p3-ph1 and p3-ph1-x8 of run 47159371704 and should have their play hashes.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; effective caution_breeder_policy and\ncaution_breeder_stoppable as each arm names; the same borg_world_data_sha256 in both x8 arms.\nReport per arm and class: deaths and causes, CL at death, max level, deepest level, CL5 by 100,000 turns; paired rescued and\nnewly killed against the world's control (exact McNemar), identical plays; the count of \"the level is lost\" notes is not\navailable at this tier (evidence not retained). Descriptive.",
+  "pilot": true,
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-6bac5b6f-worlds"
+  ],
+  "profiles": [
+    "reborn-p8-6bac-bl-p3",
+    "reborn-p8-6bac-bl-p2",
+    "reborn-p8-6bac-bl-p3-x8",
+    "reborn-p8-6bac-bl-p2-x8"
+  ],
+  "suites": [
+    "classes-1800-small"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-6bac5b6f-worlds",
+  "control_profile": "reborn-p8-6bac-bl-p3",
+  "owner_authorization": "2026-12-03, owner: \"yes let us test it\" (policy 2 against policy 3, normal world and breeders-x8), after the lost-level analysis of Paladin 1285833235 (borg-zoo#756, borg-reborn-rs#1740).",
+  "retain_evidence": false
+}

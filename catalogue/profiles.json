@@ -15319,6 +15319,34 @@
       "settings": {
         "borg_param_recall_stairs_first": 0
       }
+    },
+    "reborn-p8-6bac-bl-p3": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-lost-pilot.yaml): arm p3.",
+      "settings": {
+        "borg_param_escape_phase_lost_poison_pending": 1
+      }
+    },
+    "reborn-p8-6bac-bl-p2": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-lost-pilot.yaml): arm p2.",
+      "settings": {
+        "borg_param_escape_phase_lost_poison_pending": 1,
+        "borg_param_caution_breeder_policy": 2
+      }
+    },
+    "reborn-p8-6bac-bl-p3-x8": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-lost-pilot.yaml): arm p3-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_escape_phase_lost_poison_pending": 1
+      }
+    },
+    "reborn-p8-6bac-bl-p2-x8": {
+      "description": "borg-zoo#756 (reborn-p8-6bac5b6f-breeder-lost-pilot.yaml): arm p2-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_escape_phase_lost_poison_pending": 1,
+        "borg_param_caution_breeder_policy": 2
+      }
     }
   }
 }
