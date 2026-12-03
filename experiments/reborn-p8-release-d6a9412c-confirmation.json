@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-release-d6a9412c-confirmation",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-release-d6a9412c-confirmation.yaml",
+  "question": "Does the pinned Track P candidate repeat its zero-death result on 900 fresh early-game starts?",
+  "description": "Does the pinned Track P candidate repeat its zero-death result on 900 fresh early-game starts? Generated from definitions/reborn-p8-release-d6a9412c-confirmation.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-d6a9412c, suite classes-900-p8-release-confirmation.",
+  "prespecified": "Run 900 fresh, matched starts per build in the normal world, with 100 starts\nper class and an exact 100,000 engine-turn cap. Use the same frozen commits,\nshipped settings, scary lists, plans and GCC right-to-left argument evaluation\nas release run 47006011954, with zero profile overrides. Verify the source\nand engine pins, assigned births, applied settings, cell coverage and cap.\nThe confirmation target is zero Track P deaths through 100,000 turns, with\nevery Track P start reaching the cap and no configuration or harness errors.\nReport all unfinished games by reason and all deaths with causes and paired\noutcomes. Report CL5 by the cutoff, alive at the cutoff with CL5, and per-class\ncharacter level and dungeon depth. DL5 is diagnostic. Record the measured\nresult against the P8 release criteria and check for open ship blockers.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c75c62e6",
+    "4.2.6-reborn-rust-trackp-d6a9412c"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-900-p8-release-confirmation"
+  ],
+  "control": "4.2.6-reborn-rust-main-c75c62e6",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "On 2026-12-03, after the passed exact-build pilot and the 0/900 Track P death result in run 47006011954, the owner requested another 900 starts as release confirmation.",
+  "retain_evidence": false
+}
