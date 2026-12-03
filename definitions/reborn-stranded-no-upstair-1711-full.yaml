@@ -1,0 +1,38 @@
+name: reborn-stranded-no-upstair-1711-full
+issue: 944
+question: Does stranding the Borg while no up staircase is known (borg-reborn-rs
+tier: full
+specimens: [4.2.6-reborn-rust-trackp-ea2e855d, 4.2.6-reborn-rust-trackp-1711-9c0a3865]
+profiles: [reborn-stranded-no-upstair-1711-pilot-ship]
+control_specimen: 4.2.6-reborn-rust-trackp-ea2e855d
+control_profile: reborn-stranded-no-upstair-1711-pilot-ship
+owner_authorization: '2026-12-03, after the normal-world pilot (run 46995469117) and the two-death run (46995463694) passed
+  their gates and the owner said "do 946 and 944", the owner approved the full 900-start block for #944.'
+extra: {retain_evidence: false}
+prespecified: 'Run the same 900 starts per build as the classes-1800 full block of release run 46960055294
+
+  (matched births, normal world, 100,000 exact engine turns), both builds in this run. The shipped
+
+  settings are those of the pilot (run 46995469117). Verify one binary per specimen, no config_error,
+
+  explore_stair_exit_stranded 1 in both, the pins, birth tuples, turn caps and cell coverage before
+
+  reading outcomes. As a control check, the ea2e855d cells should reproduce the release block''s play
+
+  hashes (run 46960055294; the two-death run already matched 2 of 2).
+
+  Count every start. Primary: CL5 reached by 100,000 engine turns inclusive, known attainment out of
+
+  all starts and paired progress among known pairs; deaths and causes, with rescued and newly killed
+
+  pairs; unfinished outcomes with reasons. Also the share of games that never go below DL1, depth
+
+  at the cap, game turns on DL1, the first turn each game diverges from its ea2e855d twin, and the
+
+  counts of leash and stair-bounce notes. Report per class. Descriptive comparison (RULES 14):
+
+  no claim beyond this block; any confirmation needs a separate unopened block. Survival at DL20 and
+
+  deeper is out of scope.
+
+  '
