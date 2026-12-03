@@ -1,0 +1,38 @@
+# borg-zoo#756, borg-reborn-rs#1740: does the "lost level" state (caution_breeder_stoppable, policy 3) help, against policy 2
+# (the same switches without it: no kill-first at any count, no lost latch, no lost-level Recall)? Owner, 2026-12-03.
+# Write the catalogue entries with: python3 -m zoo define definitions/reborn-p8-6bac5b6f-breeder-lost-pilot.yaml
+name: reborn-p8-6bac5b6f-breeder-lost-pilot
+issue: 756
+question: >-
+  On Track P 6bac5b6f with escape_phase_lost_poison_pending 1 (shipped on track-p da1e83a1), in the normal world and in
+  breeders-x8, does caution_breeder_policy 2 (no caution_breeder_stoppable: no kill-first at any count, no lost-level latch,
+  no lost-level Recall) change deaths, CL5 by 100,000 turns and depth against the shipped policy 3? Each world has its own control.
+tier: small            # classes-1800 starts 1-90, 100,000 turns
+pilot: true            # RULES 16 screen exception, as reborn-p8-6bac5b6f-breeder-poison-pilot: the shipped arm had no death on classes-18 (run 47121020613)
+
+specimen: 4.2.6-reborn-rust-trackp-6bac5b6f-worlds
+
+profile_prefix: reborn-p8-6bac-bl
+arms:
+  p3: {borg_param_escape_phase_lost_poison_pending: 1}
+  p2: {borg_param_escape_phase_lost_poison_pending: 1, borg_param_caution_breeder_policy: 2}
+  p3-x8: {borg_world: breeders-x8, borg_param_escape_phase_lost_poison_pending: 1}
+  p2-x8: {borg_world: breeders-x8, borg_param_escape_phase_lost_poison_pending: 1, borg_param_caution_breeder_policy: 2}
+control: [p3]
+owner_authorization: >-
+  2026-12-03, owner: "yes let us test it" (policy 2 against policy 3, normal world and breeders-x8), after the lost-level
+  analysis of Paladin 1285833235 (borg-zoo#756, borg-reborn-rs#1740).
+extra:
+  retain_evidence: false
+
+prespecified: |
+  Fixed 2026-12-03 before any result of this run. caution_breeder_policy 3 (shipped) against 2 on Track P 6bac5b6f, both with
+  escape_phase_lost_poison_pending 1 (as shipped on track-p da1e83a1, whose only change from 6bac5b6f is that value), in the
+  normal world and breeders-x8: four profiles, classes-1800 starts 1-90, 100,000 exact turns, one binary. Policy 2 is policy 3
+  without caution_breeder_stoppable, so it has no lost-level state. Arms are compared only within a world (p3 and p3-x8 are the
+  controls). The p3 arms play the same settings as p3-ph1 and p3-ph1-x8 of run 47159371704 and should have their play hashes.
+  Gate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; effective caution_breeder_policy and
+  caution_breeder_stoppable as each arm names; the same borg_world_data_sha256 in both x8 arms.
+  Report per arm and class: deaths and causes, CL at death, max level, deepest level, CL5 by 100,000 turns; paired rescued and
+  newly killed against the world's control (exact McNemar), identical plays; the count of "the level is lost" notes is not
+  available at this tier (evidence not retained). Descriptive.
