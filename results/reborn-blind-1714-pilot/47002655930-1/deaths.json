@@ -1,0 +1,742 @@
+[
+  {
+    "cause": "a dr\u00faadan mage",
+    "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-blind-x8/962733507",
+    "class": "Ranger",
+    "diagnosis": "unassessed",
+    "died_after_cap": null,
+    "evidence": {
+      "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-blind-x8/962733507",
+      "complete": true,
+      "files": {
+        "archive/Borg.map": {
+          "bytes": 39300,
+          "sha256": "158360cdd064e0d01361d2a33145812332abf01458881a7c1217421a492c6cfa"
+        },
+        "archive/borg-log.txt": {
+          "bytes": 180,
+          "sha256": "73bef5e545d1fc0740a2f21b00adfd095cf37b9fbb1ea6ffa54298860f0e323e"
+        },
+        "archive/borg.dat": {
+          "bytes": 52,
+          "sha256": "08c241255d82eea73c7eada2bbc9d446c3b1f83091ca5e24094c813f2da35c95"
+        },
+        "checkpoints/checkpoint-000001-t0000500006.save": {
+          "bytes": 74928,
+          "sha256": "0625168235585dbfc03c2a2ce0605abdafea8e00ec32ce7dc2a4c642bf710e0d"
+        },
+        "checkpoints/checkpoint-000002-t0001000004.save": {
+          "bytes": 84912,
+          "sha256": "388fd5e97c11d6705f7436f33aab1952706ae7088e68fc83c92e71d001f9775c"
+        },
+        "checkpoints/checkpoint-000003-t0001500002.save": {
+          "bytes": 62484,
+          "sha256": "c8ca3fd0b65a1efccf49e5b78d8daac60f2460a52a420eee132d99cfbba394f2"
+        },
+        "checkpoints/index.jsonl": {
+          "bytes": 653,
+          "sha256": "a2719e544ea13dd24aae0f7b0b1fe7b61c69a9ad77fa15eedae55473121a85b3"
+        },
+        "keys.log": {
+          "bytes": 4752731,
+          "sha256": "76809e980d51e5ee743774a78af788354746afb0f8dc59779c5c5e65c35a6536"
+        },
+        "messages.log": {
+          "bytes": 21772234,
+          "sha256": "e934c43da84db233b14ef922b1e32d65a03cae3d8c62b2e9a98eaf21b64cedb8"
+        },
+        "params-core.json": {
+          "bytes": 1023831,
+          "sha256": "54ae278f1022c0b6d9ec0e919f6c02c830c2dece65116d4df1224a3091c3efd5"
+        },
+        "phase-observations.jsonl": {
+          "bytes": 457388,
+          "sha256": "b394b59c6aaab8730c6b946f1f570a048a38504f1887d87c39a776d702008ee8"
+        },
+        "ranged-readiness.jsonl": {
+          "bytes": 4630805,
+          "sha256": "7ad472a76b932e4ea58121dfe9bf5be2b3128b002987e3d6e3a35c044c8bfc74"
+        },
+        "return-events.jsonl": {
+          "bytes": 916639,
+          "sha256": "c24e3b9195540fd5c1152bd86d5b22f8e5e27a71bf278982260a72b2a09ad4da"
+        },
+        "save/Borg": {
+          "bytes": 92700,
+          "sha256": "b8c3765f3a0591b222ede1c113508529451754a84da91fa5121068000a060f82"
+        },
+        "settings-resolved.json": {
+          "bytes": 364,
+          "sha256": "e2961875c583142c8b363227bce51de27c13dca1b48808db5e985cc4b6ae35a8"
+        },
+        "state.log": {
+          "bytes": 46193216,
+          "sha256": "f287dfb1a336415230549ba063b135699c78a29dced034a9563dbcd7cc7767a2"
+        },
+        "stderr.log": {
+          "bytes": 94,
+          "sha256": "1c3336e2354201a71b0affcb7da9d134876049125994ea1a478be52589a56db5"
+        },
+        "summary.json": {
+          "bytes": 2013,
+          "sha256": "2d9ae311cb815a402782524a7997f0eb887c7f2a957c352c861e6b901ca97faa"
+        },
+        "town-departure-fuel.jsonl": {
+          "bytes": 1157381,
+          "sha256": "a19b0ad7522dba68e80e4dfd13ebf9451d21134e76ea26edaa53274dcaf063d3"
+        },
+        "town-plan.jsonl": {
+          "bytes": 103983673,
+          "sha256": "977843dcf234262a02d85b81a5652535a204b36d2ec08c8b6d1b5fc18d0627ee"
+        },
+        "town-recording.json": {
+          "bytes": 2792,
+          "sha256": "4311dad1a344c96ed82c71683c463890c007983a6e4ce0081fa359fbc9a605de"
+        },
+        "town-transactions.jsonl": {
+          "bytes": 113540,
+          "sha256": "56070321b245acb3224e601e1464107217c81dd170fd50dcba83076aa8e69210"
+        },
+        "trace-core.jsonl.gz": {
+          "bytes": 51394188,
+          "sha256": "4977b2cdcce43c77fb16d04fceb24349fb7d19d40d6d020283df3b078080de44"
+        },
+        "user/CharOutput.txt": {
+          "bytes": 112,
+          "sha256": "b6b4f8b9561389399ae931823780a2f897cb105f0429ee6ed52b6dd911022c9a"
+        },
+        "user/lore.txt": {
+          "bytes": 88987,
+          "sha256": "04b0b57473ce1b2b43b8e31d9a5af2cf4000e711db7214eebf15de0552eb40aa"
+        },
+        "user/pborg.yaml": {
+          "bytes": 179501,
+          "sha256": "4303d224577f6041404aeee6ad7b7b4f9dec50a54af7312200f617c7b20c87ab"
+        },
+        "user/scary_monsters.txt": {
+          "bytes": 8058,
+          "sha256": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "user/window.prf": {
+          "bytes": 393,
+          "sha256": "065d489b097f395404ab33c6c61bbb1013ddbd40269106aaf323d62d76fe80d5"
+        }
+      },
+      "missing_required": [],
+      "schema": "borg-zoo/evidence@1"
+    },
+    "final": {
+      "decisions": null,
+      "depth": 13,
+      "hp": null,
+      "keys": 331353,
+      "kind": "death",
+      "level": 20,
+      "max_depth": 13,
+      "max_level": 20,
+      "max_level_verified": true,
+      "turn": 1843241
+    },
+    "outcome": "death",
+    "qualification": "Recorded outcome only; no causal diagnosis or replay fidelity claimed.",
+    "race": "Human",
+    "seed": 962733507,
+    "specimen": "4.2.6-reborn-rust-blind-b74de291"
+  },
+  {
+    "cause": "a light hound",
+    "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-blind/1759985081",
+    "class": "Druid",
+    "diagnosis": "unassessed",
+    "died_after_cap": null,
+    "evidence": {
+      "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-blind/1759985081",
+      "complete": true,
+      "files": {
+        "archive/Borg.map": {
+          "bytes": 36886,
+          "sha256": "b56691ffa2bb63509100918ccdbe1a3c72e56671401763fd830d48ae184a755b"
+        },
+        "archive/borg-log.txt": {
+          "bytes": 179,
+          "sha256": "b80b4c6332bf6600288b0cd9c565c2632916ee6a3aec037c008cddb9a1c561d8"
+        },
+        "archive/borg.dat": {
+          "bytes": 49,
+          "sha256": "b8bb32e82abdce552b22b0702a5be0d043de0bfa7e2206f3c7be981799b626ed"
+        },
+        "checkpoints/checkpoint-000001-t0000500006.save": {
+          "bytes": 69800,
+          "sha256": "490ddac24ab23c5cd126d2a081eb33db6ab46259997034f77e82de2bf1b1c47c"
+        },
+        "checkpoints/checkpoint-000002-t0001000464.save": {
+          "bytes": 68816,
+          "sha256": "5bc1cdcf8eb6c76e9f0ad1240dbcc85f5cda9e575b0030dcabe1d50dc4ed544f"
+        },
+        "checkpoints/checkpoint-000003-t0001500036.save": {
+          "bytes": 84188,
+          "sha256": "e23610ec087cc599668741d93a29188a2e082daf8c334c5a0199243f0f178895"
+        },
+        "checkpoints/checkpoint-000004-t0002001253.save": {
+          "bytes": 88860,
+          "sha256": "0b4f661a614561ab665ab3b7e5cd8c6c8dae4b05998f3fd8b2bd21fafa80ba3a"
+        },
+        "checkpoints/checkpoint-000005-t0002500027.save": {
+          "bytes": 91496,
+          "sha256": "f18ed04d328059a3a0eaa69b1160c4dce5c23a0a76dddf4d6b68256976179842"
+        },
+        "checkpoints/index.jsonl": {
+          "bytes": 1095,
+          "sha256": "52312ef334f2bb9b7965f59ea4e0a3ef47173ca8a363b3d8dba74c6d1c6dfb8f"
+        },
+        "keys.log": {
+          "bytes": 4035381,
+          "sha256": "127fb24fb6dae12380f34f187b189c415567c218fc8a34f9396dddd9171eaa5d"
+        },
+        "messages.log": {
+          "bytes": 14644351,
+          "sha256": "904af6e393ee8a0e376b1d48f417ff2a9fda049084ac43919c5b432af70577eb"
+        },
+        "params-core.json": {
+          "bytes": 1023831,
+          "sha256": "54ae278f1022c0b6d9ec0e919f6c02c830c2dece65116d4df1224a3091c3efd5"
+        },
+        "phase-observations.jsonl": {
+          "bytes": 211837,
+          "sha256": "716b0e26ebbf81b3a2b8a1846f2c61d198d326eebd1cc52748820b3eb14f1a5f"
+        },
+        "ranged-readiness.jsonl": {
+          "bytes": 1724691,
+          "sha256": "6851805afc06742c67ce982347fcab566242689bfec2c3d5caf2ad8b52a9541b"
+        },
+        "return-events.jsonl": {
+          "bytes": 359872,
+          "sha256": "09038cb3a5aa93406e84dc8c56ee3160e1e5ca7b0a6c8be8bff9f428e430ef94"
+        },
+        "save/Borg": {
+          "bytes": 81948,
+          "sha256": "f0667f1c8101b0360cf0c20d19d361fe7e501a2f6c8d6ce09ed0e3ba18aea7cb"
+        },
+        "settings-resolved.json": {
+          "bytes": 363,
+          "sha256": "dd61b74bb3d9ff3175a82f2c4b79494a5bde6ae2cf4cdeb04e7c2491bcbfd154"
+        },
+        "state.log": {
+          "bytes": 37281775,
+          "sha256": "775dcac546fa17df9e142cf6dac4c9a88703f5a933ed8d58eb27987782f40377"
+        },
+        "stderr.log": {
+          "bytes": 94,
+          "sha256": "1c3336e2354201a71b0affcb7da9d134876049125994ea1a478be52589a56db5"
+        },
+        "summary.json": {
+          "bytes": 2010,
+          "sha256": "3a8a31c863a64f73567401c53e5ff4db22efb6fa89febefb1d342e2343541ac3"
+        },
+        "town-departure-fuel.jsonl": {
+          "bytes": 567866,
+          "sha256": "10c440547bb6fb2e11564a6464140fb6e650820d0024b1beacc5338c70f3ac68"
+        },
+        "town-plan.jsonl": {
+          "bytes": 59983818,
+          "sha256": "840cbd515a69fa8b066b5b90f7e5bd2ab200a9630a04d62a4f53ee13d4a939d7"
+        },
+        "town-recording.json": {
+          "bytes": 2159,
+          "sha256": "0fd084794f516deddd8a53da2956b441457ae242c0f6fe7f921d4e9dfde3da6c"
+        },
+        "town-transactions.jsonl": {
+          "bytes": 89570,
+          "sha256": "a4aa77037448fb82cc8fcec57d97d9377e63489f0b57efd468b8d52c035f80b4"
+        },
+        "trace-core.jsonl.gz": {
+          "bytes": 30362284,
+          "sha256": "79c7e3e263e389b5e1edaa7f8b433968b88d0a6df352eacd3fe81c073d97ea2a"
+        },
+        "user/CharOutput.txt": {
+          "bytes": 111,
+          "sha256": "18f5fe16fd31246ef76d7af64961310301710d1f1be48fe94a72e2c5b931e3de"
+        },
+        "user/lore.txt": {
+          "bytes": 136841,
+          "sha256": "d97dab97e76974598a1d178be70a95b4a23682d3e29bd5084289a6ef4ed2790c"
+        },
+        "user/pborg.yaml": {
+          "bytes": 179501,
+          "sha256": "0b894e5a85d90f9d1478cf39126757446d55f6d64bdc4805cf7d64fa75de2fa5"
+        },
+        "user/scary_monsters.txt": {
+          "bytes": 8058,
+          "sha256": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "user/window.prf": {
+          "bytes": 393,
+          "sha256": "065d489b097f395404ab33c6c61bbb1013ddbd40269106aaf323d62d76fe80d5"
+        }
+      },
+      "missing_required": [],
+      "schema": "borg-zoo/evidence@1"
+    },
+    "final": {
+      "decisions": null,
+      "depth": 17,
+      "hp": null,
+      "keys": 276411,
+      "kind": "death",
+      "level": 25,
+      "max_depth": 17,
+      "max_level": 25,
+      "max_level_verified": true,
+      "turn": 2698983
+    },
+    "outcome": "death",
+    "qualification": "Recorded outcome only; no causal diagnosis or replay fidelity claimed.",
+    "race": "Human",
+    "seed": 1759985081,
+    "specimen": "4.2.6-reborn-rust-blind-b74de291"
+  },
+  {
+    "cause": "a dark dwarven lord",
+    "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-ship-x8/129481348",
+    "class": "Priest",
+    "diagnosis": "unassessed",
+    "died_after_cap": null,
+    "evidence": {
+      "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-ship-x8/129481348",
+      "complete": true,
+      "files": {
+        "archive/Borg.map": {
+          "bytes": 38323,
+          "sha256": "1c8e66531daf717a4ea565acc84e0f3946d9d78c2f47476731631564a6a2a16a"
+        },
+        "archive/borg-log.txt": {
+          "bytes": 186,
+          "sha256": "7f35e14af653463f3763480c6ded44eccc5ffd0c0d30e5a9033f3a0b5cce2272"
+        },
+        "archive/borg.dat": {
+          "bytes": 56,
+          "sha256": "7c213986aeedc3e2e71e9ff8ca4f50265be5d81d37e04c951c1dae00b99cfda3"
+        },
+        "checkpoints/checkpoint-000001-t0000500515.save": {
+          "bytes": 63736,
+          "sha256": "387b47e900a77fba48606cc83d2bb9539f90711da0ea34f4e25d3530087f920d"
+        },
+        "checkpoints/checkpoint-000002-t0001000006.save": {
+          "bytes": 66664,
+          "sha256": "a422c22e9350991ed0c0ba85344cf5d21e5c671e1fd40fe9ee0bbfadc93ee4af"
+        },
+        "checkpoints/checkpoint-000003-t0001500734.save": {
+          "bytes": 70052,
+          "sha256": "b3ca2449f4dc865c833fb81106621589dde147b915302ecb2906fa369263a932"
+        },
+        "checkpoints/checkpoint-000004-t0002000009.save": {
+          "bytes": 71412,
+          "sha256": "c5e92edc9d00757c43933cc01f30dc3bc05fad8fa56a9741f19d6604540e1196"
+        },
+        "checkpoints/checkpoint-000005-t0002500009.save": {
+          "bytes": 85112,
+          "sha256": "dd26caaa77557f96c342bfdb7098c57df00cbb395403bdd7b04abb4c57ef77e1"
+        },
+        "checkpoints/index.jsonl": {
+          "bytes": 1086,
+          "sha256": "4e6877dcc8d7eeb13c0c59a4350b258672a122696ae9f56cfd674781ba49ffcb"
+        },
+        "keys.log": {
+          "bytes": 4091390,
+          "sha256": "12112c1b76fe8eb61f242b374450e3d84710762c01433d0e7052549095fd3adc"
+        },
+        "messages.log": {
+          "bytes": 16202580,
+          "sha256": "561ee4f991d7bee86589c93dfaae1a69f353e77bf624446e762b16516513c3bc"
+        },
+        "params-core.json": {
+          "bytes": 1023831,
+          "sha256": "b32616ae42f104386bf5febe3305be7de5e1de682595761cf2e108c1f735951d"
+        },
+        "phase-observations.jsonl": {
+          "bytes": 177940,
+          "sha256": "23b969e3ae8e2ad1a2247be656600e7f72ff5deea625cdd5377320344874c745"
+        },
+        "ranged-readiness.jsonl": {
+          "bytes": 1765051,
+          "sha256": "02088ea2fed6baf286d1e15c2148539157347cd76b999c930475384d9e8918fb"
+        },
+        "return-events.jsonl": {
+          "bytes": 270754,
+          "sha256": "d4316a92b2f75cb0b75a4ad12bc7ecd21fd6e6253eb348213ccc7fca068706fa"
+        },
+        "save/Borg": {
+          "bytes": 108492,
+          "sha256": "0177a9a7af2d055da73dffe37907d783bedd4dec25a081311cb01f5dd058f24f"
+        },
+        "settings-resolved.json": {
+          "bytes": 262,
+          "sha256": "c7a6c4142070b39c528592c67ede78f0f89105e05c94b376c107e883d28ea140"
+        },
+        "state.log": {
+          "bytes": 37607147,
+          "sha256": "c9287d5f8e83e2e66d8078e5f683e1badba40bbf0c6e08031085dd1155ec8ddf"
+        },
+        "stderr.log": {
+          "bytes": 94,
+          "sha256": "1c3336e2354201a71b0affcb7da9d134876049125994ea1a478be52589a56db5"
+        },
+        "summary.json": {
+          "bytes": 2016,
+          "sha256": "1eae7f8f4c9e4b9e4a37c0cf3a7c763cc6e33143f1dfc12ff1ec8f270c080d76"
+        },
+        "town-departure-fuel.jsonl": {
+          "bytes": 422886,
+          "sha256": "de17e8215cfb19f4382ce7f67f783a97b70fe7fd90c82e49de7e46a6fb3852e9"
+        },
+        "town-plan.jsonl": {
+          "bytes": 51545612,
+          "sha256": "48b24df6090a0b65a2011057577f3d84f888a0dced68741367a5ca3ee6575866"
+        },
+        "town-recording.json": {
+          "bytes": 2777,
+          "sha256": "3c990db9469ea8bd2d1ffe7cd64fb882e56f190805cf2140f0b5668a05da6cfe"
+        },
+        "town-transactions.jsonl": {
+          "bytes": 100213,
+          "sha256": "1de7c538e0ae037ca25e8f94420c8967e8ca0f2c63632314874c8d784444407b"
+        },
+        "trace-core.jsonl.gz": {
+          "bytes": 29243785,
+          "sha256": "2374dae76d88ea4efa565deef18f17e40b9635468bd02b9f74650384d9ee8529"
+        },
+        "user/CharOutput.txt": {
+          "bytes": 112,
+          "sha256": "617a32107c866ef85132ba557b1e4faf9cb1f7d52aff002558f946e45bf024b2"
+        },
+        "user/lore.txt": {
+          "bytes": 112530,
+          "sha256": "2e47e097b2212d7ccc75a191555b695428d0e53141063f3bde211a2fce535faa"
+        },
+        "user/pborg.yaml": {
+          "bytes": 179501,
+          "sha256": "7a6955ef3aab7d7e1932bd788cb4596032d75fb77af81fb55ed27b96559d2669"
+        },
+        "user/scary_monsters.txt": {
+          "bytes": 8058,
+          "sha256": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "user/window.prf": {
+          "bytes": 393,
+          "sha256": "065d489b097f395404ab33c6c61bbb1013ddbd40269106aaf323d62d76fe80d5"
+        }
+      },
+      "missing_required": [],
+      "schema": "borg-zoo/evidence@1"
+    },
+    "final": {
+      "decisions": null,
+      "depth": 20,
+      "hp": null,
+      "keys": 280096,
+      "kind": "death",
+      "level": 23,
+      "max_depth": 20,
+      "max_level": 23,
+      "max_level_verified": true,
+      "turn": 2890234
+    },
+    "outcome": "death",
+    "qualification": "Recorded outcome only; no causal diagnosis or replay fidelity claimed.",
+    "race": "Human",
+    "seed": 129481348,
+    "specimen": "4.2.6-reborn-rust-blind-b74de291"
+  },
+  {
+    "cause": "an ironfist priest",
+    "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-ship-x8/1759985081",
+    "class": "Druid",
+    "diagnosis": "unassessed",
+    "died_after_cap": null,
+    "evidence": {
+      "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-ship-x8/1759985081",
+      "complete": true,
+      "files": {
+        "archive/Borg.map": {
+          "bytes": 39298,
+          "sha256": "dbc949408ecfe12ec952712d649183bf01692069ee8a45a2415d0eac733eb5d6"
+        },
+        "archive/borg-log.txt": {
+          "bytes": 183,
+          "sha256": "ccc3def77d530455c7b4177482dd1791264e5021e0b1b25589a4434d9e599954"
+        },
+        "archive/borg.dat": {
+          "bytes": 54,
+          "sha256": "024981663842f047f593325c01b8bf972357664a9bfb45f1cf12c9249361fc5c"
+        },
+        "checkpoints/checkpoint-000001-t0000500155.save": {
+          "bytes": 72184,
+          "sha256": "c6ff32a5087bca776c5c0f37c5ed74a5feebce8acae508ca4eeac68704151527"
+        },
+        "checkpoints/checkpoint-000002-t0001000628.save": {
+          "bytes": 78764,
+          "sha256": "9817c248a4e05799d4453d1e1c5278375241b712ddc310f7ba56792cdd4e737b"
+        },
+        "checkpoints/index.jsonl": {
+          "bytes": 434,
+          "sha256": "c80b15bfc0ff44c858e031ebe5e6d043a3767d0d03146971f493645311a42fc1"
+        },
+        "keys.log": {
+          "bytes": 1751181,
+          "sha256": "e6f6993a53f2118db2aa13a762cd3c18d815e7e062f979b5c44ef5ae340e7a50"
+        },
+        "messages.log": {
+          "bytes": 7578687,
+          "sha256": "d33c911878c777148d156cfdb1b814cfbfde784c20075b60d0ba6908f4906875"
+        },
+        "params-core.json": {
+          "bytes": 1023831,
+          "sha256": "b32616ae42f104386bf5febe3305be7de5e1de682595761cf2e108c1f735951d"
+        },
+        "phase-observations.jsonl": {
+          "bytes": 142765,
+          "sha256": "50312a72a4fa0d2fd295d71ca67504c56adc76d6348afed57481f6b52e1c4f50"
+        },
+        "ranged-readiness.jsonl": {
+          "bytes": 1024405,
+          "sha256": "749348610bc8e3e2c581861829b3a98b9eb9ffaea8248c89e26594290e63fa76"
+        },
+        "return-events.jsonl": {
+          "bytes": 258308,
+          "sha256": "ef7624b63c6e2a1d61698304d237f586f41c9bd9d6c64fd5cf8dc7a7ae802726"
+        },
+        "save/Borg": {
+          "bytes": 90744,
+          "sha256": "4ab5e08cf5dd5d87801ee4dc8032caa2c673348daf6d2ae243540851ba9af2d1"
+        },
+        "settings-resolved.json": {
+          "bytes": 261,
+          "sha256": "432a6ae998c48b2109623a5e4511095a7bc40f375d7580193cc73289522a9ed5"
+        },
+        "state.log": {
+          "bytes": 16603272,
+          "sha256": "eb89130df2be9b2ed27f0f31408cc28c906b40a9eb7545cb16110e8344fb5413"
+        },
+        "stderr.log": {
+          "bytes": 94,
+          "sha256": "1c3336e2354201a71b0affcb7da9d134876049125994ea1a478be52589a56db5"
+        },
+        "summary.json": {
+          "bytes": 2014,
+          "sha256": "2c877450d0c231d8d40dd2a57ccbaaf3c81bdcb1e9f8e1e2c967a367babe0b53"
+        },
+        "town-departure-fuel.jsonl": {
+          "bytes": 409159,
+          "sha256": "c60eeb406c7eefbb1ed9b19df29c9bde72a2222ed5cea6842e47632d2864e629"
+        },
+        "town-plan.jsonl": {
+          "bytes": 30258630,
+          "sha256": "868739399680f6ac418345530322f4c9a01727dcfd748b5bd9470f62debfbd70"
+        },
+        "town-recording.json": {
+          "bytes": 2792,
+          "sha256": "593fd3d07ba3777a13a1745d60fec6ff969b21f7997abef7c007cc117c2ee1be"
+        },
+        "town-transactions.jsonl": {
+          "bytes": 59490,
+          "sha256": "6b983c623b59ab7792d9ef92f46edbeb91f51e48dc98382ee21f7f3a0d9279c7"
+        },
+        "trace-core.jsonl.gz": {
+          "bytes": 19195653,
+          "sha256": "ba15d9faed9b789d09de53e5ce55087a368204f7d399246f825ae6085ea71131"
+        },
+        "user/CharOutput.txt": {
+          "bytes": 111,
+          "sha256": "9752fdc18457e9000c327aee3e796db8f2355551254ed2349d943739538cfecc"
+        },
+        "user/lore.txt": {
+          "bytes": 80283,
+          "sha256": "ef3bbc6b2ee192546db04ed12fa6091999ecc51b23b2d179c105d97f4bd7532f"
+        },
+        "user/pborg.yaml": {
+          "bytes": 179501,
+          "sha256": "8658037b3194286401a36f351d8719f45a165795cbed8a1ceea047c80c21373b"
+        },
+        "user/scary_monsters.txt": {
+          "bytes": 8058,
+          "sha256": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "user/window.prf": {
+          "bytes": 393,
+          "sha256": "065d489b097f395404ab33c6c61bbb1013ddbd40269106aaf323d62d76fe80d5"
+        }
+      },
+      "missing_required": [],
+      "schema": "borg-zoo/evidence@1"
+    },
+    "final": {
+      "decisions": null,
+      "depth": 11,
+      "hp": null,
+      "keys": 124189,
+      "kind": "death",
+      "level": 19,
+      "max_depth": 11,
+      "max_level": 19,
+      "max_level_verified": true,
+      "turn": 1307741
+    },
+    "outcome": "death",
+    "qualification": "Recorded outcome only; no causal diagnosis or replay fidelity claimed.",
+    "race": "Human",
+    "seed": 1759985081,
+    "specimen": "4.2.6-reborn-rust-blind-b74de291"
+  },
+  {
+    "cause": "a dark hound",
+    "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-ship-x8/388458606",
+    "class": "Paladin",
+    "diagnosis": "unassessed",
+    "died_after_cap": null,
+    "evidence": {
+      "cell": "classes-9-full-3m/4.2.6-reborn-rust-blind-b74de291/reborn-blind-1714-pilot-ship-x8/388458606",
+      "complete": true,
+      "files": {
+        "archive/Borg.map": {
+          "bytes": 40326,
+          "sha256": "d7d3bf9ec3acb89f92875af19eb0b1f9aac6c8353afc7ed0b2ce185f933e8cce"
+        },
+        "archive/borg-log.txt": {
+          "bytes": 180,
+          "sha256": "dfb301e205793bd0b50b442baccebf100b37df7260e0f679c4f796a49e708713"
+        },
+        "archive/borg.dat": {
+          "bytes": 50,
+          "sha256": "ef5bef891eed5625027a710be046c301250de0693c3d1c2e8245b101f511306c"
+        },
+        "checkpoints/checkpoint-000001-t0000500138.save": {
+          "bytes": 59256,
+          "sha256": "b04b9866dcefd62957d34a210b270436d5702aff83e5229a64ae150032bfa593"
+        },
+        "checkpoints/checkpoint-000002-t0001000543.save": {
+          "bytes": 71716,
+          "sha256": "57ffd8f4fb90f185d7773af1c4e6935b090c56fa7895aae11992d14c777746fd"
+        },
+        "checkpoints/checkpoint-000003-t0001500010.save": {
+          "bytes": 77932,
+          "sha256": "1f41ea0e7cd8be721487fb13c8586a3a412ccf676cfb216eba1381fe1cfe6ad9"
+        },
+        "checkpoints/checkpoint-000004-t0002000066.save": {
+          "bytes": 95772,
+          "sha256": "36b6b5de4b3d476557b5d8b87b6dc397000043644fe9d88db9ae30ee880deeec"
+        },
+        "checkpoints/checkpoint-000005-t0002500072.save": {
+          "bytes": 117704,
+          "sha256": "3e1fb1321be8b7fdc00fe31f2f3fc7b86a096728d634502a528912259455c7d6"
+        },
+        "checkpoints/index.jsonl": {
+          "bytes": 1088,
+          "sha256": "bfc8643f856bf1a94add1e2a1ac77b00c9c329c1884c2b9b660bf22baef2a7ef"
+        },
+        "keys.log": {
+          "bytes": 4431520,
+          "sha256": "511e9b3ed8748ce6a4cd272695503b7944f6bc763482d818324f0c22db51321e"
+        },
+        "messages.log": {
+          "bytes": 16769733,
+          "sha256": "3553ede085505a4d010791216545a3aeb943191ea2d9aa0d02f3ef0fad04f746"
+        },
+        "params-core.json": {
+          "bytes": 1023831,
+          "sha256": "b32616ae42f104386bf5febe3305be7de5e1de682595761cf2e108c1f735951d"
+        },
+        "phase-observations.jsonl": {
+          "bytes": 183157,
+          "sha256": "f2f1bad52f63f9d912c091f67ad67845ba8908c76b97bb725198d360cd672e8b"
+        },
+        "ranged-readiness.jsonl": {
+          "bytes": 2555879,
+          "sha256": "363a360533c9264a0bd51074298fa4dd83572e2df5507ce47d53e4efbc52c4ec"
+        },
+        "return-events.jsonl": {
+          "bytes": 266546,
+          "sha256": "90c423cb99364d8042771a04f5db6a405a2423c0818d63a54bf5cf5469269e75"
+        },
+        "save/Borg": {
+          "bytes": 98980,
+          "sha256": "32763464f3f141d8a2e2eb070db02d259e7abab5e63770901a592719c0e7ab11"
+        },
+        "settings-resolved.json": {
+          "bytes": 263,
+          "sha256": "b24c99e1fa011c3d425f8f9945855e5a226e88793ef2f8006efd5783b40b331d"
+        },
+        "state.log": {
+          "bytes": 41296003,
+          "sha256": "e4821eb11af54473eb9970b3a1fbebfd48616a52c6d78e3bdaef18277cc7d935"
+        },
+        "stderr.log": {
+          "bytes": 94,
+          "sha256": "1c3336e2354201a71b0affcb7da9d134876049125994ea1a478be52589a56db5"
+        },
+        "summary.json": {
+          "bytes": 2011,
+          "sha256": "a955a6b6efb61f9b25bfa1c911e0ba3cad5d4710a4caff5ef42ffabde44705e0"
+        },
+        "town-departure-fuel.jsonl": {
+          "bytes": 416988,
+          "sha256": "9383f1fa5bff88636e39b59a0dc026e2a5c5f13d1500df1298b2ad0ba3e99e2c"
+        },
+        "town-plan.jsonl": {
+          "bytes": 54223423,
+          "sha256": "5fa709112f5832d7e313074470dbf35f8e09b6fffe2d6073bc6137394abdab0e"
+        },
+        "town-recording.json": {
+          "bytes": 2777,
+          "sha256": "63d98596b8963bcfe834d8d2569db739d7cac300337dadb98d35acacc8d25043"
+        },
+        "town-transactions.jsonl": {
+          "bytes": 109034,
+          "sha256": "46cfbfc3be680eafa8d5407bd4039384a25c2bddd03cd81d59a1e53f5ffad488"
+        },
+        "trace-core.jsonl.gz": {
+          "bytes": 34489381,
+          "sha256": "7e9fe5c799d8d073a704e3a9b8951d240eb36ca7f29b712db14dbbdae5db0180"
+        },
+        "user/CharOutput.txt": {
+          "bytes": 113,
+          "sha256": "5d3ed7558e97808e603a08a2f7833012a2b9218bcd4df4a32de38f47540138c1"
+        },
+        "user/lore.txt": {
+          "bytes": 124921,
+          "sha256": "e2ad47f8929523d91d10f884d9664a67a089923d380d0355396a781c5530dfaf"
+        },
+        "user/pborg.yaml": {
+          "bytes": 179501,
+          "sha256": "7658555346cc243fa103133555ead6f7f60d9a2e5157a0c9b5db2ef961bb6b5d"
+        },
+        "user/scary_monsters.txt": {
+          "bytes": 8058,
+          "sha256": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "user/window.prf": {
+          "bytes": 393,
+          "sha256": "065d489b097f395404ab33c6c61bbb1013ddbd40269106aaf323d62d76fe80d5"
+        }
+      },
+      "missing_required": [],
+      "schema": "borg-zoo/evidence@1"
+    },
+    "final": {
+      "decisions": null,
+      "depth": 20,
+      "hp": null,
+      "keys": 301320,
+      "kind": "death",
+      "level": 24,
+      "max_depth": 20,
+      "max_level": 24,
+      "max_level_verified": true,
+      "turn": 2732521
+    },
+    "outcome": "death",
+    "qualification": "Recorded outcome only; no causal diagnosis or replay fidelity claimed.",
+    "race": "Human",
+    "seed": 388458606,
+    "specimen": "4.2.6-reborn-rust-blind-b74de291"
+  }
+]
