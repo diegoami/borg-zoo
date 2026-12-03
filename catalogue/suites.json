@@ -3341,6 +3341,23 @@
       "wall_seconds": 900,
       "stall_seconds": 90,
       "saves": false
+    },
+    "classes-90-full-3m": {
+      "description": "Full games to death or a 3,000,000-turn cap on 90 fresh starts, 10 per class, assigned births (classes dealt in turn, races cycled once per round), disjoint from classes-9-full: the small tier (RULES 14) after the 9-start full-game pilots, first for the blindness switches (borg-zoo#946).",
+      "role": "development",
+      "seed_rule": {
+        "generator": "sha256-v1",
+        "count": 90
+      },
+      "cap": 3000000,
+      "wall_seconds": 12600,
+      "stall_seconds": 180,
+      "birth": "assigned",
+      "characters": {
+        "classes": ["Warrior", "Mage", "Druid", "Priest", "Necromancer", "Paladin", "Rogue", "Ranger", "Blackguard"],
+        "races": ["Human", "Half-Elf", "Elf", "Hobbit", "Gnome", "Dwarf", "Half-Orc", "Half-Troll", "Dunadan", "High-Elf", "Kobold"]
+      },
+      "saves": false
     }
   }
 }
