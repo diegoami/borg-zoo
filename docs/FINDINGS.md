@@ -17,6 +17,103 @@ is tied with poison for the most frequent cause. The milestone review needs
 to interpret the no-new-leading-killer criterion against main. See the issue
 for the class breakdown and the [published result records](https://github.com/diegoami/borg-zoo/tree/results/results/reborn-p8-release-post1701-full/46866994157-1).
 
+## P8 release block on Track P ea2e855d (2026-12-02)
+
+[Run 46960055294](https://github.com/diegoami/borg-zoo/actions/runs/46960055294)
+(`reborn-p8-release-post1707-full`, zoo #756): Track P `ea2e855d` against frozen
+main `c75c62e6` on the same 900 starts per build, 100,000 exact turns, shipped
+profile with zero overrides. No config errors. Track P had **2 deaths against 11**
+(paired: 11 saved, 2 newly lost, none in both) and reached **CL5 by 100,000 turns
+in 815 of 900 starts against 883** (90.6% against 98.1%). Paired CL5: 14 starts on
+Track P only, 82 on main only, 801 on both, 3 on neither (exact sign test
+p about 7e-13), median CL at 100k 5 against 6.
+
+- **Depth.** 655 of 900 Track P games never went below DL1, against 32 of 900 for
+  main; max DL 2 or more in 245 against 868, DL5 or more in 0 against 13.
+- **By class, CL5 by 100k (Track P against main):** Priest 71 against 98, Mage
+  81 against 98, Paladin 85 against 99, Druid 90 against 99, Ranger 92 against 98,
+  Warrior 97 against 100, Rogue 99 against 99, Necromancer 100 against 97,
+  Blackguard 100 against 95.
+- **Main's unfinished games:** one stalled Druid and one wall-timeout Blackguard.
+  Track P had none.
+- **Trend.** The same block gave 806 of 900 and 2 deaths at `37e070d7` and at
+  `3916bf7f`; `ea2e855d` adds 9 starts at CL5. The gap is not new and not closed.
+- **The two Track P deaths** (both on DL1 after a visit to DL2; report private to the
+  owner, dossiers in borg-cemetery#211). Elf Paladin 1194051723, CL5, giant white
+  mouse, turn 59,234: giant white mice bred from 4 (turn 50,000) to 260 (58,000) to
+  444 at death, and it ended with no cure potions and no Phase Door. Elf Druid
+  799968561, CL6, poison, turn 79,140: fought white worm masses and a small kobold,
+  read Phase Door at 79,133 and was paralysed by a floating eye at 79,139. Both
+  last arrivals on DL1 came from the stair bounce (#1705; with connected stairs a
+  bounce lands on a *down* staircase), neither Borg ever found an up staircase on
+  that level ("no up stairs found" 216 and 31 times since the arrival), and they died
+  25 and 50 grids from the arrival grid. Whether those levels had an up staircase is
+  not established. This led to borg-reborn-rs #1711.
+
+## Level-feeling flight on Track P 3916bf7f (#929, #930, 2026-12-02)
+
+Nine starts per arm to 3M turns, one binary, no config errors. [Run 46873531621](https://github.com/diegoami/borg-zoo/actions/runs/46873531621)
+(`level_feeling_leave_max` 0 / 1 / 2 / 3): the `off` arm reproduces the two original
+`9f319641` deaths (Warrior tengu at DL5, Blackguard at DL17, same turns); thresholds
+1 and 2 had no deaths (9 of 9 alive each) and saved both; the shipped 3 saved both
+but lost a Rogue (guardian naga, DL16, CL25) and a Necromancer (blacklock mage, DL6,
+CL18). Neither of those two died on a level with feeling 1 to 3 (feeling 6 and 4), and
+no pair is identical to `off`, so with nine starts the rule's effect cannot be
+separated from reshuffled luck. [Run 46873538181](https://github.com/diegoami/borg-zoo/actions/runs/46873538181)
+(`level_feeling_leave_max_clevel` 51 / 30 / 20): cap 30 is identical to `ship` in 9 of
+9 games, cap 20 rescued the Rogue and one game stalled (#939), so that run's gate is
+not clean. The `ship` cells equal #929's cell for cell.
+
+## The #1711 stranded rule, first pilots at superseded pins (2026-12-03)
+
+These ran at `9c0a3865` against `ea2e855d`; the owner had re-pinned the requests to
+`34ae0667` against `ed809f47`, so **they do not answer the current request**
+(re-run pending, see OPEN-WORK). Two release deaths from birth ([run 46995463694](https://github.com/diegoami/borg-zoo/actions/runs/46995463694)):
+the `ea2e855d` control cells replay run 46960055294's keys exactly (so the shipped
+settings equal the release block's), and with the rule both characters live to
+100,000 turns (Paladin CL6, diverging at turn 21,342, where the control logged
+"Return to Stair (wandered too far. Leash)" 21 times and the rule game none; Druid
+CL7, diverging at 64,087). These are rerolls, not repeats. The `# Stranded` note
+text named in the request did not appear in either rule game. The 36-cell
+`classes-18` pilots, normal world and teleport-traps-x8 ([run 46995469117](https://github.com/diegoami/borg-zoo/actions/runs/46995469117),
+[run 46996755749](https://github.com/diegoami/borg-zoo/actions/runs/46996755749)), had no
+deaths, 18 of 18 at CL5, and 14 and 12 of 18 identical games: the first 18 starts barely
+exercise the rule. The new `worlds_from` path gave both x8 specimens the same world
+data (sha256 `416b8248…`).
+
+## Blindness pilot at 4baaf18c (#946, 2026-12-03; superseded pin)
+
+[Run 46995474101](https://github.com/diegoami/borg-zoo/actions/runs/46995474101), 36 cells
+(four arms on the nine `classes-9-full-3m` starts), gate passed. Normal world: 9 of 9
+alive in `ship` and `blind`. Blinders-x8: `ship-x8` lost the Paladin 388458606 (an uruk,
+DL17, turn 2,944,427, blind in its last turns) and `blind-x8` lost the Blackguard
+270593607 (a blackguard, DL9, turn 820,089, blind at death with the new notes logged), so
+one blind death saved and one new one with nine starts. The request was re-pinned to
+`b74de291` and is running elsewhere.
+
+## Track P 9f319641 to six million turns, and from the current head (2026-12-02)
+
+[Run 46851039748](https://github.com/diegoami/borg-zoo/actions/runs/46851039748)
+replayed the seven lives alive at 3M to a 6M cap from birth on the same build: all 17
+checkpoints at or before 2.5M that Cemetery held from the original run match byte for
+byte, so these are the same lives. Five reached 6M (CL27 to 30, DL21); the Druid died to
+an earthquake at turn 5,771,896 (CL31) and the Necromancer to Nar, the Dwarf at 3,795,947
+(CL26). [Run 46869976689](https://github.com/diegoami/borg-zoo/actions/runs/46869976689)
+loaded the latest checkpoint of each on `3916bf7f` (5.5M, the Necromancer 3.5M; a fresh
+Borg without map memory): six lived 3M more turns to 8.5M (CL29 to 36, the Druid 36), and
+the Necromancer died at DL19 to a half-orc at turn 3,815,537. Deaths at DL20 and deeper are
+out of scope for this release.
+
+## Turns to CL15 and character level at turn counts (2026-12-02)
+
+One Human birth per class, game turns (about 10 per player turn). First CL15 on
+`3916bf7f`: Blackguard 514,000, Rogue 610,000, Warrior 628,000, Ranger 798,000, Druid
+981,000, Priest 1,593,000, Mage 1,599,000, Paladin 1,697,000, Necromancer 1,970,000
+(median about 980,000). Median CL at 100k, 200k, 500k, 750k, 1M, 1.25M, 1.5M: 5, 7, 10,
+11, 15, 17, 18 (nine games, range 5 to 7 at 100k and 12 to 20 at 1.5M). At 100k the 18
+pilot starts of `ea2e855d` give a median of 6, and the 360 ordinary births of `122ca211`
+give 5 at 100k and 7 at 200k. No long runs exist on `ea2e855d`.
+
 ## Orc packs during Recall waits on Track P 122ca211
 
 The orc-hordes-x4 world favours five native orc pack leaders, preserving
@@ -35,6 +132,14 @@ CL24–37 saved-start cells reached 150,000 turns alive. All 23 pairs
 played identical keys. The rule recorded zero fires across 63 Recall
 countdowns per arm. Each arm used 121 cure potions and four Phase Door
 scrolls across both cohorts. [Per-start findings](https://github.com/diegoami/borg-zoo/issues/917#issuecomment-7328904159).
+
+The ordinary ladder then ran to 360 births (zoo #922 starts 19 to 90, #923 starts 91 to 360,
+same build and arms; runs 46851032963 and 46853216686): every pair identical (342 of 342),
+the rule never fired, and about 415 Recall countdowns per arm in all (395 in #922 and
+#923: 369 ended in town, 26 took the Borg back down; none cancelled, none ended in a
+death). The three deaths of #923 were identical in both arms and outside any countdown.
+How often the three trigger conditions held without the rule being reached is unknown (the
+traces lack the inputs). Owner's view: the real lifesaver is in the new head, not this rule.
 
 ## Track P 9f319641 long saves
 
