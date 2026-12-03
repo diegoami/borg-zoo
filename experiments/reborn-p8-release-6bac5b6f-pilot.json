@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-release-6bac5b6f-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-release-6bac5b6f-pilot.yaml",
+  "question": "Does Track P 6bac5b6f (the five fixes from the d6a9412c release deaths) with frozen main clear the build and configuration gate for the 900-start release block?",
+  "description": "Does Track P 6bac5b6f (the five fixes from the d6a9412c release deaths) with frozen main clear the build and configuration gate for the 900-start release block? Generated from definitions/reborn-p8-release-6bac5b6f-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-6bac5b6f, suite classes-18.",
+  "prespecified": "Run 18 matched birth tuples per build in the normal world at 100,000 exact engine turns using GCC right-to-left argument evaluation. Use each build's shipped PBorg settings, class profiles, scary list and plans with zero profile overrides. Verify all 36 cells and the expected source and engine pins, births, exact cap and applied configurations. On Track P, verify the settings added since d6a9412c at their shipped values: recall_stairs_first 1 with recall_stairs_first_max_steps 30, chest_disarm_engine_chance 1, chest_trap_fire_max_percent 25, chest_give_up_after_trap 1, caution_walk_away_dead_end 1, caution_walk_away_no_bypass 1, junk_keep_unlaunched_ammo 40, attack_throw_unlaunched_ammo 1, stairs_take_up_underfoot 1 and explore_mixed_not_in_stair_scum 1; and the level-feeling threshold 3 with character-level cutoff 51 and attack_necromancer_spell_scoring 1. Require zero configuration or harness errors and report any abnormal outcome with its reason. Report deaths and causes, CL5 reached by the cap, and alive at the cap with CL5. This is the build and configuration gate before the 900-start block on this candidate.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c75c62e6",
+    "4.2.6-reborn-rust-trackp-6bac5b6f"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-c75c62e6",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-03, owner: \"when 1734 lands, start a zoo full run on track-p head\". RULES 16: this pilot runs first; the full block reborn-p8-release-6bac5b6f-full is dispatched once its gate is read.",
+  "retain_evidence": true
+}
