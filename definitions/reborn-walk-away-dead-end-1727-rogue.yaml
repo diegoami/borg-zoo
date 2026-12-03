@@ -1,0 +1,20 @@
+name: reborn-walk-away-dead-end-1727-rogue
+issue: 960
+question: 'Does the Half-Troll Rogue 997402916 (died beside a floating eye at 14,659 on track-p d6a9412c), played again
+  from birth on track-p 6bac5b6f with recall_stairs_first 0 so it reaches the dead end, live to 100,000 turns with the
+  #1727 switches on, and die with them off?'
+tier: pilot
+suite: classes-1-1725-rogue
+specimen: 4.2.6-reborn-rust-trackp-6bac5b6f
+profile_prefix: reborn-walk-away-dead-end-1727-rogue
+arms:
+  stairs0-off: {borg_param_recall_stairs_first: 0, borg_param_caution_walk_away_dead_end: 0, borg_param_caution_walk_away_no_bypass: 0}
+  stairs0: {borg_param_recall_stairs_first: 0}
+control: [stairs0-off]
+extra: {retain_evidence: true}
+prespecified: |
+  One start from birth, both arms, normal world, 100,000 exact turns. Gate as in reborn-walk-away-dead-end-1727-pilot,
+  plus recall_stairs_first 0 in both arms. Expected from local replays (--any-build, diagnostics only): stairs0 notes
+  '# Dead end: 1 grids reachable ...; 1 ways out, past the floating eye; no missile (#1727)' and '# Dead end past the
+  floating eye: Phase Door (#1727)' at 11,651 and is alive at the cap, CL6; stairs0-off dies at CL3. Report the outcome,
+  the first turn stairs0 diverges from stairs0-off, and the (#1727) notes. One game is an anecdote.

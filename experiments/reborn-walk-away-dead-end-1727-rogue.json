@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-walk-away-dead-end-1727-rogue",
+  "issue": 960,
+  "definition": "definitions/reborn-walk-away-dead-end-1727-rogue.yaml",
+  "question": "Does the Half-Troll Rogue 997402916 (died beside a floating eye at 14,659 on track-p d6a9412c), played again from birth on track-p 6bac5b6f with recall_stairs_first 0 so it reaches the dead end, live to 100,000 turns with the #1727 switches on, and die with them off?",
+  "description": "Does the Half-Troll Rogue 997402916 (died beside a floating eye at 14,659 on track-p d6a9412c), played again from birth on track-p 6bac5b6f with recall_stairs_first 0 so it reaches the dead end, live to 100,000 turns with the #1727 switches on, and die with them off? Generated from definitions/reborn-walk-away-dead-end-1727-rogue.yaml: 2 arms on 4.2.6-reborn-rust-trackp-6bac5b6f, suite classes-1-1725-rogue.",
+  "prespecified": "One start from birth, both arms, normal world, 100,000 exact turns. Gate as in reborn-walk-away-dead-end-1727-pilot,\nplus recall_stairs_first 0 in both arms. Expected from local replays (--any-build, diagnostics only): stairs0 notes\n'# Dead end: 1 grids reachable ...; 1 ways out, past the floating eye; no missile (#1727)' and '# Dead end past the\nfloating eye: Phase Door (#1727)' at 11,651 and is alive at the cap, CL6; stairs0-off dies at CL3. Report the outcome,\nthe first turn stairs0 diverges from stairs0-off, and the (#1727) notes. One game is an anecdote.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-6bac5b6f"
+  ],
+  "profiles": [
+    "reborn-walk-away-dead-end-1727-rogue-stairs0-off",
+    "reborn-walk-away-dead-end-1727-rogue-stairs0"
+  ],
+  "suites": [
+    "classes-1-1725-rogue"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-6bac5b6f",
+  "control_profile": "reborn-walk-away-dead-end-1727-rogue-stairs0-off",
+  "retain_evidence": true
+}
