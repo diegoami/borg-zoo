@@ -1,0 +1,33 @@
+name: reborn-p8-release-6bac5b6f-pilot
+issue: 756
+question: Does Track P 6bac5b6f (the five fixes from the d6a9412c release deaths) with frozen main clear the build and
+  configuration gate for the 900-start release block?
+tier: pilot
+specimens:
+- 4.2.6-reborn-rust-main-c75c62e6
+- name: 4.2.6-reborn-rust-trackp-6bac5b6f
+  repository: diegoami/borg-reborn-rs
+  ref: 6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6
+  label: 'Track P 6bac5b6f: d6a9412c plus PR 1731 (a staircase before a stuck Word of Recall, #1725), PR 1730 (chest disarm
+    by the engine''s chance, #1726), PR 1734 (the walk-away dead end and the walk-away bypass, #1727), PR 1733 (ammunition
+    kept before a launcher, #1728) and PR 1735 (the up staircase underfoot, #1732), all shipped on; shipped borg-rs core.'
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: '2026-12-03, owner: "when 1734 lands, start a zoo full run on track-p head". RULES 16: this pilot runs
+  first; the full block reborn-p8-release-6bac5b6f-full is dispatched once its gate is read.'
+extra: {retain_evidence: true}
+prespecified: 'Run 18 matched birth tuples per build in the normal world at 100,000 exact engine turns using GCC right-to-left
+  argument evaluation. Use each build''s shipped PBorg settings, class profiles, scary list and plans with zero profile
+  overrides. Verify all 36 cells and the expected source and engine pins, births, exact cap and applied configurations.
+  On Track P, verify the settings added since d6a9412c at their shipped values: recall_stairs_first 1 with
+  recall_stairs_first_max_steps 30, chest_disarm_engine_chance 1, chest_trap_fire_max_percent 25, chest_give_up_after_trap 1,
+  caution_walk_away_dead_end 1, caution_walk_away_no_bypass 1, junk_keep_unlaunched_ammo 40, attack_throw_unlaunched_ammo 1,
+  stairs_take_up_underfoot 1 and explore_mixed_not_in_stair_scum 1; and the level-feeling threshold 3 with character-level
+  cutoff 51 and attack_necromancer_spell_scoring 1. Require zero configuration or harness errors and report any abnormal
+  outcome with its reason. Report deaths and causes, CL5 reached by the cap, and alive at the cap with CL5. This is the
+  build and configuration gate before the 900-start block on this candidate.
+
+  '

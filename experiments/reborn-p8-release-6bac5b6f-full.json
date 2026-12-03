@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-release-6bac5b6f-full",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-release-6bac5b6f-full.yaml",
+  "question": "Does Track P 6bac5b6f (the five fixes from the d6a9412c release deaths) meet the P8 survival gate and how does its early progress compare with main, on the release block?",
+  "description": "Does Track P 6bac5b6f (the five fixes from the d6a9412c release deaths) meet the P8 survival gate and how does its early progress compare with main, on the release block? Generated from definitions/reborn-p8-release-6bac5b6f-full.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-6bac5b6f, suite classes-1800-full.",
+  "prespecified": "Run the same 900 starts per build as the classes-1800 full block of reborn-p8-release-d6a9412c-full (run 47013395228), with matched births in the normal world, to 100,000 exact engine turns. Use GCC right-to-left argument evaluation and each build's pinned shipped settings, profiles, scary lists and plans, with zero overrides. Verify the pins, birth tuples, turn caps and cell coverage before reading the outcomes. Verify the candidate applies the settings added since d6a9412c at their shipped values: recall_stairs_first 1 with recall_stairs_first_max_steps 30 (#1725), chest_disarm_engine_chance 1, chest_trap_fire_max_percent 25 and chest_give_up_after_trap 1 (#1726), caution_walk_away_dead_end 1 and caution_walk_away_no_bypass 1 (#1727), junk_keep_unlaunched_ammo 40 and attack_throw_unlaunched_ammo 1 (#1728), stairs_take_up_underfoot 1 and explore_mixed_not_in_stair_scum 1 (#1732); and, as on d6a9412c, the level-feeling threshold 3 with character-level cutoff 51, attack_necromancer_spell_scoring 1 and explore_stair_exit_stranded 1.\nCount every start. Report deaths and causes, rescued and newly killed pairs, and unfinished outcomes with reasons. Report separately whether the two d6a9412c deaths (Rogue 997402916, floating eye; Priest 514583778, chest needle) recur. The safety gate requires no more deaths than main, no new leading killer, and no open ship blocker under the Track P PLAN.md.\nThe primary progress endpoint is CL5 reached by 100,000 engine turns inclusive, with known attainment out of all starts and paired progress among known pairs. Report alive at the cap with CL5 separately. Include per-class character levels and dungeon depths, and keep DL5 as a diagnostic. This block was already read for d6a9412c: report it as a release comparison against main and against d6a9412c, not as a confirmation. Any confirmation claim requires a separate unopened block.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c75c62e6",
+    "4.2.6-reborn-rust-trackp-6bac5b6f"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-1800-full"
+  ],
+  "control": "4.2.6-reborn-rust-main-c75c62e6",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-03, owner: \"when 1734 lands, start a zoo full run on track-p head\". PR 1734 merged into track-p at 6bac5b6f.",
+  "retain_evidence": false
+}
