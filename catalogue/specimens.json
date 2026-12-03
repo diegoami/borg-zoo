@@ -4350,6 +4350,55 @@
       "scary_lists": {
         "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
       }
+    },
+    "4.2.6-reborn-rust-trackp-ed809f47": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "ed809f47ca3bd3b3817a7aefda113f00b403a314",
+      "label": "track-p ed809f47 (merge of #1695): the control, the base of PR #1715; shipped borg-rs core.",
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-1711-34ae0667": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "34ae06679a07ebb98fea159bbae475f252764894",
+      "label": "borg-reborn-rs PR #1715 head 34ae0667 (track-p ed809f47 + #1711): explore_stair_exit_stranded also strands with no up staircase known, the stranded flow dropped when leashed again; teleport-traps-x8 world added; shipped borg-rs core.",
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      },
+      "worlds": {
+        "teleport-traps-x8": "e1b604b459cb483966edd6cda5687c52835cbf397ac303aea750c133fd1817ff"
+      }
+    },
+    "4.2.6-reborn-rust-trackp-ed809f47-tx8": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "ed809f47ca3bd3b3817a7aefda113f00b403a314",
+      "label": "track-p ed809f47 with the teleport-traps-x8 world taken from 34ae0667 (worlds_from, borg-zoo#945): the same game as ed809f47, only the world data exists.",
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      },
+      "worlds": {
+        "teleport-traps-x8": "e1b604b459cb483966edd6cda5687c52835cbf397ac303aea750c133fd1817ff"
+      },
+      "worlds_from": {
+        "repository": "diegoami/borg-reborn-rs",
+        "ref": "34ae06679a07ebb98fea159bbae475f252764894"
+      }
     }
   }
 }

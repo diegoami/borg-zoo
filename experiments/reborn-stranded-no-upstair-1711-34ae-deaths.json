@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-stranded-no-upstair-1711-34ae-deaths",
+  "issue": 944,
+  "definition": "definitions/reborn-stranded-no-upstair-1711-34ae-deaths.yaml",
+  "question": "Do the two Track P ea2e855d release deaths (Elf Paladin 1194051723, Elf Druid 799968561), played again from birth, live to 100,000 turns on 34ae0667 (#1711 after review) against track-p ed809f47, both at shipped settings? When does each game first diverge?",
+  "description": "Do the two Track P ea2e855d release deaths (Elf Paladin 1194051723, Elf Druid 799968561), played again from birth, live to 100,000 turns on 34ae0667 (#1711 after review) against track-p ed809f47, both at shipped settings? When does each game first diverge? Generated from definitions/reborn-stranded-no-upstair-1711-34ae-deaths.yaml: 1 arms on 4.2.6-reborn-rust-trackp-ed809f47, 4.2.6-reborn-rust-trackp-1711-34ae0667, suite classes-2-1711-deaths.",
+  "prespecified": "The two #1711 deaths from birth on both specimens, shipped settings, normal world, 100,000 exact turns (classes-1800-full starts of run 46960055294). The control ed809f47 contains the device-stack work, so unlike the earlier ea2e855d control it is NOT expected to replay run 46960055294's keys (3dbb9b29... Paladin, 19a02dba... Druid); report whether it does. Verify one binary per specimen, no config_error, explore_stair_exit_stranded 1 in both. Report per game the outcome at 100,000 turns, the first turn it diverges from its control twin, and the counts of the rule's notes (the note texts are in the #944 definition). Two games are an anecdote. Survival at DL20 and deeper is out of scope.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-ed809f47",
+    "4.2.6-reborn-rust-trackp-1711-34ae0667"
+  ],
+  "profiles": [
+    "reborn-stranded-no-upstair-1711-34ae-deaths-ship"
+  ],
+  "suites": [
+    "classes-2-1711-deaths"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-ed809f47",
+  "control_profile": "reborn-stranded-no-upstair-1711-34ae-deaths-ship",
+  "retain_evidence": true
+}
