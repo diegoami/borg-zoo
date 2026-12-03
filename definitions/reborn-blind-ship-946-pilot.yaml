@@ -1,0 +1,44 @@
+name: reborn-blind-ship-946-pilot
+issue: 946
+question: >-
+  On borg-reborn-rs 931f3b5f (#1716 merged, #1724 ships the switches on), in the blinders-x8 world and in the
+  normal world, do the blind heal (3 rounds of observed damage), the Rod of Curing first and the unseen-blow
+  Phase rule, shipped on, change deaths, blind deaths and depth in full games against the same build with them off?
+tier: pilot
+suite: classes-9-full-3m
+specimen:
+  name: 4.2.6-reborn-rust-blind-ship-931f3b5f
+  repository: diegoami/borg-reborn-rs
+  ref: 931f3b5f93257a829bebcb638bafaa5951e96384
+  label: "PR #1724 head 931f3b5f on track-p d6a9412c (#1716 merged): blind_heal_rounds 3, caution_blind_rod_curing 1, escape_phase_unseen_adjacent 1 shipped; worlds blinders-x4/x8."
+  scary_lists:
+    scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade
+  worlds:
+    blinders-x8: cf0573d08b1fe49275959feb7faf9d963d938e3bdbe4a9c7e3ce953b92f2f050
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+arms:
+  ship: {}
+  'off': {borg_param_blind_heal_rounds: 0, borg_param_caution_blind_rod_curing: 0, borg_param_escape_phase_unseen_adjacent: 0}
+  ship-x8: {borg_world: blinders-x8}
+  off-x8: {borg_world: blinders-x8, borg_param_blind_heal_rounds: 0, borg_param_caution_blind_rod_curing: 0, borg_param_escape_phase_unseen_adjacent: 0}
+control: ['off']
+extra:
+  retain_evidence: true
+  checkpoint_every: 500000
+  shards_by_specimen: {4.2.6-reborn-rust-blind-ship-931f3b5f: 12}
+  resource_budget: {max_parallel_jobs: 12, processes_per_job: 1}
+prespecified: |
+  Descriptive pilot (RULES 14, 16, 18, 21): ship against off in the normal world, ship-x8 against off-x8 in the
+  blinders world, paired by start. No claim of improvement; each value is reported as harmful, neutral or helpful.
+  Gate: one binary; no config_error; effective settings per arm (blind_heal_rounds 3 / 0, caution_blind_rod_curing
+  1 / 0, escape_phase_unseen_adjacent 1 / 0, blind_damage_window 30, escape_phase_unseen_blow_turns 20); the x8 cells
+  record blinders-x8 with one borg_world_data_sha256; every cell ends in death, turn_cap or borg_stopped.
+  Primary, per game: outcome at the cap (alive / death with cause, DL and CL), max CL and max DL.
+  Also per game, from messages.log and state.log:
+  - blindness: "You are blind" count; game turns spent blind; deaths while blind (blind at the last state.log line);
+  - the new notes: "# Blind: observed", "# Blind: healing with" (by potion or device), the two "# Blind: …" escapes,
+    "(Rod of Curing, #1712)", "an unseen attacker on an adjacent square (#1713)";
+  - "# Fixing Blindness." count and the item used; "# Healing Level" notes while blind;
+  - at each death: cure potions and Rod of Curing carried;
+  - identical games, and the first turn each game diverges from its control twin.
+  Survival at DL20 and deeper is out of scope for this release.
