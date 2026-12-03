@@ -3,60 +3,96 @@
 The [Track P play-style candidate index](PLAY-STYLE-CANDIDATES.md) lists
 plausible changes and neutral settings available to adopt for play style.
 
-## Pickup after the 2026-12-01 Track P session
+## Pickup after the 2026-12-03 session
 
-**Start with [FINDINGS.md](FINDINGS.md) and the live Zoo queue.** At the
-handover check, there were no gameplay jobs running or queued. Pages was
-publishing completed reports. Zoo #875 is a level-30 integration draft.
-Track P was `b1b8134b`, which includes the settings-layering merge #1651.
-Recheck the live head before choosing a pin for a new study.
+State at about 01:00 UTC on 2026-12-03. **Recheck every status below against
+GitHub before acting**: several sessions work here at once and Track P moves
+every few hours.
 
-### Ordinary Recall-horde coverage
+**Pins.** Track P head `d6a9412c6c3479e0460109e2b26194fdb0f31618` (merge of
+borg-reborn-rs PR 1716; includes PR 1715, the #1711 rule, the device-stack
+work #1692/#1695, and the blind switches shipped at 0). Frozen main for the
+release comparisons is `c75c62e6`. The last measured release pin is `ea2e855d`.
 
-- [#922](https://github.com/diegoami/borg-zoo/issues/922) is the next tier
-  request. It adds 72 ordinary starts (19–90), 144 cells across the two
-  existing #917 profiles. Start only after the owner approves. First
-  reproduce both sanity pairs listed in the request, compare their key hashes
-  with the pilot, verify the pinned fight-library roster, and size shards
-  from the published pilot's timings and archive sizes.
-- [#923](https://github.com/diegoami/borg-zoo/issues/923) adds starts 91–360
-  (270 births, 540 cells). It follows review of #922's evidence and paired
-  results and requires owner approval for that tier.
-- Keep this cumulative ladder on `122ca211`. The [#917 normal-world pilot
-  and higher-level replay](https://github.com/diegoami/borg-zoo/issues/917#issuecomment-7328904159)
-  passed. Count only the 18 ordinary births toward the tier denominators.
-  Keep native saved starts, constructed hordes and enriched-world trials
-  outside those totals. Count observed trigger notes, and report predicate
-  exposure as unknown when the traces lack the required inputs. A control
-  that leaves by stairs records an escape. A matched combat win needs
-  evidence of the same encounter and its outcome.
+**Scope (owner, 2026-12-02).** Surviving at DL20 and deeper is out of scope for
+this release. Early and mid-game deaths are the reference cases (the Warrior at
+DL5 and the Blackguard at DL17 of the 3M batch, and the two DL1 deaths of the
+ea2e855d release block). Do not spend dossiers, reports or experiments on
+deeper deaths. Owner's view on the Recall-horde rule: the real lifesaver is in
+the new head, not that rule (see FINDINGS).
 
-### Saved starts and current-head bug hunting
+### In flight when this was written (read each gate before the next step)
 
-- The [orc-world trial](https://github.com/diegoami/borg-zoo/issues/917#issuecomment-7329910875)
-  verified higher orc exposure but yielded zero Recall-wait fires. Reuse
-  [the pinned world config](../scenario-inputs/worlds/orc-hordes-x4.txt)
-  through the [saved-start workflow](../.github/workflows/orc-hordes-917.yml).
-  The harness stages the world for later level generation while the loaded
-  dungeon keeps its original state and RNG. Seven detections in a scan do
-  not establish seven awake neighbours within three grids during Recall.
-  The constructed horde evidence linked from #917 is the positive-trigger
-  benchmark.
-- The [last long study](https://github.com/diegoami/borg-zoo/issues/805#issuecomment-7318661896)
-  tested `9f319641` at nine starts to 3M turns. Its [two verified death
-  replays](https://github.com/diegoami/borg-cemetery/blob/main/runs/zoo-reborn-trackp-9f319641-long-save-46690175195/README.md)
-  and 18 original living checkpoints are in Cemetery. It is an earlier pin
-  than the current head. For a successor authorized by the owner, run the
-  hosted exact-head 18-game checkpoint smoke and verify its native evidence
-  before launching the nine long games on three shards. No successor is
-  queued at this handover check.
-- #904 is historical evidence for the reverted hopeless-fight branch.
-  [#917](https://github.com/diegoami/borg-zoo/issues/917) measures the
-  shipped Recall-horde rule. The
-  [spare-book comparison](https://github.com/diegoami/borg-zoo/issues/909#issuecomment-7315990385)
-  tested surplus copies, including the Mage that kept one First Spells.
-  Read [FINDINGS.md](FINDINGS.md) and the exact issue comments for the
-  carry, buying and dropping measurements.
+- **Release pilot at the head**, run `47004544338`
+  (`reborn-p8-release-d6a9412c-pilot`, 36 cells). After its gate is read,
+  dispatch `reborn-p8-release-d6a9412c-full` (1,800 cells, defined, not run).
+- **Checkpoint smoke at the head**, run `47004548893`
+  (`reborn-trackp-d6a9412c-save-smoke`, 18 cells). After its checkpoint evidence
+  is verified, dispatch `reborn-trackp-d6a9412c-long-save` (nine starts to 3M
+  turns, defined, not run). Both from PR #951 (merged).
+- **#944 and #945 at their current pins** (PR #952): the owner re-pinned both at
+  2026-12-02 23:48 to treatment `34ae0667` (PR 1715 after review) against
+  control `track-p ed809f47`. Dispatched: `reborn-stranded-no-upstair-1711-34ae-pilot`
+  (run `47005543631`), `-deaths` (`47005548529`) and `-teleport-x8-pilot`
+  (`47005553718`). Defined, not run: `-full` (the 900-start block, dispatch only
+  after the pilot gate is read). Note the `ed809f47` control carries the
+  device-stack work, so unlike the old `ea2e855d` control it is not expected to
+  replay run 46960055294's keys. The control of the x8 run takes its world from
+  `34ae0667` through the new `worlds_from` specimen key (PR #948). **The first
+  #944/#945 results I posted are for the earlier pair `9c0a3865` against
+  `ea2e855d` and do not answer the re-pinned request**; they are labelled as
+  such on the issues, and the stale 900-start run `47002932414` was cancelled.
+- **#946** was re-pinned to `b74de291` by another session, whose compare run
+  `47002655930` was running. The results I posted on #946 are for the earlier pin
+  `4baaf18c`.
+
+### Waiting on the owner
+
+- **Release verdict on the ea2e855d block** (run 46960055294, FINDINGS): Track P is
+  safer (2 deaths against 11) and slower (CL5 by 100k in 815 of 900 against 883).
+  Whether a 7.5-point CL5 gap blocks the release is the owner's call, and the
+  "no open ship blocker under Track P PLAN.md" check was not done. The same gap
+  was there at `37e070d7` and `3916bf7f` (806 of 900), so it is not new.
+- **A larger level-feeling tier** (#929, #930): the pilot cannot tell the shipped
+  threshold 3 from 1 or 2 with nine starts. The owner chooses the size.
+- **Cemetery PRs for review** (never merged by the zoo): #210 (ship-arm deaths of
+  run 46873531621), #211 (the two release deaths), #212 (deaths of nine runs).
+  #209 is another session's and its CI fails. #207 (checkpoints of the six
+  survivors) is merged.
+- **#942, the build and replay environment.** Pin rustc first, then a container
+  as a declared epoch after #756. Details below.
+
+### Open investigations
+
+- **#939**: a deterministic stall at DL12 (Blackguard 270593607, turn 1,649,142,
+  Cloak of Thingol recharge, then game time stops). Read `trace-core.jsonl` around
+  turns 1,649,082 to 1,649,142 in the retained evidence of run 46873538181.
+- **The #946 Blackguard** (270593607, `blind-x8`, DL9, turn 820,089, still blind):
+  read its last 100 game turns to see whether the new blind mode misjudged
+  something. The same start died at DL17 in the 3M batch, died in #929's `off`
+  arm, and stalled in #930's cap-20 arm: a sensitive start, not a class finding.
+- **Death reports not made:** the #929 ship-arm Rogue 1935149248 (DL16) and
+  Necromancer 2110310600 (DL6). The skill and a ready prompt exist; both dossiers
+  were imported in Cemetery #210.
+
+### Tickets
+
+About 90 open zoo issues are Nov 21 to 30 requests pinned to old heads; the owner
+called them uninteresting. They were not bulk-closed. Processed this session:
+#922 and #923 (closed with results), #929, #930, #944, #946 (results posted),
+#945 (reopened, see above). Propose a list of the old ones to close as
+superseded by the head runs and let the owner approve it. Issues #936/#941 (mold
+world) and #756's repeats belong to other sessions: check their latest comment
+before acting.
+
+### Method notes from this session
+
+- A death replay with the zoo's builds needs the compiler CI used: rustc 1.100.1.
+  On 1.99.1 the recorded game diverged mid-game from the zoo cell (#942). A death
+  whose keys differ is dropped, never shown.
+- Time to CL15 is about 1M game turns (0.5M for melee classes, up to 2.0M for
+  casters), and median CL at 100k, 200k, 500k, 1M, 1.5M is about 5 to 6, 7, 10, 15,
+  18 (FINDINGS, one birth per class, rough).
 
 ## Traps for a new session
 
@@ -83,6 +119,22 @@ Recheck the live head before choosing a pin for a new study.
 - Preserve the replay build while it is available (7 days normally, 90
   with retained evidence). Suite 1's saved engine is `42cd156ac`. Builds
   on `574b618c` are rejected by the saved-suite identity check.
+- **Read every issue's title and latest comments before defining a run.** The
+  owner re-pins requests in comments and titles ("Re-pinned (nothing had run)").
+  #944 and #945 were defined from a stale body and had to be redone.
+- Reuse an existing profile by name (`profiles:` and `control_profile`) when a
+  larger tier follows a pilot, or the RULES 16 pilot guard refuses it. Quote the
+  arm name `off` in YAML (it parses as a boolean) and give the control as
+  `control: [arm]`.
+- A control build that predates a world has no world file or tool. Give it the same
+  `worlds` pin plus `worlds_from {repository, ref}` (docs/DEFINE.md); use a
+  separate specimen name.
+- Start long local jobs with `setsid nohup ... &`: a job started from a session
+  that is interrupted dies with it. Never `pkill -f` a pattern that appears in the
+  shell's own command line. A Docker run leaves root-owned files; remove them
+  through Docker.
+- Merging with `gh pr merge` was refused by the permission layer on the one
+  occasion the owner had not asked for it. Merge when the owner said to.
 
 ## Two lines of borg-reborn-rs: baselines (owner, 2026-11-22, #645)
 
