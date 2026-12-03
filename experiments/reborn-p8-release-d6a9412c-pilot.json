@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-release-d6a9412c-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-release-d6a9412c-pilot.yaml",
+  "question": "Does Track P d6a9412c (PR 1715, PR 1716 and the device-stack work on ea2e855d) with frozen main clear the build and configuration gate for a P8 release repeat?",
+  "description": "Does Track P d6a9412c (PR 1715, PR 1716 and the device-stack work on ea2e855d) with frozen main clear the build and configuration gate for a P8 release repeat? Generated from definitions/reborn-p8-release-d6a9412c-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-d6a9412c, suite classes-18.",
+  "prespecified": "Run 18 matched birth tuples per build in the normal world at 100,000 exact engine\nturns using GCC right-to-left argument evaluation. Use each build's shipped PBorg\nsettings, class profiles, scary list and plans with zero profile overrides. Verify\nall 36 cells and the expected source and engine pins, births, exact cap and applied\nconfigurations. On Track P, verify the shipped level-feeling threshold of 3 and\ncharacter-level cutoff of 51, and attack_necromancer_spell_scoring 1. Require zero\nconfiguration or harness errors and report any abnormal outcome with its reason.\nReport deaths and causes, CL5 reached by the cap, and alive at the cap with CL5.\nThis is the build and configuration gate before any repeat of the 900-start block\non this candidate.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c75c62e6",
+    "4.2.6-reborn-rust-trackp-d6a9412c"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-c75c62e6",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "retain_evidence": true
+}

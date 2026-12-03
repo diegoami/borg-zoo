@@ -1,0 +1,44 @@
+name: reborn-p8-release-d6a9412c-full
+issue: 756
+question: Does Track P d6a9412c meet the P8 survival gate and how does its early progress compare with main, on the release
+  block?
+tier: full
+specimens: [4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-d6a9412c]
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: '2026-12-03, owner: "we get a few runs of the p-track head". Dispatched only after the gate of the head
+  pilot (reborn-p8-release-d6a9412c-pilot) is read.'
+extra: {retain_evidence: false}
+prespecified: 'Run the same 900 starts per build as the classes-1800 full block used by pre-fix release run 46779619596,
+
+  with matched births in the normal world, to 100,000 exact engine turns. Use GCC
+
+  right-to-left argument evaluation and the same pinned builds and shipped settings,
+
+  profiles, scary lists and plans as post-1707 head pilot reborn-p8-release-d6a9412c-pilot, with zero overrides. Verify the
+  candidate
+
+  applies: verify the shipped level-feeling threshold of 3 and character-level cutoff of 51, attack_necromancer_spell_scoring
+  1, explore_stair_exit_stranded 1 (it now also strands the Borg with no up staircase known, #1711), and the blind switches
+  blind_heal_rounds, caution_blind_rod_curing and escape_phase_unseen_adjacent at 0 (#1714, #1712, #1713).
+
+  Verify the pins, birth tuples, turn caps and cell coverage before reading the outcomes.
+
+  Count every start. Report deaths and causes, rescued and newly killed pairs, and
+
+  unfinished outcomes with reasons. The safety gate requires no more deaths than main,
+
+  no new leading killer, and no open ship blocker under the Track P PLAN.md.
+
+  The primary progress endpoint is CL5 reached by 100,000 engine turns inclusive, with
+
+  known attainment out of all starts and paired progress among known pairs. Report
+
+  alive at the cap with CL5 separately. Include per-class character levels and dungeon
+
+  depths, and keep DL5 as a diagnostic. Report this block as a release comparison.
+
+  Any confirmation claim requires a separate unopened block.
+
+  '
