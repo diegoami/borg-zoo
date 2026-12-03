@@ -1,0 +1,39 @@
+name: reborn-p8-release-d6a9412c-pilot
+issue: 756
+question: Does Track P d6a9412c (PR 1715, PR 1716 and the device-stack work on ea2e855d) with frozen main clear the build
+  and configuration gate for a P8 release repeat?
+tier: pilot
+specimens:
+- 4.2.6-reborn-rust-main-c75c62e6
+- name: 4.2.6-reborn-rust-trackp-d6a9412c
+  repository: diegoami/borg-reborn-rs
+  ref: d6a9412c6c3479e0460109e2b26194fdb0f31618
+  label: 'Track P d6a9412c: merge of borg-reborn-rs PR 1716 (blind heal, Rod of Curing and unseen-blow Phase rule, shipped
+    0), PR 1715 (#1711, stranded with no up staircase known) and the device-stack work (#1692, #1695), shipped borg-rs core.'
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+extra: {retain_evidence: true}
+prespecified: 'Run 18 matched birth tuples per build in the normal world at 100,000 exact engine
+
+  turns using GCC right-to-left argument evaluation. Use each build''s shipped PBorg
+
+  settings, class profiles, scary list and plans with zero profile overrides. Verify
+
+  all 36 cells and the expected source and engine pins, births, exact cap and applied
+
+  configurations. On Track P, verify the shipped level-feeling threshold of 3 and
+
+  character-level cutoff of 51, and attack_necromancer_spell_scoring 1. Require zero
+
+  configuration or harness errors and report any abnormal outcome with its reason.
+
+  Report deaths and causes, CL5 reached by the cap, and alive at the cap with CL5.
+
+  This is the build and configuration gate before any repeat of the 900-start block
+
+  on this candidate.
+
+  '
