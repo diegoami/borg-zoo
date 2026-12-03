@@ -23,13 +23,15 @@ the new head, not that rule (see FINDINGS).
 
 ### In flight when this was written (read each gate before the next step)
 
-- **Release pilot at the head**, run `47004544338`
-  (`reborn-p8-release-d6a9412c-pilot`, 36 cells). After its gate is read,
-  dispatch `reborn-p8-release-d6a9412c-full` (1,800 cells, defined, not run).
-- **Checkpoint smoke at the head**, run `47004548893`
-  (`reborn-trackp-d6a9412c-save-smoke`, 18 cells). After its checkpoint evidence
-  is verified, dispatch `reborn-trackp-d6a9412c-long-save` (nine starts to 3M
-  turns, defined, not run). Both from PR #951 (merged).
+- **Head runs on `d6a9412c`.** The release pilot (run `47004544338`) and the
+  checkpoint smoke (run `47004548893`) passed their gates (36 and 18 cells, complete
+  evidence, one binary per specimen, no config errors or stalls; pilot: Track P 18 of 18
+  at CL5 against main 17 of 18, no deaths, 14 of 18 never below DL1 against 3). Their
+  successors are running: the 900-start block `reborn-p8-release-d6a9412c-full`
+  (run `47006011954`, 1,800 cells) and the nine long games
+  `reborn-trackp-d6a9412c-long-save` (run `47006017859`, 3M turns, checkpoints every
+  500k). Read their gates; the long games' checkpoints and deaths then go to Cemetery
+  (never merged by the zoo).
 - **#944 and #945 at their current pins** (PR #952): the owner re-pinned both at
   2026-12-02 23:48 to treatment `34ae0667` (PR 1715 after review) against
   control `track-p ed809f47`. Dispatched: `reborn-stranded-no-upstair-1711-34ae-pilot`
