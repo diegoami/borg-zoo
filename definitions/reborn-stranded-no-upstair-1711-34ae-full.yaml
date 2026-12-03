@@ -1,0 +1,22 @@
+name: reborn-stranded-no-upstair-1711-34ae-full
+issue: 944
+question: 'Does stranding the Borg while no up staircase is known (borg-reborn-rs #1711 at 34ae0667, PR 1715 after review)
+  cost CL5 by 100,000 turns or depth, or change deaths, in the 900-start release block against track-p ed809f47, both at shipped
+  settings in the normal world?'
+tier: full
+specimens: [4.2.6-reborn-rust-trackp-ed809f47, 4.2.6-reborn-rust-trackp-1711-34ae0667]
+profiles: [reborn-stranded-no-upstair-1711-34ae-pilot-ship]
+control_specimen: 4.2.6-reborn-rust-trackp-ed809f47
+control_profile: reborn-stranded-no-upstair-1711-34ae-pilot-ship
+owner_authorization: '2026-12-03, owner: "do 946 and 944" and "we get a few runs of the p-track head". Dispatched only after
+  the gate of the re-pinned #944 pilot (reborn-stranded-no-upstair-1711-34ae-pilot) is read.'
+extra: {retain_evidence: false}
+prespecified: 'Run the same 900 starts per build as the classes-1800 full block of release run 46960055294 (matched births,
+  normal world, 100,000 exact engine turns), both builds in this run: control track-p ed809f47 and treatment 34ae0667 (ed809f47
+  plus #1711 after review). Shipped settings as in the pilot. Verify one binary per specimen, no config_error, explore_stair_exit_stranded
+  1 in both, the pins, birth tuples, turn caps and cell coverage before reading outcomes. Count every start. Primary: CL5
+  reached by 100,000 engine turns inclusive, known attainment out of all starts and paired progress among known pairs; deaths
+  and causes, rescued and newly killed pairs; unfinished outcomes with reasons. Also the share of games that never go below
+  DL1, depth at the cap, game turns on DL1, the first turn each game diverges from its control twin, and the counts of the
+  rule''s notes. Per class. Descriptive comparison (RULES 14): no claim beyond this block. Survival at DL20 and deeper is
+  out of scope.'

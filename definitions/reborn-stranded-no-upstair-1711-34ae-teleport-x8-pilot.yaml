@@ -1,0 +1,43 @@
+name: reborn-stranded-no-upstair-1711-34ae-teleport-x8-pilot
+issue: 945
+question: 'In the teleport-traps-x8 world (teleport rune 8 times as likely against every other generated trap), does stranding
+  the Borg while no up staircase is known (borg-reborn-rs #1711 at 34ae0667: every leash off, C''s exploration) change deaths,
+  CL5 by 100,000 turns, the games that never go below DL1 and time on DL1, against track-p ed809f47, both at shipped settings?'
+tier: pilot
+specimens:
+- name: 4.2.6-reborn-rust-trackp-ed809f47-tx8
+  repository: diegoami/borg-reborn-rs
+  ref: ed809f47ca3bd3b3817a7aefda113f00b403a314
+  label: 'track-p ed809f47 with the teleport-traps-x8 world taken from 34ae0667 (worlds_from, borg-zoo#945): the same game
+    as ed809f47, only the world data exists.'
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+  worlds: {teleport-traps-x8: e1b604b459cb483966edd6cda5687c52835cbf397ac303aea750c133fd1817ff}
+  worlds_from: {repository: diegoami/borg-reborn-rs, ref: 34ae06679a07ebb98fea159bbae475f252764894}
+- 4.2.6-reborn-rust-trackp-1711-34ae0667
+settings: {borg_reborn_core: borg-rs, borg_reborn_errand: none, borg_town_plan: 1}
+arms:
+  ship: {borg_world: teleport-traps-x8}
+control: [ship]
+control_specimen: 4.2.6-reborn-rust-trackp-ed809f47-tx8
+extra:
+  retain_evidence: true
+  shards_by_specimen: {4.2.6-reborn-rust-trackp-ed809f47-tx8: 2, 4.2.6-reborn-rust-trackp-1711-34ae0667: 2}
+  resource_budget: {max_parallel_jobs: 4, processes_per_job: 3}
+prespecified: 'Descriptive pilot (RULES 14): 34ae0667 against ed809f47, same arm, paired by start, per class and in all. No
+  claim of
+
+  improvement. Gate: one binary per specimen; no config_error; every cell ends in death, turn_cap or borg_stopped;
+
+  explore_stair_exit_stranded 1 in both; the same borg_world_data_sha256 on both specimens (the control takes the world config
+  and make-world.py from 34ae0667 through worlds_from, borg-zoo#945).
+
+  Primary, per game: outcome at 100,000 turns (alive / death with cause, DL and CL), max CL, max DL; CL5 by 100,000 turns.
+
+  Also: the share of games that never go below DL1; game turns on DL1; the first turn each game diverges from its
+
+  ed809f47 twin; per 34ae0667 game, the count of ''# Stranded ('' notes by reason (the text in the parentheses: no up
+
+  staircase known / no route to a known up staircase / teleported on this level), of ''# Leashed again ('' notes, of
+
+  ''# Leashed again: the exploration planned while stranded is dropped.'' notes and of ''# Stair bounce'' notes (#1705); for
+  every death on either specimen, the twin''s outcome at the same start.'
