@@ -1,0 +1,41 @@
+# borg-zoo#975: the shipped-only 500k block of the batch completion - the #975 batch's starts (small tier 1-90,
+# the 200 ranger starts of classes-1800-full, and the 45 fresh sanity starts 361-405) on the current track-p
+# head 5adfae90 at shipped settings (fast_fragile_stairs 1, no off arm: owner, 2026-12-04: "we do not need the
+# control, just make a new zoo experiment with 500k with the shipped settings" - the off-vs-ship tier runs of
+# the completion were cancelled and replaced by this). The deaths seeds are covered by the completed
+# reborn-p8-1745-500k-deaths run (ship saved all three at 500k). Write the catalogue entries with:
+# python3 -m zoo define definitions/reborn-p8-1745-500k-shipped.yaml
+name: reborn-p8-1745-500k-shipped
+issue: 975
+question: >-
+  On the shipped settings of the current head 5adfae90 (fast_fragile_stairs 1) at a 500,000-turn cap, what are
+  the deaths, CL5 by the cutoff and depth on the #975 batch's starts - the small tier (1-90), the 200 ranger
+  starts of classes-1800-full, and the 45 fresh sanity starts (361-405) - paired against their 100k-cap ship
+  outcomes from #975?
+suites:
+- classes-1800-small-500k
+- classes-1800-full-rangers-500k
+- classes-1800-big-45-500k
+specimen: 4.2.6-reborn-rust-trackp-5adfae90
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-trackp-5adfae90
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: >-
+  2026-12-04, owner: "we do not need the control, just make a new zoo experiment with 500k with the shipped
+  settings". The off arms are dropped; the completion's off-vs-ship tier runs (runs 47443215904, 47443220310,
+  47443224877) were cancelled and replaced by this shipped-only block. The deaths seeds are covered by the
+  completed reborn-p8-1745-500k-deaths run (ship saved all three at 500k).
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-04 before any result (borg-zoo#975). 335 starts in three suites (classes-1800-small-500k: 90;
+  classes-1800-full-rangers-500k: 200; classes-1800-big-45-500k: 45 fresh starts, 361-405) at an exact
+  500,000-turn cap, one arm (the shipped settings of the current head 5adfae90, fast_fragile_stairs 1),
+  normal world, zero overrides, GCC right-to-left argument evaluation. Gate: one binary, no config_error,
+  every cell counted, stalls reported per RULES 6. Report: deaths (cause, DL, CL) and the leading killer,
+  CL5 by 500,000 turns inclusive (RULES 22) with alive at the cap, max CL and max DL, mean CL and depth per
+  class, games at CL1-3, runs at max HP 28 or more, and both ff-stairs note counts (inside/outside the leash)
+  from the retained evidence, with candidate flaws (death within 100 turns of a run or right after "no run").
+  Pair every start against its 100k-cap ship outcome from #975 (runs 47394919845 and 47394924743 - the same
+  build, play-identical tree): the deaths the 500k cap adds and the CL/depth gained. The sanity slice's
+  reference beside (not a control): the head study's big tier on 608b670a (run 47283997304, pre-fix).
+  Descriptive (RULES 14, 18); no claim beyond this block.
