@@ -1,0 +1,48 @@
+# borg-zoo#756: the status pilot of the track-p head 608b670a (PR 1724 merged: the three blind switches shipped on
+# top of 13f25bc4), against frozen main c75c62e6. Owner, 2026-12-04: review done, merge PR 1724; "I need bigger
+# samples for the head on track-p". RULES 16 screen exception: classes-1800-small (starts 1-90, pilot: true) is the
+# pilot, so survival can show - the head's shipped arms descend from 6bac5b6f, whose shipped arm had no death on
+# classes-18 (run 47121020613), and the breeder ship on this tree played 90 normal-world starts with no death and
+# one rescue (run 47238527848, borg-zoo#966). The bigger tier (the rest of classes-1800, starts 91-1800) is
+# dispatched once this gate is read. Write the catalogue entries with:
+# python3 -m zoo define definitions/reborn-p8-release-608b670a-pilot.yaml
+name: reborn-p8-release-608b670a-pilot
+issue: 756
+question: >-
+  Does the track-p head 608b670a (PR 1724: blind_heal_rounds 3, caution_blind_rod_curing 1,
+  escape_phase_unseen_adjacent 1, on 13f25bc4 with the #1740 breeder rate leave and PR 1739's
+  escape_phase_lost_poison_pending 1) clear the build and configuration gate against frozen main c75c62e6 on
+  90 starts per build, and does the early-progress gap of 6bac5b6f repeat?
+suite: classes-1800-small   # starts 1-90, 10 per class, 100,000 exact turns
+pilot: true                 # RULES 16 screen exception, as reborn-p8-6bac5b6f-breeder-lost-pilot
+specimens:
+- 4.2.6-reborn-rust-main-c75c62e6
+- name: 4.2.6-reborn-rust-trackp-608b670a
+  repository: diegoami/borg-reborn-rs
+  ref: 608b670aefd1e4e2fe7825ed0af4cbc778a58616
+  label: >-
+    Track P 608b670a: 6bac5b6f plus PR 1739 (escape_phase_lost_poison_pending 1), PR 1742 (the #1740 breeder
+    rate leave, shipped on), PR 1743 (#1741 note text) and PR 1724 (blind_heal_rounds 3, caution_blind_rod_curing
+    1, escape_phase_unseen_adjacent 1, shipped on); shipped borg-rs core.
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: >-
+  2026-12-04, owner: PR 1724 review done ("Review done, merge it") and "I need bigger samples for the head on
+  track-p". The pilot runs at classes-1800-small under the RULES 16 screen exception; the rest of classes-1800
+  (starts 91-1800 per build) is the bigger tier, dispatched once this gate is read.
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-04 before any result. 90 matched birth tuples per build (classes-1800-small, starts 1-90) in the
+  normal world at 100,000 exact engine turns, GCC right-to-left argument evaluation, each build's shipped PBorg
+  settings with zero profile overrides (profile reborn-p8-release-gate-pilot-shipped). Verify source and engine
+  pins, assigned births, exact cap, cell coverage. On Track P, verify the settings added since 6bac5b6f at their
+  shipped values: escape_phase_lost_poison_pending 1, caution_breeder_rate_leave 1, caution_breeder_c_flee 0,
+  caution_flee_recall_breeders 0 (with leave fraction 50), blind_heal_rounds 3, caution_blind_rod_curing 1 and
+  escape_phase_unseen_adjacent 1 (the merged harness/pborg.yaml sha256 is 9bf4be507ed528fa...). Require zero
+  configuration or harness errors; count every stall and timeout per arm (RULES 6). Report deaths and causes, CL5
+  by 100,000 turns (RULES 22), alive at the cap with CL5, paired against main, and the median final CL per class.
+  The blind switches act only in blindness, which the normal world rarely supplies: their effect is #946's study,
+  not this gate's. This is the gate before the bigger tier (starts 91-1800 per build) on this head.
