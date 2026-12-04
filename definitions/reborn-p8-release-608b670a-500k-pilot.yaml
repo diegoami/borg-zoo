@@ -1,0 +1,37 @@
+# borg-zoo#756: the 500k-turn pilot of the track-p head 608b670a. Owner, 2026-12-04: "make longer runs of
+# 500k turns or so", after the 100k-turn study covered the full classes-1800 suite on this head. Same arms and
+# build as reborn-p8-release-608b670a-pilot, five times the cap; RULES 16 pilot first (tier classes-18-500k).
+# Write the catalogue entries with:
+# python3 -m zoo define definitions/reborn-p8-release-608b670a-500k-pilot.yaml
+name: reborn-p8-release-608b670a-500k-pilot
+issue: 756
+question: >-
+  Does the track-p head 608b670a clear the build and configuration gate at a 500,000-turn cap on 18 matched
+  births, and what do deaths, CL5 and depth look like when the games run five times longer than the 100k study?
+suite: classes-18-500k
+specimens:
+- name: 4.2.6-reborn-rust-trackp-608b670a
+  repository: diegoami/borg-reborn-rs
+  ref: 608b670aefd1e4e2fe7825ed0af4cbc778a58616
+  label: >-
+    Track P 608b670a: 6bac5b6f plus PR 1739 (escape_phase_lost_poison_pending 1), PR 1742 (the #1740 breeder
+    rate leave, shipped on), PR 1743 (#1741 note text) and PR 1724 (blind_heal_rounds 3, caution_blind_rod_curing
+    1, escape_phase_unseen_adjacent 1, shipped on); shipped borg-rs core.
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+profiles: [reborn-p8-release-gate-pilot-shipped]
+owner_authorization: >-
+  2026-12-04, owner: "make longer runs of 500k turns or so". Single build: main is dropped as obsolete
+  (owner, 2026-12-04). The 900-start tier on classes-1800-full-500k follows once this gate is read.
+extra:
+  retain_evidence: true
+  shards_by_specimen: {'4.2.6-reborn-rust-trackp-608b670a': 1}
+prespecified: >-
+  Fixed 2026-12-04 before any result. 18 matched births (classes-1800 starts 1-18, one per class) in the normal
+  world at an exact 500,000-turn cap, shipped settings, zero profile overrides, GCC right-to-left argument
+  evaluation. Verify source and engine pins, assigned births, exact cap, cell coverage; no configuration or
+  harness errors; every stall and timeout reported (RULES 6). Report deaths and causes, CL5 by 500,000 turns
+  (RULES 22 at the new cutoff), alive at the cap with CL5, deepest depth, and median final CL per class. The
+  100k study (1,800 starts, 2 deaths, both CL1 Ranger/wild cat) is the reference: report whether any of the 18
+  starts outlives its 100k counterpart's outcome. Gate before the classes-1800-full-500k tier (starts 901-1800,
+  900 cells) on this head.

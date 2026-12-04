@@ -1,0 +1,25 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-release-608b670a-500k-full",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-release-608b670a-500k-full.yaml",
+  "question": "On the classes-1800 starts 901-1800 (100 per class) at a 500,000-turn cap, what are the track-p head 608b670a's deaths, causes, CL5 and depth, and how do they compare with the same starts at the 100k cap?",
+  "description": "On the classes-1800 starts 901-1800 (100 per class) at a 500,000-turn cap, what are the track-p head 608b670a's deaths, causes, CL5 and depth, and how do they compare with the same starts at the 100k cap? Generated from definitions/reborn-p8-release-608b670a-500k-full.yaml: 1 arms on 4.2.6-reborn-rust-trackp-608b670a, suite classes-1800-full-500k.",
+  "prespecified": "Fixed 2026-12-04 before any result. The starts 901-1800 of classes-1800 (100 per class) in the normal world at an exact 500,000-turn cap, shipped settings, zero profile overrides, GCC right-to-left argument evaluation. Verify source and engine pins, assigned births, exact cap, cell coverage; no configuration or harness errors; every stall and timeout reported (RULES 6). Report deaths and causes, CL5 by 500,000 turns (RULES 22 at the new cutoff), alive at the cap with CL5, deepest depth, median final CL per class - paired against the same starts' 100k-cap outcomes of reborn-p8-release-608b670a-full where both have an outcome: report the deaths the longer cap adds and the games the longer cap lets leave DL1. The 100k study's two deaths (both CL1 Ranger/wild cat, seeds 1756050355 and 413321922's class pattern) are the reference; 1756050355 is a start of this tier. Descriptive; the owner reads the release call on the study's own numbers.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-608b670a"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-1800-full-500k"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-608b670a",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-04, owner: \"make longer runs of 500k turns or so\". Single build: main is dropped as obsolete (owner, 2026-12-04). The tier follows the 500k pilot's gate (RULES 14/16).",
+  "retain_evidence": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-608b670a": 24
+  }
+}
