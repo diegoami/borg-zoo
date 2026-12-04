@@ -1,0 +1,135 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "reborn-p8-1740-breeder-rate-leave-paladin-old-x8": {
+        "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-paladin.yaml): arm old-x8.",
+        "settings": {
+          "borg_param_caution_breeder_c_flee": 1,
+          "borg_param_caution_breeder_rate_leave": 0,
+          "borg_param_caution_flee_recall_breeders": 5,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "8e99183511f83f7439304deb6b780a4c5e5a8d9cccf7d4cabab6769320e272f1"
+      },
+      "reborn-p8-1740-breeder-rate-leave-paladin-ship-x8": {
+        "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-paladin.yaml): arm ship-x8.",
+        "settings": {
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "47521731a2da303225689b206d88bd24066c57b0fb7d2b75dc2794977ad4d7b8"
+      },
+      "reborn-p8-1740-breeder-rate-leave-paladin-third-x8": {
+        "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-paladin.yaml): arm third-x8.",
+        "settings": {
+          "borg_param_caution_breeder_leave_fraction_percent": 33,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "f873a20c6a126d54bd8261b933355b2b80079727de91e392bbe6fe37d1618003"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-pr1742-605db87f": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "borg-reborn-rs PR 1742 head 605db87f (borg-reborn-rs#1740, breeders: leave, then flee, by the kills against the births; shipped on) on c96be5f6; shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "605db87f0568ea1f4b2c524e5c1917862d7f0cfe",
+        "repository": "diegoami/borg-reborn-rs",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
+        }
+      }
+    },
+    "suites": {
+      "classes-1-1740-paladin": {
+        "assigned_characters": {
+          "1285833235": [
+            "Gnome",
+            "Paladin"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 100000,
+        "description": "The Gnome Paladin 1285833235 (a classes-1800 start; it died at 33,497, CL4, in every x8 arm of run 47159371704, its control included), same birth, 100,000 exact turns, to test borg-reborn-rs#1740 from birth (borg-zoo#966).",
+        "role": "pilot",
+        "saves": false,
+        "seeds": [
+          1285833235
+        ],
+        "stall_seconds": 90,
+        "subset": {
+          "seeds": [
+            1285833235
+          ],
+          "suite": "classes-1800"
+        },
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-04 01:08 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-pr1742-605db87f",
+    "control_profile": "reborn-p8-1740-breeder-rate-leave-paladin-old-x8",
+    "definition": "definitions/reborn-p8-1740-breeder-rate-leave-paladin.yaml",
+    "description": "Does the Gnome Paladin 1285833235 (died at 33,497, CL4, in every x8 arm of run 47159371704, its control included), played again from birth on PR 1742 head 605db87f in breeders-x8, live to 100,000 turns with the #1740 rate leave on (ship, third), where the old play died? Generated from definitions/reborn-p8-1740-breeder-rate-leave-paladin.yaml: 3 arms on 4.2.6-reborn-rust-pr1742-605db87f, suite classes-1-1740-paladin.",
+    "issue": 966,
+    "name": "reborn-p8-1740-breeder-rate-leave-paladin",
+    "owner_authorization": "2026-12-04, owner on borg-reborn-rs PR 1742: \"merge with settings on. File the zoo\"; the request on borg-zoo#966 names the Paladin from birth as part of the pilot.",
+    "prespecified": "One start from birth, three arms, breeders-x8, 100,000 exact turns. Gate as in\nreborn-p8-1740-breeder-rate-leave-pilot. Expected from the local replay (diagnostics only): old-x8 dies at\n33,497, CL4, as in the zoo; ship-x8 and third-x8 are alive at the cap at CL6; a failed teleport had already set\nfleeing at 32,916, and the rate rules added no note of their own before that. Report the outcome, the death\nturn and CL per arm, and the (#1740) notes. One game is an anecdote.",
+    "profiles": [
+      "reborn-p8-1740-breeder-rate-leave-paladin-old-x8",
+      "reborn-p8-1740-breeder-rate-leave-paladin-ship-x8",
+      "reborn-p8-1740-breeder-rate-leave-paladin-third-x8"
+    ],
+    "question": "Does the Gnome Paladin 1285833235 (died at 33,497, CL4, in every x8 arm of run 47159371704, its control included), played again from birth on PR 1742 head 605db87f in breeders-x8, live to 100,000 turns with the #1740 rate leave on (ship, third), where the old play died?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-pr1742-605db87f"
+    ],
+    "suites": [
+      "classes-1-1740-paladin"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47238531976-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47238531976",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "cfb6b3c8ca3269919b8c20600adc1996a6a09fd0"
+}
