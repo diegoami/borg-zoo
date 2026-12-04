@@ -3406,6 +3406,18 @@
       "wall_seconds": 900,
       "stall_seconds": 90,
       "saves": false
+    },
+    "classes-3-1745-deaths": {
+      "description": "The three fast-fragile deaths of the ff-stairs studies: Gnome Ranger 1756050355 (turn 1,728), Half-Orc Ranger 413321922 (turn 7,695) and Half-Troll Blackguard 1484503304 (turn 780, the chase death #973 found), same births, 100,000 exact turns, to test the revised borg-reborn-rs#1745 rule from birth (borg-zoo#975).",
+      "role": "pilot",
+      "subset": {
+        "suite": "classes-1800",
+        "seeds": [1756050355, 413321922, 1484503304]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
     }
   }
 }
