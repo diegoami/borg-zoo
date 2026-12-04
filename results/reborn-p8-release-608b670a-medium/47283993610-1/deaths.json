@@ -1,0 +1,122 @@
+[
+  {
+    "cause": "a wild cat",
+    "cell": "classes-1800-medium/4.2.6-reborn-rust-trackp-608b670a/reborn-p8-release-gate-pilot-shipped/413321922",
+    "class": "Ranger",
+    "diagnosis": "unassessed",
+    "died_after_cap": null,
+    "evidence": {
+      "cell": "classes-1800-medium/4.2.6-reborn-rust-trackp-608b670a/reborn-p8-release-gate-pilot-shipped/413321922",
+      "complete": true,
+      "files": {
+        "archive/Borg.map": {
+          "bytes": 34841,
+          "sha256": "6492ad7db4a16c67b8549283048d888300ca83700c7a66b6ce9f7732c7a14b29"
+        },
+        "archive/borg-log.txt": {
+          "bytes": 168,
+          "sha256": "b9a512b57724b932430aaa74d6960275f00ebe656c086fdfc50aa9a25a122dd4"
+        },
+        "archive/borg.dat": {
+          "bytes": 48,
+          "sha256": "48ab44a4c59d08c1a4b8eacb5a162e36dcf343908bb43f2d78ce0be56894758f"
+        },
+        "keys.log": {
+          "bytes": 43636,
+          "sha256": "6cedf8d1e64df2c6da921a4bf7cdfb6e8a17789757ece68d2363f60cb5d96e2b"
+        },
+        "messages.log": {
+          "bytes": 430991,
+          "sha256": "e453c4154bac30af8aee1478fe5db8b41bd349219a72970423f2004645c90e90"
+        },
+        "params-core.json": {
+          "bytes": 1040283,
+          "sha256": "6d68e7eacd112b98ac6e9f8bfa60ba21f2c354af371d590958aa80f967e54117"
+        },
+        "phase-observations.jsonl": {
+          "bytes": 46142,
+          "sha256": "1e9305f4157447c285306552ca0d2253e67214dfa12187e913d4f7cc956ab995"
+        },
+        "ranged-readiness.jsonl": {
+          "bytes": 226688,
+          "sha256": "7f4070f95f0903d2b78f9d3877e6e062b349e100099505026aaca799933eca86"
+        },
+        "return-events.jsonl": {
+          "bytes": 108172,
+          "sha256": "247cf24ab426912e3f9560e795f0925ec7776915c2b0caca92495ee111a23b6d"
+        },
+        "save/Borg": {
+          "bytes": 55160,
+          "sha256": "150598d51d55af19dc9452e625aa410275a0365a0e123287e38d560c50e03ce4"
+        },
+        "settings-resolved.json": {
+          "bytes": 262,
+          "sha256": "89dfcc88c4c6062105b4bc1455ed8428e5db87c1fa210c5ae3e78546600c9cb4"
+        },
+        "state.log": {
+          "bytes": 439157,
+          "sha256": "09393b02030c8faac65560b5b206cc7da07828e830cb08f638849a6741406af6"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "summary.json": {
+          "bytes": 1990,
+          "sha256": "495a8f4dd97c2204e10f397c9bf8dd1f1d1845fa6ba303d2a10d6d800ef1ef86"
+        },
+        "town-recording.json": {
+          "bytes": 1994,
+          "sha256": "612c204df314f53150a9d3efa70ff0e5ca7e55a9ad632079983bf5c50d483ca8"
+        },
+        "town-transactions.jsonl": {
+          "bytes": 2561,
+          "sha256": "bc3fba3348da1bcb5624ccac5d890a6af2183add0f3eee06ee9699e596b31822"
+        },
+        "trace-core.jsonl": {
+          "bytes": 11972265,
+          "sha256": "029abfd1d57f175e19e51d1b67f5538bb2c682123f29f4eec10ba2cbcac3c543"
+        },
+        "user/CharOutput.txt": {
+          "bytes": 113,
+          "sha256": "104ab0d1ccff9cf8c652c6821a19cdb6970249ec9cec4ed7330b9880a7cc1b24"
+        },
+        "user/lore.txt": {
+          "bytes": 8418,
+          "sha256": "e290f02aaab961c69343c0c46d5840922736d7e6acb09486d2aea2cfbb063f0f"
+        },
+        "user/pborg.yaml": {
+          "bytes": 186327,
+          "sha256": "7e432e51583d7eae6fa4fc884443b9910809f5b492484566813d46db26b9a00d"
+        },
+        "user/scary_monsters.txt": {
+          "bytes": 8058,
+          "sha256": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "user/window.prf": {
+          "bytes": 393,
+          "sha256": "065d489b097f395404ab33c6c61bbb1013ddbd40269106aaf323d62d76fe80d5"
+        }
+      },
+      "missing_required": [],
+      "schema": "borg-zoo/evidence@1"
+    },
+    "final": {
+      "decisions": null,
+      "depth": 1,
+      "hp": null,
+      "keys": 3674,
+      "kind": "death",
+      "level": 1,
+      "max_depth": 1,
+      "max_level": 1,
+      "max_level_verified": true,
+      "turn": 7695
+    },
+    "outcome": "death",
+    "qualification": "Recorded outcome only; no causal diagnosis or replay fidelity claimed.",
+    "race": "Half-Orc",
+    "seed": 413321922,
+    "specimen": "4.2.6-reborn-rust-trackp-608b670a"
+  }
+]
