@@ -4464,6 +4464,24 @@
         "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
       }
     },
+    "4.2.6-reborn-rust-trackp-13f25bc4-worlds": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-reborn-rs",
+      "ref": "13f25bc4d0a4bcd51d987f7bebf9bc07c105fab2",
+      "label": "Track P 13f25bc4 with its breeder worlds pinned (the same tree as PR 1742 head 605db87f and specimen 4.2.6-reborn-rust-pr1742-605db87f): c96be5f6 (the #1741 note-text fix and PR 1739 shipping escape_phase_lost_poison_pending 1) plus PR 1742 (the #1740 breeder rate leave, shipped on); shipped borg-rs core.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      },
+      "worlds": {
+        "breeders-x4": "a546fb51ca981ce7f6fcd2d953ceb93650b60341a1ec09762ec26756ff5d95f8",
+        "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
+      }
+    },
     "4.2.6-reborn-rust-trackp-6bac5b6f-eyes": {
       "kind": "borg-rs",
       "impl": "rust",
