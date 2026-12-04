@@ -1,17 +1,17 @@
-# borg-zoo#506: other values of C's exploration leash (flow_leash_*), as filed from borg-reborn-rs #732 / PR #755.
+# borg-zoo#506: other values of C's exploration leash (flow_leash_*), as filed from Parametrized-Borg #732 / PR #755.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-c-leash-values-pilot.yaml
 name: reborn-c-leash-values-pilot
 issue: 506
 question: >-
-  On borg-reborn-rs main ec0f3b28, do other values of C's exploration leash (size, depth margin, none) save deaths
+  On Parametrized-Borg main ec0f3b28, do other values of C's exploration leash (size, depth margin, none) save deaths
   or buy progress against C's values?
 tier: pilot            # classes-18 gate, then small + medium (starts 1-360), 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-ec0f3b28
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: ec0f3b28ec168f69f19f1852fd0083d0e28cb510
-  label: "borg-reborn-rs main ec0f3b28 (PR #755, C's leash as flow_leash_* settings). Source-hash rust f06d660f...; harness/borg.txt 211451a4..."
+  label: "Parametrized-Borg main ec0f3b28 (PR #755, C's leash as flow_leash_* settings). Source-hash rust f06d660f...; harness/borg.txt 211451a4..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -32,13 +32,13 @@ arms:
   none:     {borg_param_flow_leash_pickup_max_level: 0, borg_param_flow_leash_stairs_max_level: 0, borg_param_flow_leash_depth_margin: -100}
 control: [ctl]
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs owner, "yes start experiment trying other values for the leash settings"; zoo owner,
+  2026-11-20: Parametrized-Borg owner, "yes start experiment trying other values for the leash settings"; zoo owner,
   2026-11-20: dispatch pilots and small runs, no heavy jobs.
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-20, before any result of this definition was read (borg-reborn-rs #732, PR #755). classes-18 is
+  Fixed 2026-11-20, before any result of this definition was read (Parametrized-Borg #732, PR #755). classes-18 is
   the gate (RULES 16); small and medium (starts 1-360) follow after it.
   Gate:
   - no config_error; one binary; each arm's values in borg.txt and in params-core.json of the death replays;

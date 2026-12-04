@@ -1,9 +1,9 @@
-# borg-zoo#596: the fast-fragile policy of borg-reborn-rs PR #847 (#842), small tier: ctl, named, named-ban, stats, stats-ban.
+# borg-zoo#596: the fast-fragile policy of Parametrized-Borg PR #847 (#842), small tier: ctl, named, named-ban, stats, stats-ban.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-fast-fragile-small.yaml
 name: reborn-fast-fragile-small
 issue: 596
 question: >-
-  On borg-reborn-rs 7f8c6b80 (PR #847), does attacking a fast-fragile monster (crow, wild cat, by name or by stats) with the
+  On Parametrized-Borg 7f8c6b80 (PR #847), does attacking a fast-fragile monster (crow, wild cat, by name or by stats) with the
   best attack every turn, with and without a ban on healing next to it and with the Phase Door or stairs alternative at
   100, 75 or 0 percent, save the early deaths (a crow killed 8 of #566's 29) without adding new ones?
 tier: small            # classes-1800 starts 1-90, 100,000 turns
@@ -23,7 +23,7 @@ arms:
   stats-ban:  {borg_param_fast_fragile_policy: 1, borg_param_fast_fragile_by_stats: 1, borg_param_fast_fragile_no_heal: 1}
 control: [ctl]
 owner_authorization: >-
-  2026-11-21: borg-reborn-rs owner (#842: "ask for zoo runs ... before the PR merges"), filed as borg-zoo#596, "pilot then
+  2026-11-21: Parametrized-Borg owner (#842: "ask for zoo runs ... before the PR merges"), filed as borg-zoo#596, "pilot then
   small + medium"; zoo owner, 2026-11-21: "start all open pilots and followups" (the pilot, run 44926451797, is its gate).
 extra:
   retain_evidence: false

@@ -2,14 +2,14 @@ name: reborn-phase-reserve-1550-pilot
 issue: 858
 question: >-
   With the Phase Door reserve at 3 for every class and no extra copies for a rich Borg (as shipped by
-  borg-reborn-rs #1553), does the Borg run out of Phase Door in the dungeon more often than with the old
+  Parametrized-Borg #1553), does the Borg run out of Phase Door in the dungeon more often than with the old
   class reserves (Priest 8, Ranger 10, Blackguard 10) and the purse's 3 extra copies, and what does the
   gold go to instead?
 tier: pilot
 suite: classes-1800-200k-pilot
 specimen:
   name: 4.2.6-reborn-rust-trackp-57fefae8
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 57fefae866167f4cba6af3ae1e2c4ee446f02731
   label: "Track P 57fefae8 (#1553: Phase Door reserve 3 for every class, base-reserve gates), shipped borg-rs core."
   scary_lists:

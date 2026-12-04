@@ -45,7 +45,7 @@ class NamesTest(unittest.TestCase):
 
 class SelectTest(unittest.TestCase):
     def test_only_labelled_pulls_into_track_p_oldest_first(self):
-        api = Api(**{'repos/diegoami/borg-reborn-rs/pulls': [pull(9, HEAD), pull(3, BASE), pull(5, OTHER, labels=('bug',))]})
+        api = Api(**{'repos/diegoami/Parametrized-Borg/pulls': [pull(9, HEAD), pull(3, BASE), pull(5, OTHER, labels=('bug',))]})
         self.assertEqual([p['number'] for p in ap.requested_pulls(api, 'zoo-pilot')], [3, 9])
 
     def test_a_piloted_head_is_not_piloted_again(self):
@@ -97,7 +97,7 @@ class SelectTest(unittest.TestCase):
             self.assertEqual(ap.ran_branches(api, {branch}), expected, kind)
 
     def test_dry_run_reports_and_changes_nothing(self):
-        api = Api(**{'repos/diegoami/borg-reborn-rs/pulls': [pull(3, HEAD)],
+        api = Api(**{'repos/diegoami/Parametrized-Borg/pulls': [pull(3, HEAD)],
                      'repos/diegoami/borg-zoo/git/matching-refs': [],
                      'repos/diegoami/borg-zoo/issues?labels': [],
                      'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs': {'workflow_runs': []}})
@@ -106,7 +106,7 @@ class SelectTest(unittest.TestCase):
         self.assertEqual(api.writes, [])
 
     def scan_api(self, pulls, comments):
-        return Api(**{'repos/diegoami/borg-reborn-rs/pulls': pulls,
+        return Api(**{'repos/diegoami/Parametrized-Borg/pulls': pulls,
                       'repos/diegoami/borg-zoo/git/matching-refs': [],
                       'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs': {'workflow_runs': []},
                       'repos/diegoami/borg-zoo/issues?labels': [{'number': 40}],
@@ -198,7 +198,7 @@ class SelectTest(unittest.TestCase):
 class ReconcileTest(unittest.TestCase):
     def test_a_branch_without_a_run_is_dispatched_again_and_a_branch_with_one_is_left(self):
         branch3, branch4 = ap.branch_name(3, HEAD), ap.branch_name(4, BASE)
-        api = Api(**{'repos/diegoami/borg-reborn-rs/pulls': [pull(3, HEAD), pull(4, BASE)],
+        api = Api(**{'repos/diegoami/Parametrized-Borg/pulls': [pull(3, HEAD), pull(4, BASE)],
                      'repos/diegoami/borg-zoo/git/matching-refs': [{'ref': f'refs/heads/{branch3}', 'object': {'sha': 'x'}},
                                                                     {'ref': f'refs/heads/{branch4}', 'object': {'sha': 'y'}}],
                      'repos/diegoami/borg-zoo/actions/workflows/compare.yml/runs?branch=': (
@@ -417,7 +417,7 @@ class ResultTest(unittest.TestCase):
                  cell(base, 3, 'death', 3, 4000, None), cell(head, 3, 'turn_cap')]
         meta = {'run_url': 'https://example/run/555', 'missing_cells': 0,
                 'experiment': {'name': name, 'control': base, 'control_profile': 'autopilot-ship',
-                               'auto_pilot': {'pull_request': 'diegoami/borg-reborn-rs#7', 'head': HEAD, 'merge_base': BASE}}}
+                               'auto_pilot': {'pull_request': 'diegoami/Parametrized-Borg#7', 'head': HEAD, 'merge_base': BASE}}}
         (run / 'meta.json').write_text(json.dumps(meta))
         (run / 'cells.jsonl').write_text(''.join(json.dumps(c) + '\n' for c in cells))
         return tmp.name
@@ -425,7 +425,7 @@ class ResultTest(unittest.TestCase):
     def test_the_result_names_both_builds_and_the_pairing(self):
         loaded = ap.load_result(self.results(), ap.experiment_name(7, HEAD), '555-1')
         text = ap.result_text(*loaded)
-        self.assertIn('diegoami/borg-reborn-rs#7', text)
+        self.assertIn('diegoami/Parametrized-Borg#7', text)
         self.assertIn('rescued 2', text)
         self.assertIn('newly killed 1', text)
         self.assertIn('| head `aaaaaaaa` | 3 | 1 / 3 |', text)
@@ -515,16 +515,16 @@ class ResultTest(unittest.TestCase):
         A, _ = self.pr_report(None)
         with self.assertRaises(RuntimeError) as got:
             ap.run_report(A, tracking_down, pr_ok)
-        self.assertEqual(posted, [f'repos/diegoami/borg-reborn-rs/issues/7/comments'])   # the PR got its comment
+        self.assertEqual(posted, [f'repos/diegoami/Parametrized-Borg/issues/7/comments'])   # the PR got its comment
         self.assertIn('tracking issue', str(got.exception))
-        self.assertNotIn('borg-reborn-rs#7', str(got.exception))
+        self.assertNotIn('Parametrized-Borg#7', str(got.exception))
         tracked = []
         up = Api(**{'repos/diegoami/borg-zoo/issues?labels': [{'number': 40}],
                     'repos/diegoami/borg-zoo/issues/40/comments': []})
         with self.assertRaises(RuntimeError) as got:
             ap.run_report(A, up, pr_broken)
         self.assertEqual(len(up.writes), 1)                                           # the tracking issue got its own
-        self.assertIn('borg-reborn-rs#7', str(got.exception))
+        self.assertIn('Parametrized-Borg#7', str(got.exception))
 
     def test_report_posts_once_and_skips_cancelled_runs(self):
         results = self.results()

@@ -1,7 +1,7 @@
 # borg-zoo#415: the casters' early kit and fighting, on Mage, Priest, Necromancer and Druid starts only, main 592c6984; pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-casters-pilot.yaml
 #
-# Every arm, ctl included, sets the Phase Door rule and calmed unlatch (what main is about to ship, borg-reborn-rs#662
+# Every arm, ctl included, sets the Phase Door rule and calmed unlatch (what main is about to ship, Parametrized-Borg#662
 # and #672). Each other arm changes one lever. On these starts a common line only acts for the four casters.
 # Changes from #415's list, checked at 592c6984:
 # - oil: borg_town_attack_turns is lowered to 50, not raised: the planner's attack demand is the trip's turns divided by
@@ -13,7 +13,7 @@
 name: reborn-casters-pilot
 issue: 415
 question: >-
-  On borg-reborn-rs main 592c6984, with the Phase Door rule and calmed unlatch, which early-game lever (more oil, more
+  On Parametrized-Borg main 592c6984, with the Phase Door rule and calmed unlatch, which early-game lever (more oil, more
   Phase Door, throwing, early animals on the scary list, a larger heal reserve) saves Mages, Priests, Necromancers and
   Druids?
 suites: [classes-1800-small-mages, classes-1800-small-priests, classes-1800-small-necromancers, classes-1800-small-druids]

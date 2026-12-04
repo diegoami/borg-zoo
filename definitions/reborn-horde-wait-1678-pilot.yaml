@@ -1,6 +1,6 @@
 name: reborn-horde-wait-1678-pilot
 question: >-
-  On borg-reborn-rs track-p (122ca211), with caution_recall_horde_wait shipped on, how often does the rule fire in
+  On Parametrized-Borg track-p (122ca211), with caution_recall_horde_wait shipped on, how often does the rule fire in
   ordinary play, what do its Phase Doors and cures cost, and does it change deaths against the same build with the
   rule off?
 issue: 917
@@ -8,7 +8,7 @@ tier: pilot
 suite: classes-1800-200k-pilot
 specimen:
   name: 4.2.6-reborn-rust-trackp-122ca211
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 122ca21134e124ae1c0e3cd4e91a6e0a775eb15b
   label: "track-p 122ca211: caution_recall_horde_wait shipped on (#1691); the hopeless-fight branch reverted (#1690); shipped borg-rs core."
   scary_lists:

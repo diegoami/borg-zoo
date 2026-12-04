@@ -5,14 +5,14 @@ suite: smoke
 folder: smoke
 specimens:
   - name: 4.2.6-reborn-rust-trackp-56e80c33
-    repository: diegoami/borg-reborn-rs
+    repository: diegoami/Parametrized-Borg
     ref: 56e80c33b6ce1f19c796d8af0743523ab9900ad7
     label: Track P 56e80c33, before #1479 (the first parent of its merge; has the 16/8 Home budget of #1459 and the other P9 work). Shipped harness/pborg.yaml, borg-rs core.
     loop_checks: true
     scary_lists:
       scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
   - name: 4.2.6-reborn-rust-trackp-78d681ba
-    repository: diegoami/borg-reborn-rs
+    repository: diegoami/Parametrized-Borg
     ref: 78d681ba710f26e62c4bcca6dc6df306603883b3
     label: Track P 78d681ba, the merge of #1479 (Home replacement scoring of #1444). Shipped harness/pborg.yaml, identical to 56e80c33; borg-rs core.
     loop_checks: true

@@ -1,9 +1,9 @@
-# borg-zoo#616: variety, more Recall and Phase Door (borg-reborn-rs #863, 4290a7da), pilot.
+# borg-zoo#616: variety, more Recall and Phase Door (Parametrized-Borg #863, 4290a7da), pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-variety-pilot.yaml
 name: reborn-variety-pilot
 issue: 616
 question: >-
-  On borg-reborn-rs 4290a7da (#863, stacked on #864), do the shipped Word of Recall and Phase Door purchases
+  On Parametrized-Borg 4290a7da (#863, stacked on #864), do the shipped Word of Recall and Phase Door purchases
   (a larger reserve, a lower gold floor), the staples' decay and the prepared remedies, started below the first level,
   keep the Borg stocked with what it uses and add variety, and which of the two parts does it?
 tier: pilot            # classes-18 at 300,000 turns; a small tier on the same starts after the gate and the owner
@@ -12,12 +12,12 @@ suites: [classes-18-300k]
 
 specimen:
   name: 4.2.6-reborn-rust-variety-4290a7da
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 4290a7da0be6185ac31e6da4a128e68ce3e97302
   scary_lists:
     scary_monsters.txt: 9766d882edd205e416a716a9031284dd87de6f369a7ba13b6dc248f849473f7f
   label: >-
-    borg-reborn-rs task/T863-variety 4290a7da, on task/T859-town-room ea65baac (#864) on track-p 562979d3. Adds, all
+    Parametrized-Borg task/T863-variety 4290a7da, on task/T859-town-room ea65baac (#864) on track-p 562979d3. Adds, all
     shipped: Word of Recall reserve 2 with the purchase floor 200 (was 1 and 400), Phase Door reserve 4 (Ranger 8,
     Blackguard 8, Priest 6; was 0 and Ranger 2), the staples' decaying curve (town_staple_*, free copies per kind and
     class, decay 80) and the prepared remedies (town_prepared_percent 8; copies poison 3, invisible 4, curse 2,
@@ -138,7 +138,7 @@ arms:
 
 control: [ctl]
 owner_authorization: >-
-  2026-11-21: borg-reborn-rs owner (#863: "we can try it like that ... but we need test in the zoo"), filed as borg-zoo#616;
+  2026-11-21: Parametrized-Borg owner (#863: "we can try it like that ... but we need test in the zoo"), filed as borg-zoo#616;
   zoo owner, 2026-11-21: "dispatch all the waiting follow-ups" and "start all open pilots" (the classes-18-300k pilot only; a small
   tier after the gate and the owner).
 extra:

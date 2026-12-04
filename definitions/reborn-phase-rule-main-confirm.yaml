@@ -5,7 +5,7 @@
 name: reborn-phase-rule-main-confirm
 issue: 347
 question: >-
-  On borg-reborn-rs main 3ba17e2c (the rule shipped off), does #584's Phase Door rule at the 100 percent threshold
+  On Parametrized-Borg main 3ba17e2c (the rule shipped off), does #584's Phase Door rule at the 100 percent threshold
   (thr-100) die less than ctl, on 1,800 fresh starts (classes-1800-b)?
 specimens: [4.2.6-reborn-rust-main-3ba17e2c]
 suites: [classes-1800-b]   # confirmation: 1,800 fresh seeds, the classes-1800 class and race assignment, 100,000 turns
@@ -19,7 +19,7 @@ owner_authorization: >-
 prespecified: |
   Fixed 2026-11-19, before any result of these profiles was read. Confirmation of one prespecified test (RULES 8).
   Same specimen and profiles as the pilot reborn-phase-rule-main-pilot (RULES 16). ctl is main's shipped rule (off);
-  borg-reborn-rs may ship the rule on later, and this run still measures it against off on 3ba17e2c.
+  Parametrized-Borg may ship the rule on later, and this run still measures it against off on 3ba17e2c.
   Primary endpoint: death by the 100,000-turn cap among the 1,800 classes-1800-b starts, thr-100 against ctl, paired
   on the same start; two-sided exact McNemar test at alpha 0.05. Confirmed helpful only if p < 0.05 and thr-100 has
   fewer deaths. Pairs where either cell did not finish (stall, timeout, crash, harness or config error) are left out of

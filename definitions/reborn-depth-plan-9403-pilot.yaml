@@ -1,8 +1,8 @@
-# borg-zoo#446: the depth plan as shipped on borg-reborn-rs main 94032140 (#735) against it off and the plan file; pilot.
+# borg-zoo#446: the depth plan as shipped on Parametrized-Borg main 94032140 (#735) against it off and the plan file; pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-depth-plan-9403-pilot.yaml
 name: reborn-depth-plan-9403-pilot
 issue: 446
-question: On borg-reborn-rs main 94032140, which ships prepared_depth_plan = 1 with per-class values (#735), does the shipped cap save games against the cap off and against the errands plan file, and at what depth cost?
+question: On Parametrized-Borg main 94032140, which ships prepared_depth_plan = 1 with per-class values (#735), does the shipped cap save games against the cap off and against the errands plan file, and at what depth cost?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen: 4.2.6-reborn-rust-main-94032140
@@ -19,7 +19,7 @@ arms:
 control: [ctl]
 owner_authorization: >-
   2026-11-20: the owner said "merge and dispatch 446 and 475": the re-pin of #446 to main 94032140 (posted by the
-  borg-reborn-rs session). Pilot first (RULES 16); larger tiers on the owner's go.
+  Parametrized-Borg session). Pilot first (RULES 16); larger tiers on the owner's go.
 extra:
   retain_evidence: true
 

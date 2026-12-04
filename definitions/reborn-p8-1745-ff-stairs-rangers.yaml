@@ -6,7 +6,7 @@
 name: reborn-p8-1745-ff-stairs-rangers
 issue: 973
 question: >-
-  On the 200 ranger starts of classes-1800-full, does PR 1747 head 75de2ad6 (borg-reborn-rs#1745 ff-stairs)
+  On the 200 ranger starts of classes-1800-full, does PR 1747 head 75de2ad6 (Parametrized-Borg#1745 ff-stairs)
   die less, reach CL5 by 100,000 turns as often, and hold depth and progress against the track-p head
   608b670a - and how do the two 100k deaths of this suite change?
 suite: classes-1800-full-rangers
@@ -17,7 +17,7 @@ profiles: [reborn-p8-1745-ff-stairs-shipped]
 control_specimen: 4.2.6-reborn-rust-trackp-608b670a
 control_profile: reborn-p8-1745-ff-stairs-shipped
 owner_authorization: >-
-  2026-12-04, owner on borg-reborn-rs: "post PR and zoo experiments" (PR 1747, #1745); run request borg-zoo#973
+  2026-12-04, owner on Parametrized-Borg: "post PR and zoo experiments" (PR 1747, #1745); run request borg-zoo#973
   ("do 973"). The PR is not yet reviewed or merged; the zoo measures its pinned head.
 extra: {retain_evidence: true}
 prespecified: >-

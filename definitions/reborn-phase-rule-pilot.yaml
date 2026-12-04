@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-phase-rule-pilot.yaml
 name: reborn-phase-rule-pilot
 issue: 334
-question: On borg-reborn-rs #612's head 2075f54e, does #584's Phase Door rule (Phase Door only with an enemy adjacent and the fight lost; otherwise attack, else boost) save or cost games against ctl, at a lost threshold of 100 or 150 percent of the HP?
+question: On Parametrized-Borg #612's head 2075f54e, does #584's Phase Door rule (Phase Door only with an enemy adjacent and the fight lost; otherwise attack, else boost) save or cost games against ctl, at a lost threshold of 100 or 150 percent of the HP?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr612-2075f54e
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 2075f54e69f91ce9356de796c2810a23d6b9029c
-  label: "borg-reborn-rs 2075f54e, head of PR #612 (#584 step 2, unmerged; contains #602): the owner's Phase Door rule behind escape_phase_adjacent_rule, compiled and shipped 0. Source-hash rust 94678b69...; harness/borg.txt 2f846d25..."
+  label: "Parametrized-Borg 2075f54e, head of PR #612 (#584 step 2, unmerged; contains #602): the owner's Phase Door rule behind escape_phase_adjacent_rule, compiled and shipped 0. Source-hash rust 94678b69...; harness/borg.txt 2f846d25..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -32,7 +32,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-19, before any zoo result was read (borg-reborn-rs#584, PR #612). Pilot (RULES 16); small and
+  Fixed 2026-11-19, before any zoo result was read (Parametrized-Borg#584, PR #612). Pilot (RULES 16); small and
   larger only after this gate and the owner.
   Gate:
   - no config_error; one binary; each arm's two #584 values in borg.txt and in params-core.json of the death replays;

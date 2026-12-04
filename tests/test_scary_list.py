@@ -1,4 +1,4 @@
-"""The borg-rs core's named scary list as a pinned data file (borg-zoo#228, borg-reborn-rs#518)."""
+"""The borg-rs core's named scary list as a pinned data file (borg-zoo#228, Parametrized-Borg#518)."""
 import copy
 import hashlib
 import json
@@ -123,7 +123,7 @@ class ScaryListTest(unittest.TestCase):
     SHIPPED = 'borg_scary_list = scary_monsters.txt\n'
 
     def test_a_shipped_list_reaches_an_arm_that_names_none(self):
-        # #228 follow-up: borg-reborn-rs ships borg_scary_list in harness/borg.txt.
+        # #228 follow-up: Parametrized-Borg ships borg_scary_list in harness/borg.txt.
         cat = fixture_catalogue()
         cat['profiles'][PROFILE]['settings'].pop('borg_scary_list')
         record, seen, _, _ = self.play(cat, shipped=self.SHIPPED)

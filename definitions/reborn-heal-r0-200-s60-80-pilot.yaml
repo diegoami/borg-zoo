@@ -1,11 +1,11 @@
-# borg-zoo#192: healing reserve {0, 200} x healing speed {60, 80} on borg-reborn-rs main (e0aa2e0a; HEAD 50ae902a plays the same game), pilot.
+# borg-zoo#192: healing reserve {0, 200} x healing speed {60, 80} on Parametrized-Borg main (e0aa2e0a; HEAD 50ae902a plays the same game), pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-heal-r0-200-s60-80-pilot.yaml
 name: reborn-heal-r0-200-s60-80-pilot
 issue: 192
 question: With healing reserve 0 or 200, does a healing speed of 60 or 80 suit the town planner better (speed 66 was run before)?
 tier: pilot            # classes-18: 9 classes x 2 seeds
 
-# borg-reborn-rs HEAD 50ae902a has the same source-hash (028e2de4...) and harness/borg.txt (498475fa...) as
+# Parametrized-Borg HEAD 50ae902a has the same source-hash (028e2de4...) and harness/borg.txt (498475fa...) as
 # e0aa2e0a: only docs and tools/shopping-audit.py changed. The same game, so the same specimen.
 specimen: 4.2.6-reborn-rust-main-e0aa2e0a
 

@@ -1,8 +1,8 @@
-# borg-zoo#255: borg-reborn-rs#557's flight Recall gate, with the Recall reserve and the no-descent hold, medium tier.
+# borg-zoo#255: Parametrized-Borg#557's flight Recall gate, with the Recall reserve and the no-descent hold, medium tier.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-flee-recall-medium.yaml
 name: reborn-flee-recall-medium
 issue: 255
-question: On borg-reborn-rs main 0fa5c34d, does reading Word of Recall in a flight only when breeders swamp the level or several monsters chase (caution_flee_recall 0, shipped) save games against C's flight Recall, alone and with the Recall reserve or the no-descent hold?
+question: On Parametrized-Borg main 0fa5c34d, does reading Word of Recall in a flight only when breeders swamp the level or several monsters chase (caution_flee_recall 0, shipped) save games against C's flight Recall, alone and with the Recall reserve or the no-descent hold?
 tier: medium         # classes-1800-medium: starts 91-360, 30 per class
 
 specimen: 4.2.6-reborn-rust-main-0fa5c34d

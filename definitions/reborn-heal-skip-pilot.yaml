@@ -3,16 +3,16 @@
 name: reborn-heal-skip-pilot
 issue: 621
 question: >-
-  On borg-reborn-rs main f57499d0, does healing more often while wounded (no non-priest penalty; the skip chances of the
+  On Parametrized-Borg main f57499d0, does healing more often while wounded (no non-priest penalty; the skip chances of the
   heal bands halved; bands 2-5 never skipped) save the early deaths in which Cure potions stayed in the pack, or does it
   spend them sooner and add deaths?
 tier: pilot            # classes-18, 100,000 turns; small + medium (classes-1800 starts 1-360) after the gate and the owner
 
 specimen:
   name: 4.2.6-reborn-rust-main-f57499d0
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: f57499d09ba30e84c2e06e5ac08a008c856f9a6d
-  label: "borg-reborn-rs main f57499d0 (head on 2026-11-22: #822 P6 promotion, #865 and #872 stair-loop fixes merged): shipped harness/borg.txt dd21cc3e..., scary_monsters.txt e0e29381..., borg-rs core."
+  label: "Parametrized-Borg main f57499d0 (head on 2026-11-22: #822 P6 promotion, #865 and #872 stair-loop fixes merged): shipped harness/borg.txt dd21cc3e..., scary_monsters.txt e0e29381..., borg-rs core."
   scary_lists:
     scary_monsters.txt: e0e293814e8ed9c2f3a5f0af809f479e854878e5d0eaedea37b671dd1b20f5a8
 

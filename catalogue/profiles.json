@@ -751,14 +751,14 @@
       }
     },
     "reborn-core-borgrs": {
-      "description": "The option-C pilot's arm R (borg-reborn-rs #207, #208): borg-rs's core inside the reborn shell, no errand (borg_reborn_core = borg-rs, borg_reborn_errand = none). Everything else is the specimen's own harness/borg.txt. Only the borg-reborn-rs pilot specimen reads these keys.",
+      "description": "The option-C pilot's arm R (Parametrized-Borg #207, #208): borg-rs's core inside the reborn shell, no errand (borg_reborn_core = borg-rs, borg_reborn_errand = none). Everything else is the specimen's own harness/borg.txt. Only the Parametrized-Borg pilot specimen reads these keys.",
       "settings": {
         "borg_reborn_core": "borg-rs",
         "borg_reborn_errand": "none"
       }
     },
     "reborn-core-ladder": {
-      "description": "The option-C pilot's arm L (borg-reborn-rs #208): borg-rs's core with the class ladders (borg_reborn_errand = ladder; borg-core/ladders.txt at the pinned commit; every ladder ends with a repeating trip, so the errand never stops the Borg before the turn cap). Compared with reborn-core-borgrs.",
+      "description": "The option-C pilot's arm L (Parametrized-Borg #208): borg-rs's core with the class ladders (borg_reborn_errand = ladder; borg-core/ladders.txt at the pinned commit; every ladder ends with a repeating trip, so the errand never stops the Borg before the turn cap). Compared with reborn-core-borgrs.",
       "settings": {
         "borg_reborn_core": "borg-rs",
         "borg_reborn_errand": "ladder"
@@ -1051,7 +1051,7 @@
       }
     },
     "reborn-m13-town": {
-      "description": "borg-zoo#123 development arm 'shop': M13 live town planner on, trip policy off (owner, 2026-11-16: keeps borg-rs PR88's added return triggers out of #123 once borg-reborn-rs#415 vendors borg-rs 8c5d000a); no plan.",
+      "description": "borg-zoo#123 development arm 'shop': M13 live town planner on, trip policy off (owner, 2026-11-16: keeps borg-rs PR88's added return triggers out of #123 once Parametrized-Borg#415 vendors borg-rs 8c5d000a); no plan.",
       "settings": {
         "borg_reborn_core": "borg-rs",
         "borg_reborn_errand": "none",
@@ -1080,7 +1080,7 @@
       }
     },
     "reborn-m13-ambitious-shop": {
-      "description": "borg-zoo#123 addendum: ambitious class errands plan (harness/plans/errands_plan_ambitious.txt, borg-reborn-rs#354) + M13 live town planner + trip policy. Needs a specimen that pins that plan.",
+      "description": "borg-zoo#123 addendum: ambitious class errands plan (harness/plans/errands_plan_ambitious.txt, Parametrized-Borg#354) + M13 live town planner + trip policy. Needs a specimen that pins that plan.",
       "settings": {
         "borg_reborn_core": "borg-rs",
         "borg_reborn_errand": "none",

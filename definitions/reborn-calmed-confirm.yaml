@@ -6,7 +6,7 @@
 name: reborn-calmed-confirm
 issue: 400
 question: >-
-  On borg-reborn-rs main 3ba17e2c, does calmed unlatch (caution_scary_unlatch_calmed = 1) die less than main's 0, at no
+  On Parametrized-Borg main 3ba17e2c, does calmed unlatch (caution_scary_unlatch_calmed = 1) die less than main's 0, at no
   cost in progress, on 1,800 fresh starts (classes-1800-b)?
 specimens: [4.2.6-reborn-rust-main-3ba17e2c]
 suites: [classes-1800-b]   # confirmation: 1,800 fresh seeds, the classes-1800 class and race assignment, 100,000 turns
@@ -38,4 +38,4 @@ prespecified: |
   - ctl writes only main's values, so it should replay reborn-errands-main-confirm's none arm (the same specimen and
     starts) in 1,800 of 1,800 games.
   The result is reported in a RULES 18 bin (harmful, neutral or helpful); shipping calmed is the owner's call
-  (borg-reborn-rs#672).
+  (Parametrized-Borg#672).

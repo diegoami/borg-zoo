@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-down-stairs-flee-pilot.yaml
 name: reborn-down-stairs-flee-pilot
 issue: 286
-question: On borg-reborn-rs #566's head b054287b, does #548's narrowed down-staircase flight (cornered, 40 steps of flow), with or without keeping the stairs through the jumpstart, kill or save games against ctl?
+question: On Parametrized-Borg #566's head b054287b, does #548's narrowed down-staircase flight (cornered, 40 steps of flow), with or without keeping the stairs through the jumpstart, kill or save games against ctl?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr566-b054287b
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: b054287bf2929f901c0e104db01ab5a57609ae5c
-  label: "borg-reborn-rs b054287b, head of PR #566 (#548, unmerged; contains main 8da9be99): #544's down-staircase flight narrowed to cornered flights within 40 steps of flow, and the jumpstart's stair-keeping as its own flag; all shipped off. Source-hash rust 22fe0344...; harness/borg.txt 9e5f4ffc..."
+  label: "Parametrized-Borg b054287b, head of PR #566 (#548, unmerged; contains main 8da9be99): #544's down-staircase flight narrowed to cornered flights within 40 steps of flow, and the jumpstart's stair-keeping as its own flag; all shipped off. Source-hash rust 22fe0344...; harness/borg.txt 9e5f4ffc..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -34,7 +34,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-18, before any zoo result was read (borg-reborn-rs#548, PR #566). Pilot (RULES 16); small and
+  Fixed 2026-11-18, before any zoo result was read (Parametrized-Borg#548, PR #566). Pilot (RULES 16); small and
   larger only after this gate and the owner.
   Gate:
   - no config_error; one binary; each arm's #548 values in borg.txt and in params-core.json of the death replays;

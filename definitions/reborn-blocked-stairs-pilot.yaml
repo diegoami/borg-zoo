@@ -1,18 +1,18 @@
-# borg-zoo#477: borg-reborn-rs#736 (PR #739), immobile monsters and blocked stairs; owner 2026-11-20.
+# borg-zoo#477: Parametrized-Borg#736 (PR #739), immobile monsters and blocked stairs; owner 2026-11-20.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-blocked-stairs-pilot.yaml
 name: reborn-blocked-stairs-pilot
 issue: 477
 question: >-
-  On borg-reborn-rs PR #739's head 7750b604, do the clean-path stairs test, the step toward the exit and the mobile
+  On Parametrized-Borg PR #739's head 7750b604, do the clean-path stairs test, the step toward the exit and the mobile
   target first (#736, shipped on) save or cost games against all three off, and can the step-away
   (caution_ranged_vs_immobile 2) come back with them?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr739-7750b604
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 7750b60431877a32002526d90cf7c1beef0ce22d
-  label: "borg-reborn-rs 7750b604, head of PR #739 (#736, unmerged; contains main 95fa8278, step-away off since #737): caution_stairs_clean_path, caution_immobile_step_to_exit and attack_mobile_threat_first, compiled 0 and shipped 1."
+  label: "Parametrized-Borg 7750b604, head of PR #739 (#736, unmerged; contains main 95fa8278, step-away off since #737): caution_stairs_clean_path, caution_immobile_step_to_exit and attack_mobile_threat_first, compiled 0 and shipped 1."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -30,7 +30,7 @@ arms:
   stepaway: {borg_param_caution_ranged_vs_immobile: 2}
 control: [none]
 owner_authorization: >-
-  2026-11-20: the owner said "open 736, do the zoo, and I would put them already on" on borg-reborn-rs#736.
+  2026-11-20: the owner said "open 736, do the zoo, and I would put them already on" on Parametrized-Borg#736.
 extra:
   retain_evidence: true
 

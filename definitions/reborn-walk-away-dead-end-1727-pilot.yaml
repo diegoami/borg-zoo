@@ -1,14 +1,14 @@
 name: reborn-walk-away-dead-end-1727-pilot
 issue: 960
-question: 'On track-p 6bac5b6f (borg-reborn-rs#1727), in the eyes-x8 world, do the walk-away dead-end rule and the bypass
+question: 'On track-p 6bac5b6f (Parametrized-Borg#1727), in the eyes-x8 world, do the walk-away dead-end rule and the bypass
   fixes (caution_walk_away_dead_end 1 and caution_walk_away_no_bypass 1, shipped) change deaths, CL5 by 100,000 turns
   and depth against both switches off, and how often does the rule act?'
 tier: pilot
 specimen:
   name: 4.2.6-reborn-rust-trackp-6bac5b6f-eyes
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 6bac5b6fdc69d8b911cc73a1f4172c1091f21cf6
-  label: "track-p 6bac5b6f (borg-reborn-rs PR 1734, #1727 walk-away dead end shipped) with the eyes-x8 world; shipped borg-rs core."
+  label: "track-p 6bac5b6f (Parametrized-Borg PR 1734, #1727 walk-away dead end shipped) with the eyes-x8 world; shipped borg-rs core."
   loop_checks: true
   scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
   worlds: {eyes-x8: e5adb0a0e197568cb08aa193df0794aa5c97df27c380ccb553f8b3ab7d450094}

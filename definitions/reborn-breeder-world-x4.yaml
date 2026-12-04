@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-breeder-world-x4.yaml
 name: reborn-breeder-world-x4
 issue: 482
-question: In the breeders-x4 world (borg-reborn-rs PR #740 head 743ee46a), which breeder switches save or cost games against main's shipped breeder settings?
+question: In the breeders-x4 world (Parametrized-Borg PR #740 head 743ee46a), which breeder switches save or cost games against main's shipped breeder settings?
 tier: pilot            # classes-18 gate, then small + medium (starts 1-360), 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr740-743ee46a
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 743ee46aae699140d4241a2606ed2829f959361b
-  label: "borg-reborn-rs 743ee46a, head of PR #740 (#704 breeder worlds, unmerged). Source-hash rust fe44e638...; harness/borg.txt 9b39c3e1..."
+  label: "Parametrized-Borg 743ee46a, head of PR #740 (#704 breeder worlds, unmerged). Source-hash rust fe44e638...; harness/borg.txt 9b39c3e1..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -39,7 +39,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-20, before any result of this definition was read (borg-reborn-rs #704, PR #740). classes-18 is
+  Fixed 2026-11-20, before any result of this definition was read (Parametrized-Borg #704, PR #740). classes-18 is
   the gate (RULES 16); small and medium (starts 1-360) follow right after it.
   Gate:
   - no config_error; one binary; every cell's config.txt has borg_world=breeders-x4 and

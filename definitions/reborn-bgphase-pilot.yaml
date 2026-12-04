@@ -2,12 +2,12 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-bgphase-pilot.yaml
 #
 # Only Blackguards are played: the question is whether Blackguards do better with the rule off
-# (escape_phase_adjacent_rule@blackguard = 0, borg-reborn-rs#673). Both arms set calmed unlatch, as main will
-# ship it (borg-reborn-rs#672), and differ only in the rule.
+# (escape_phase_adjacent_rule@blackguard = 0, Parametrized-Borg#673). Both arms set calmed unlatch, as main will
+# ship it (Parametrized-Borg#672), and differ only in the rule.
 name: reborn-bgphase-pilot
 issue: 415
 question: >-
-  On borg-reborn-rs main 592c6984, with calmed unlatch, do Blackguards die less with the Phase Door rule off than on?
+  On Parametrized-Borg main 592c6984, with calmed unlatch, do Blackguards die less with the Phase Door rule off than on?
 suites: [classes-1800-small-blackguards]
 pilot: true   # the study's first run: the 10 Blackguard starts of classes-1800-small
 
@@ -32,7 +32,7 @@ extra:
 
 prespecified: |
   Fixed 2026-11-19, before any result of these profiles was read. Pilot (RULES 16).
-  The control is rule-on, the configuration main is about to ship (borg-reborn-rs#662); rule-off is the Blackguard
+  The control is rule-on, the configuration main is about to ship (Parametrized-Borg#662); rule-off is the Blackguard
   exception. Evidence: Blackguards were the only class worse with the rule, 13 against 18 deaths over #347's two
   studies (6 / 7 on classes-1800 at 4acf071f, 7 / 11 on classes-1800-b at 3ba17e2c).
   Gate:

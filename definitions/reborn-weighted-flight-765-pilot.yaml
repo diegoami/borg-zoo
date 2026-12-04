@@ -1,4 +1,4 @@
-# borg-zoo#524: threat-weighted stair routing (borg-reborn-rs #765, PR #769). Write the catalogue entries with: python3 -m zoo define definitions/reborn-weighted-flight-765-pilot.yaml
+# borg-zoo#524: threat-weighted stair routing (Parametrized-Borg #765, PR #769). Write the catalogue entries with: python3 -m zoo define definitions/reborn-weighted-flight-765-pilot.yaml
 name: reborn-weighted-flight-765-pilot
 question: Does threat weight 5 change outcomes relative to mode 3 on the same build and starts?
 issue: 524
@@ -6,9 +6,9 @@ tier: pilot            # classes-18, 100,000 turns, 54 games
 
 specimen:
   name: reborn-weighted-flight-4a2eade9
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 4a2eade967712e25fb175652d69bbae9c08f291d
-  label: "borg-reborn-rs task/T765-flight-routing, PR #769"
+  label: "Parametrized-Borg task/T765-flight-routing, PR #769"
   scary_lists:
     scary_monsters.txt: 6ed446867c02c7dda00cfd79147e433a8810212eeb8dc129e608c4f3211c666d
 
@@ -32,7 +32,7 @@ arms:
 
 control: [mode3]
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs session request (#765); zoo owner, 2026-11-20: "check your open issues" after "yes go
+  2026-11-20: Parametrized-Borg session request (#765); zoo owner, 2026-11-20: "check your open issues" after "yes go
   ahead" (pilots and small runs only).
 extra:
   retain_evidence: true

@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-low-level-detection.yaml
 name: reborn-low-level-detection
 issue: 470
-question: On borg-reborn-rs PR #728's head fc181156, does detecting at low level (light_detect_evil_spell_min_level 0) save or cost games against no detection below CL10 for the casters (#685) or for every class (#723), or below CL5?
+question: On Parametrized-Borg PR #728's head fc181156, does detecting at low level (light_detect_evil_spell_min_level 0) save or cost games against no detection below CL10 for the casters (#685) or for every class (#723), or below CL5?
 tier: pilot            # classes-18 gate, then small + medium (starts 1-360), 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr728-fc181156
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: fc181156f855ed785998cf6668c1d23b93c99ee9
-  label: "borg-reborn-rs fc181156, head of PR #728 (#685 reverted, unmerged; contains main 653f60ba). Source-hash rust 259512ad...; harness/borg.txt ce686d54..."
+  label: "Parametrized-Borg fc181156, head of PR #728 (#685 reverted, unmerged; contains main 653f60ba). Source-hash rust 259512ad...; harness/borg.txt ce686d54..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -21,7 +21,7 @@ settings:
   borg_reborn_errand: none
   borg_param_caution_scary_named_monsters: 1
 
-# Every arm reads the shipped harness/borg.txt; the class lines (borg_param_<name>__<class>) are profile-writable (borg-reborn-rs #700).
+# Every arm reads the shipped harness/borg.txt; the class lines (borg_param_<name>__<class>) are profile-writable (Parametrized-Borg #700).
 profile_prefix: reborn-lowdetect
 arms:
   d0:        {}
@@ -35,7 +35,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-20, before any result of this definition was read (owner, borg-reborn-rs PR #728). classes-18 is
+  Fixed 2026-11-20, before any result of this definition was read (owner, Parametrized-Borg PR #728). classes-18 is
   the gate (RULES 16); small and medium (starts 1-360) follow right after it.
   Gate:
   - no config_error; one binary; each arm's values in borg.txt and in params-core.json of the death replays

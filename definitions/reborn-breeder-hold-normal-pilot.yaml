@@ -1,9 +1,9 @@
-# borg-zoo#627: the slow-breeder hold rule (borg-reborn-rs PR #893) in the NORMAL world, for harm: ctl, hold, p6, classes-18 pilot.
+# borg-zoo#627: the slow-breeder hold rule (Parametrized-Borg PR #893) in the NORMAL world, for harm: ctl, hold, p6, classes-18 pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-breeder-hold-normal-pilot.yaml
 name: reborn-breeder-hold-normal-pilot
 issue: 627
 question: >-
-  In the NORMAL world (no borg_world) on borg-reborn-rs 6062b84a (PR #893), does the slow-breeder hold rule (caution_breeder_policy -1
+  In the NORMAL world (no borg_world) on Parametrized-Borg 6062b84a (PR #893), does the slow-breeder hold rule (caution_breeder_policy -1
   with caution_breeder_hold 1), or policy 6, add deaths against the shipped policy 3 (harm check of #627)?
 tier: pilot            # classes-18, 100,000 turns, normal world; small + medium (classes-1800 starts 1-360) after the gate and the owner
 

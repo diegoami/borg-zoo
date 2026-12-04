@@ -32,13 +32,13 @@ All three arms were replayed (54 games), and every play hash matches CI. Observa
   - It triples the level bouncing (1,515 against about 500).
 - `damage60` replays #225's `both` arm exactly (18/18), since the settings are the same.
 
-At 60% the damage rule rarely triggers early, because Fang or a small kobold cannot take 60% of a level-2 caster's HP in one turn. The named list catches them by name. Two directions follow: a lower damage threshold, or the data-file list (#228, borg-reborn-rs#527) with Necromancers and Druids in its frail-caster exception.
+At 60% the damage rule rarely triggers early, because Fang or a small kobold cannot take 60% of a level-2 caster's HP in one turn. The named list catches them by name. Two directions follow: a lower damage threshold, or the data-file list (#228, Parametrized-Borg#527) with Necromancers and Druids in its frail-caster exception.
 
 ## Handover: working on these deaths in the Borg's repository
 
-For a session in diegoami/borg-reborn-rs that changes parameters or code against these deaths. That repository owns the Borg; the zoo only measures, and any change is measured here later as a new specimen.
+For a session in diegoami/Parametrized-Borg that changes parameters or code against these deaths. That repository owns the Borg; the zoo only measures, and any change is measured here later as a new specimen.
 
-- **Build:** `diegoami/borg-reborn-rs` at `a8ac685a2c90b412971fedd90d98b783b7f70380` (zoo specimen `4.2.6-reborn-rust-main-a8ac685a`): `BORG_IMPL=rust harness/build.sh`, or the run's CI artifact: `gh run download 44178676657 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-main-a8ac685a`.
+- **Build:** `diegoami/Parametrized-Borg` at `a8ac685a2c90b412971fedd90d98b783b7f70380` (zoo specimen `4.2.6-reborn-rust-main-a8ac685a`): `BORG_IMPL=rust harness/build.sh`, or the run's CI artifact: `gh run download 44178676657 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-main-a8ac685a`.
 - **Settings:** each death's exact `user/borg.txt` is `evidence/<death>/borg.txt` (with its plan file, if the arm sets `borg_plan`, from the specimen's `harness/plans/`).
 - **Evidence:** `evidence/<death>/`: inventory at death, last 300 log lines, trip decisions, summary.
 

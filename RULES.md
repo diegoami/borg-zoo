@@ -120,7 +120,7 @@
     request for a fix aimed at one situation (a monster, a place) names that
     situation and a **world** in which it is frequent: a `harness/worlds` file
     pinned by sha256 under the specimen's `worlds:` (`breeders-x4`/`x8`;
-    `favour = <race>` with `favour_weight` from borg-reborn-rs #970, e.g.
+    `favour = <race>` with `favour_weight` from Parametrized-Borg #970, e.g.
     `patches-x4`/`x8`; a new race gets its own). The zoo runs the pilot in that
     world and in the normal world. In the normal world the situation is a few
     games in a thousand, so its tiers show harm, not benefit; the world shows

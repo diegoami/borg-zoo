@@ -2,7 +2,7 @@
 name: reborn-flask-saving-pilot
 issue: 649
 question: >-
-  On borg-reborn-rs bf077c4a (#912, on track-p 9085c266), does a Borg that keeps its flasks of oil while melee is enough
+  On Parametrized-Borg bf077c4a (#912, on track-p 9085c266), does a Borg that keeps its flasks of oil while melee is enough
   (attack_flask_saving 2: adjacent monsters and ones coming to melee anyway) play the same or better than the shipped
   Borg, which throws whenever a flask rates highest? And are the melee classes' point-blank overrides (#901) still needed
   once it does?
@@ -11,12 +11,12 @@ suites: [classes-18-300k]
 
 specimen:
   name: 4.2.6-reborn-rust-flask-saving-bf077c4a
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: bf077c4aa2fa1455229acf2c1be7ee2a9d747b8c
   scary_lists:
     scary_monsters.txt: ff831d0a309105a114631f1763aeba591c181f54a9d124988f331b7461df7ef1
   label: >-
-    borg-reborn-rs task/T912-flask-saving bf077c4a (PR #925), on track-p 9085c266 (#904 merged: confused attack by
+    Parametrized-Borg task/T912-flask-saving bf077c4a (PR #925), on track-p 9085c266 (#904 merged: confused attack by
     direction 1; point-blank divisor 1 for casters, 0 for Warrior, Blackguard, Paladin, Rogue). Adds attack_flask_saving
     (0-2, shipped 0), attack_flask_melee_rounds 3, attack_flask_danger_percent 50.
 
@@ -38,7 +38,7 @@ arms:
 
 control: [ctl]
 owner_authorization: >-
-  2026-11-22: borg-reborn-rs request (RULES 20), filed as borg-zoo#649; zoo owner, 2026-11-22: "yes do them" (the pilot only; small + medium after the gate and the owner).
+  2026-11-22: Parametrized-Borg request (RULES 20), filed as borg-zoo#649; zoo owner, 2026-11-22: "yes do them" (the pilot only; small + medium after the gate and the owner).
 extra:
   retain_evidence: true
 

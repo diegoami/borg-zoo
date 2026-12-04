@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-scary-latch-small.yaml
 name: reborn-scary-latch-small
 issue: 256
-question: On borg-reborn-rs main 162f96af, does letting a level stop being scary once its scary monsters are gone (caution_scary_latch 0) save games without costing any?
+question: On Parametrized-Borg main 162f96af, does letting a level stop being scary once its scary monsters are gone (caution_scary_latch 0) save games without costing any?
 tier: small            # classes-1800-small: starts 1-90, 10 per class
 
 specimen: 4.2.6-reborn-rust-main-162f96af
@@ -22,7 +22,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-18, before any zoo result was read (borg-reborn-rs#515, #562). Pilot (RULES 16) passed in run 44277668188 (0 deaths
+  Fixed 2026-11-18, before any zoo result was read (Parametrized-Borg#515, #562). Pilot (RULES 16) passed in run 44277668188 (0 deaths
   in both arms); the owner asked for this small tier on 2026-11-18. Same gate and report as the pilot.
   Gate:
   - no config_error; one binary; each arm's latch value in borg.txt and in params-core.json of the death replays;

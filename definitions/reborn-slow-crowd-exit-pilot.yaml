@@ -1,15 +1,15 @@
-# borg-zoo#448: borg-reborn-rs#690, walk out of a slower crowd (caution_slow_crowd_exit), the issue's definition as filed.
+# borg-zoo#448: Parametrized-Borg#690, walk out of a slower crowd (caution_slow_crowd_exit), the issue's definition as filed.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-slow-crowd-exit-pilot.yaml
 name: reborn-slow-crowd-exit-pilot
 issue: 448
-question: On borg-reborn-rs PR #702's head c3747cc9, does walking out of a crowd of slower or immobile monsters (caution_slow_crowd_exit) save or cost games against ctl?
+question: On Parametrized-Borg PR #702's head c3747cc9, does walking out of a crowd of slower or immobile monsters (caution_slow_crowd_exit) save or cost games against ctl?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr702-c3747cc9
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: c3747cc93796ddb03598765617daa199f82d14b5
-  label: "borg-reborn-rs c3747cc9, head of PR #702 (#690, unmerged; contains main 18d2094f): walk out of a slower crowd behind caution_slow_crowd_exit (0). Source-hash rust e86fb19a...; harness/borg.txt fc46fc4e..."
+  label: "Parametrized-Borg c3747cc9, head of PR #702 (#690, unmerged; contains main 18d2094f): walk out of a slower crowd behind caution_slow_crowd_exit (0). Source-hash rust e86fb19a...; harness/borg.txt fc46fc4e..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -33,7 +33,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-19, before any result of this definition was read (borg-reborn-rs#690, PR #702). Pilot (RULES 16);
+  Fixed 2026-11-19, before any result of this definition was read (Parametrized-Borg#690, PR #702). Pilot (RULES 16);
   small and medium (starts 1-360) after this gate: locally the rule never fires on classes-18, so the pilot shows
   safety only, and the owner asked for the measurement.
   Gate:

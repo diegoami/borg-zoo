@@ -12,8 +12,8 @@ def definition_plan(d, path, root):
         raise ValueError('unsupported balanced harvest definition')
     if d['expected_cells']!=999 or d['classes']!=list(range(9)) or d['per_class']!=111 or not 1<=d['parallel_jobs']<=9:
         raise ValueError('equal111-per-class contract required')
-    for key,repo in [('cemetery','diegoami/borg-cemetery'),('native_tools','diegoami/borg-cemetery'),('preparation_source','diegoami/borg-reborn-rs')]:
-        if d[key]['repository']!=repo or not re.fullmatch('[0-9a-f]{40}',d[key]['commit']):raise ValueError('immutable repository pins required')
+    for key,repo in [('cemetery','diegoami/borg-cemetery'),('native_tools','diegoami/borg-cemetery'),('preparation_source','diegoami/Parametrized-Borg')]:
+        if not native.matches_repository(d[key]['repository'], repo) or not re.fullmatch('[0-9a-f]{40}',d[key]['commit']):raise ValueError('immutable repository pins required')
     if not re.fullmatch('[0-9a-f]{64}',d['cemetery']['spec_sha256']) or not isinstance(d['issue'],int) or d['issue']<=0:
         raise ValueError('spec digest and tracking issue required')
     specimen=json.loads((root/'catalogue/specimens.json').read_text())['specimens'][d['baseline_specimen']]
@@ -53,8 +53,8 @@ def execution_definition_plan(d,path,root):
     required={'kind','name','folder','issue','question','cemetery','native_tools','source','bank_artifact','bank_manifest','expected_cells','per_class','owner_authorization','prespecified'}
     if set(d)!=required or d['kind']!='balanced-incident-execution' or d['expected_cells']!=999 or d['per_class']!=111:
         raise ValueError('balanced999 execution definition required')
-    for key,repo in [('cemetery','diegoami/borg-cemetery'),('native_tools','diegoami/borg-cemetery'),('source','diegoami/borg-reborn-rs')]:
-        if d[key]['repository']!=repo or not re.fullmatch('[0-9a-f]{40}',d[key]['commit']):raise ValueError('immutable execution pins required')
+    for key,repo in [('cemetery','diegoami/borg-cemetery'),('native_tools','diegoami/borg-cemetery'),('source','diegoami/Parametrized-Borg')]:
+        if not native.matches_repository(d[key]['repository'], repo) or not re.fullmatch('[0-9a-f]{40}',d[key]['commit']):raise ValueError('immutable execution pins required')
     artifact=d['bank_artifact']
     if not re.fullmatch('[0-9a-f]{64}',artifact['sha256']) or not isinstance(artifact['id'],int) or artifact['id']<=0 or not isinstance(artifact['run_id'],int) or artifact['run_id']<=0:
         raise ValueError('exact prepared bank artifact required')

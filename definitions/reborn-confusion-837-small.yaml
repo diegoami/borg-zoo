@@ -1,9 +1,9 @@
-# borg-zoo#581: small tier of the confusion settings (borg-reborn-rs #837): ctl, clw_walk, stuck, csw (the issue's capacity order); owner 2026-11-21 "go".
+# borg-zoo#581: small tier of the confusion settings (Parametrized-Borg #837): ctl, clw_walk, stuck, csw (the issue's capacity order); owner 2026-11-21 "go".
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-confusion-837-small.yaml
 name: reborn-confusion-837-small
 issue: 581
 question: >-
-  On borg-reborn-rs da097a76, over 90 starts (classes-1800 starts 1-90, all classes), do the Cure Light Wounds as a
+  On Parametrized-Borg da097a76, over 90 starts (classes-1800 starts 1-90, all classes), do the Cure Light Wounds as a
   confusion cure with no walk before the cure (clw_walk), the cure held only while a step out of reach is possible
   (stuck), and a confusion-cure reserve in town (csw) save deaths or add new ones against the shipped play?
 suites: [classes-1800-small]

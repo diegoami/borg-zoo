@@ -1,4 +1,4 @@
-# borg-zoo#216: borg-reborn-rs#503's two flags, 2x2 (caution_breeder_fight x caution_scary_named_monsters), pilot.
+# borg-zoo#216: Parametrized-Borg#503's two flags, 2x2 (caution_breeder_fight x caution_scary_named_monsters), pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-breeder-scary-pilot.yaml
 name: reborn-breeder-scary-pilot
 issue: 216
@@ -7,11 +7,11 @@ tier: pilot            # classes-18: 9 classes x 2 seeds
 
 specimen:
   name: 4.2.6-reborn-rust-main-233ef23e
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 233ef23ebbbbebdbc75c8cc94b74edc5682606c5
   source: https://github.com/diegoami/borg-zoo/issues/216
   label: >-
-    borg-reborn-rs 233ef23e, main at the merge of #510 (#503): caution_breeder_fight (stand and fight breeders
+    Parametrized-Borg 233ef23e, main at the merge of #510 (#503): caution_breeder_fight (stand and fight breeders
     when there is no easy escape; compiled 0, shipped 1) and caution_scary_named_monsters (C's hard-coded scary
     list by character level; compiled 1, shipped 0). Source-hash rust cb2b78ce7459...; harness/borg.txt
     feb38834... ships the speed30 bundle, the borg-rs core and no plan.
@@ -29,7 +29,7 @@ arms:
 
 control: [ctl]
 owner_authorization: >-
-  2026-11-17: requested from borg-reborn-rs by the owner (borg-zoo#216): a pilot of #503's two flags, 2x2,
+  2026-11-17: requested from Parametrized-Borg by the owner (borg-zoo#216): a pilot of #503's two flags, 2x2,
   on classes-18. Small and larger only after the gate and the owner (RULES 14, 16).
 
 prespecified: |

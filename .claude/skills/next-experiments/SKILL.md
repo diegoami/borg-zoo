@@ -32,14 +32,14 @@ dispatch, and never write a definition into `definitions/` until the owner picks
    - Open issues and PRs: `gh issue list --repo diegoami/borg-zoo --state open` and
      `gh pr list --repo diegoami/borg-zoo`. Do not propose what is already open. Read the
      comments: a "Picked up by a zoo session" comment means another session owns it, and
-     run requests from borg-reborn-rs (issues titled "Pilot: …" with a definition) are
+     run requests from Parametrized-Borg (issues titled "Pilot: …" with a definition) are
      work waiting, not proposals to make again.
    - Death evidence: check the run's `deaths-*` artifacts and any imported dossiers
      in borg-cemetery (`runs/zoo-*`); reproduced bundles carry the messages; `/pilot-deaths` and the cemetery's
      `/animate-death` show what happened. A death cause the arms did not touch is a
      candidate for a new switch in the Borg, not for another zoo run.
 3. New knobs in the Borgs: settings a specimen's repository added since its last
-   measured ref (for borg-reborn-rs: `git log REF..origin/main -- harness/borg.txt
+   measured ref (for Parametrized-Borg: `git log REF..origin/main -- harness/borg.txt
    borg-core/src/params.rs docs/CALIBRATION.md`, merged PRs that say "flag",
    "parameter" or "default 0"). A new switch with no run is a candidate.
 
@@ -59,7 +59,7 @@ dispatch, and never write a definition into `definitions/` until the owner picks
 - A newer main is a newer game: a lead on one ref can reverse on the next (on 2026-11-18
   reserve 100 with curve 50 led on e0aa2e0a and was the worst curve on dd5f026e). Check
   that the lead's specimen is still the head of its line before proposing its next tier; if not,
-  propose the pilot again on the head. borg-reborn-rs has two lines (borg-zoo#645): track-p is the working
+  propose the pilot again on the head. Parametrized-Borg has two lines (borg-zoo#645): track-p is the working
   line (pin development experiments to its head), main gets reviewed milestone merges; run
   `python3 -m zoo.lines --match REF` to see where a specimen stands against both heads, name the line in
   every proposal, and re-run a lead on track-p before proposing it for shipping.
@@ -113,7 +113,7 @@ Then a one-paragraph "Not proposed, and why" for the obvious ideas you rejected
 
 ## 5. After the owner picks
 
-Only then: write the chosen YAML to `definitions/NAME.yaml` (a borg-reborn-rs specimen
+Only then: write the chosen YAML to `definitions/NAME.yaml` (a Parametrized-Borg specimen
 whose shipped `harness/borg.txt` sets `borg_scary_list` must pin it under `scary_lists`,
 or the build is refused), run
 `python3 -m zoo define definitions/NAME.yaml`, `python3 -m zoo define --check

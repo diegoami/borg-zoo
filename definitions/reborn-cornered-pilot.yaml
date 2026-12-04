@@ -1,4 +1,4 @@
-# borg-zoo#224: cornered mode (0,1) x radius (2,3) x big-level margin (0,1), on borg-reborn-rs main 6101ca01, pilot.
+# borg-zoo#224: cornered mode (0,1) x radius (2,3) x big-level margin (0,1), on Parametrized-Borg main 6101ca01, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-cornered-pilot.yaml
 name: reborn-cornered-pilot
 issue: 224
@@ -7,11 +7,11 @@ tier: pilot            # classes-18: 9 classes x 2 seeds
 
 specimen:
   name: 4.2.6-reborn-rust-main-6101ca01
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 6101ca010213f59a7f36d99ade3a4f27122d8ec9
   source: https://github.com/diegoami/borg-zoo/issues/224
   label: >-
-    borg-reborn-rs 6101ca01, main at the merge of #525, after #527 (the named list as data) and the owner's switch of
+    Parametrized-Borg 6101ca01, main at the merge of #525, after #527 (the named list as data) and the owner's switch of
     caution_scary_named_monsters back to 1 (#533). harness/borg.txt 77be6709... ships cornered mode on (#504),
     breeder boost 5, the named list on with the damage rule at 60, the borg-rs core and no plan or scary-list file.
   plans:

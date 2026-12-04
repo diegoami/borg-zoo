@@ -1,17 +1,17 @@
-# borg-zoo#428: the rest of the 2026-11-19 bundle on borg-reborn-rs main e5cc5469; pilot.
+# borg-zoo#428: the rest of the 2026-11-19 bundle on Parametrized-Borg main e5cc5469; pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-bundle-rest-e5cc-pilot.yaml
 name: reborn-bundle-rest-e5cc-pilot
 issue: 428
 question: >-
-  On borg-reborn-rs main e5cc5469, which ships calmed and the Phase Door rule, do Recall wait-as-usual and the
+  On Parametrized-Borg main e5cc5469, which ships calmed and the Phase Door rule, do Recall wait-as-usual and the
   errands plan, alone and together, still save games?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-e5cc5469
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: e5cc54697cf58338536ee34959d6d6780ccdddbc
-  label: "borg-reborn-rs e5cc5469, main at the merge of #662 (Phase Door rule shipped), after #672 (calmed shipped), #632 and #656 (breeder rules, shipped 0). harness/borg.txt 6bf515d3..."
+  label: "Parametrized-Borg e5cc5469, main at the merge of #662 (Phase Door rule shipped), after #672 (calmed shipped), #632 and #656 (breeder rules, shipped 0). harness/borg.txt 6bf515d3..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

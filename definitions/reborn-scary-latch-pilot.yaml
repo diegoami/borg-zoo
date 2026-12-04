@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-scary-latch-pilot.yaml
 name: reborn-scary-latch-pilot
 issue: 256
-question: On borg-reborn-rs main 162f96af, does letting a level stop being scary once its scary monsters are gone (caution_scary_latch 0) save games without costing any?
+question: On Parametrized-Borg main 162f96af, does letting a level stop being scary once its scary monsters are gone (caution_scary_latch 0) save games without costing any?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-162f96af
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 162f96af1d269de5ad6faaa54345a28365ef5c73
-  label: "borg-reborn-rs 162f96af, main at the merge of #562 (#515): caution_scary_latch, compiled 1 and shipped 1. Source-hash rust 78d26360...; harness/borg.txt eecb3266..."
+  label: "Parametrized-Borg 162f96af, main at the merge of #562 (#515): caution_scary_latch, compiled 1 and shipped 1. Source-hash rust 78d26360...; harness/borg.txt eecb3266..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -31,7 +31,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-18, before any zoo result was read (borg-reborn-rs#515, #562). Pilot (RULES 16); small and larger
+  Fixed 2026-11-18, before any zoo result was read (Parametrized-Borg#515, #562). Pilot (RULES 16); small and larger
   only after this gate and the owner.
   Gate:
   - no config_error; one binary; each arm's latch value in borg.txt and in params-core.json of the death replays;

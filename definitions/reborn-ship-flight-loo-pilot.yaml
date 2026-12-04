@@ -3,7 +3,7 @@
 name: reborn-ship-flight-loo-pilot
 issue: 558
 question: >-
-  On borg-reborn-rs main d7e58cd, which part of the shipped flight cluster (clean path 3, clean-path flee, danger-free flow,
+  On Parametrized-Borg main d7e58cd, which part of the shipped flight cluster (clean path 3, clean-path flee, danger-free flow,
   threat weight 5, the fast and cure thresholds) carries its weight: what changes when each is reverted alone?
 tier: pilot            # classes-18, 100,000 turns; small + medium after the gate and the owner (the Ranger tier is set aside)
 
@@ -24,7 +24,7 @@ arms:
   curefull: {borg_param_caution_recall_cure_min_loss_percent: 0}
 control: [shipped]
 owner_authorization: >-
-  2026-11-21: borg-reborn-rs owner ("file them all", filed as borg-zoo#558); zoo owner, 2026-11-21: "you have new issues"
+  2026-11-21: Parametrized-Borg owner ("file them all", filed as borg-zoo#558); zoo owner, 2026-11-21: "you have new issues"
   (a classes-18 pilot only, all classes; larger tiers wait for the gate and the owner).
 extra:
   retain_evidence: true

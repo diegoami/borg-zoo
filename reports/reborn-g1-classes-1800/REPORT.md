@@ -1,6 +1,6 @@
-# borg-reborn-rs G1 and #183: arm B (guard on), against arm A and the C control
+# Parametrized-Borg G1 and #183: arm B (guard on), against arm A and the C control
 
-For borg-reborn-rs #128 (G1) and #183 (the half-hit-point travel guard). Descriptive report generated from the stored cells; nothing here is a claim of improvement (RULES 8).
+For Parametrized-Borg #128 (G1) and #183 (the half-hit-point travel guard). Descriptive report generated from the stored cells; nothing here is a claim of improvement (RULES 8).
 
 ## What was measured
 
@@ -8,8 +8,8 @@ For borg-reborn-rs #128 (G1) and #183 (the half-hit-point travel guard). Descrip
 |---|---|
 | Suite | `classes-1800`: 9 classes x 200 seeds, assigned birth, one game per seed |
 | Turn cap T | 100,000 engine turns, exact boundary |
-| Arm A (guard off, main) | borg-reborn-rs `3113c2e222a97665aa4ae122f4a2fed5c58c6feb`, run 43501324055 (`results/reborn-g1-classes-1800/43501324055-1`) |
-| Arm B (guard on) | borg-reborn-rs `5f626d1777ede2042f894e904d662d2a82a606f3` (A plus the guard), run 43501327741 (`results/reborn-g1-classes-1800/43501327741-1`) |
+| Arm A (guard off, main) | Parametrized-Borg `3113c2e222a97665aa4ae122f4a2fed5c58c6feb`, run 43501324055 (`results/reborn-g1-classes-1800/43501324055-1`) |
+| Arm B (guard on) | Parametrized-Borg `5f626d1777ede2042f894e904d662d2a82a606f3` (A plus the guard), run 43501327741 (`results/reborn-g1-classes-1800/43501327741-1`) |
 | C control | `angband-e473-original` (angband `e473720`), run 43024245702 (`results/original-c-20261111-classes-1800/43024245702-1`), not rerun |
 | Build | `harness/build.sh`, `BORG_IMPL=rust`, defaults profile, no `BORG_PROFILE` (docs/ZOO-INTERFACE.md), `exact_turns` and `depth_stream` on |
 | Depth D | 5 |
@@ -136,4 +136,4 @@ Share reaching DL5 by class (A / B / C) and median first turn at DL5:
 - **Survival: B dies much more than A** (503 against 245 of 1,800, 27.9% against 13.6%; 349 seeds B-only deaths against 91 A-only, McNemar p < 0.0001). The increase sits in the caster classes and the Ranger (Necromancer +56 points, Mage +29, Druid +23, Ranger +17, Priest +12, Paladin +11); Warrior and Blackguard are unchanged. Both arms stay alive at the cap largely by staying shallow, so A's lower death rate comes with the same lack of progress.
 - **Causes of the 349 deaths B adds:** monsters 304 (floating eye 36, small kobold 30, soldier 27, Grip 19, Fang 17), poison 35, starvation 10. B also removes 91 deaths, 21 of them starvation. The added deaths come at a median turn of 10,807, median character level 2, max depth 1. A death by floating eye is the classic result of attacking one, which the cells do not show; this is a lead, not a finding.
 - **Level:** B reaches a higher character level than A in 926 of 1,042 seeds that differ (median 2 against 1), and a deeper max depth in 90 against 10: B plays more, and dies more.
-- Cell-level reading of why A and B stay at depth 1 is not in this report; it is a question for borg-reborn-rs.
+- Cell-level reading of why A and B stay at depth 1 is not in this report; it is a question for Parametrized-Borg.

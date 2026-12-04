@@ -1,18 +1,18 @@
-# borg-zoo#706: the shipped rest rules (borg-reborn-rs #981, #982) in the archer worlds, d098aee7, pilot.
+# borg-zoo#706: the shipped rest rules (Parametrized-Borg #981, #982) in the archer worlds, d098aee7, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-archer-worlds-pilot.yaml
 name: reborn-archer-worlds-pilot
 issue: 706
 question: >-
-  In the archers-x4 and archers-x8 worlds on borg-reborn-rs d098aee7 (track-p 5cb95bc0 plus #998 and #999, both rules shipped on), do the
+  In the archers-x4 and archers-x8 worlds on Parametrized-Borg d098aee7 (track-p 5cb95bc0 plus #998 and #999, both rules shipped on), do the
   unseen-shooter rule (#981, recover_unseen_shot) and the cure-before-rest rule (#982, recover_rest_cure_hp_percent 50) save the games where
   the Borg rests under an archer it cannot see, which the normal world shows only rarely? Each world has its own control.
 tier: pilot            # classes-18, 100,000 turns, both worlds (RULES 21)
 
 specimen:
   name: 4.2.6-reborn-rust-archer-worlds-d098aee7
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: d098aee7e27d38b462fd9b95ec8bffd0f9727261
-  label: "borg-reborn-rs task/982-low-hp-rest-cure d098aee7 (track-p 5cb95bc0 + #998 + #999, recover_unseen_shot 1 and recover_rest_cure_hp_percent 50 shipped) with its archers-x4 and archers-x8 worlds pinned (RULES 21); harness/borg.txt 94788489..., scary_monsters.txt 5a4ec4b6..."
+  label: "Parametrized-Borg task/982-low-hp-rest-cure d098aee7 (track-p 5cb95bc0 + #998 + #999, recover_unseen_shot 1 and recover_rest_cure_hp_percent 50 shipped) with its archers-x4 and archers-x8 worlds pinned (RULES 21); harness/borg.txt 94788489..., scary_monsters.txt 5a4ec4b6..."
   scary_lists:
     scary_monsters.txt: 5a4ec4b6221f2487d19bd3146c9c36ed7e3a619b1bf9d14dbd9a8f14ba187690
   worlds:
@@ -35,13 +35,13 @@ arms:
   off-x4: {borg_world: archers-x4, borg_param_recover_unseen_shot: 0, borg_param_recover_rest_cure_hp_percent: 0}
 control: [ctl-x8]
 owner_authorization: >-
-  2026-11-22: borg-reborn-rs owner, "ask the zoo to create a world with more archers to test this" and "dispatch the archer world pilot"
+  2026-11-22: Parametrized-Borg owner, "ask the zoo to create a world with more archers to test this" and "dispatch the archer world pilot"
   (borg-zoo#706; the pilot only, later tiers after the gate and the owner).
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-22, before any game of this build was played in these worlds (borg-zoo#706; borg-reborn-rs #981, #982, PRs #998, #999; RULES 21).
+  Fixed 2026-11-22, before any game of this build was played in these worlds (borg-zoo#706; Parametrized-Borg #981, #982, PRs #998, #999; RULES 21).
   Four arms (ctl = shipped, both rules on; shotoff; cureoff; off = the play before #998/#999) in archers-x8 and archers-x4 (8 profiles), classes-18,
   18 starts each (144 cells), 100,000 turns, evidence retained. A world's arms are compared only within that world (ctl-x8 against x8 arms, ctl-x4
   against x4 arms). Gate: no config_error; one binary; every cell records its world with the same borg_world_data_sha256 in every arm of that world;

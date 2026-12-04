@@ -1367,7 +1367,7 @@ class EndToEndTest(unittest.TestCase):
         self.assertIn(site.esc(exp['prespecified']), page)
         self.assertIn(site.esc(exp['description']), page)
         self.assertIn('Builds compared and environment', page)
-        self.assertIn('https://github.com/diegoami/borg-reborn-rs/tree/', page)
+        self.assertIn('https://github.com/diegoami/Parametrized-Borg/tree/', page)
 
     def test_every_existing_experiment_has_an_editorial_question(self):
         from zoo.briefs import QUESTIONS, question
@@ -1477,7 +1477,7 @@ class ArmSplitTest(unittest.TestCase):
             lines.gh = original
 
     def test_consolidated_note_flags_a_different_argument_order(self):
-        """borg-reborn-rs #855: an `ltr` build plays other games from the same seed."""
+        """Parametrized-Borg #855: an `ltr` build plays other games from the same seed."""
         from zoo import site
         parts = [{'run_id': 'a', 'run_url': '', 'arm': 'x:y', 'completed': '2026-11-22 00:00 UTC',
                   'harness': 'h' * 40, 'zoo_commit': 'z' * 40}]
@@ -1705,7 +1705,7 @@ class RetiredSmokeTest(unittest.TestCase):
 
 
 class WordSettingTest(unittest.TestCase):
-    """borg-reborn-rs reads words (borg_reborn_core = borg-rs) from borg.txt."""
+    """Parametrized-Borg reads words (borg_reborn_core = borg-rs) from borg.txt."""
 
     def test_words_are_written_as_they_are_and_nothing_else(self):
         self.assertEqual(cat_mod.setting_value('borg-rs'), 'borg-rs')

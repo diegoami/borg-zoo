@@ -115,7 +115,7 @@ def replay(exp_path, exp, arm_profile, build, work, jobs):
 
 
 def handover(exp, specimen, spec, run, reruns):
-    """README section for a borg-reborn-rs session that works on these deaths."""
+    """README section for a Parametrized-Borg session that works on these deaths."""
     return ['## Handover: working on these deaths in the Borg\'s repository', '',
             f"For a session in {spec.get('repository', 'the specimen repository')} that changes parameters or code "
             'against these deaths. That repository owns the Borg; the zoo only measures, and any change is measured '

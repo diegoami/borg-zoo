@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-breeder-avoid-pilot.yaml
 name: reborn-breeder-avoid-pilot
 issue: 364
-question: On borg-reborn-rs PR #632's head 985c772a, does #556's breeder-colony avoidance (with or without the fight-through fallback, and on top of #544's breeder exit) save or cost games against ctl?
+question: On Parametrized-Borg PR #632's head 985c772a, does #556's breeder-colony avoidance (with or without the fight-through fallback, and on top of #544's breeder exit) save or cost games against ctl?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr632-985c772a
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 985c772ade74ccfde6f9ff32f0f5e99138072e5c
-  label: "borg-reborn-rs 985c772a, head of PR #632 (#556, unmerged; contains main 4acf071f): breeder-colony avoidance behind caution_breeder_avoid (0) with the fight-through fallback (1), shipped off. Source-hash rust 261fa4f0...; harness/borg.txt b6afc53e..."
+  label: "Parametrized-Borg 985c772a, head of PR #632 (#556, unmerged; contains main 4acf071f): breeder-colony avoidance behind caution_breeder_avoid (0) with the fight-through fallback (1), shipped off. Source-hash rust 261fa4f0...; harness/borg.txt b6afc53e..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -33,7 +33,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-19, before any result of this definition was read (borg-reborn-rs#556, PR #632). Pilot (RULES 16);
+  Fixed 2026-11-19, before any result of this definition was read (Parametrized-Borg#556, PR #632). Pilot (RULES 16);
   small and medium (borg-zoo#240's tier, starts 1-360) only after this gate and the owner.
   Gate:
   - no config_error; one binary; each arm's values in borg.txt and in params-core.json of the death replays;

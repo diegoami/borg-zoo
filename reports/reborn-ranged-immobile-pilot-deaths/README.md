@@ -18,13 +18,13 @@ Run [44599279288](https://github.com/diegoami/borg-zoo/actions/runs/44599279288)
     - no Cure Light Wounds left (3 quaffed);
     - no Flasks of oil left;
     - 6 of 6 spell points.
-  - **Is the rule involved?** Worm masses move, so the immobile rule does not apply to them. Nothing in the last 300 lines is a "# Stepping away" or "# Not fixing Confusion" note. As in the local run (borg-cemetery#78, borg-reborn-rs#675), the death is on a path the rule opened earlier, not a choice it made at the end.
+  - **Is the rule involved?** Worm masses move, so the immobile rule does not apply to them. Nothing in the last 300 lines is a "# Stepping away" or "# Not fixing Confusion" note. As in the local run (borg-cemetery#78, Parametrized-Borg#675), the death is on a path the rule opened earlier, not a choice it made at the end.
 
 ## Handover: working on these deaths in the Borg's repository
 
-For a session in diegoami/borg-reborn-rs that changes parameters or code against these deaths. That repository owns the Borg; the zoo only measures, and any change is measured here later as a new specimen.
+For a session in diegoami/Parametrized-Borg that changes parameters or code against these deaths. That repository owns the Borg; the zoo only measures, and any change is measured here later as a new specimen.
 
-- **Build:** `diegoami/borg-reborn-rs` at `0d8b61d77992f2b4fc690d5eba0296b97d92b491` (zoo specimen `4.2.6-reborn-rust-main-0d8b61d7`): `BORG_IMPL=rust harness/build.sh`, or the run's CI artifact: `gh run download 44599279288 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-main-0d8b61d7`.
+- **Build:** `diegoami/Parametrized-Borg` at `0d8b61d77992f2b4fc690d5eba0296b97d92b491` (zoo specimen `4.2.6-reborn-rust-main-0d8b61d7`): `BORG_IMPL=rust harness/build.sh`, or the run's CI artifact: `gh run download 44599279288 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-main-0d8b61d7`.
 - **Settings:** each death's exact `user/borg.txt` is `evidence/<death>/borg.txt` (with its plan file, if the arm sets `borg_plan`, from the specimen's `harness/plans/`).
 - **Evidence:** `evidence/<death>/`: inventory at death, last 300 log lines, trip decisions, summary.
 

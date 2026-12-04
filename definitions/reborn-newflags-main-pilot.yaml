@@ -1,17 +1,17 @@
-# borg-zoo#413: new flags on borg-reborn-rs main HEAD 592c6984, plus a re-check of the Phase Door rule and the errands plan; pilot.
+# borg-zoo#413: new flags on Parametrized-Borg main HEAD 592c6984, plus a re-check of the Phase Door rule and the errands plan; pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-newflags-main-pilot.yaml
 name: reborn-newflags-main-pilot
 issue: 413
 question: >-
-  On borg-reborn-rs main 592c6984, are the new switches (#637 town wand, caster walk, whole bonus; #620 town Fox Form;
+  On Parametrized-Borg main 592c6984, are the new switches (#637 town wand, caster walk, whole bonus; #620 town Fox Form;
   #640 Recall rest near monsters) reached, and do the Phase Door rule and the errands plan still behave as on 3ba17e2c?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-592c6984
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 592c69842d070108b05314b1e871a47e2f26f52a
-  label: "borg-reborn-rs 592c6984, main at the merge of #640 (after #664 low-value support, #653 town-kill follow-ups, #648 town Fox Form). harness/borg.txt 6e68ea22..."
+  label: "Parametrized-Borg 592c6984, main at the merge of #640 (after #664 low-value support, #653 town-kill follow-ups, #648 town Fox Form). harness/borg.txt 6e68ea22..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

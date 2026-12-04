@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-phase-rule-medium.yaml
 name: reborn-phase-rule-medium
 issue: 347
-question: 'On borg-reborn-rs #612''s head 4acf071f, does #584''s Phase Door rule save or cost games against ctl, and which
+question: 'On Parametrized-Borg #612''s head 4acf071f, does #584''s Phase Door rule save or cost games against ctl, and which
   ''cannot win'' test (threshold at 100 or 150 percent of the HP, the fight compared, the fight and the landing compared)
   works best?'
 tier: medium
@@ -38,7 +38,7 @@ control:
 prespecified: |
   Medium tier (starts 91-360) after the pilot gate passed with all arms neutral (RULES 18).
   Same specimen and profiles as reborn-phase-rule-pilot-2; no raw evidence at this size. Owner, 2026-11-19: "go ahead with the tiers you propose".
-  Fixed 2026-11-19, before any result of this definition was read (borg-reborn-rs#584, PR #612; replaces
+  Fixed 2026-11-19, before any result of this definition was read (Parametrized-Borg#584, PR #612; replaces
   borg-zoo#334, whose run measured an earlier version). Pilot (RULES 16); small and larger only after this gate and
   the owner.
   Gate:

@@ -22,7 +22,7 @@ arms:
   dot: {borg_param_fast_fragile_count_dot: 1}
 control: [ctl]
 owner_authorization: >-
-  2026-11-23: borg-reborn-rs owner ("can we turn on the fast-fragile bundle" ... "and make a zoo test asap"), filed as borg-zoo#711; values changed by the owner before dispatch, 2026-11-23 (#711 comment 7088263118): "heal floor 50, 75th percentile, count_dot 1"; pilot as the gate, then full.
+  2026-11-23: Parametrized-Borg owner ("can we turn on the fast-fragile bundle" ... "and make a zoo test asap"), filed as borg-zoo#711; values changed by the owner before dispatch, 2026-11-23 (#711 comment 7088263118): "heal floor 50, 75th percentile, count_dot 1"; pilot as the gate, then full.
 extra:
   retain_evidence: true
 
@@ -35,4 +35,4 @@ prespecified: |
   Report per arm and class against ctl: deaths and causes, rescued and newly killed (exact McNemar), CL and depth, alive at the cap having reached DL5,
   identical plays; deaths to fast-fragile monsters (crow, wild cat, cave spider ...); games that die with a healing potion in the pack; Phase Door scrolls
   used per game. Fast-fragile decisions are rare (about 1 game in 60, #660, #596). Tiers of one study pooled (RULES 14). Descriptive. Whether the bundle
-  stays on in harness/borg.txt is a borg-reborn-rs decision on this run.
+  stays on in harness/borg.txt is a Parametrized-Borg decision on this run.

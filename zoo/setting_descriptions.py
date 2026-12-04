@@ -1,7 +1,7 @@
 """What each borg.txt setting does, in the words of the borg.txt that ships it.
 
 The Settings tab shows this first on each setting's page. The text is the
-comment block above the setting in borg-reborn-rs's harness/borg.txt (the
+comment block above the setting in Parametrized-Borg's harness/borg.txt (the
 reborn and borg-rs keys) or better-borg-c's src/borg/borg.txt (the C keys),
 copied into catalogue/setting-descriptions.json with the commit it came from,
 so the site build needs no network. Refresh it after those files change:
@@ -15,9 +15,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / 'catalogue' / 'setting-descriptions.json'
-SOURCES = [('diegoami/borg-reborn-rs', 'harness/borg.txt'), ('diegoami/patched-borg-c', 'src/borg/borg.txt')]
+SOURCES = [('diegoami/Parametrized-Borg', 'harness/borg.txt'), ('diegoami/patched-borg-c', 'src/borg/borg.txt')]
 # The borg_param_* registry: name => (default, unit, min, max, location, "description").
-REGISTRY = ('diegoami/borg-reborn-rs', 'borg-core/src/params.rs')
+REGISTRY = ('diegoami/Parametrized-Borg', 'borg-core/src/params.rs')
 KEY = re.compile(r'^(borg_\w+)\s*=')
 SPEC = re.compile(r'^\s*(\w+)\s*=>\s*\(.*,\s*"((?:[^"\\]|\\.)*)"\),?\s*$', re.M)
 
@@ -64,7 +64,7 @@ def refresh():
         text = gh(f'repos/{repo}/contents/{path}?ref={commit}', '-H', 'Accept: application/vnd.github.raw')
         for key, desc in parse(text).items():
             found.setdefault(key, {'text': desc, 'source': f'{repo}/{path}', 'commit': commit})
-        if repo == 'diegoami/borg-reborn-rs':
+        if repo == 'diegoami/Parametrized-Borg':
             shipped = dict(VALUE.findall(text))
     repo, path = REGISTRY
     commit = json.loads(gh(f'repos/{repo}/commits/HEAD'))['sha']
@@ -100,7 +100,7 @@ def refresh():
                 found[key]['shipped'] = shipped.get(general, compiled.get(general))
                 found[key]['shipped_from'] = 'general value (no class line)'
     for key in retired:
-        found.setdefault(key, {'text': 'Retired in borg-reborn-rs: read and ignored.', 'source': f'{repo}/borg-core/src/borg_init.rs',
+        found.setdefault(key, {'text': 'Retired in Parametrized-Borg: read and ignored.', 'source': f'{repo}/borg-core/src/borg_init.rs',
                                'commit': commit})
         found[key]['shipped'] = 'retired'
         found[key]['shipped_from'] = 'retired (inert)'
@@ -110,7 +110,7 @@ def refresh():
     if 'borg_plan' not in shipped:
         found['borg_plan']['shipped'] = 'none'
         found['borg_plan']['shipped_from'] = 'not set in borg.txt (no plan)'
-    # What borg-reborn-rs main plays today: its borg.txt's value, else the compiled default.
+    # What Parametrized-Borg main plays today: its borg.txt's value, else the compiled default.
     for key in shipped:
         if key not in found:
             found[key] = {'text': '', 'source': f'{repo}/harness', 'commit': commit}
@@ -130,7 +130,7 @@ CLASSES = ('warrior', 'mage', 'druid', 'priest', 'necromancer', 'paladin', 'rogu
 
 
 def shipped(key, found=None):
-    """(value, where) borg-reborn-rs main plays for a key today, or (None, None)."""
+    """(value, where) Parametrized-Borg main plays for a key today, or (None, None)."""
     found = load() if found is None else found
     d = found.get(key) or {}
     if 'shipped' in d:
@@ -143,7 +143,7 @@ def shipped(key, found=None):
     if general and 'shipped' in (found.get(general) or {}):
         return found[general]['shipped'], 'general value, no class line'
     if key.startswith('borg_') and key not in found:
-        return 'not read', 'not a borg-reborn-rs setting'
+        return 'not read', 'not a Parametrized-Borg setting'
     return None, None
 
 

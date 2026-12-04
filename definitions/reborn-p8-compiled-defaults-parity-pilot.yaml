@@ -5,13 +5,13 @@ question: Does compiling the shipped profile preserve play on paired starts afte
 tier: pilot
 specimens:
 - name: 4.2.6-reborn-rust-trackp-b1b8134b
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: b1b8134b8665a657e0a8e06d041db64781852c64
   label: Track P after the settings-layering merge and before compiling the defaults.
   scary_lists:
     scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
 - name: 4.2.6-reborn-rust-trackp-37e070d7
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 37e070d7959a7dc6d67ec8d74db79d9d20c7f0f2
   label: Track P after the settings-layering and compiled-defaults merges.
   scary_lists:

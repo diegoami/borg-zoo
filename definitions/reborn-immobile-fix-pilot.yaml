@@ -1,17 +1,17 @@
-# borg-zoo#586: caution_ranged_vs_immobile 2 with the confusion and no-return switches on 8eadb21f (borg-reborn-rs #837), pilot.
+# borg-zoo#586: caution_ranged_vs_immobile 2 with the confusion and no-return switches on 8eadb21f (Parametrized-Borg #837), pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-immobile-fix-pilot.yaml
 name: reborn-immobile-fix-pilot
 issue: 586
 question: >-
-  On borg-reborn-rs 8eadb21f (main 12c4ce7c plus the change), does caution_ranged_vs_immobile 2 together with the confusion
+  On Parametrized-Borg 8eadb21f (main 12c4ce7c plus the change), does caution_ranged_vs_immobile 2 together with the confusion
   and no-return switches (immobile2_fix) close the gaps that cost #576's immobile2 arm 10 deaths against shipped's 6, and
   does it help against shipped and against immobile2?
 tier: pilot
 specimen:
   name: 4.2.6-reborn-rust-immobile-fix-8eadb21f
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 8eadb21f259f3248776c08acf5f83ec5f9021c56
-  label: "borg-reborn-rs claude/epic-allen-2f3atk 8eadb21f (main 12c4ce7c plus the confusion and no-return switches, all shipped 0): shipped harness/borg.txt, scary_monsters.txt 9766d882..."
+  label: "Parametrized-Borg claude/epic-allen-2f3atk 8eadb21f (main 12c4ce7c plus the confusion and no-return switches, all shipped 0): shipped harness/borg.txt, scary_monsters.txt 9766d882..."
   scary_lists:
     scary_monsters.txt: 9766d882edd205e416a716a9031284dd87de6f369a7ba13b6dc248f849473f7f
 
@@ -32,13 +32,13 @@ arms:
     borg_param_caution_immobile_no_return: 1
 control: [shipped]
 owner_authorization: >-
-  2026-11-21: borg-reborn-rs owner ("Check in the zoo before merging", #837), filed as borg-zoo#586; zoo owner, 2026-11-21:
+  2026-11-21: Parametrized-Borg owner ("Check in the zoo before merging", #837), filed as borg-zoo#586; zoo owner, 2026-11-21:
   "continue" (the pilot first; the big tier after its gate).
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-21, before any result of this build was read (borg-zoo#586; borg-reborn-rs #837; follow-up of #576, whose
+  Fixed 2026-11-21, before any result of this build was read (borg-zoo#586; Parametrized-Borg #837; follow-up of #576, whose
   big run on 3b4924ba had immobile2 at 10 deaths of 540 against shipped's 6, 3 rescued / 7 newly killed). Pilot (RULES 16),
   then big (classes-1800 starts 361-900, the same 540 starts as #576; start with big after the gate: shipped and immobile2
   should reproduce #576's games except where main moved since 3b4924ba), then small + medium (starts 1-360) on the owner's

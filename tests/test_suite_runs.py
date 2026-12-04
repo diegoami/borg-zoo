@@ -17,7 +17,7 @@ def suite_record():
     """A suite-run dashboard record: one build, no other arm."""
     r=fixture();run='suite1-test';r['expected_cells']=18;r['collected_cells']=18
     for c in r['cases']:c['outcomes']={run:'survived_horizon' if c['class_idx']%2 else 'death'};c['pair']=None
-    r['arms']=[dict(id=run,source=dict(repository='diegoami/borg-reborn-rs',commit='c'*40),core='borg-rs',build=dict(binary_sha256='0'*64),
+    r['arms']=[dict(id=run,source=dict(repository='diegoami/Parametrized-Borg',commit='c'*40),core='borg-rs',build=dict(binary_sha256='0'*64),
                     settings={},errands_plan_sha256=None,inputs=dict(path='scenario-inputs/'+run,files={}))]
     r.update(title=run+' on Suite 1',suite=dict(id='suite1-v1',name='Suite 1'),comparison=dict(reference=None,candidate=run),counted_arms=[run],pairs={})
     return r
@@ -28,7 +28,7 @@ def archived_smoke_record():
     r=fixture();run='suite1-test';r['expected_cells']=18;ids=['baseline','speed30']
     for c in r['cases']:
         c['outcomes'][run]='death';c['pair_by_reference']={a:saved.pairing(c['outcomes'][a],'death') for a in ids};c['pair']=c['pair_by_reference']['baseline']
-    r['arms'].append(dict(id=run,source=dict(repository='diegoami/borg-reborn-rs',commit='c'*40),core='borg-rs',build=dict(binary_sha256='0'*64),settings={},inputs=dict(path='x',files={})))
+    r['arms'].append(dict(id=run,source=dict(repository='diegoami/Parametrized-Borg',commit='c'*40),core='borg-rs',build=dict(binary_sha256='0'*64),settings={},inputs=dict(path='x',files={})))
     r.update(title=run+' on Suite 1',suite=dict(id='suite1-v1',name='Suite 1'),comparison=dict(reference='baseline',candidate=run),counted_arms=[run],
              pairs=dict(Counter(c['pair'] for c in r['cases'])),pairs_by_reference={a:dict(Counter(c['pair_by_reference'][a] for c in r['cases'])) for a in ids})
     return r

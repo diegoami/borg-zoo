@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-rest-stairs-pilot.yaml
 name: reborn-rest-stairs-pilot
 issue: 365
-question: On borg-reborn-rs #616's head 8a427494, does holding rests until the stairs are reached (recover_rest_reach_stairs 20), taking the stairs when a monster comes while recovering on them (caution_stairs_leave_on_monster 1, both ways or up only), or both, kill or save games against off?
+question: On Parametrized-Borg #616's head 8a427494, does holding rests until the stairs are reached (recover_rest_reach_stairs 20), taking the stairs when a monster comes while recovering on them (caution_stairs_leave_on_monster 1, both ways or up only), or both, kill or save games against off?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr616-8a427494
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 8a427494fa3cf16cefabe24cd1681b287b0137d2
-  label: "borg-reborn-rs 8a427494, head of PR #616 (#614, unmerged; contains main 38858846): rest at the stairs (recover_rest_reach_stairs, _memory) and leaving by the stairs when a monster comes while recovering (caution_stairs_leave_on_monster, _danger_percent, _down); all shipped off. harness/borg.txt fc64c28a..."
+  label: "Parametrized-Borg 8a427494, head of PR #616 (#614, unmerged; contains main 38858846): rest at the stairs (recover_rest_reach_stairs, _memory) and leaving by the stairs when a monster comes while recovering (caution_stairs_leave_on_monster, _danger_percent, _down); all shipped off. harness/borg.txt fc64c28a..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -37,7 +37,7 @@ owner_authorization: >-
   Pilot first (RULES 16); small and larger only after this gate and the owner.
 
 prespecified: |
-  Fixed 2026-11-19, before any zoo result was read (borg-reborn-rs#614, PR #616). Pilot (RULES 16).
+  Fixed 2026-11-19, before any zoo result was read (Parametrized-Borg#614, PR #616). Pilot (RULES 16).
   Gate:
   - no config_error; one binary; each arm's #614 values in borg.txt and in params-core.json of the death replays;
   - every cell ends in death, turn_cap or borg_stopped; frozen-turn bursts classified and key outliers listed;

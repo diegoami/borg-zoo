@@ -1,6 +1,6 @@
-"""Automatic pilots for borg-reborn-rs pull requests (borg-zoo#827).
+"""Automatic pilots for Parametrized-Borg pull requests (borg-zoo#827).
 
-A borg-reborn-rs pull request into `track-p` that carries the label
+A Parametrized-Borg pull request into `track-p` that carries the label
 `zoo-pilot` gets the zoo's standard paired pilot: its head against its
 merge base with `track-p`, the shipped settings in both arms, the 45 starts
 of `classes-1800-verysmall` at 100,000 turns. Nobody opens a request issue or
@@ -43,7 +43,7 @@ from . import catalogue as cat_mod
 from . import define, preflight, stats
 
 ROOT = cat_mod.ROOT
-SOURCE = 'diegoami/borg-reborn-rs'
+SOURCE = 'diegoami/Parametrized-Borg'
 BASE_BRANCH = 'track-p'
 ZOO = 'diegoami/borg-zoo'
 ISSUE = 827                       # the zoo issue every generated definition names
@@ -53,7 +53,7 @@ PROFILE_PREFIX = 'autopilot'
 ARM = 'ship'
 BRANCH_PREFIX = 'autopilot/'
 TRACKING_LABEL = 'autopilot'
-TRACKING_TITLE = 'Automatic pilots of borg-reborn-rs pull requests: results'
+TRACKING_TITLE = 'Automatic pilots of Parametrized-Borg pull requests: results'
 
 
 def setting(name, default):
@@ -265,7 +265,7 @@ def definition(number, head, base, head_inputs, base_inputs):
         'arms': {ARM: {}},
         'control_specimen': base_name,
         'control_profile': f'{PROFILE_PREFIX}-{ARM}',
-        'owner_authorization': f'Standing, borg-zoo#{ISSUE}: a borg-reborn-rs pull request into {BASE_BRANCH} labelled '
+        'owner_authorization': f'Standing, borg-zoo#{ISSUE}: a Parametrized-Borg pull request into {BASE_BRANCH} labelled '
                                'zoo-pilot is piloted automatically, as a pilot only. Heavier tiers stay the owner\'s call.',
         'prespecified': (
             'Fixed before any result (RULES 14, 16, 22, #758). A paired pilot, descriptive only: the head and '
@@ -317,7 +317,7 @@ def redispatch(pull, api, shards, dispatch=None):
 
 
 def commit_inputs(sha):
-    """What the shipped configuration of a borg-reborn-rs commit pins, read as data."""
+    """What the shipped configuration of a Parametrized-Borg commit pins, read as data."""
     with tempfile.TemporaryDirectory() as tmp:
         fetch_commit(SOURCE, sha, tmp)
         return pinned_inputs(lambda path: read_blob(tmp, path))
@@ -396,7 +396,7 @@ def find_tracking_issue(api, create=True):
         return found[0]['number']
     if not create:
         return None
-    body = (f'One comment per automatic pilot of a borg-reborn-rs pull request labelled `zoo-pilot` '
+    body = (f'One comment per automatic pilot of a Parametrized-Borg pull request labelled `zoo-pilot` '
             f'(borg-zoo#{ISSUE}, `docs/AUTOPILOT.md`): the paired result of its head against its `{BASE_BRANCH}` '
             'merge base, or why the pilot could not run. Pilots only, descriptive (RULES 8, 14); a larger '
             'tier is the owner\'s call.')
@@ -599,7 +599,7 @@ def run_report(args, api=gh_api, pr_api=None):
     except Exception as err:
         errors.append(f'the tracking issue: {err}')
     token = os.environ.get('PR_TOKEN', '')
-    if token:  # a token with write access to borg-reborn-rs: the result also goes on the pull request
+    if token:  # a token with write access to Parametrized-Borg: the result also goes on the pull request
         try:
             post_api = pr_api or (lambda path, method='GET', body=None: gh_api(path, method, body, token))
             login = post_api('user')['login']

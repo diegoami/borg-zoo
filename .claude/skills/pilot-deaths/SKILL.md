@@ -5,7 +5,7 @@ description: Write the death report of a pilot or verysmall run - replay the dea
 
 # /pilot-deaths
 
-For borg-rs specimens (borg-reborn-rs, borg-rs). Pilot and verysmall runs only:
+For borg-rs specimens (Parametrized-Borg, borg-rs). Pilot and verysmall runs only:
 a larger tier has too many deaths to read one by one.
 
 1. Find the experiment file and the run id. The run must have finished and been
@@ -56,7 +56,7 @@ a larger tier has too many deaths to read one by one.
 ## Prompt template for the Borg's repository session
 
 ```
-Work in diegoami/borg-reborn-rs with me on the deaths of borg-zoo run RUN_ID (EXPERIMENT, borg-zoo#ISSUE).
+Work in diegoami/Parametrized-Borg with me on the deaths of borg-zoo run RUN_ID (EXPERIMENT, borg-zoo#ISSUE).
 Read the death report first: REPORT_URL. Its "Handover" section has the exact build (REF), each
 death's borg.txt in evidence/<death>/borg.txt, and the command, seed, race, class and play hash to
 re-run each death.
@@ -69,8 +69,8 @@ re-run each death.
    - OBSERVATION 2
 3. I'll choose the parameters or rules to change. For each change, re-run the same deaths with
    the new value (a borg.txt key, or a BORG_PARAM_* override where the code reads one) and show me
-   before and after for each death. Then run the borg-reborn-rs tests.
-4. Changes go in a PR in borg-reborn-rs. When it merges, write me the request for the borg-zoo
+   before and after for each death. Then run the Parametrized-Borg tests.
+4. Changes go in a PR in Parametrized-Borg. When it merges, write me the request for the borg-zoo
    session: a new specimen at the merged commit and a pilot (or verysmall) of the same arms.
-Follow borg-reborn-rs's AGENTS.md, RULES.md and docs/GUIDED-DEBUGGING.md.
+Follow Parametrized-Borg's AGENTS.md, RULES.md and docs/GUIDED-DEBUGGING.md.
 ```

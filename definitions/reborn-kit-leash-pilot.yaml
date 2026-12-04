@@ -1,9 +1,9 @@
-# borg-zoo#589: the basic-kit mode (borg-reborn-rs #840, PR #844, merged) on main f57499d0, 13 arms, pilot. Supersedes the unmerged PR #590 (pin 78577c36).
+# borg-zoo#589: the basic-kit mode (Parametrized-Borg #840, PR #844, merged) on main f57499d0, 13 arms, pilot. Supersedes the unmerged PR #590 (pin 78577c36).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-kit-leash-pilot.yaml
 name: reborn-kit-leash-pilot
 issue: 589
 question: >-
-  On borg-reborn-rs main f57499d0, does the basic-kit mode (a kit score of cures, Phase Door, missiles or oil, light and
+  On Parametrized-Borg main f57499d0, does the basic-kit mode (a kit score of cures, Phase Door, missiles or oil, light and
   food; a leash that shrinks with it, curiosity limits, and three ways back to a full kit: restock, a start reserve, money
   first) keep the Borg alive and progressing, against the shipped play (every kit switch 0)? kit_leash 1 is the core of it.
 tier: pilot            # classes-18, 100,000 turns; small + medium (classes-1800 starts 1-360) after the gate and the owner
@@ -38,13 +38,13 @@ arms:
     borg_param_kit_money_first: 1
 control: [ctl]
 owner_authorization: >-
-  2026-11-22: zoo owner, "can we have experiments with kit_leash=1" (the 13 arms of borg-reborn-rs #840 as filed on #589, with
+  2026-11-22: zoo owner, "can we have experiments with kit_leash=1" (the 13 arms of Parametrized-Borg #840 as filed on #589, with
   the owner's kit-money-hunt arm, on current main f57499d0 instead of the pin 78577c36: PR #844 is merged and its switches ship 0).
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-22, before any result of this build was read (borg-zoo#589; borg-reborn-rs #840, PR #844). Thirteen arms on
+  Fixed 2026-11-22, before any result of this build was read (borg-zoo#589; Parametrized-Borg #840, PR #844). Thirteen arms on
   one build, classes-18, 18 starts per arm (234 cells), 100,000 turns, evidence retained. Every kit switch is compiled and
   shipped 0 on main, so ctl is today's play. Gate: no config_error; one binary; each arm's values in params-core.json; every cell
   ends in death, turn_cap or borg_stopped; stalls apart; identical plays per arm (an arm equal to ctl did not exercise its

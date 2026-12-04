@@ -7,7 +7,7 @@ saved engine RNG, and plays an exact 2,000-engine-turn horizon. A 30-second nati
 only guards against hangs. It was 5 s, inherited from Cemetery's first 1,000-turn scenarios, until
 main needed 6.9 s for a long fight against a breeding louse swarm (2026-11-17).
 
-A **run** is a sanity check of one build: by default borg-reborn-rs `main` at its current HEAD,
+A **run** is a sanity check of one build: by default Parametrized-Borg `main` at its current HEAD,
 with its **own default settings**, which are the commit's `harness/borg.txt`, unchanged. Those
 settings are not maintained in the Zoo. `scenario-inputs/NAME/borg.txt` is a byte-for-byte copy
 taken when the run is defined, only so the run records exactly what it played. Settings are
@@ -18,7 +18,7 @@ makes a new version (`suite1-v2`).
 
 ## Engine compatibility
 
-`suite1-v1` pins upstream Angband `42cd156ac`. A borg-reborn-rs build
+`suite1-v1` pins upstream Angband `42cd156ac`. A Parametrized-Borg build
 using `574b618c` fails the exact-engine check before execution (#473).
 Check the chosen commit's `engine/UPSTREAM` against the suite's
 `protocol.engine_commit` before snapshotting. For Suite 1 use a compatible
@@ -30,7 +30,7 @@ suite version or a verified compatibility policy.
 `/rerun-suite` does all of this. The local commands use Linux, like
 the workflow runner. By hand:
 
-1. **Freeze the inputs** from a clean borg-reborn-rs checkout at the commit:
+1. **Freeze the inputs** from a clean Parametrized-Borg checkout at the commit:
 
    ```sh
    python3 -m zoo.suite_runs snapshot --source ../borg-reborn-rs --name suite1-reborn-main-<sha8>-stock

@@ -1,9 +1,9 @@
-# borg-zoo#742: the retreat guards shipped by borg-reborn-rs #1124 in the breeder worlds, track-p 353f5c09, pilot.
+# borg-zoo#742: the retreat guards shipped by Parametrized-Borg #1124 in the breeder worlds, track-p 353f5c09, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-guards-breeders-pilot.yaml
 name: reborn-guards-breeders-pilot
 issue: 742
 question: >-
-  In the breeders-x4 and breeders-x8 worlds on borg-reborn-rs track-p 353f5c09 (hold 128 and osc 3 shipped, #1124), do the shipped retreat guards
+  In the breeders-x4 and breeders-x8 worlds on Parametrized-Borg track-p 353f5c09 (hold 128 and osc 3 shipped, #1124), do the shipped retreat guards
   matter among white worm masses, and do back-aways counted in the run (#1023's Priest 1512540769 loop) or the poisoned escape (#934) change the
   breeder games? Each world has its own control.
 tier: pilot            # classes-18, 100,000 turns, both worlds (RULES 21)
@@ -28,7 +28,7 @@ arms:
   plus-x4: {borg_world: breeders-x4, borg_param_caution_retreat_oscillation_backaway: 1, borg_param_caution_stairs_immobile_reach: 1, borg_param_caution_retreat_immobile_kill_turns: 3, borg_param_caution_poisoned_no_cure_retreat_hp_percent: 75}
 control: [ctl-x8]
 owner_authorization: >-
-  2026-11-23: borg-reborn-rs owner, "can we make a bigger experiment" and "and also in the breeder world... but use the latest build" (borg-zoo#742).
+  2026-11-23: Parametrized-Borg owner, "can we make a bigger experiment" and "and also in the breeder world... but use the latest build" (borg-zoo#742).
 extra:
   retain_evidence: true
 

@@ -4,15 +4,15 @@
 name: reborn-c-leash-none-pilot
 issue: 506
 question: >-
-  On borg-reborn-rs main ec0f3b28, does switching C's exploration leash off (flow_leash_pickup_max_level and
+  On Parametrized-Borg main ec0f3b28, does switching C's exploration leash off (flow_leash_pickup_max_level and
   flow_leash_stairs_max_level 0) save deaths or buy progress against C's values?
 tier: pilot            # classes-18 gate; the other five arms of #506 already ran (run 44769379993)
 
 specimen:
   name: 4.2.6-reborn-rust-main-ec0f3b28
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: ec0f3b28ec168f69f19f1852fd0083d0e28cb510
-  label: "borg-reborn-rs main ec0f3b28 (PR #755, C's leash as flow_leash_* settings). Source-hash rust f06d660f...; harness/borg.txt 211451a4..."
+  label: "Parametrized-Borg main ec0f3b28 (PR #755, C's leash as flow_leash_* settings). Source-hash rust f06d660f...; harness/borg.txt 211451a4..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -29,7 +29,7 @@ arms:
   none: {borg_param_flow_leash_pickup_max_level: 0, borg_param_flow_leash_stairs_max_level: 0}
 control: [ctl]
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs owner, "yes start experiment trying other values for the leash settings"; zoo owner,
+  2026-11-20: Parametrized-Borg owner, "yes start experiment trying other values for the leash settings"; zoo owner,
   2026-11-20: "do as you suggest" (re-pilot of ctl against none; pilots and small runs only).
 extra:
   retain_evidence: true

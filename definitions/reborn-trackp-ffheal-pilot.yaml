@@ -2,19 +2,19 @@
 name: reborn-trackp-ffheal-pilot
 issue: 660
 question: >-
-  On track-p e2d8919e, which ships the fast-fragile policy with its heal ban (borg-reborn-rs#842), does the ban cost
-  lives (borg-reborn-rs#926: a bleeding Necromancer reads Phase Door at HP 0 where a cure saves it), and does the policy
+  On track-p e2d8919e, which ships the fast-fragile policy with its heal ban (Parametrized-Borg#842), does the ban cost
+  lives (Parametrized-Borg#926: a bleeding Necromancer reads Phase Door at HP 0 where a cure saves it), and does the policy
   itself, against the same build with neither?
 tier: pilot            # classes-18, 100,000 engine turns
 
 specimen:
   name: 4.2.6-reborn-rust-track-p-e2d8919e
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: e2d8919e8aa314b8a3622b90bf0b1be7958bdfd4
   scary_lists:
     scary_monsters.txt: ff831d0a309105a114631f1763aeba591c181f54a9d124988f331b7461df7ef1
   label: >-
-    borg-reborn-rs track-p e2d8919e: #873 merged (a 128-bit capability-group mask; Word of Recall reserve 2 with the
+    Parametrized-Borg track-p e2d8919e: #873 merged (a 128-bit capability-group mask; Word of Recall reserve 2 with the
     purchase floor 200; Phase Door reserve 6 at 150 percent, Ranger and Blackguard 10, Priest 8, free copies 12-20; the
     staples' decaying curve; the prepared remedies; all but the Recall and Phase Door purchases starting at DL2), with
     #874, #875, #888, #892, #894 and the P7 close.
@@ -30,7 +30,7 @@ arms:
   'off': {borg_param_fast_fragile_policy: 0, borg_param_fast_fragile_no_heal: 0}
 control: [shipped]
 owner_authorization: >-
-  2026-11-22: owner, "Do the zoo run" (the fast-fragile heal-ban measurement on track-p offered after borg-reborn-rs#926).
+  2026-11-22: owner, "Do the zoo run" (the fast-fragile heal-ban measurement on track-p offered after Parametrized-Borg#926).
 extra:
   retain_evidence: false
 

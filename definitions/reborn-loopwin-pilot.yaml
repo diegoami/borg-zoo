@@ -1,4 +1,4 @@
-# borg-zoo#784: the loop-window arms on borg-reborn-rs track-p d68c1407 (the merge of PR #1205, which named the detector's window). Pilot tier (classes-18).
+# borg-zoo#784: the loop-window arms on Parametrized-Borg track-p d68c1407 (the merge of PR #1205, which named the detector's window). Pilot tier (classes-18).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-loopwin-pilot.yaml
 name: reborn-loopwin-pilot
 issue: 784
@@ -9,10 +9,10 @@ pilot: true            # first run of these arms on this specimen (RULES 16)
 
 specimen:
   name: 4.2.6-reborn-rust-trackp-d68c1407
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: d68c1407fe8426c983dffb3ad6985ae1d24aff62
   label: >-
-    borg-reborn-rs track-p d68c1407 (the merge of PR #1205 on 2026-11-24: the loop detector's window named as loop_moves 16 and
+    Parametrized-Borg track-p d68c1407 (the merge of PR #1205 on 2026-11-24: the loop detector's window named as loop_moves 16 and
     loop_grids 3, shipped values unchanged; explore_stepable_goals of #1197 included): shipped harness/borg.txt c1861ecd...,
     scary_monsters.txt f35bfc49..., borg-rs core.
   scary_lists:
@@ -29,7 +29,7 @@ arms:
   net4: {borg_param_loop_breaker: 1, borg_param_loop_moves: 16, borg_param_loop_grids: 4}
 control: [ctl]
 owner_authorization: >-
-  2026-11-25: zoo owner, "yeah dispatch the zoo" (borg-zoo#784, the request of borg-reborn-rs#1190).
+  2026-11-25: zoo owner, "yeah dispatch the zoo" (borg-zoo#784, the request of Parametrized-Borg#1190).
 extra:
   retain_evidence: true
 

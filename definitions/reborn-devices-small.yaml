@@ -1,9 +1,9 @@
-# borg-zoo#633: the small tier of the devices study (borg-reborn-rs #895, 3020d451): classes-1800 starts 1-45 at 300,000 turns.
+# borg-zoo#633: the small tier of the devices study (Parametrized-Borg #895, 3020d451): classes-1800 starts 1-45 at 300,000 turns.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-devices-small.yaml
 name: reborn-devices-small
 issue: 633
 question: >-
-  On borg-reborn-rs 3020d451, over 45 starts of classes-1800 at 300,000 turns (5 per class), does a Borg that keeps and buys
+  On Parametrized-Borg 3020d451, over 45 starts of classes-1800 at 300,000 turns (5 per class), does a Borg that keeps and buys
   charged wands, staves and rods as variety play the same or better than one that values them only on the shared curves?
 suites: [classes-1800-300k-verysmall]   # classes-1800 starts 1-45, 300,000 turns
 specimens: [4.2.6-reborn-rust-devices-3020d451]

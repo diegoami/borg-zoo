@@ -1,9 +1,9 @@
-# borg-zoo#636: confused attacks by direction (borg-reborn-rs #867, PR #868), e8895f5e, 5 arms, pilot.
+# borg-zoo#636: confused attacks by direction (Parametrized-Borg #867, PR #868), e8895f5e, 5 arms, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-confused-attack-pilot.yaml
 name: reborn-confused-attack-pilot
 issue: 636
 question: >-
-  On borg-reborn-rs track-p e8895f5e (#868), does a confused Borg that may also throw, shoot and use wands, rods and staves at an
+  On Parametrized-Borg track-p e8895f5e (#868), does a confused Borg that may also throw, shoot and use wands, rods and staves at an
   adjacent monster, sent by direction key and rated at the engine's 11/32 confused aim, holding its confusion cure next to an
   immobile confuser while it has an attack, play the same or better than C's confused Borg, which may only melee? With and without
   the CLW confusion cure (borg-zoo#581's death).
@@ -12,9 +12,9 @@ suites: [classes-18-300k]
 
 specimen:
   name: 4.2.6-reborn-rust-confused-attack-e8895f5e
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: e8895f5e843dbe16c430c85f3886bf0b05dcc5a0
-  label: "borg-reborn-rs track-p e8895f5e (#868 merged on #873, #869, #870): attack_confused_by_direction shipped 0; harness/borg.txt f5ad6b55..., scary_monsters.txt ff831d0a..."
+  label: "Parametrized-Borg track-p e8895f5e (#868 merged on #873, #869, #870): attack_confused_by_direction shipped 0; harness/borg.txt f5ad6b55..., scary_monsters.txt ff831d0a..."
   scary_lists:
     scary_monsters.txt: ff831d0a309105a114631f1763aeba591c181f54a9d124988f331b7461df7ef1
 
@@ -31,13 +31,13 @@ arms:
   confused-pb: {borg_param_attack_confused_by_direction: 1, borg_param_attack_throw_point_blank_divisor: 1}
 control: [ctl]
 owner_authorization: >-
-  2026-11-21/22: borg-reborn-rs owner (#867: "It should choose the best attack available ..."; the confused-pb arm added 2026-11-22),
+  2026-11-21/22: Parametrized-Borg owner (#867: "It should choose the best attack available ..."; the confused-pb arm added 2026-11-22),
   filed as borg-zoo#636; zoo owner, 2026-11-22: "go with those as well" / "dispatch all" (the pilot only).
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-22, before any result of this build was read (borg-zoo#636; borg-reborn-rs #867, PR #868). Five arms on one build,
+  Fixed 2026-11-22, before any result of this build was read (borg-zoo#636; Parametrized-Borg #867, PR #868). Five arms on one build,
   classes-18 at 300,000 turns, 18 starts per arm (90 cells), evidence retained. Gate: no config_error; one binary; each arm's values
   in params-core.json; every game ends in death or at the cap; stalls apart. Pairs: confused against ctl, confused-clw against
   ctl-clw, confused-pb against ctl and against confused (the second control, ctl-clw, is a profile of the same experiment; the

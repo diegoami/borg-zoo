@@ -1,4 +1,4 @@
-name: Walk-away from molds at higher character levels (#936, borg-reborn-rs #1703)
+name: Walk-away from molds at higher character levels (#936, Parametrized-Borg #1703)
 on:
   pull_request:
     paths:
@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: diegoami/borg-reborn-rs
+          repository: diegoami/Parametrized-Borg
           ref: ea2e855d03d56bf8fe21706bc2e5f337fa33d4bf
           path: source
           persist-credentials: false

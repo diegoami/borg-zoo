@@ -3,7 +3,7 @@
 name: reborn-ship-unseen-loo-pilot
 issue: 557
 question: >-
-  On borg-reborn-rs main 2801ba18, what does each shipped setting that no zoo arm has measured do when it is reverted to its
+  On Parametrized-Borg main 2801ba18, what does each shipped setting that no zoo arm has measured do when it is reverted to its
   compiled default (the unseen-bump response, throwing first when cornered, the breeder boost, oil apart, the Phase Door curve per class)?
 tier: pilot            # classes-18, 100,000 turns; small + medium after the gate and the owner
 
@@ -34,7 +34,7 @@ arms:
     borg_param_town_phase_curve_scale_percent__blackguard: 100
 control: [shipped]
 owner_authorization: >-
-  2026-11-21: borg-reborn-rs owner ("file them all", filed as borg-zoo#557); zoo owner, 2026-11-21: "you have new issues"
+  2026-11-21: Parametrized-Borg owner ("file them all", filed as borg-zoo#557); zoo owner, 2026-11-21: "you have new issues"
   (a classes-18 pilot only, all classes; larger tiers wait for the gate and the owner).
 extra:
   retain_evidence: true

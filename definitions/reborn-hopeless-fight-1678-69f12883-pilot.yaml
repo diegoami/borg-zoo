@@ -1,6 +1,6 @@
 name: reborn-hopeless-fight-1678-69f12883-pilot
 question: >-
-  On borg-reborn-rs#1679 (69f12883), does the hopeless-fight branch (hopeless_fight 1) change deaths, and how often
+  On Parametrized-Borg#1679 (69f12883), does the hopeless-fight branch (hopeless_fight 1) change deaths, and how often
   does it fire in ordinary play, how often on fights the ship twin survives, and what do its early Recall trips cost
   in depth and level? The race-only arm (the horde verdict disabled by hopeless_min_attackers 100) isolates the
   optimistic #759 race trigger.
@@ -9,7 +9,7 @@ tier: pilot
 suite: classes-1800-200k-pilot
 specimen:
   name: 4.2.6-reborn-rust-trackp-hopeless-69f12883
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 69f1288393571305be3bc66529956a30463ca151
   label: "PR #1679 head 69f12883: the hopeless-fight branch (#1678), off by default; shipped borg-rs core."
   scary_lists:

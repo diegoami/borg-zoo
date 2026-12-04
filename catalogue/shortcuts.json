@@ -187,7 +187,7 @@
     },
     "reborn-errand-ladder": {
       "issue": null,
-      "status": "done (option-C pilot, borg-reborn-rs #207, #208)",
+      "status": "done (option-C pilot, Parametrized-Borg #207, #208)",
       "what": "Errands: borg-rs's core in the reborn shell with no errand against the class ladders (borg_reborn_errand = ladder).",
       "profiles": [
         "reborn-core-borgrs",
@@ -1070,7 +1070,7 @@
     "reborn-main-fde8": {
       "issue": 488,
       "status": "defined (pilot; all 1,800 starts after its gate)",
-      "what": "borg-reborn-rs main fde8025a (engine 574b618c) with its shipped settings.",
+      "what": "Parametrized-Borg main fde8025a (engine 574b618c) with its shipped settings.",
       "profiles": [
         "reborn-main-fde8-shipped"
       ],
@@ -1246,7 +1246,7 @@
     "reborn-p6compat": {
       "issue": 520,
       "status": "defined (pilot)",
-      "what": "P6 compatibility check (borg-reborn-rs #774): main 4e9af99e against the synchronized d0657712, shipped defaults.",
+      "what": "P6 compatibility check (Parametrized-Borg #774): main 4e9af99e against the synchronized d0657712, shipped defaults.",
       "profiles": [
         "reborn-p6compat-shipped"
       ],
@@ -1391,7 +1391,7 @@
     "reborn-townhunt": {
       "issue": 538,
       "status": "defined (pilot)",
-      "what": "town_ranged_reserve and town_hunt (borg-reborn-rs #789, PR #800) on 8e0f20af, with and without caution_winning_fight (which also decides town attacks).",
+      "what": "town_ranged_reserve and town_hunt (Parametrized-Borg #789, PR #800) on 8e0f20af, with and without caution_winning_fight (which also decides town attacks).",
       "profiles": [
         "reborn-townhunt-ctl",
         "reborn-townhunt-reserve",
@@ -1405,7 +1405,7 @@
     "reborn-deathrisk": {
       "issue": 534,
       "status": "pilot on 5343532c done (run 44838098884); exact-build pilot on 0eb48328 (core-trace@3) defined",
-      "what": "borg-reborn-rs 5343532c (task/T790-death-risk): the shipped settings with per-think death_risk observations, evidence retained for calibration.",
+      "what": "Parametrized-Borg 5343532c (task/T790-death-risk): the shipped settings with per-think death_risk observations, evidence retained for calibration.",
       "profiles": [
         "reborn-deathrisk-shipped"
       ],
@@ -1414,7 +1414,7 @@
     "reborn-maindefault": {
       "issue": 543,
       "status": "verysmall done (run 44841145368, 1 death); defined: 300,000-turn verysmall (#543), the death bank (#550), and the planned full ladder small-rest, medium, big, full (#551, not dispatched); the planned ladder of #551 on 2801ba18 is superseded by reborn-head (#566), not dispatched",
-      "what": "borg-reborn-rs main 2801ba18 with its shipped settings and no overrides, on classes-1800-verysmall (45 starts), for death reports.",
+      "what": "Parametrized-Borg main 2801ba18 with its shipped settings and no overrides, on classes-1800-verysmall (45 starts), for death reports.",
       "profiles": [
         "reborn-maindefault-shipped"
       ],
@@ -1423,7 +1423,7 @@
     "reborn-paladingate": {
       "issue": 544,
       "status": "defined (pilot on the 10 Paladin starts)",
-      "what": "The Paladin DL3-4 max-HP preparedness gate, 45 against 50, on 2fdfd41c (borg-reborn-rs #795).",
+      "what": "The Paladin DL3-4 max-HP preparedness gate, 45 against 50, on 2fdfd41c (Parametrized-Borg #795).",
       "profiles": [
         "reborn-paladingate-ctl",
         "reborn-paladingate-hp45"
@@ -1433,7 +1433,7 @@
     "reborn-darkentry": {
       "issue": 546,
       "status": "defined (pilot on the 20 Mage and Necromancer starts)",
-      "what": "Low-level dark-entry detection (light_detect_dark_entry 1) for Mages and Necromancers on cd0ed207 (borg-reborn-rs #796).",
+      "what": "Low-level dark-entry detection (light_detect_dark_entry 1) for Mages and Necromancers on cd0ed207 (Parametrized-Borg #796).",
       "profiles": [
         "reborn-darkentry-ctl",
         "reborn-darkentry-dark1"
@@ -1505,7 +1505,7 @@
     "reborn-deathrisk0eb": {
       "issue": 534,
       "status": "defined (exact-build calibration pilot; small and medium follow in order after the gate)",
-      "what": "borg-reborn-rs PR #792 at 0eb48328 (core-trace@3): the shipped settings with per-think death_risk observations, evidence retained.",
+      "what": "Parametrized-Borg PR #792 at 0eb48328 (core-trace@3): the shipped settings with per-think death_risk observations, evidence retained.",
       "profiles": [
         "reborn-deathrisk0eb-shipped"
       ],
@@ -1514,7 +1514,7 @@
     "reborn-recallres": {
       "issue": 563,
       "status": "defined (pilot)",
-      "what": "Word of Recall replenishment with a reserve of 1 (shipped), 2 and 3 scrolls on ae904090 (borg-reborn-rs #810, PR #813).",
+      "what": "Word of Recall replenishment with a reserve of 1 (shipped), 2 and 3 scrolls on ae904090 (Parametrized-Borg #810, PR #813).",
       "profiles": [
         "reborn-recallres-ctl",
         "reborn-recallres-res2",
@@ -1525,7 +1525,7 @@
     "reborn-head": {
       "issue": 566,
       "status": "defined (the full classes-1800 ladder: verysmall pilot, small-rest, medium, big, full; dispatched in order at the owner's request)",
-      "what": "borg-reborn-rs main 3b4924ba (head on 2026-11-21) with its shipped settings and no overrides over all 1,800 classes-1800 starts.",
+      "what": "Parametrized-Borg main 3b4924ba (head on 2026-11-21) with its shipped settings and no overrides over all 1,800 classes-1800 starts.",
       "profiles": [
         "reborn-head-shipped"
       ],
@@ -1534,7 +1534,7 @@
     "reborn-p6final": {
       "issue": 571,
       "status": "defined (pilot; the gate is returned before anything else)",
-      "what": "P6 final candidate compatibility (borg-reborn-rs #814): main 07aa4b1e against a3635ad8, shipped defaults.",
+      "what": "P6 final candidate compatibility (Parametrized-Borg #814): main 07aa4b1e against a3635ad8, shipped defaults.",
       "profiles": [
         "reborn-p6final-shipped"
       ],
@@ -1543,7 +1543,7 @@
     "reborn-cursed": {
       "issue": 583,
       "status": "defined (pilot, two experiments: #583, #598)",
-      "what": "Cursed equipment (borg-reborn-rs #830, PR #832): the base 88d98537 against the change 9cbe0348, shipped settings. Second pilot (#598) on 88d98537 vs cursed af70b9e9, 36 cells.",
+      "what": "Cursed equipment (Parametrized-Borg #830, PR #832): the base 88d98537 against the change 9cbe0348, shipped settings. Second pilot (#598) on 88d98537 vs cursed af70b9e9, 36 cells.",
       "profiles": [
         "reborn-cursed-shipped"
       ],
@@ -1552,7 +1552,7 @@
     "reborn-torch": {
       "issue": 577,
       "status": "defined (exposure pilot at 300,000 turns)",
-      "what": "Spare torches to buy and keep (borg-reborn-rs #810, PR #835): town_light_reserve_turns 0, 15000, 20000, 25000 on e4d64f08.",
+      "what": "Spare torches to buy and keep (Parametrized-Borg #810, PR #835): town_light_reserve_turns 0, 15000, 20000, 25000 on e4d64f08.",
       "profiles": [
         "reborn-torch-shipped",
         "reborn-torch-two",
@@ -1564,7 +1564,7 @@
     "reborn-confusion": {
       "issue": 581,
       "status": "pilot and small done; medium defined (#581)",
-      "what": "The six confusion settings of borg-reborn-rs #837 on da097a76: CLW cure, no walk before the cure, stuck, CSW reserve, kobold shaman attack or leave.",
+      "what": "The six confusion settings of Parametrized-Borg #837 on da097a76: CLW cure, no walk before the cure, stuck, CSW reserve, kobold shaman attack or leave.",
       "profiles": [
         "reborn-confusion-ctl",
         "reborn-confusion-clw",
@@ -1581,7 +1581,7 @@
     "reborn-invis": {
       "issue": 580,
       "status": "defined (pilot; classes-1800 after the gate)",
-      "what": "Invisible attacker mode and Detect Invisible (borg-reborn-rs #831, PR #836) on b3f32a9a: A old behaviour, B shipped, C higher Detect Invisible value.",
+      "what": "Invisible attacker mode and Detect Invisible (Parametrized-Borg #831, PR #836) on b3f32a9a: A old behaviour, B shipped, C higher Detect Invisible value.",
       "profiles": [
         "reborn-invis-A",
         "reborn-invis-B",
@@ -1592,7 +1592,7 @@
     "reborn-tpblock": {
       "issue": 578,
       "status": "defined (pilot, small, medium)",
-      "what": "Teleport block under an anti-teleportation curse (borg-reborn-rs #829, PR #833) on 6fe184ea: escape_teleport_block 0 against shipped 1.",
+      "what": "Teleport block under an anti-teleportation curse (Parametrized-Borg #829, PR #833) on 6fe184ea: escape_teleport_block 0 against shipped 1.",
       "profiles": [
         "reborn-tpblock-ctl",
         "reborn-tpblock-block"
@@ -1602,7 +1602,7 @@
     "reborn-immfix": {
       "issue": 586,
       "status": "defined (pilot, then big at starts 361-900)",
-      "what": "caution_ranged_vs_immobile 2 with the confusion and no-return switches on 8eadb21f: shipped, immobile2, immobile2_fix (borg-reborn-rs #837).",
+      "what": "caution_ranged_vs_immobile 2 with the confusion and no-return switches on 8eadb21f: shipped, immobile2, immobile2_fix (Parametrized-Borg #837).",
       "profiles": [
         "reborn-immfix-shipped",
         "reborn-immfix-immobile2",
@@ -1613,7 +1613,7 @@
     "reborn-townkos": {
       "issue": 569,
       "status": "defined (pilot)",
-      "what": "Kill on sight in town with the town scare lowered (N 6, 11) and the three #637 switches on main 12c4ce7c (borg-reborn-rs #667).",
+      "what": "Kill on sight in town with the town scare lowered (N 6, 11) and the three #637 switches on main 12c4ce7c (Parametrized-Borg #667).",
       "profiles": [
         "reborn-townkos-shipped",
         "reborn-townkos-n6_off",
@@ -1639,7 +1639,7 @@
     "reborn-fastfrag": {
       "issue": 596,
       "status": "pilot, small, medium done; big (ctl against stats-ban) defined and dispatched",
-      "what": "Fast-fragile monsters (borg-reborn-rs 7f8c6b80): scary-list entries, bans and escape variants against the control, 8 arms.",
+      "what": "Fast-fragile monsters (Parametrized-Borg 7f8c6b80): scary-list entries, bans and escape variants against the control, 8 arms.",
       "profiles": [
         "reborn-fastfrag-ctl",
         "reborn-fastfrag-named",
@@ -1666,7 +1666,7 @@
     "reborn-alpha1": {
       "issue": 601,
       "status": "defined (pilot; small-rest, medium, big, full planned, not dispatched)",
-      "what": "Release measurement of borg-reborn-rs v0.1.0-alpha.1 (ed52fec1): shipped settings, one arm, classes-1800 ladder (45+45+270+540+900), 100,000 turns.",
+      "what": "Release measurement of Parametrized-Borg v0.1.0-alpha.1 (ed52fec1): shipped settings, one arm, classes-1800 ladder (45+45+270+540+900), 100,000 turns.",
       "profiles": [
         "reborn-alpha1-shipped"
       ],
@@ -1675,7 +1675,7 @@
     "reborn-rangedonly": {
       "issue": 593,
       "status": "pilot done (run 44935138551); small, medium, big defined and dispatched",
-      "what": "caution_ranged_only (borg-reborn-rs #838) on 5887c29b: shipped, ranged, immobile2, ranged_clw, classes-18 pilot.",
+      "what": "caution_ranged_only (Parametrized-Borg #838) on 5887c29b: shipped, ranged, immobile2, ranged_clw, classes-18 pilot.",
       "profiles": [
         "reborn-rangedonly-shipped",
         "reborn-rangedonly-ranged",
@@ -1687,7 +1687,7 @@
     "reborn-nowalk": {
       "issue": 604,
       "status": "pilot done (run 44936423074); small, medium defined and dispatched",
-      "what": "fast_fragile_no_walk (borg-reborn-rs #849, PR #853) on d9ebf4c9: ctl, nowalk, nowalk-stats, classes-18 pilot.",
+      "what": "fast_fragile_no_walk (Parametrized-Borg #849, PR #853) on d9ebf4c9: ctl, nowalk, nowalk-stats, classes-18 pilot.",
       "profiles": [
         "reborn-nowalk-ctl",
         "reborn-nowalk-nowalk",
@@ -1698,7 +1698,7 @@
     "reborn-tonight": {
       "issue": 609,
       "status": "defined (ladder: pilot, small-rest, medium, big, full), dispatched 2026-11-21",
-      "what": "Tonight's test: borg-reborn-rs main ab775d48, shipped settings, one arm, classes-1800 ladder (45+45+270+540+900), 100,000 turns.",
+      "what": "Tonight's test: Parametrized-Borg main ab775d48, shipped settings, one arm, classes-1800 ladder (45+45+270+540+900), 100,000 turns.",
       "profiles": [
         "reborn-tonight-shipped"
       ],
@@ -1707,7 +1707,7 @@
     "reborn-p6rf": {
       "issue": 611,
       "status": "defined (pilot)",
-      "what": "P6 review-fix compatibility (borg-reborn-rs #860): main ab775d48 against 038250d6, shipped settings, classes-18.",
+      "what": "P6 review-fix compatibility (Parametrized-Borg #860): main ab775d48 against 038250d6, shipped settings, classes-18.",
       "profiles": [
         "reborn-p6rf-shipped"
       ],
@@ -1716,7 +1716,7 @@
     "reborn-room": {
       "issue": 612,
       "status": "pilot done (run 44950482392); small (classes-1800-300k-verysmall) defined and dispatched; rerun with the full-pack junk fix defined (#639); small rerun on the junk-fix build defined and dispatched (#639); junk-fix small tier changed none of 180 games (7 room stalls remain): diagnosis defined (#639)",
-      "what": "Departure room, store keep and Recall curve (borg-reborn-rs #859, PR #864) on c7ea18df: ctl, shipped, room, recall, classes-18 at 300k.",
+      "what": "Departure room, store keep and Recall curve (Parametrized-Borg #859, PR #864) on c7ea18df: ctl, shipped, room, recall, classes-18 at 300k.",
       "profiles": [
         "reborn-room-ctl",
         "reborn-room-shipped",
@@ -1728,7 +1728,7 @@
     "reborn-variety": {
       "issue": 616,
       "status": "pilot done (run 44967883374); small (classes-1800-300k-verysmall) defined and dispatched",
-      "what": "Variety, more Recall and Phase Door (borg-reborn-rs #863) on 4290a7da: ctl, shipped, variety, kit, classes-18 at 300k.",
+      "what": "Variety, more Recall and Phase Door (Parametrized-Borg #863) on 4290a7da: ctl, shipped, variety, kit, classes-18 at 300k.",
       "profiles": [
         "reborn-var-ctl",
         "reborn-var-shipped",
@@ -1740,7 +1740,7 @@
     "reborn-throwpb": {
       "issue": 618,
       "status": "pilot done (run 44967902905); small and medium defined and dispatched",
-      "what": "Thrown-object point-blank divisor (borg-reborn-rs #870) on e037588b: inherit (0) against throw1 (1), classes-18.",
+      "what": "Thrown-object point-blank divisor (Parametrized-Borg #870) on e037588b: inherit (0) against throw1 (1), classes-18.",
       "profiles": [
         "reborn-throwpb-inherit",
         "reborn-throwpb-throw1"
@@ -1774,7 +1774,7 @@
     "reborn-main-f57499d0": {
       "issue": 623,
       "status": "defined (ladder: pilot, small-rest, medium, big, full), dispatched 2026-11-22",
-      "what": "Ladder of borg-reborn-rs main f57499d0, shipped settings, one arm, classes-1800 (45+45+270+540+900), 100,000 turns.",
+      "what": "Ladder of Parametrized-Borg main f57499d0, shipped settings, one arm, classes-1800 (45+45+270+540+900), 100,000 turns.",
       "profiles": [
         "reborn-head-shipped"
       ],
@@ -1794,7 +1794,7 @@
     "reborn-loneslow": {
       "issue": 626,
       "status": "pilot, small, medium, big done (all: 13 deaths against 25 in 900 starts); confirmation on classes-1800-fresh defined and dispatched (#626)",
-      "what": "borg-reborn-rs #878 (PR #891) on 296adfbf: 11 arms (lone slow attack, danger without fear, faint, unseen-bump phase, breeder bonus), classes-18.",
+      "what": "Parametrized-Borg #878 (PR #891) on 296adfbf: 11 arms (lone slow attack, danger without fear, faint, unseen-bump phase, breeder bonus), classes-18.",
       "profiles": [
         "reborn-loneslow-ctl",
         "reborn-loneslow-lone",
@@ -1902,7 +1902,7 @@
     "reborn-fastpur": {
       "issue": 643,
       "status": "pilot done (run 45023948564); small and medium (11 arms) defined and dispatched (#643)",
-      "what": "borg-reborn-rs #907-#911 on 608d9fed: ctl, one arm per switch, walkcost-dh, all, classes-18.",
+      "what": "Parametrized-Borg #907-#911 on 608d9fed: ctl, one arm per switch, walkcost-dh, all, classes-18.",
       "profiles": [
         "reborn-fastpur-ctl",
         "reborn-fastpur-haste",
@@ -1921,7 +1921,7 @@
     "reborn-trackp-9085c266": {
       "issue": 645,
       "status": "defined (baseline ladder of the track-p line: pilot, small-rest, medium, big, full), dispatched 2026-11-22",
-      "what": "Baseline of borg-reborn-rs track-p 9085c266, shipped settings, one arm, classes-1800 (45+45+270+540+900), 100,000 turns.",
+      "what": "Baseline of Parametrized-Borg track-p 9085c266, shipped settings, one arm, classes-1800 (45+45+270+540+900), 100,000 turns.",
       "profiles": [
         "reborn-head-shipped"
       ],
@@ -1930,7 +1930,7 @@
     "reborn-main-b34196c5": {
       "issue": 645,
       "status": "defined (lighter baseline of the main line: pilot, small-rest, medium), dispatched 2026-11-22",
-      "what": "Baseline of borg-reborn-rs main b34196c5, shipped settings, one arm, classes-1800 (45+45+270), 100,000 turns.",
+      "what": "Baseline of Parametrized-Borg main b34196c5, shipped settings, one arm, classes-1800 (45+45+270), 100,000 turns.",
       "profiles": [
         "reborn-head-shipped"
       ],
@@ -1952,7 +1952,7 @@
     "reborn-trackp-4b2c2fcf": {
       "issue": 645,
       "status": "defined (baseline ladder of the track-p line at the head: pilot, small-rest, medium, big, full), dispatched 2026-11-22; replaces the ladder at 9085c266",
-      "what": "Baseline of borg-reborn-rs track-p 4b2c2fcf (cursed-torch swap and full-pack fix in), shipped settings, classes-1800 (45+45+270+540+900), 100,000 turns.",
+      "what": "Baseline of Parametrized-Borg track-p 4b2c2fcf (cursed-torch swap and full-pack fix in), shipped settings, classes-1800 (45+45+270+540+900), 100,000 turns.",
       "profiles": [
         "reborn-head-shipped"
       ],
@@ -2202,7 +2202,7 @@
     "reborn-trackp-206cf4e7": {
       "issue": 695,
       "status": "defined (baseline ladder of track-p at 206cf4e7: pilot, small-rest, medium, big, full), dispatched 2026-11-22",
-      "what": "Baseline of borg-reborn-rs track-p 206cf4e7 (P7 fixes folded in, the grey mushroom fixes, P8 fixes so far), shipped settings, classes-1800 (45+45+270+540+900), 100,000 turns.",
+      "what": "Baseline of Parametrized-Borg track-p 206cf4e7 (P7 fixes folded in, the grey mushroom fixes, P8 fixes so far), shipped settings, classes-1800 (45+45+270+540+900), 100,000 turns.",
       "profiles": [
         "reborn-head-shipped"
       ],
@@ -2211,7 +2211,7 @@
     "reborn-trackp-abd0cce1": {
       "issue": 695,
       "status": "defined (baseline ladder of track-p at its newest head abd0cce1: pilot, small-rest, medium, big, full), dispatched 2026-11-22",
-      "what": "Baseline of borg-reborn-rs track-p abd0cce1 (the newest build: the lone-slow bundle shipped, #1047), shipped settings, classes-1800 (45+45+270+540+900), 100,000 turns.",
+      "what": "Baseline of Parametrized-Borg track-p abd0cce1 (the newest build: the lone-slow bundle shipped, #1047), shipped settings, classes-1800 (45+45+270+540+900), 100,000 turns.",
       "profiles": [
         "reborn-head-shipped"
       ],
@@ -2283,7 +2283,7 @@
     "reborn-belief": {
       "issue": 702,
       "status": "defined (pilot, full)",
-      "what": "unseen_belief (#879, borg-reborn-rs #890, a must ship) and the engine light radius (#877) on track-p f8725bc0: ctl, light, belief, light+belief, light+belief-decay5; pilot then full (900 starts).",
+      "what": "unseen_belief (#879, Parametrized-Borg #890, a must ship) and the engine light radius (#877) on track-p f8725bc0: ctl, light, belief, light+belief, light+belief-decay5; pilot then full (900 starts).",
       "profiles": [
         "reborn-bel-ctl",
         "reborn-bel-light",
@@ -2549,7 +2549,7 @@
     "reborn-t1134": {
       "issue": 738,
       "status": "defined (pilot, verysmall)",
-      "what": "Phase threshold 50, confusion CLW cure, retreat breaker, prepared remedy 50 on track-p 1c071812 (borg-reborn-rs #1134): ctl, phase50, conf, osc, prep50, all.",
+      "what": "Phase threshold 50, confusion CLW cure, retreat breaker, prepared remedy 50 on track-p 1c071812 (Parametrized-Borg #1134): ctl, phase50, conf, osc, prep50, all.",
       "profiles": [
         "reborn-t1134-ctl",
         "reborn-t1134-phase50",

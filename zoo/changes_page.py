@@ -15,7 +15,7 @@ with that study's control on the same starts:
 - **harmful**: more deaths, p < 0.05.
 
 Within a bin, the most-tested changes come first. A second table lists the
-settings the shipped borg-reborn-rs borg.txt writes out that no experiment
+settings the shipped Parametrized-Borg borg.txt writes out that no experiment
 has varied yet.
 """
 import re
@@ -113,12 +113,12 @@ def norm(v):
 
 
 def versus_main(diff, described):
-    """Whether adopting the change today would change what borg-reborn-rs main plays."""
+    """Whether adopting the change today would change what Parametrized-Borg main plays."""
     known = [(k, v, setting_descriptions.shipped(k, described)[0]) for k, v in diff.items()]
     if any(now == 'retired' for _, _, now in known):
         return 'retired', 'Main reads and ignores this setting: it no longer changes play.'
     if any(now == 'not read' for _, _, now in known):
-        return 'not in main', 'borg-reborn-rs does not read this setting (an older Borg did).'
+        return 'not in main', 'Parametrized-Borg does not read this setting (an older Borg did).'
     if any(now is None for _, _, now in known):
         return 'unknown', 'Main does not write this setting and has no compiled default for it.'
     if all(norm(v) == norm(now) for _, v, now in known):
@@ -127,7 +127,7 @@ def versus_main(diff, described):
 
 
 COLS = [('Change', 'The settings this arm sets differently from its control, with the control value and what '
-                   'borg-reborn-rs main ships now (its borg.txt, else the compiled default).'),
+                   'Parametrized-Borg main ships now (its borg.txt, else the compiled default).'),
         ('Vs main today', 'Whether adopting it would change what main plays now: a change, already shipped, or unknown.'),
         ('Verdict', 'helpful / leaning better / neutral / leaning worse / harmful; see the legend.'),
         ('Starts', 'Starts per arm, every tier of the study pooled.'),
@@ -174,7 +174,7 @@ OPERATIONAL = re.compile(r'autosave|cheat|delay|dump|verbose|respawn|save_death|
 
 
 def untested(found):
-    """Settings the shipped borg-reborn-rs borg.txt documents that no experiment varied.
+    """Settings the shipped Parametrized-Borg borg.txt documents that no experiment varied.
     Settings the owner flagged as not changeable stay out (catalogue/not-changeable.json):
     a NEVER setting is not suggested for testing either."""
     from . import catalogue as cat_mod
@@ -182,7 +182,8 @@ def untested(found):
     described = setting_descriptions.load()
     out = []
     for key, d in sorted(described.items()):
-        if (d.get('source', '').endswith('harness/borg.txt') and 'borg-reborn-rs' in d.get('source', '')
+        if (d.get('source', '') in ('diegoami/Parametrized-Borg/harness/borg.txt',
+                                   'diegoami/borg-reborn-rs/harness/borg.txt')
                 and key not in found and key not in blocked and not OPERATIONAL.search(key)):
             first = re.split(r'(?<=\.)\s', d['text'], maxsplit=1)[0]
             out.append([f'<code>{esc(key)}</code>', esc(first if len(first) <= 240 else first[:237] + '...')])
@@ -206,16 +207,16 @@ def page_body(found):
             'valid choice if it plays a way the owner prefers (RULES 18). Ordered by verdict, then by how many '
             'starts tested it. Results on different builds are not interchangeable.</p>'
             f'<ul>{legend}</ul>'
-            '<p><label><input type="checkbox" id="only-changes"> Show only changes from what borg-reborn-rs main '
+            '<p><label><input type="checkbox" id="only-changes"> Show only changes from what Parametrized-Borg main '
             'ships today (hide values main already ships, or cannot say)</label></p>'
             '<p class="muted">Click a column heading to sort by it.</p>'
-            + '<h3>borg-reborn-rs builds</h3>'
+            + '<h3>Parametrized-Borg builds</h3>'
             + table(COLS, [change_row(c, described) for c in rows])
             + f'<details><summary>Older Borgs and historical builds ({len(older)} changes: the C Borg, better-borg-c '
               'milestones, borg-rs before the reborn shell)</summary>'
             + table(COLS, [change_row(c, described) for c in older]) + '</details>'
             + '<h2>Plausible but not yet tested</h2>'
-            f'<p>The {len(pending)} settings that the shipped borg-reborn-rs <code>harness/borg.txt</code> writes out '
+            f'<p>The {len(pending)} settings that the shipped Parametrized-Borg <code>harness/borg.txt</code> writes out '
             'with a comment, which no experiment has varied. The text is the first sentence of that comment.</p>'
             + table([('Setting', 'The exact borg.txt key.'), ('What it does', 'From the shipped borg.txt.')],
                     pending, left=2)

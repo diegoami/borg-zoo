@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-stair-scum-small.yaml
 name: reborn-stair-scum-small
 issue: 246
-question: On borg-reborn-rs main d9ff9808, does skipping the DL1 stair scum while threatened (caution_stair_scum_threat) save games without costing any?
+question: On Parametrized-Borg main d9ff9808, does skipping the DL1 stair scum while threatened (caution_stair_scum_threat) save games without costing any?
 tier: small            # classes-1800 starts 1-90
 
 specimen:
   name: 4.2.6-reborn-rust-main-d9ff9808
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: d9ff9808236e466b42ee9966abf807aed2738107
-  label: "borg-reborn-rs d9ff9808, main at the merge of #550 (#549): caution_stair_scum_threat, compiled 0 and shipped 0. Source-hash rust 3832a3b5...; harness/borg.txt 9860fba9..."
+  label: "Parametrized-Borg d9ff9808, main at the merge of #550 (#549): caution_stair_scum_threat, compiled 0 and shipped 0. Source-hash rust 3832a3b5...; harness/borg.txt 9860fba9..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

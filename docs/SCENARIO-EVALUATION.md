@@ -59,10 +59,10 @@ Record whether the intended mode actually activates.
   it does not duplicate the scenario bank or incorporate synthetic games
   into natural-game denominators.
 
-For P1, cemetery CI checks out **borg-reborn-rs at an exact commit** and
+For P1, cemetery CI checks out **Parametrized-Borg at an exact commit** and
 builds it in a separate path. No engine source is copied into cemetery and
 no dedicated runner repository/image is required initially. The execution
-dependency is [reborn#371](https://github.com/diegoami/borg-reborn-rs/issues/371).
+dependency is [reborn#371](https://github.com/diegoami/Parametrized-Borg/issues/371).
 Prepared branches or PRs are not a qualified release: verify the selected
 pin and its capabilities before advertising a scenario as runnable.
 

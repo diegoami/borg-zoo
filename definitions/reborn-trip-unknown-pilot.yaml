@@ -1,17 +1,17 @@
-# borg-zoo#248: borg_trip_unknown_stacks 2, 3, 4, 5 on borg-reborn-rs main d9ff9808, pilot.
+# borg-zoo#248: borg_trip_unknown_stacks 2, 3, 4, 5 on Parametrized-Borg main d9ff9808, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-trip-unknown-pilot.yaml
 name: reborn-trip-unknown-pilot
 issue: 248
-question: On borg-reborn-rs main d9ff9808, how many unidentified item types should send the Borg back to town (borg_trip_unknown_stacks 2, 3, 4, 5)?
+question: On Parametrized-Borg main d9ff9808, how many unidentified item types should send the Borg back to town (borg_trip_unknown_stacks 2, 3, 4, 5)?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-d9ff9808
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: d9ff9808236e466b42ee9966abf807aed2738107
   source: https://github.com/diegoami/borg-zoo/issues/248
   label: >-
-    borg-reborn-rs d9ff9808, main at the merge of #550 (#549: no stair scum while threatened, off by default); over
+    Parametrized-Borg d9ff9808, main at the merge of #550 (#549: no stair scum while threatened, off by default); over
     c9e58ca0 also #531 (stand and fight a scary monster when the escape is not real) and #553 (borg.txt layout,
     settings unchanged). Ships the scary list on, trip policy 1 with unknown_stacks 5. Source-hash rust 3832a3b5...;
     harness/borg.txt 9860fba9...

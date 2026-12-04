@@ -395,7 +395,7 @@ def setting_value(value):
     if isinstance(value, int):
         return str(value)
     if isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_.-]+', value):
-        return value  # a word, written as it is: borg-reborn-rs's borg_reborn_core = borg-rs
+        return value  # a word, written as it is: Parametrized-Borg's borg_reborn_core = borg-rs
     raise ValueError(f'unsupported setting value: {value!r}')
 
 

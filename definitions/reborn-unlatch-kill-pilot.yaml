@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-unlatch-kill-pilot.yaml
 name: reborn-unlatch-kill-pilot
 issue: 329
-question: On borg-reborn-rs main 6438e1cf, does clearing a level's scary flag only when its scary monster was killed (caution_scary_unlatch_kill 1) keep unlatching's progress without the deaths after a forgotten monster, with the latch on and off?
+question: On Parametrized-Borg main 6438e1cf, does clearing a level's scary flag only when its scary monster was killed (caution_scary_unlatch_kill 1) keep unlatching's progress without the deaths after a forgotten monster, with the latch on and off?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen: 4.2.6-reborn-rust-main-6438e1cf
@@ -24,7 +24,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-19, before any zoo result was read (owner; borg-reborn-rs #590, after borg-zoo#256). Pilot (RULES
+  Fixed 2026-11-19, before any zoo result was read (owner; Parametrized-Borg #590, after borg-zoo#256). Pilot (RULES
   16); a medium tier follows if this gate passes. l1-k0 is shipped and the control; l0-k0 is #256's unlatch.
   Gate:
   - no config_error; one binary; both values written in every arm;

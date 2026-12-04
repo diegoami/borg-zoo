@@ -1,17 +1,17 @@
-# borg-zoo#330: borg_plays_risky on borg-reborn-rs, pilot; owner request 2026-11-19.
+# borg-zoo#330: borg_plays_risky on Parametrized-Borg, pilot; owner request 2026-11-19.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-plays-risky-pilot.yaml
 name: reborn-plays-risky-pilot
 issue: 330
 question: >-
-  On borg-reborn-rs main 6438e1cf, does borg_plays_risky (dive regardless of character level and stay in fights rather
+  On Parametrized-Borg main 6438e1cf, does borg_plays_risky (dive regardless of character level and stay in fights rather
   than teleport; shipped FALSE) change how the Borg survives and progresses?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-6438e1cf
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 6438e1cf080fa774a4657e7192eb814d7818395a
-  label: "borg-reborn-rs 6438e1cf, main at the merge of #605 (#604 town loop). Ships borg_plays_risky FALSE. harness/borg.txt c6afd905..."
+  label: "Parametrized-Borg 6438e1cf, main at the merge of #605 (#604 town loop). Ships borg_plays_risky FALSE. harness/borg.txt c6afd905..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

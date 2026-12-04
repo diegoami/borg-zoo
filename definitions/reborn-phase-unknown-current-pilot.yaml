@@ -4,7 +4,7 @@ question: Does disabling the unseen-grid veto change Phase Door outcomes with ne
 tier: pilot
 specimen:
   name: 4.2.6-reborn-rust-trackp-137b6c44
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 137b6c44f666626d66fccd7a32259dea12ee0ee2
   label: "Track P 137b6c44 (#1368 lightless settle merge), shipped borg-rs core."
   scary_lists:
@@ -31,5 +31,5 @@ prespecified: |
   as named diagnostics on their original build, and report any
   current-build reproductions separately.
   Keep the exploration settings fixed in both arms. This is a pilot
-  gate for borg-reborn-rs #1073. A population decision requires a
+  gate for Parametrized-Borg #1073. A population decision requires a
   later gate and an owner-approved paired suite.

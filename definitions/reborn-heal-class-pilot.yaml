@@ -1,4 +1,4 @@
-# borg-zoo#225: borg-reborn-rs#487's healing by class, real-HP reserve and Shovel gate (5 arms), pilot.
+# borg-zoo#225: Parametrized-Borg#487's healing by class, real-HP reserve and Shovel gate (5 arms), pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-heal-class-pilot.yaml
 name: reborn-heal-class-pilot
 issue: 225
@@ -7,11 +7,11 @@ tier: pilot            # classes-18: 9 classes x 2 seeds
 
 specimen:
   name: 4.2.6-reborn-rust-main-a8ac685a
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: a8ac685a2c90b412971fedd90d98b783b7f70380
   source: https://github.com/diegoami/borg-zoo/issues/225
   label: >-
-    borg-reborn-rs a8ac685a, main at the merge of #513 (#487): healing curve scale and reserve per class, the reserve
+    Parametrized-Borg a8ac685a, main at the merge of #513 (#487): healing curve scale and reserve per class, the reserve
     counted in real HP, and town_digger_min_gold. Also has #511 (cornered mode) and #514 (scary by damage) at their
     shipped values. Source-hash rust 197da47f2d80...; harness/borg.txt 3d70d60a... (borg-rs core, no plan).
   plans:
@@ -77,7 +77,7 @@ arms:
 
 control: [ctl]
 owner_authorization: >-
-  2026-11-17: requested from borg-reborn-rs by the owner (borg-zoo#225): a pilot of #487's healing-by-class, real-HP
+  2026-11-17: requested from Parametrized-Borg by the owner (borg-zoo#225): a pilot of #487's healing-by-class, real-HP
   reserve and Shovel settings, 5 arms on classes-18. Small and larger only after the gate and the owner (RULES 14, 16).
 
 prespecified: |

@@ -36,9 +36,9 @@ Read at the zoo's harness pin `9ca98661` (and unchanged at better-borg-c
 | Borg RNG | `borg_rand_local` is logged in every state line but not saved. A fresh `borg_init` sets it with `randint1()` **from the game RNG**, so a fresh-Borg restart consumes a game RNG draw that an uninterrupted run would not |
 | Calendar | System clock, recorded per run. `mon-make.c` allows seasonal monsters only on **24–26 December** (local time). A game that crosses that window plays differently depending on the wall-clock date |
 
-### borg-rs and borg-reborn-rs: the `borgh` frontend
+### borg-rs and Parametrized-Borg: the `borgh` frontend
 
-Read at borg-reborn-rs `ec9058d1` (`engine/frontend/main-borgh.c`,
+Read at Parametrized-Borg `ec9058d1` (`engine/frontend/main-borgh.c`,
 `harness/run.sh`).
 
 | Need | Today |
@@ -49,7 +49,7 @@ Read at borg-reborn-rs `ec9058d1` (`engine/frontend/main-borgh.c`,
 | Final saves | `-save-living-on-stop`, `-save-on-stop`, `-save-final-state` |
 | Calendar | `run.sh` fixes `TZ=UTC` and the locale; the date itself is the runner's clock |
 | Rust Borg memory | Not restored. The Rust Borg's knowledge, world and danger types derive serde `Serialize` (used for traces), which suggests serialising its memory is feasible; no restore entry point was found |
-| Plan state | The errands-plan proof of concept (borg-reborn-rs#305, PR #308) adds plan bytes, selected class and phase, cancellation and owner state, loop target and direction, town-detour state and pending decisions. All of these must be in the checkpoint ([comment on #114](https://github.com/diegoami/borg-zoo/issues/114)). The proof of concept refuses measured-harness plan runs until plan-aware identity exists |
+| Plan state | The errands-plan proof of concept (Parametrized-Borg#305, PR #308) adds plan bytes, selected class and phase, cancellation and owner state, loop target and direction, town-detour state and pending decisions. All of these must be in the checkpoint ([comment on #114](https://github.com/diegoami/borg-zoo/issues/114)). The proof of concept refuses measured-harness plan runs until plan-aware identity exists |
 | C Borg inside the reborn tree | Same as native C: no memory serialisation |
 
 ### Neo original and Neo forks: kind `neo-original`
@@ -93,7 +93,7 @@ The zoo does not change Borgs (zoo rule 1). Each item below is a change
 request, routed by the owner to the repository named.
 
 As of 2026-11-15 **no issue exists for saving or restoring the C or Rust
-Borg's memory.** [borg-reborn-rs#320](https://github.com/diegoami/borg-reborn-rs/issues/320)
+Borg's memory.** [Parametrized-Borg#320](https://github.com/diegoami/Parametrized-Borg/issues/320)
 lists it as part of its longer-run evaluation and points here. The Neo
 issues are in the Mandos audit above.
 
@@ -103,8 +103,8 @@ issues are in the Mandos audit above.
 | C2 | better-borg-c | A resume entry point: load save and RNG, check that the RNG state after load equals the one recorded at the checkpoint, and report it | Fresh-Borg restart now; exact continuation later |
 | C3 | better-borg-c | Serialise and restore the C Borg's memory and `borg_rand_local`, versioned. This is the large item: it touches most of `src/borg/` | Exact continuation of C specimens |
 | C4 | better-borg-c | Optional frozen calendar (for example running under libfaketime, or an observer hook for `time()`), recorded in the build or execution contract | Resume across days; reproducibility around 24–26 December |
-| R1 | borg-reborn-rs (and borg-rs if still measured) | Serialise and restore the Rust Borg's memory, plan and controller state, versioned; with a `-resume` that refuses a mismatched build, configuration or plan hash | Exact continuation of Rust specimens; plan-aware long runs (#320) |
-| R2 | borg-reborn-rs | A checkpoint manifest naming every file written and its hash | Atomic publication |
+| R1 | Parametrized-Borg (and borg-rs if still measured) | Serialise and restore the Rust Borg's memory, plan and controller state, versioned; with a `-resume` that refuses a mismatched build, configuration or plan hash | Exact continuation of Rust specimens; plan-aware long runs (#320) |
+| R2 | Parametrized-Borg | A checkpoint manifest naming every file written and its hash | Atomic publication |
 | N1 | Mandos | Checkpoint and resume in `zoo-run` (engine save, controller and Borg state), building on the parked mandos#130 and #26 | Mandos long runs. Lowest priority: no Neo long run is planned, and that work is parked |
 | N2 | neo-angband-borg-mod-tracker (toolkit `tools/zoo`) | Checkpoint and resume in the fork's runner, for the neo-original specimens | Neo-fork long runs. Deferred for the same reason |
 
@@ -185,7 +185,7 @@ and one with a single extra game-RNG draw must not.
    at some checkpoint of a passing B run. Each field has a typed predicate
    for what exercising it means: each meaningful value, including valid
    `false`, zero and enum values, and each transition the controller can be
-   in the middle of. Generic truthiness does not count. For borg-reborn-rs with plans
+   in the middle of. Generic truthiness does not count. For Parametrized-Borg with plans
    that means at least: each selected class and phase, a phase boundary,
    cancellation and owner state, both loop directions, a pending Recall or
    town recovery, and a pending decision. Random seeds may never reach some
@@ -205,7 +205,7 @@ labels long runs on that adapter as forks, or waits for the change request.
 
 ## Recommended order
 
-1. **borg-reborn-rs first.** It already has checkpoints at intervals, load
+1. **Parametrized-Borg first.** It already has checkpoints at intervals, load
    with the save's RNG, exact stops and a CI load check. It needs R1 (Borg
    and plan state) for exact continuation, and it is where the owner wants
    long, plan-aware runs (#320).

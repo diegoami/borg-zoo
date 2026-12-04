@@ -60,7 +60,7 @@ The initial validation run44045219309 is retained separately. It exposed the mis
 
 ## Run one case with a specific Borg
 
-[Cemetery’s executable guide](https://github.com/diegoami/borg-cemetery/blob/evidence/paired-smoke-validation/docs/RUN-A-SCENARIO.md) gives the exact source/tool/artifact setup and single-case command. It supports compatible `borg-reborn-rs` builds using the reborn or borg-rs controller. The guide is in Cemetery with the saves and native code; Zoo owns this comparison and dashboard presentation.
+[Cemetery’s executable guide](https://github.com/diegoami/borg-cemetery/blob/evidence/paired-smoke-validation/docs/RUN-A-SCENARIO.md) gives the exact source/tool/artifact setup and single-case command. It supports compatible `Parametrized-Borg` builds using the reborn or borg-rs controller. The guide is in Cemetery with the saves and native code; Zoo owns this comparison and dashboard presentation.
 
 Example: level1 Druid `c2-r2-s1020000-i000` in bank shard000. Run `scripts/single_encounter.py` with the selected source commit/core and, for speed30, the retained complete borg.txt and errands file. The same executable binary and configuration were actually tested locally: key and state streams match the Zoo run; messages differ only in the diagnostic’s absolute run-root path and match after explicit normalization. Both raw hashes are retained.
 

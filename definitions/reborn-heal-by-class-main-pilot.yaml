@@ -1,4 +1,4 @@
-# borg-zoo#265: the healing settings by class (borg-reborn-rs#487's class files), pilot; owner request 2026-11-18.
+# borg-zoo#265: the healing settings by class (Parametrized-Borg#487's class files), pilot; owner request 2026-11-18.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-heal-by-class-main-pilot.yaml
 #
 # Each _<class> override acts on that class only, so one arm can move every class's value one step at once
@@ -7,15 +7,15 @@
 name: reborn-heal-by-class-main-pilot
 issue: 265
 question: >-
-  On borg-reborn-rs main 38858846, does each class do better with its shipped healing curve and reserve than with half
+  On Parametrized-Borg main 38858846, does each class do better with its shipped healing curve and reserve than with half
   or one and a half times either value, or than with the common values (class files off)?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-38858846
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 388588468bfe91b2a8f84b38599813f2acfed64e
-  label: "borg-reborn-rs 38858846, main at the merge of #607 (#606: borg-rs is the default core). Ships the same healing class values as 4a482c58 (curve/reserve Warrior 50/100, Mage 150/300, Druid 125/250, Priest 125/250, Necromancer 150/300, Paladin 75/150, Rogue 100/200, Ranger 100/200, Blackguard 75/150; common reserve 100, curve 125). harness/borg.txt 3ce9ae4f..."
+  label: "Parametrized-Borg 38858846, main at the merge of #607 (#606: borg-rs is the default core). Ships the same healing class values as 4a482c58 (curve/reserve Warrior 50/100, Mage 150/300, Druid 125/250, Priest 125/250, Necromancer 150/300, Paladin 75/150, Rogue 100/200, Ranger 100/200, Blackguard 75/150; common reserve 100, curve 125). harness/borg.txt 3ce9ae4f..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

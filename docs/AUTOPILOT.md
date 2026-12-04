@@ -1,6 +1,6 @@
-# Automatic pilots for borg-reborn-rs pull requests (borg-zoo#827)
+# Automatic pilots for Parametrized-Borg pull requests (borg-zoo#827)
 
-A [borg-reborn-rs](https://github.com/diegoami/borg-reborn-rs) pull request
+A [Parametrized-Borg](https://github.com/diegoami/Parametrized-Borg) pull request
 into `track-p` that carries the label **`zoo-pilot`** gets the zoo's standard
 paired pilot, with no request issue, no definition pull request and no zoo
 session:
@@ -97,12 +97,12 @@ and given up after 5 for that head; a new push is a new head.
 |---|---|---|
 | label | `zoo-pilot` | repository variable `AUTOPILOT_LABEL` |
 | size and suite | `classes-1800-verysmall`, 45 starts, 100,000 turns, 3 shards per specimen | shards: variable `AUTOPILOT_SHARDS`; suite: `TIER` in `zoo/autopilot.py` (a larger tier is the owner's call, RULES 14) |
-| pilots at once | 1 (about 8 jobs at once: 6 run jobs, 2 builds; the shared slot count is unmeasured, 36 jobs have run at once, see diegoami/borg-reborn-rs#1437) | variable `AUTOPILOT_MAX` |
-| where the result goes | tracking issue in borg-zoo; also the pull request if `ZOO_PILOT_COMMENT_TOKEN` exists | the secret: a fine-grained token with Issues and Pull requests write on `diegoami/borg-reborn-rs`; **the owner creates it**, no code change follows |
-| `exp/**` commits | not piloted: only pull requests into `track-p` | borg-reborn-rs#1424 is CI only for now |
+| pilots at once | 1 (about 8 jobs at once: 6 run jobs, 2 builds; the shared slot count is unmeasured, 36 jobs have run at once, see diegoami/Parametrized-Borg#1437) | variable `AUTOPILOT_MAX` |
+| where the result goes | tracking issue in borg-zoo; also the pull request if `ZOO_PILOT_COMMENT_TOKEN` exists | the secret: a fine-grained token with Issues and Pull requests write on `diegoami/Parametrized-Borg`; **the owner creates it**, no code change follows |
+| `exp/**` commits | not piloted: only pull requests into `track-p` | Parametrized-Borg#1424 is CI only for now |
 
 Variables are under Settings > Secrets and variables > Actions > Variables of
-borg-zoo. The label `zoo-pilot` has to exist in borg-reborn-rs.
+borg-zoo. The label `zoo-pilot` has to exist in Parametrized-Borg.
 
 ## Looking at it
 
@@ -115,5 +115,5 @@ gh workflow run auto-pilot.yml -R diegoami/borg-zoo     # start a scan now
 --conclusion success --results RESULTS --dry-run` prints the comment a
 finished run would get.
 
-Runner contention with borg-reborn-rs's own CI is tracked in
-diegoami/borg-reborn-rs#1437; one pilot at a time keeps the zoo's share small.
+Runner contention with Parametrized-Borg's own CI is tracked in
+diegoami/Parametrized-Borg#1437; one pilot at a time keeps the zoo's share small.

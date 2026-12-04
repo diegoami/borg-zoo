@@ -1,4 +1,4 @@
-# borg-zoo#526: calibrate town_phase_reserve (borg-reborn-rs #761, PR #778 merged); owner 2026-11-20: important.
+# borg-zoo#526: calibrate town_phase_reserve (Parametrized-Borg #761, PR #778 merged); owner 2026-11-20: important.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-phase-reserve-pilot.yaml
 #
 # town_phase_reserve = how many Phase Door scrolls the town planner values as a requirement on top of the curve, each
@@ -8,15 +8,15 @@
 name: reborn-phase-reserve-pilot
 issue: 526
 question: >-
-  On borg-reborn-rs main d745d9fc, how many Phase Door scrolls should the town buy first (town_phase_reserve 1, 2, 3)
+  On Parametrized-Borg main d745d9fc, how many Phase Door scrolls should the town buy first (town_phase_reserve 1, 2, 3)
   and how much should each be worth (town_phase_reserve_percent 50, 100, 200, 400), against the shipped reserve 0?
 tier: pilot            # classes-18, 100,000 turns; a small tier of the arms that lead, and the Rangers, after the gate and the owner
 
 specimen:
   name: 4.2.6-reborn-rust-main-d745d9fc
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: d745d9fcb213ad6a0af3690caef61066d64384af
-  label: "borg-reborn-rs main d745d9fc (PR #778 merged: town_phase_reserve, floor pickup, unseen/food/light percents; all shipped off or 100)."
+  label: "Parametrized-Borg main d745d9fc (PR #778 merged: town_phase_reserve, floor pickup, unseen/food/light percents; all shipped off or 100)."
   scary_lists:
     scary_monsters.txt: 6ed446867c02c7dda00cfd79147e433a8810212eeb8dc129e608c4f3211c666d
 

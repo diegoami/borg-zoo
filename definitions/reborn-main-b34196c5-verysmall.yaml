@@ -3,16 +3,16 @@
 name: reborn-main-b34196c5-verysmall
 issue: 645
 question: >-
-  What do the borg-rs core and shipped settings of borg-reborn-rs main at b34196c5 do over classes-1800's verysmall slice (45 starts,
+  What do the borg-rs core and shipped settings of Parametrized-Borg main at b34196c5 do over classes-1800's verysmall slice (45 starts,
   100,000 turns)? A baseline of the main line: a description, not a comparison.
 tier: verysmall
 pilot: true            # first run of this arm on this specimen (RULES 16)
 
 specimen:
   name: 4.2.6-reborn-rust-main-b34196c5
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: b34196c5296087dd4eaeb7acc2eebf52bf41f5f7
-  label: "borg-reborn-rs LINE main, head b34196c5 on 2026-11-22 (#900 cursed-torch fix merged; 14 commits ahead of the merge base f57499d0 with track-p, which it does not contain: main does not have #864/#873/#868/#875/#888/#892/#905); shipped harness/borg.txt dd21cc3e..., scary_monsters.txt e0e29381..., borg-rs core."
+  label: "Parametrized-Borg LINE main, head b34196c5 on 2026-11-22 (#900 cursed-torch fix merged; 14 commits ahead of the merge base f57499d0 with track-p, which it does not contain: main does not have #864/#873/#868/#875/#888/#892/#905); shipped harness/borg.txt dd21cc3e..., scary_monsters.txt e0e29381..., borg-rs core."
   scary_lists:
     scary_monsters.txt: e0e293814e8ed9c2f3a5f0af809f479e854878e5d0eaedea37b671dd1b20f5a8
 

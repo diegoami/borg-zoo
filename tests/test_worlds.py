@@ -1,4 +1,4 @@
-"""borg-rs worlds (borg-zoo#482, borg-reborn-rs #704): pinned world configs,
+"""borg-rs worlds (borg-zoo#482, Parametrized-Borg #704): pinned world configs,
 the world's data made per cell, and the borg_world key kept from the Borg."""
 import tempfile
 import unittest
@@ -155,7 +155,7 @@ class WorldsFromPlanTest(unittest.TestCase):
         control = builds['4.2.6-reborn-rust-trackp-ea2e855d-tx8']
         candidate = builds['4.2.6-reborn-rust-trackp-1711-9c0a3865']
         self.assertEqual(control['worlds_ref'], candidate['ref'])
-        self.assertEqual(control['worlds_repository'], 'diegoami/borg-reborn-rs')
+        self.assertEqual(control['worlds_repository'], 'diegoami/Parametrized-Borg')
         self.assertEqual((candidate['worlds_repository'], candidate['worlds_ref']), ('', ''))
         specimens = cat['specimens']['specimens']
         self.assertEqual(specimens['4.2.6-reborn-rust-trackp-ea2e855d-tx8']['worlds'],

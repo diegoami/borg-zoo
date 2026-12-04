@@ -3,7 +3,7 @@
 name: reborn-shipcheck-b895-pilot
 issue: 480
 question: >-
-  On borg-reborn-rs main b895e352 (engine 574b618c), do the switches main ships on (throws rated as melee, storing at
+  On Parametrized-Borg main b895e352 (engine 574b618c), do the switches main ships on (throws rated as melee, storing at
   home only when overweight) and off (no detection below CL10, ranged against immobile attackers) earn their shipped
   values?
 suites: [classes-1800-small]
@@ -11,9 +11,9 @@ pilot: true   # starts 1-90 (RULES 16, 2026-11-20: shipped main has no death on 
 
 specimen:
   name: 4.2.6-reborn-rust-main-b895e352
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: b895e3522118ebc43f179e28fd94f27729513a75
-  label: "borg-reborn-rs main b895e352 (#718 merge), on upstream Angband 574b618c (#730). Ships attack_throw_as_melee 1, town_store_only_overweight 1, detection min level 0 (#728), recall wait-as-usual 1. Tree 0ecad179; harness/borg.txt 315a4bd7..."
+  label: "Parametrized-Borg main b895e352 (#718 merge), on upstream Angband 574b618c (#730). Ships attack_throw_as_melee 1, town_store_only_overweight 1, detection min level 0 (#728), recall wait-as-usual 1. Tree 0ecad179; harness/borg.txt 315a4bd7..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

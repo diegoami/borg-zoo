@@ -7,11 +7,11 @@ tier: medium           # classes-1800-medium: starts 91-360, 270 per arm
 
 specimen:
   name: 4.2.6-reborn-rust-speed-fight
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 193d9076747cd5c52e1fe1f6ea314570d8f3873a
   source: https://github.com/diegoami/borg-zoo/issues/170
   label: >-
-    borg-reborn-rs 193d9076, main at the merge of #471 (borg-zoo#170). Adds, over f02cd294 (4.2.6-reborn-rust-heal):
+    Parametrized-Borg 193d9076, main at the merge of #471 (borg-zoo#170). Adds, over f02cd294 (4.2.6-reborn-rust-heal):
     #469 attack_speed_fight_danger_tenths (default 0 = off), #452 Potions of Speed hoarded, #464 a game's start
     leaves out borg.txt and flags. Source-hash rust 6448d51d3fa5...; harness/borg.txt 88296dd1... and both
     max-depth plans unchanged since f02cd294.

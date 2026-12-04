@@ -1,9 +1,9 @@
-# borg-zoo#712 (scenario of #677 for the switches of #654, plus borg-reborn-rs #964): the immobile-toucher switches in the jelly worlds, ea4e8534, pilot.
+# borg-zoo#712 (scenario of #677 for the switches of #654, plus Parametrized-Borg #964): the immobile-toucher switches in the jelly worlds, ea4e8534, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-jelly-worlds-pilot.yaml
 name: reborn-jelly-worlds-pilot
 issue: 712
 question: >-
-  In the jellies-x4 and jellies-x8 worlds on borg-reborn-rs ea4e8534 (track-p 57d47863, with #964 and #965-#968 merged and every switch shipped 0),
+  In the jellies-x4 and jellies-x8 worlds on Parametrized-Borg ea4e8534 (track-p 57d47863, with #964 and #965-#968 merged and every switch shipped 0),
   do the switches written for the white-jelly deaths save the games where an immobile toucher stands beside the Borg's route, which the normal world
   shows only rarely? The arms: the stair route keeps off a retreat's square (#964, hold), the retreat breaker with back-aways (#1023, osc-ba), both
   together (hold-osc), the reach-free stair route (#931, reach), the escape before the retreat when poisoned without a cure (#934, poison), and the
@@ -12,9 +12,9 @@ tier: pilot            # classes-18, 100,000 turns, both worlds (RULES 21); the 
 
 specimen:
   name: 4.2.6-reborn-rust-jelly-worlds-ea4e8534
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: ea4e8534b745efb1ffb53288003da0e45be34b99
-  label: "borg-reborn-rs claude/youthful-knuth-mqj0h9 ea4e8534 (tree = track-p 57d47863 with #964-#968 merged, every switch shipped 0, plus the jellies-x4 and jellies-x8 worlds pinned, RULES 21); harness/borg.txt 943e1742..., scary_monsters.txt 5a4ec4b6..."
+  label: "Parametrized-Borg claude/youthful-knuth-mqj0h9 ea4e8534 (tree = track-p 57d47863 with #964-#968 merged, every switch shipped 0, plus the jellies-x4 and jellies-x8 worlds pinned, RULES 21); harness/borg.txt 943e1742..., scary_monsters.txt 5a4ec4b6..."
   scary_lists:
     scary_monsters.txt: 5a4ec4b6221f2487d19bd3146c9c36ed7e3a619b1bf9d14dbd9a8f14ba187690
   worlds:
@@ -43,13 +43,13 @@ arms:
   all-x4: {borg_world: jellies-x4, borg_param_caution_stairs_immobile_reach: 1, borg_param_caution_retreat_oscillation_limit: 3, borg_param_caution_retreat_oscillation_backaway: 1, borg_param_caution_retreat_immobile_kill_turns: 3, borg_param_caution_poisoned_no_cure_retreat_hp_percent: 75}
 control: [ctl-x8]
 owner_authorization: >-
-  2026-11-23: borg-reborn-rs owner, "we need the ZOO" (release of #712's hold) and "yeah dispatch to zoo" (borg-zoo#712; the pilot only, later
+  2026-11-23: Parametrized-Borg owner, "we need the ZOO" (release of #712's hold) and "yeah dispatch to zoo" (borg-zoo#712; the pilot only, later
   tiers after the gate and the owner).
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-23, before any game of this build was played in these worlds (borg-zoo#712, scenario of #677; borg-reborn-rs #931, #932/#964, #1023,
+  Fixed 2026-11-23, before any game of this build was played in these worlds (borg-zoo#712, scenario of #677; Parametrized-Borg #931, #932/#964, #1023,
   #933, #934; RULES 21). Seven arms, the requester's short list (ctl = shipped, every switch 0; hold = caution_retreat_reentry_ticks 128; oscba =
   caution_retreat_oscillation_limit 3 with _backaway 1; holdosc = hold and oscba; reach = caution_stairs_immobile_reach 1, its detour limit
   caution_stairs_immobile_reach_extra_steps at the shipped 20; poison = caution_poisoned_no_cure_retreat_hp_percent 75; all = reach, oscba,

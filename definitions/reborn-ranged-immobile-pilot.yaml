@@ -1,15 +1,15 @@
-# borg-zoo#426: pilot requested by borg-reborn-rs, definition as given in the issue.
+# borg-zoo#426: pilot requested by Parametrized-Borg, definition as given in the issue.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-ranged-immobile-pilot.yaml
 name: reborn-ranged-immobile-pilot
 issue: 426
-question: On borg-reborn-rs main 0d8b61d7, does stepping away from immobile attackers and not curing confusion next to them (caution_ranged_vs_immobile) save games or progress?
+question: On Parametrized-Borg main 0d8b61d7, does stepping away from immobile attackers and not curing confusion next to them (caution_ranged_vs_immobile) save games or progress?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-0d8b61d7
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 0d8b61d77992f2b4fc690d5eba0296b97d92b491
-  label: "borg-reborn-rs main 0d8b61d7 (#659 merged: caution_ranged_vs_immobile, shipped 0; #664, #654, #668). Source-hash rust 3498b38b...; harness/borg.txt 5b3ea486..."
+  label: "Parametrized-Borg main 0d8b61d7 (#659 merged: caution_ranged_vs_immobile, shipped 0; #664, #654, #668). Source-hash rust 3498b38b...; harness/borg.txt 5b3ea486..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -27,12 +27,12 @@ arms:
   step: {borg_param_caution_ranged_vs_immobile: 1}
 control: [ctl]
 owner_authorization: >-
-  2026-11-19: requested by the borg-reborn-rs owner in this issue; the owner of the zoo said "do all them" to the proposed pilots. Pilot first (RULES 16).
+  2026-11-19: requested by the Parametrized-Borg owner in this issue; the owner of the zoo said "do all them" to the proposed pilots. Pilot first (RULES 16).
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-19, before any zoo result was read (borg-reborn-rs#646, PR #659). Pilot (RULES 16); larger tiers
+  Fixed 2026-11-19, before any zoo result was read (Parametrized-Borg#646, PR #659). Pilot (RULES 16); larger tiers
   only after this gate and the owner. ctl is the shipped configuration (the switch off).
   Gate:
   - no config_error; one binary; each arm's value in borg.txt and in params-core.json of the death replays;

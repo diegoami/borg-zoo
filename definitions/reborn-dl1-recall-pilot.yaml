@@ -1,15 +1,15 @@
-# borg-zoo#267: borg-reborn-rs#557/#565, no flight Recall on DL1 (caution_flee_recall_gate_below_depth 0, 1, 2), pilot; copied from the run request.
+# borg-zoo#267: Parametrized-Borg#557/#565, no flight Recall on DL1 (caution_flee_recall_gate_below_depth 0, 1, 2), pilot; copied from the run request.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-dl1-recall-pilot.yaml
 name: reborn-dl1-recall-pilot
 issue: 267
-question: On borg-reborn-rs main 68cf9eb5, does keeping the flight Recall off DL1 (caution_flee_recall_gate_below_depth 2, shipped) save or cost games against C's Recall at every depth (0), and is 1 the no-op the code says it is?
+question: On Parametrized-Borg main 68cf9eb5, does keeping the flight Recall off DL1 (caution_flee_recall_gate_below_depth 2, shipped) save or cost games against C's Recall at every depth (0), and is 1 the no-op the code says it is?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-68cf9eb5
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 68cf9eb5430802e1dd80f2ea32b10b0975cdfb87
-  label: "borg-reborn-rs 68cf9eb5, main at the merge of #565 (#557): caution_flee_recall_gate_below_depth compiled 0, shipped 2; caution_flee_recall shipped 1. Source-hash rust 1845648a...; harness/borg.txt f04fbcb6..."
+  label: "Parametrized-Borg 68cf9eb5, main at the merge of #565 (#557): caution_flee_recall_gate_below_depth compiled 0, shipped 2; caution_flee_recall shipped 1. Source-hash rust 1845648a...; harness/borg.txt f04fbcb6..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -32,7 +32,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-18, before any zoo result was read (borg-reborn-rs#557, #565). Pilot (RULES 16); small and larger
+  Fixed 2026-11-18, before any zoo result was read (Parametrized-Borg#557, #565). Pilot (RULES 16); small and larger
   only after this gate and the owner. d0 is C's flight Recall at every depth; d2 is the shipped default (no flight
   Recall on DL1 without 5 known breeders or 3 awake monsters that can move within 6 grids); d1 is a no-op by
   construction (the town never asks) and must play keys identical to d0 in every cell.

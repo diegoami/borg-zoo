@@ -1,12 +1,12 @@
 # borg-zoo#401: screen of untested town-planner settings on main 3ba17e2c, lower and higher; pilot only.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-untested-town-pilot.yaml
 #
-# Settings no experiment on a borg-reborn-rs specimen has changed, with borg.txt's "Impact" comment above 0;
+# Settings no experiment on a Parametrized-Borg specimen has changed, with borg.txt's "Impact" comment above 0;
 # the companion screen is reborn-untested-caution-pilot. Values: half and double the shipped value.
 name: reborn-untested-town-pilot
 issue: 401
 question: >-
-  On borg-reborn-rs main 3ba17e2c, which of the never-tested town planner settings (risk, power_scale, w_attack,
+  On Parametrized-Borg main 3ba17e2c, which of the never-tested town planner settings (risk, power_scale, w_attack,
   w_support, w_space, home_discount) change deaths or progress when halved or doubled?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
@@ -41,7 +41,7 @@ extra:
 prespecified: |
   Fixed 2026-11-19, before any result of these profiles was read. Pilot screen (RULES 16): direction only, no claim.
   borg.txt's own impact (games of 6 that change): risk 2000: 6; power_scale 80000: 5; w_attack 200: 6;
-  w_support 100: 6; w_space 50: 6; home_discount 1000: 6. None was ever changed on a borg-reborn-rs specimen.
+  w_support 100: 6; w_space 50: 6; home_discount 1000: 6. None was ever changed on a Parametrized-Borg specimen.
   Gate:
   - no config_error; one binary; each arm's value in its written borg.txt (and in the effective settings the cell records);
   - every cell ends in death, turn_cap or borg_stopped; frozen-turn bursts classified and key outliers listed;

@@ -1,15 +1,15 @@
-# borg-zoo#484: borg-reborn-rs main 94032140 with its shipped default settings (pilot).
+# borg-zoo#484: Parametrized-Borg main 94032140 with its shipped default settings (pilot).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-main-9403-defaults-pilot.yaml
 name: reborn-main-9403-defaults-pilot
 issue: 484
-question: What does borg-reborn-rs main 94032140, on the new engine, play with its shipped default settings?
+question: What does Parametrized-Borg main 94032140, on the new engine, play with its shipped default settings?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-94032140
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 940321402e05c6955a2720c7de4c40c5afde5a53
-  label: "borg-reborn-rs 94032140, main at the merge of #735 (#693 class values), on upstream Angband 574b618c (#730). Source-hash rust fe44e638...; harness/borg.txt 4282aaeb... (borg_reborn_core = borg-rs, no errand, no plan, scary_monsters.txt)."
+  label: "Parametrized-Borg 94032140, main at the merge of #735 (#693 class values), on upstream Angband 574b618c (#730). Source-hash rust fe44e638...; harness/borg.txt 4282aaeb... (borg_reborn_core = borg-rs, no errand, no plan, scary_monsters.txt)."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

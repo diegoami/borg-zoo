@@ -1,14 +1,14 @@
 ---
 name: rerun-suite
-description: Sanity-check borg-reborn-rs main (HEAD, its own default settings) on a frozen saved-encounter suite (Suite 1 = the balanced999 bank). Use when the owner asks to rerun the scenarios or the suite on the current or a given build, or to grow such a run to its next stage.
+description: Sanity-check Parametrized-Borg main (HEAD, its own default settings) on a frozen saved-encounter suite (Suite 1 = the balanced999 bank). Use when the owner asks to rerun the scenarios or the suite on the current or a given build, or to grow such a run to its next stage.
 ---
 
 # /rerun-suite [SUITE] [REF] [SETTINGS]
 
 This is a sanity check of the main branch, so keep it simple:
 - **SUITE:** `suite1-v1`.
-- **REF:** the current borg-reborn-rs `main` HEAD. Resolve it to a full SHA and say which.
-- **SETTINGS:** `stock`, meaning the commit's own `harness/borg.txt`, unchanged. Its defaults live in borg-reborn-rs, not in the Zoo; the snapshot is only a pinned copy. Override them with a profile only when the owner asks.
+- **REF:** the current Parametrized-Borg `main` HEAD. Resolve it to a full SHA and say which.
+- **SETTINGS:** `stock`, meaning the commit's own `harness/borg.txt`, unchanged. Its defaults live in Parametrized-Borg, not in the Zoo; the snapshot is only a pinned copy. Override them with a profile only when the owner asks.
 - **No other arms:** report the run alone. Compare it with another build only when the owner asks.
 
 The format and the gate are in `docs/SUITE-RUNS.md`. The suites are in `scenario-suites/`.
@@ -25,7 +25,7 @@ The format and the gate are in `docs/SUITE-RUNS.md`. The suites are in `scenario
    to qualify the bank.
 2. **Name the run** `suite1-reborn-<branch or label>-<sha8>-<stock|profile>`. Check that no
    `scenario-inputs/NAME` or `scenario-experiments/NAME.json` exists yet.
-3. **Freeze the inputs.** Use a clean detached worktree of borg-reborn-rs at the SHA, never
+3. **Freeze the inputs.** Use a clean detached worktree of Parametrized-Borg at the SHA, never
    the owner's checkout. Then run
    `python3 -m zoo.suite_runs snapshot --source <worktree> --name NAME [--profile P]`.
 4. **Write `definitions/NAME.yaml`** from the latest suite-run definition. Change the name,

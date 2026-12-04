@@ -1,19 +1,19 @@
-# borg-zoo#468: borg-reborn-rs#716 (PR #725), the Ranger's arrows past the soft cap; owner 2026-11-20.
+# borg-zoo#468: Parametrized-Borg#716 (PR #725), the Ranger's arrows past the soft cap; owner 2026-11-20.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-ranger-arrows-pilot.yaml
 # Only Rangers are played. Every arm keeps the soft cap of 50 but c (C, no cap) and varies the curve scale past it.
 name: reborn-ranger-arrows-pilot
 issue: 468
 question: >-
-  On borg-reborn-rs PR #725's head 9ffc7e8c, which scale of the Ranger's arrow curve past the soft cap of 50
+  On Parametrized-Borg PR #725's head 9ffc7e8c, which scale of the Ranger's arrow curve past the soft cap of 50
   (town_ranger_arrows_curve_scale_percent 25, 50, 75, 100) keeps fewer arrows without costing games, against C (no cap)?
 suites: [classes-1800-small-rangers]
 pilot: true   # the 10 Ranger starts of classes-1800-small
 
 specimen:
   name: 4.2.6-reborn-rust-pr725-9ffc7e8c
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 9ffc7e8ca53f3507563a366c44c898d5a8f3707b
-  label: "borg-reborn-rs 9ffc7e8c, head of PR #725 (#716 with #712, unmerged; contains main 653f60ba): the Ranger's arrow reserve as a soft cap (town_ranger_arrows_max 50) then C's curve scaled by town_ranger_arrows_curve_scale_percent (50), both for the Ranger only; #712's thrown oil, off for the Ranger."
+  label: "Parametrized-Borg 9ffc7e8c, head of PR #725 (#716 with #712, unmerged; contains main 653f60ba): the Ranger's arrow reserve as a soft cap (town_ranger_arrows_max 50) then C's curve scaled by town_ranger_arrows_curve_scale_percent (50), both for the Ranger only; #712's thrown oil, off for the Ranger."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -33,7 +33,7 @@ arms:
   s100: {borg_param_town_ranger_arrows_curve_scale_percent__ranger: 100}
 control: [c]
 owner_authorization: >-
-  2026-11-20: the owner said "let us do scale 50 then, and let us do experiment to calibrate it" on borg-reborn-rs#716.
+  2026-11-20: the owner said "let us do scale 50 then, and let us do experiment to calibrate it" on Parametrized-Borg#716.
 extra:
   retain_evidence: true
 

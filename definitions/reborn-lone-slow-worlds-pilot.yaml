@@ -3,7 +3,7 @@
 name: reborn-lone-slow-worlds-pilot
 issue: 678
 question: >-
-  In the breeders-x4 and breeders-x8 worlds on borg-reborn-rs 296adfbf (PR #891), do the switches of #878 (attack on sight on a lone slow monster
+  In the breeders-x4 and breeders-x8 worlds on Parametrized-Borg 296adfbf (PR #891), do the switches of #878 (attack on sight on a lone slow monster
   with the best ranged attack; the Phase Door verdict and the reserve spell read the danger without fear; no reserve cast that faints; the unseen-bump
   Phase only when fresh or dangerous; the breeder melee bonus 5) save the white worm mass games they were written for, where the normal world
   shows only a few such games? Each world has its own control.
@@ -11,9 +11,9 @@ tier: pilot            # classes-18, 100,000 turns, both worlds (RULES 21); the 
 
 specimen:
   name: 4.2.6-reborn-rust-lone-slow-worlds-296adfbf
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 296adfbf1dfaeab22b254b616654176a9f44e091
-  label: "borg-reborn-rs task/T878-attack-on-sight 296adfbf (PR #891; the build of reborn-lone-slow-pilot) with its breeders-x4 and breeders-x8 worlds pinned (RULES 21); harness/borg.txt 0e8a3be0..., scary_monsters.txt ff831d0a..."
+  label: "Parametrized-Borg task/T878-attack-on-sight 296adfbf (PR #891; the build of reborn-lone-slow-pilot) with its breeders-x4 and breeders-x8 worlds pinned (RULES 21); harness/borg.txt 0e8a3be0..., scary_monsters.txt ff831d0a..."
   scary_lists:
     scary_monsters.txt: ff831d0a309105a114631f1763aeba591c181f54a9d124988f331b7461df7ef1
   worlds:

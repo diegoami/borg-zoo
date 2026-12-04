@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-heal-outmatched-pilot.yaml
 name: reborn-heal-outmatched-pilot
 issue: 275
-question: On borg-reborn-rs main 92fafc61, how much HP should a hurt, outmatched Borg have lost before it drinks a cure potion instead of attacking (caution_heal_outmatched_min_loss 30, 40, 50 shipped, 60, 70), and does the rule help at all (off)?
+question: On Parametrized-Borg main 92fafc61, how much HP should a hurt, outmatched Borg have lost before it drinks a cure potion instead of attacking (caution_heal_outmatched_min_loss 30, 40, 50 shipped, 60, 70), and does the rule help at all (off)?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-92fafc61
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 92fafc610ddfbddaf3fc361a5637e41b4a548916
-  label: "borg-reborn-rs 92fafc61, main at the merge of #561 (#558 breeder hunt by class). Ships caution_heal_when_outmatched 1 (min_loss compiled 50). Source-hash rust 42252512...; harness/borg.txt 552454b6..."
+  label: "Parametrized-Borg 92fafc61, main at the merge of #561 (#558 breeder hunt by class). Ships caution_heal_when_outmatched 1 (min_loss compiled 50). Source-hash rust 42252512...; harness/borg.txt 552454b6..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

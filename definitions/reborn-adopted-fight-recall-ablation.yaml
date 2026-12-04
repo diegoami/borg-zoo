@@ -6,7 +6,7 @@ question: What does each adopted switch change relative to an explicit all-off c
 tier: pilot
 specimen:
   name: 4.2.6-reborn-rust-adopted-f827f844
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: f827f844649feff1b0426466bc8ddcee31b924ae
   label: "Owner-adopted categories/winning/Recall; compiled0 shipped1; population unconfirmed"
   plans:
@@ -38,7 +38,7 @@ arms:
   shipped: {}
 control: ['off']
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs owner (issue prepared from borg-reborn-rs, "prepare only; the owner schedules every
+  2026-11-20: Parametrized-Borg owner (issue prepared from Parametrized-Borg, "prepare only; the owner schedules every
   tier"); zoo owner, 2026-11-20: "yes, prepare 528's pilot" (a pilot only; no dispatch before the zoo owner says so).
 extra:
   retain_evidence: true

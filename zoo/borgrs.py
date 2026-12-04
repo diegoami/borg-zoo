@@ -26,7 +26,7 @@ Limits compared with the better-borg-c observer, recorded per cell:
   item values, only gear hashes, so it gives gold on hand, not a full net
   worth (inventory and equipment value).
 - a specimen with "plans": {NAME: sha256} ships those errands plans
-  (borg-reborn-rs harness/plans/NAME, borg-zoo#123). The build copies each
+  (Parametrized-Borg harness/plans/NAME, borg-zoo#123). The build copies each
   one, checked against its pinned hash, into the build's plans/; a profile
   setting borg_plan = NAME gets it as the cell's user/NAME, next to the
   borg.txt that names it, and the cell records the plan's sha256. Such a
@@ -36,13 +36,13 @@ Limits compared with the better-borg-c observer, recorded per cell:
   a stall. The cell also checks the core's copy of the loaded plan in the
   output directory, and records a frozen-turn loop (borg-rs#90) as a stall.
 - a specimen with "scary_lists": {NAME: sha256} ships those named scary
-  monster lists (borg-reborn-rs harness/NAME, #518, borg-zoo#228) the same
+  monster lists (Parametrized-Borg harness/NAME, #518, borg-zoo#228) the same
   way: the build copies each, hash-checked, into the build's scary_lists/;
   a profile setting borg_scary_list = NAME gets it as the cell's user/NAME
   and the cell records {name, sha256}. A missing or invalid list stops the
   binary with exit 2 before play, a config_error.
 - a specimen with "worlds": {NAME: sha256} ships those world configs
-  (borg-reborn-rs harness/worlds/NAME.txt, #704, borg-zoo#482): the build
+  (Parametrized-Borg harness/worlds/NAME.txt, #704, borg-zoo#482): the build
   copies each, hash-checked, with scripts/make-world.py into the build. A
   profile setting borg_world = NAME gets, per cell, the game data that tool
   makes from the build's lib/ in the cell's world/, passed with -dgamedata,
@@ -110,7 +110,7 @@ def first_turns_at_depth(states, marks=DEPTH_MARKS):
 
 # Character levels to report first_turn_at_level for: every level to 20 (borg-zoo#718).
 LEVEL_MARKS = tuple(range(2, 21))
-# Max HP marks for first_turn_at_max_hp (borg-zoo#718; borg-reborn-rs#1061's 25 HP stair-scum threshold).
+# Max HP marks for first_turn_at_max_hp (borg-zoo#718; Parametrized-Borg#1061's 25 HP stair-scum threshold).
 MAX_HP_MARKS = (15, 20, 25, 30, 40, 60)
 
 
@@ -175,7 +175,7 @@ def sha256(path):
 
 # The native core reads dozens of BORG_* environment variables and prefers
 # them to the run's borg.txt (BORG_CORE, BORG_ERRAND, BORG_ERRANDS_PLAN,
-# BORG_STOPSCARED, BORG_PARAM_*, ...; borg-reborn-rs docs/ZOO-INTERFACE.md);
+# BORG_STOPSCARED, BORG_PARAM_*, ...; Parametrized-Borg docs/ZOO-INTERFACE.md);
 # BORG_RUN_DIR also turns on core traces. A cell measures its files only, so
 # every inherited BORG_* variable is cleared; the adapter sets its own record
 # paths afterwards.
@@ -845,9 +845,9 @@ def run_cell(cell, build_dir, work, cat, keep=False):
         'error': error,
         'stall': stall_info,
         'source_sha256': (manifest.get('build_id') or {}).get('source_sha256'),
-        # The upstream Angband commit the build compiled (borg-zoo#473: borg-reborn-rs #730 moved it).
+        # The upstream Angband commit the build compiled (borg-zoo#473: Parametrized-Borg #730 moved it).
         'engine_upstream': (manifest.get('build_id') or {}).get('engine_upstream'),
-        # How the compiler orders the arguments of a call (borg-reborn-rs #855, 22224640): an `ltr` build plays other
+        # How the compiler orders the arguments of a call (Parametrized-Borg #855, 22224640): an `ltr` build plays other
         # games from the same seed. Absent in builds before that commit (they were built `rtl` on the GCC runners).
         'arg_order': (manifest.get('build_id') or {}).get('arg_order'),
         'binary_sha256': manifest.get('binary_sha256'), 'compiler': manifest.get('compiler'),

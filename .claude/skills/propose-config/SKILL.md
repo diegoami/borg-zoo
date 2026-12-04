@@ -1,20 +1,20 @@
 ---
 name: propose-config
-description: Propose changes to borg-reborn-rs's main configuration (the shipped harness/borg.txt) from what the zoo has measured - for each shipped setting, the evidence for its value against the alternatives tried, a recommendation (change, keep, needs confirmation) and the exact borg.txt lines, plus a ready-to-file borg-reborn-rs issue. Use when the owner asks what main should ship, which defaults to change, whether a tested flag should be turned on or off, or types /propose-config (optionally with a setting or an issue as focus).
+description: Propose changes to Parametrized-Borg's main configuration (the shipped harness/borg.txt) from what the zoo has measured - for each shipped setting, the evidence for its value against the alternatives tried, a recommendation (change, keep, needs confirmation) and the exact borg.txt lines, plus a ready-to-file Parametrized-Borg issue. Use when the owner asks what main should ship, which defaults to change, whether a tested flag should be turned on or off, or types /propose-config (optionally with a setting or an issue as focus).
 ---
 
 # /propose-config
 
-Propose what borg-reborn-rs `main` should ship in `harness/borg.txt`, from zoo evidence.
+Propose what Parametrized-Borg `main` should ship in `harness/borg.txt`, from zoo evidence.
 **Propose only.** The zoo does not change Borgs (RULES 1) and never edits another
 repository or its issues (RULES 2). The output is a proposal for the owner, plus an issue
-body for borg-reborn-rs that the owner files (or asks a borg-reborn-rs session to file).
+body for Parametrized-Borg that the owner files (or asks a Parametrized-Borg session to file).
 
 ## 1. What main ships now
 
 1. Find current main without touching any other session's checkout:
-   `gh api repos/diegoami/borg-reborn-rs/commits/main -q .sha`, then
-   `gh api "repos/diegoami/borg-reborn-rs/contents/harness/borg.txt?ref=SHA" -q .content | base64 -d`.
+   `gh api repos/diegoami/Parametrized-Borg/commits/main -q .sha`, then
+   `gh api "repos/diegoami/Parametrized-Borg/contents/harness/borg.txt?ref=SHA" -q .content | base64 -d`.
    Every non-comment `name = value` line is a shipped setting.
 2. For each `borg_param_*` line, the compiled default and its meaning are in
    `borg-core/src/params.rs` at that SHA (`NAME => (default, unit, min, max, source, "meaning")`).
@@ -97,9 +97,9 @@ End with "Kept, and why" (one line per shipped setting examined with no proposal
 "Not examined" (shipped settings with no zoo evidence at all, which are candidates for
 `/next-experiments`).
 
-## 5. The borg-reborn-rs issue
+## 5. The Parametrized-Borg issue
 
-Draft, do not file, an issue for diegoami/borg-reborn-rs:
+Draft, do not file, an issue for diegoami/Parametrized-Borg:
 - **Title:** `Shipped config from zoo evidence: <the changes, comma-separated>`.
 - **Body:** for each proposed change, the setting, current and proposed value, the grade, the
   zoo runs as links with the key figures, and the exact `harness/borg.txt` diff. Then the
@@ -107,5 +107,5 @@ Draft, do not file, an issue for diegoami/borg-reborn-rs:
   lands (RULES 16).
 
 Show it to the owner. File it only when the owner says so, and then through the owner or a
-borg-reborn-rs session: the zoo session does not open issues there (RULES 2). Post a short
+Parametrized-Borg session: the zoo session does not open issues there (RULES 2). Post a short
 pointer on the zoo issues the evidence came from.

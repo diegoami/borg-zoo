@@ -48,7 +48,7 @@ p about 7e-13), median CL at 100k 5 against 6.
   bounce lands on a *down* staircase), neither Borg ever found an up staircase on
   that level ("no up stairs found" 216 and 31 times since the arrival), and they died
   25 and 50 grids from the arrival grid. Whether those levels had an up staircase is
-  not established. This led to borg-reborn-rs #1711.
+  not established. This led to Parametrized-Borg #1711.
 
 ## Level-feeling flight on Track P 3916bf7f (#929, #930, 2026-12-02)
 
@@ -563,7 +563,7 @@ A fresh Rogue confirmation still needs the owner's endpoint and sizing.
 
 - **Max-depth plans × return settings, small tier: clean run, but the plan caps don't hold (borg-zoo#147).**
   `reborn-maxdepth-returns-small`, run 43925269890, 900 games on
-  `4.2.6-reborn-rust-maxdepth` (borg-reborn-rs `6d1bca10`: #440's max-depth plans
+  `4.2.6-reborn-rust-maxdepth` (Parametrized-Borg `6d1bca10`: #440's max-depth plans
   and #444's planner item values). Ten arms: two plans × return off / (4,2) /
   (4,1) / (3,2) / (3,1), as (unknown stacks, pack slack), all with the town
   planner; `classes-1800-small`.
@@ -625,17 +625,17 @@ A fresh Rogue confirmation still needs the owner's endpoint and sizing.
 - **No purchase command** appears among the Neo Borg's 3 million commands.
 - **The owner's own analysis** of the original-source benchmark, `originals-20261108-classes-1800`, studies these patterns with full evidence. It's in PR #28 (issue #25): the Druid book-throw loss, the supply gap and early hazards. It is the authority on causes; this table only shows the pattern.
 
-## Rust Borg: borg-reborn-rs (#128, #183)
+## Rust Borg: Parametrized-Borg (#128, #183)
 
 **The reborn Rust Borg does not leave dungeon level 1 on `classes-1800`, and the #183 guard roughly doubles its deaths.** Arms A (`3113c2e2`, guard off, run 43501324055) and B (`5f626d17`, guard on, run 43501327741), both through `harness/build.sh` with the defaults profile; control `angband-e473-original` (run 43024245702). Full tables, intervals and the margin question: [reports/reborn-g1-classes-1800/REPORT.md](../reports/reborn-g1-classes-1800/REPORT.md).
 - **Primary endpoint (reach DL5 by 100,000 turns):** 0/1,800 for A and for B, 6.9% (124/1,800) for the control. B - control = -6.9 points (95% -8.1 to -5.7): not non-inferior at 5 points, non-inferior overall at 10 (the margin stored with the run); Warrior, Rogue and Ranger fail both.
 - **#183:** B dies in 503 of 1,800 games against 245 for A (McNemar p < 0.0001), mostly Mage, Necromancer, Druid, Ranger and Priest, at level 2 on DL1 (median turn 10,807). The caveat is that both arms play almost entirely on DL1; the guard's effect on a Borg that dives was not measured.
 
-**#181, borg-reborn-rs main fdaf18e5 with its shipped defaults (pilot, run 44071581589, 18 games): 3 deaths, no unknown-item use.** Specimen `4.2.6-reborn-rust-main-fdaf18e5` (main at #480's merge, with #473; binary 3d0d6d93, source hash 258ccc77), one arm `reborn-shipped-defaults` with no settings: the shipped borg.txt sets the speed30 bundle, no plan. Gate passed: no config_error, one binary, the 18 `borg_param_*` lines and the trip settings in the written borg.txt with no `borg_plan`, no stalls, every cell death or turn_cap. The four sanity starts of the request match their local play hashes. Replayed (18/18 hashes match): no `unknown` quaff/read/eat notes and no Deep Descent read. There are 31 trip returns and 210 `no up stairs found, going down` notes (82 in Rogue 1502695781).
+**#181, Parametrized-Borg main fdaf18e5 with its shipped defaults (pilot, run 44071581589, 18 games): 3 deaths, no unknown-item use.** Specimen `4.2.6-reborn-rust-main-fdaf18e5` (main at #480's merge, with #473; binary 3d0d6d93, source hash 258ccc77), one arm `reborn-shipped-defaults` with no settings: the shipped borg.txt sets the speed30 bundle, no plan. Gate passed: no config_error, one binary, the 18 `borg_param_*` lines and the trip settings in the written borg.txt with no `borg_plan`, no stalls, every cell death or turn_cap. The four sanity starts of the request match their local play hashes. Replayed (18/18 hashes match): no `unknown` quaff/read/eat notes and no Deep Descent read. There are 31 trip returns and 210 `no up stairs found, going down` notes (82 in Rogue 1502695781).
 - **Outcomes:** 3/18 deaths (Blackguard 888896726 to a crow on DL2, Druid 102023799 to a rock lizard, Necromancer 300036923 to a wild cat), mean deepest DL 2.06, mean max level 4.61. The control of run 44054277431 on 193d9076 had 3/18, 2.22 and 4.94, but those are different games from the first turns, so this compares outcomes only.
 - **Death report:** [reports/reborn-main-defaults-pilot-deaths/README.md](../reports/reborn-main-defaults-pilot-deaths/README.md). The cornered Borgs fought in melee with oil, a sling or spell points unused.
 
-**#181, main fdaf18e5 shipped defaults (medium tier, run 44072424588, 270 games, starts 91-360; small skipped by the owner): fewer deaths than the 193d9076 control, and no game goes below DL4.** Gate passed: no config_error, one binary (3d0d6d93), the shipped settings and no `borg_plan` in all 99 distinct borg.txt files. One cell is `stalled`: Ranger 745617169, a frozen-turn loop of 1,084 keys at game turn 60,106 (as borg-reborn-rs#421); its observed outcome is turn_cap at max DL3. 22 games exceed twice the median of 10,195 keys.
+**#181, main fdaf18e5 shipped defaults (medium tier, run 44072424588, 270 games, starts 91-360; small skipped by the owner): fewer deaths than the 193d9076 control, and no game goes below DL4.** Gate passed: no config_error, one binary (3d0d6d93), the shipped settings and no `borg_plan` in all 99 distinct borg.txt files. One cell is `stalled`: Ranger 745617169, a frozen-turn loop of 1,084 keys at game turn 60,106 (as Parametrized-Borg#421); its observed outcome is turn_cap at max DL3. 22 games exceed twice the median of 10,195 keys.
 
 | Build (same starts and settings) | Deaths | Mean deepest DL | Reached DL5 | Deepest | Mean max level |
 |---|---|---|---|---|---|
@@ -676,7 +676,7 @@ A fresh Rogue confirmation still needs the owner's endpoint and sizing.
 - The control replays the speed30 x plan pilot's no-plan arm (run 44045223515) identically in 18/18 games.
 - **Deaths in the pilot** (local replay, 54/54 play hashes match CI): [reports/reborn-unknown-stacks-pilot-deaths/README.md](../reports/reborn-unknown-stacks-pilot-deaths/README.md). Where 2 or 3 split from 5, the split is a trip `return` for unknown items. With no up stair known, the Borg goes down instead (`no up stairs found, going down`). The unknown3 Ranger did this 16 times without reaching town.
 
-**#170, borg_trip_unknown_stacks 2-5 (small tier, run 44055270651, 360 games, starts 1-90): no value is distinguishable from 5.** Gate passed: no config_error, one binary (cdfee89a), every setting written (`borg_trip_unknown_stacks = N`) in all 360 borg.txt files, no plan loaded. One cell is flagged `stalled`: Ranger Half-Orc 1071405808 with unknown3, a frozen-turn loop of 1,085 keys at game turn 75,918 (as in borg-rs#90 / borg-reborn-rs#421). Its observed outcome is turn_cap at DL6, level 8. 17 games exceed twice the median of 9,956 keys.
+**#170, borg_trip_unknown_stacks 2-5 (small tier, run 44055270651, 360 games, starts 1-90): no value is distinguishable from 5.** Gate passed: no config_error, one binary (cdfee89a), every setting written (`borg_trip_unknown_stacks = N`) in all 360 borg.txt files, no plan loaded. One cell is flagged `stalled`: Ranger Half-Orc 1071405808 with unknown3, a frozen-turn loop of 1,085 keys at game turn 75,918 (as in borg-rs#90 / Parametrized-Borg#421). Its observed outcome is turn_cap at DL6, level 8. 17 games exceed twice the median of 9,956 keys.
 
 | unknown_stacks | Deaths | Mean deepest DL | Reached DL5 | Mean max level | Identical to 5 |
 |---|---|---|---|---|---|
@@ -701,12 +701,12 @@ A fresh Rogue confirmation still needs the owner's endpoint and sizing.
 - **Per class:** deaths are within one or two of each other in every class, except Warriors with 3 (8 against 4).
 - Lower values go slightly deeper (DL5 in 23, 19 and 18 games) without fewer deaths. The records hold no message logs, so trip returns that became descents are not counted here; that needs a replay (`python3 -m zoo.death_report`).
 
-**The heal + trip policy + attack preference bundle, with and without `errands_plan.txt` (#164).** borg-reborn-rs `f02cd294`, specimen `4.2.6-reborn-rust-heal`. Pilot (`classes-18`, run 43973026635, 72 cells) and small tier (`classes-1800-small`, 90 starts per arm, run 43977574813, 180 cells). Both passed their gates: no `config_error`, one binary, settings written, plan pins matching, no stalls.
+**The heal + trip policy + attack preference bundle, with and without `errands_plan.txt` (#164).** Parametrized-Borg `f02cd294`, specimen `4.2.6-reborn-rust-heal`. Pilot (`classes-18`, run 43973026635, 72 cells) and small tier (`classes-1800-small`, 90 starts per arm, run 43977574813, 180 cells). Both passed their gates: no `config_error`, one binary, settings written, plan pins matching, no stalls.
 - **Pilot, 4 arms of 18 starts:** deaths 4 (control, no plan), 3 (control, plan), 4 (bundle, no plan), 2 (bundle, plan). The two deaths of the last arm are in all four arms with the same keys. Saved in borg-cemetery#52.
 - **Small, bundle without and with the plan:** deaths 5/90 and 4/90 (95% ranges 2-12% and 2-11%), median max level 5 in both. Paired on the same start, the plan rescued 3 starts, newly killed 2 and both died in 2; play was identical in 46 of 90 starts. The mean deepest level was 2.42 without the plan and 2.21 with it.
 - **Reading:** the plan makes no detectable difference to the bundle at this size. This run has no neutral control arm, so it does not measure the bundle against the unchanged build (RULES 8); the only such comparison is the pilot's 18 starts (4 deaths each).
 
-**#183, Suite 1 on borg-reborn-rs main 7e08c920 with its own defaults (full, 999 saved encounters; runs 44107809205, 44108466606, 44108889978, 44109534305, 44110967531): 281 deaths, and one scenario cut off by the 5 s wall limit.** A sanity check of main: the commit's own `harness/borg.txt` (04dd52f7...), nothing overridden, reported alone. Every stage up to big passed its gate. The full stage collected all 999 cells, with no stopped cell.
+**#183, Suite 1 on Parametrized-Borg main 7e08c920 with its own defaults (full, 999 saved encounters; runs 44107809205, 44108466606, 44108889978, 44109534305, 44110967531): 281 deaths, and one scenario cut off by the 5 s wall limit.** A sanity check of main: the commit's own `harness/borg.txt` (04dd52f7...), nothing overridden, reported alone. Every stage up to big passed its gate. The full stage collected all 999 cells, with no stopped cell.
 - **Outcomes:** 281 deaths (28.1%), 717 survived the 2,000-turn horizon, 1 not finished.
 - **Deaths per class (of 111):** Warrior 23, Mage 25, Druid 46, Priest 26, Necromancer 35, Paladin 33, Rogue 33, Ranger 35, Blackguard 25.
 - **The unfinished scenario:** Rogue c6-r7-s1060140-i000 hit the 5 s wall at game turn 96,481 of 97,007. The game was fighting a breeding swarm of giant white lice (8,172 `Tracking a monster` notes). Replayed locally, it times out at 5 s every time; with a 60 s wall it reaches the horizon alive in 6.9 s. On the same save, speed30 (193d9076) needed 3.6 s and the reborn baseline 1.3 s. No other scenario took more than 1.7 s on 7e08c920. The archived record labels the cell `invalid_receipt`; the runner now labels such a cell `wall_timeout`.
@@ -715,7 +715,7 @@ A fresh Rogue confirmation still needs the owner's endpoint and sizing.
 
 **#224, cornered mode off vs on, all 1,800 starts of main 6101ca01 (run 44198028729, 3,600 games): a small effect, not significant.** The gate passed: one binary (259eb8a5), no config_error, the settings written in all 198 borg.txt files, nothing flagged. Deaths are 151 (8.4%, 7.2-9.8) off and 142 (7.9%, 6.7-9.2) on. On the same start, on rescues 21 and newly kills 12 (McNemar p = 0.16); 1,418 of 1,800 games are identical. Mean max level 4.91 / 4.93, DL5 reached 22 / 26, CL1-3 deaths 96 / 96. Melee classes gain most: Rogues 11 → 5, Warriors 5 → 1. Casters are unchanged or slightly worse (Priests 19 → 21, Blackguards 11 → 14). Both arms have the named list on; their deaths are close to the #227 named arm (148).
 
-**#225, borg-reborn-rs#487 healing by class and the digger gate (pilot, run 44173139346, 90 games on main a8ac685a).** The gate passed: one binary (012a06ed), no config_error, every line written, nothing flagged, and the four sanity hashes reproduced. Deaths: ctl 4, digger 4, heal 3, both (shipped) 2, speedres 2, of 18. The shipped healing cuts healing gold from 166-227 to 113-133 per game and moves it to ammunition and armour. The digger gate cuts Shovels from 12-17 to 5 per arm. No arm with the shipped healing bought a weapon. Unknown kinds are the largest spend everywhere (260-325 gold per game). Report: [reports/reborn-heal-class-pilot-deaths/README.md](../reports/reborn-heal-class-pilot-deaths/README.md).
+**#225, Parametrized-Borg#487 healing by class and the digger gate (pilot, run 44173139346, 90 games on main a8ac685a).** The gate passed: one binary (012a06ed), no config_error, every line written, nothing flagged, and the four sanity hashes reproduced. Deaths: ctl 4, digger 4, heal 3, both (shipped) 2, speedres 2, of 18. The shipped healing cuts healing gold from 166-227 to 113-133 per game and moves it to ammunition and armour. The digger gate cuts Shovels from 12-17 to 5 per arm. No arm with the shipped healing bought a weapon. Unknown kinds are the largest spend everywhere (260-325 gold per game). Report: [reports/reborn-heal-class-pilot-deaths/README.md](../reports/reborn-heal-class-pilot-deaths/README.md).
 
 **#227, scary rule on main a8ac685a: none vs C's named list vs damage 60% (pilot, run 44178676657, 54 games).** The gate passed: one binary (012a06ed), no config_error, both settings written, nothing flagged, and all 54 replays match CI. Deaths: no rule 4 (all at CL1-3); named list 3 (none at CL1-3, all at CL4-7); damage60 2 (both at CL2: a Necromancer to a small kobold and a Priest to Fang). The damage rule fires rarely (10 `Scary guy` notes in 18 games against 11,804 for the list) and plays like no rule in 15 of 18 games. The list costs about 0.6-0.9 character levels and triples the level bouncing. Report: [reports/reborn-scary-rule-pilot-deaths/README.md](../reports/reborn-scary-rule-pilot-deaths/README.md).
 
@@ -732,9 +732,9 @@ A fresh Rogue confirmation still needs the owner's endpoint and sizing.
   - Warriors 15 → 1, Rogues 14 → 5, Mages 48 → 23, Druids 51 → 26, Priests 46 → 22, Necromancers 39 → 21.
   - It costs about 0.9 character levels, 0.3 dungeon levels, and two thirds of the DL5 games (75 → 26).
 - **The damage rule plays like no rule.** At 60% it does in 1,504 of 1,800 games. At 40% it changes 1,135 games and lowers deaths by 2.3 points (p = 0.017). Against 60%, 40% rescues 149 and newly kills 119 (p = 0.08). Necromancers don't benefit from either threshold (39 / 37 / 43 deaths).
-- One development suite, so this is descriptive. The data-file list (#228, borg-reborn-rs#527) is the planned successor to the compiled list.
+- One development suite, so this is descriptive. The data-file list (#228, Parametrized-Borg#527) is the planned successor to the compiled list.
 
-**#216, borg-reborn-rs#503's two flags, 2×2 on main 233ef23e (pilot, run 44147930313, 72 games): turning off C's named scary list is what changes play.** The gate passed: no config_error, one binary (3f122aed), both flags written in every arm, no stalls or purchase bursts, and the request's four sanity hashes reproduced. Deaths: ctl (breeder_fight 0, scary_named 1) 1/18; fight (1,1) 1; nolist (0,0) 5; both (1,0, the shipped default) 4. With the list off, the `Scary guy on level.` notes vanish, down-then-up bounces fall from about 1,450 to 450, and mean max level rises from 5.0 to 5.7-5.8. Four starts die in both list-off arms, two of them at character level 1 against monsters on the old list. The breeder stand alone changes 10 of 18 games but no outcome. Report: [reports/reborn-breeder-scary-pilot-deaths/README.md](../reports/reborn-breeder-scary-pilot-deaths/README.md).
+**#216, Parametrized-Borg#503's two flags, 2×2 on main 233ef23e (pilot, run 44147930313, 72 games): turning off C's named scary list is what changes play.** The gate passed: no config_error, one binary (3f122aed), both flags written in every arm, no stalls or purchase bursts, and the request's four sanity hashes reproduced. Deaths: ctl (breeder_fight 0, scary_named 1) 1/18; fight (1,1) 1; nolist (0,0) 5; both (1,0, the shipped default) 4. With the list off, the `Scary guy on level.` notes vanish, down-then-up bounces fall from about 1,450 to 450, and mean max level rises from 5.0 to 5.7-5.8. Four starts die in both list-off arms, two of them at character level 1 against monsters on the old list. The breeder stand alone changes 10 of 18 games but no outcome. Report: [reports/reborn-breeder-scary-pilot-deaths/README.md](../reports/reborn-breeder-scary-pilot-deaths/README.md).
 
 **#216 small tier (run 44157865502, 360 games, starts 1-90): the pilot's pattern holds.** The gate passed: one binary, no config_error, both flags written, nothing flagged, and all 360 replays match CI. Deaths: ctl 9, fight 9, nolist 14, both (shipped) 11, of 90 each. Against ctl: nolist rescues 7 and newly kills 12 (p = 0.36); both rescues 7 and newly kills 9 (p = 0.80). With the named list off, mean max level rises from 4.8 to 5.6-5.7, down-then-up bounces fall to a third, and the `Scary guy` notes vanish. Necromancers die 0 times in ctl and 4 times with the list off, all at CL1 (Grip three times, a battle-scarred veteran once), and Priests die 1 time against 3. The breeder stand alone changes 38 games but no outcome. Report: [reports/reborn-breeder-scary-small-deaths/README.md](../reports/reborn-breeder-scary-small-deaths/README.md).
 
@@ -778,21 +778,21 @@ Lower values send the Borg back for unknown items more often. Each return brings
 - **#235, the #539 flight switches at full (run 44216738125, 7,200 games on 9ecbfd1e):** control 142/1,800 deaths; phase+ranged 133/1,799 (rescued 68, newly killed 60, p 0.54), stairs+ranged 133/1,799 (74/66, p 0.55), all three 147/1,799 (83/89, p 0.70). One unfinished cell per switch arm. No combination differs from the control.
 - **#240, the #544 breeder exit at distance 4/6/10 (small + medium, runs 44220465377 and 44220469487, starts 1-360 on 156c8e52):** control 28/360; d4 27, d6 29, d10 28, with 4-6 rescued and 4-6 newly killed per arm (p 1) and 265-277 of 360 games identical to the control. The exit rarely changes a game.
 - **#246, the #549 stair-scum threat flag (small + medium + big, runs 44238199598, 44238075961 and 44245072671, starts 1-900 on d9ff9808):** 68/900 against 67/900 with the flag, 4 rescued and 3 newly killed (p 1), 763 of 900 games identical. Main ships the flag on (fba1c6e0); the evidence does not distinguish on from off.
-- **#248 / #170, borg_trip_unknown_stacks:** see the entries above. 2-5 do not differ in deaths over 1,800 starts. Main ships 2 (fba1c6e0); borg-reborn-rs's notes trace one Blackguard death to that value, a single game.
+- **#248 / #170, borg_trip_unknown_stacks:** see the entries above. 2-5 do not differ in deaths over 1,800 starts. Main ships 2 (fba1c6e0); Parametrized-Borg's notes trace one Blackguard death to that value, a single game.
 
 **#279, the borg_worships_* equipment switches on main 92fafc61 (pilot, run 44308259323, 108 games): damage, speed, hp and mana never change a game; ac changes every game.** The gate passed: no config_error, each switch written TRUE in its arm's borg.txt, every game at the turn cap (no deaths in any arm). Damage, speed, hp and mana worship play the control's keys in 18 of 18 games, as the C Borg's switches-early found for speed, hp and damage. Their bonuses never change an equipment choice at this cap: the four are **neutral** (inert at 100,000 turns, safe to adopt, nothing more to measure at this length). AC worship changes all 18 games, with no deaths and a lower mean max level (5.17 against 5.44). borg_worships_gold was left out (owner): with borg_town_plan = 1 the live planner replaces the C seller, so the unidentified-item selling it allows never runs.
 
 **#274, attack preferences by class on main 4a482c58 (pilot, run 44308236915, 72 games): the class preferences change play in most classes, not deaths.** The gate passed: no config_error, the 16 class lines written in every non-control arm, every game ended in death or at the turn cap. Deaths: 1/18 in ctl, flat and strong (the same Blackguard 1472012981 to a cave spider in all four arms), 2/18 in half (that Blackguard and Ranger 226104090 to an apprentice at CL7 on DL3). Games identical to the shipped preferences: flat 8, half 11, strong 15 of 18. By class, Priests and Blackguards played the control's keys in every arm, and Necromancers differed in every arm with the same outcome. Two starts per class show only where the preferences act; ranking a class's values needs the next tiers.
 
-**#256, borg-reborn-rs#515 scary latch (caution_scary_latch 1 shipped vs 0) on main 162f96af (pilot 44277668188, small 44279232439, medium 44282955475, big 44312919382, full 44315227824; 1,818 paired starts): unlatching does not change survival.** Every tier's gate passed (medium needed one shard rerun after the runner hung in apt-get before any game). Deaths: latched 128 (7.0%), unlatched 138 (7.6%); rescued 43 / newly killed 53 (p = 0.36). Unlatching changes 82% of games and goes slightly further (mean CL 5.35 vs 5.22, max DL 2.25 vs 2.17). In the medium tier's messages (473 of 540 games; one shard's raw evidence hit GitHub's egress limit) the flag cleared in 207 of 270 unlatched games, and 4 unlatched deaths came within 2,000 game turns of a clear, all survived by the latched arm; 3 of those scares ended when the scary monster was only forgotten (a Priest died of poison 9 turns after forgetting a white worm mass). The shipped latch stays; clearing only on a known kill is borg-reborn-rs's call.
+**#256, Parametrized-Borg#515 scary latch (caution_scary_latch 1 shipped vs 0) on main 162f96af (pilot 44277668188, small 44279232439, medium 44282955475, big 44312919382, full 44315227824; 1,818 paired starts): unlatching does not change survival.** Every tier's gate passed (medium needed one shard rerun after the runner hung in apt-get before any game). Deaths: latched 128 (7.0%), unlatched 138 (7.6%); rescued 43 / newly killed 53 (p = 0.36). Unlatching changes 82% of games and goes slightly further (mean CL 5.35 vs 5.22, max DL 2.25 vs 2.17). In the medium tier's messages (473 of 540 games; one shard's raw evidence hit GitHub's egress limit) the flag cleared in 207 of 270 unlatched games, and 4 unlatched deaths came within 2,000 game turns of a clear, all survived by the latched arm; 3 of those scares ended when the scary monster was only forgotten (a Priest died of poison 9 turns after forgetting a white worm mass). The shipped latch stays; clearing only on a known kill is Parametrized-Borg's call.
 
-**#267, borg-reborn-rs#557/#565 flight-Recall depth gate (caution_flee_recall_gate_below_depth) on main 68cf9eb5.** First pilot (run 44293222019, 0/1/2): 1 is the no-op the code says, identical keys to 0 in all 18 cells. Then 1 (C, control), 2 (shipped) and 3 up to the big tier (pilot 44295931569, small 44297937576, medium 44299647679, big 44301742234; 918 paired starts): **neither gate is shown to save or cost lives.** Deaths 56 (6.1%), 66 (7.2%; 32 rescued / 42 newly killed, p = 0.30), 65 (7.1%; 32 / 41, p = 0.35). The medium tier alone had 2 against 1 at 5 / 15 (p = 0.041); big did not repeat it (22 / 24). In the small tier's messages, 2 moves flight Recalls off DL1 (77 to 13, the rest the breeder/chaser exception) and 3 cuts them to a quarter, at the price of far more stand-and-fight notes on DL1-2 (796 against 259). The lean against the gate matches #255.
+**#267, Parametrized-Borg#557/#565 flight-Recall depth gate (caution_flee_recall_gate_below_depth) on main 68cf9eb5.** First pilot (run 44293222019, 0/1/2): 1 is the no-op the code says, identical keys to 0 in all 18 cells. Then 1 (C, control), 2 (shipped) and 3 up to the big tier (pilot 44295931569, small 44297937576, medium 44299647679, big 44301742234; 918 paired starts): **neither gate is shown to save or cost lives.** Deaths 56 (6.1%), 66 (7.2%; 32 rescued / 42 newly killed, p = 0.30), 65 (7.1%; 32 / 41, p = 0.35). The medium tier alone had 2 against 1 at 5 / 15 (p = 0.041); big did not repeat it (22 / 24). In the small tier's messages, 2 moves flight Recalls off DL1 (77 to 13, the rest the breeder/chaser exception) and 3 cuts them to a quarter, at the price of far more stand-and-fight notes on DL1-2 (796 against 259). The lean against the gate matches #255.
 
 **#275, outmatched healing (caution_heal_when_outmatched, caution_heal_outmatched_min_loss) on main 92fafc61 (pilot 44299561765, medium 44302992227): the rule helps, and the shipped threshold 50 is the best tested.** Medium, 270 starts per arm: off 25 deaths (9.3%; 0 rescued / 9 newly killed against 50, p = 0.004, 0.02 after correcting for five arms); 30: 20, 40: 19, **50: 16 (5.9%)**, 60: 18, 70: 20, each only adding deaths against 50 (none significant alone). The rule fires rarely (2-4 of 18 pilot games per arm), so arms differ in 13-46 of 270 games. No class prefers another threshold, so per-class values (`@<class>`) have nothing to aim at.
 
 **#285, fear-cure stock (town_fear_cure_count 2 shipped vs 0) on main bb4e5d1c (pilot 44309646816, medium 44328278095): the shipped cap leans better.** Pilot: no deaths; Boldness bought 5 at 2 against 29 at 0. Medium: 17 deaths (6.3%) at 2 against 24 (8.9%) at 0; 7 rescued / 14 newly killed by 0 (p = 0.19), mostly early DL1 deaths, Necromancers 1 against 6. Not significant; a big tier would firm it up.
 
-**#277, borg-reborn-rs#558 breeder hunt (count 2/4/6, no-rest gate 0/50) on main bb4e5d1c (pilot 44313296425): no difference on 18 starts.** No deaths; 17 of 18 games identical in every arm (only the Mage 801785300 changes, as the request's sanity cells predicted).
+**#277, Parametrized-Borg#558 breeder hunt (count 2/4/6, no-rest gate 0/50) on main bb4e5d1c (pilot 44313296425): no difference on 18 starts.** No deaths; 17 of 18 games identical in every arm (only the Mage 801785300 changes, as the request's sanity cells predicted).
 
 **#267 complete, flight-Recall depth gate 1/2/3 on main 68cf9eb5, all 1,800 starts (adds full 44361568858 to the tiers above; 1,818 paired starts): neither gate saves lives.** Deaths: 1 (C) 109 (6.0%), 2 (shipped) 122 (6.7%; 66 rescued / 79 newly killed, p = 0.32), 3 125 (6.9%; 68 / 84, p = 0.22). Like #255's flight gate, keeping the flight Recall off the shallow levels never helped survival; it only changes the Recall economy.
 
@@ -815,7 +815,7 @@ Lower values send the Borg back for unknown items more often. Each return brings
 - **Tough end, pilot then small + medium + big (runs 44359605720, 44377349082, 44377372817 and 44429988454; starts 1-900, 2,700 games):** tough − 3 and − 5 with the fragile end unchanged. The gate passed. Deaths: ctl 62/900, t3 69 (rescued 4, newly killed 11, p 0.12), t5 57 (13/8, p 0.38). Mean max CL 5.08 / 5.26 / 5.45; DL 2.05 / 2.11 / 2.19. With t5, Warriors reach CL 7.0 against 6.3, Paladins 5.2 against 4.2 and Blackguards 6.5 against 5.1; Paladin deaths fall from 9 to 4 of 100. Mages and Necromancers play ctl's keys in every start. The dose is not monotone. **Bins (RULES 18):** t5 is **helpful** on progress and neutral on deaths; t3 **leans harmful** (69 against 62, rescued 4 against newly killed 11, p 0.12); fragile + 3 / + 6 are **neutral** (inert).
 - **Full (run 44440277055, starts 901-1800, ctl and t5): over all 1,800 starts,** ctl 119 deaths and t5 115 (rescued 24, newly killed 20, p 0.65). Mean max CL 5.08 against 5.42, DL 2.08 against 2.19; the full tier alone gave 57 against 58 and CL 5.08 against 5.39. Paladins 14 against 9 of 200. **Bin:** t5 is helpful on progress in every tier and neutral on deaths, so it is safe to adopt. #350 tests lowering both ends.
 
-**#330, borg_plays_risky on main 6438e1cf (pilot, run 44429970417, 36 games): risky play kills.** The gate passed. With TRUE, 7 of 18 characters die against 0 with the shipped FALSE (rescued 0, newly killed 7, McNemar p 0.016): Druid ×2, Necromancer ×2, Paladin, Rogue and Mage, all at CL2-4 on DL1-2. Every game plays differently, and mean max CL falls from 5.50 to 4.61. **Bin (RULES 18): TRUE is harmful** (p 0.016 at pilot size). The C Borg's switches-early (15 against 16 and 13 against 13 of 50) does not carry over to borg-reborn-rs.
+**#330, borg_plays_risky on main 6438e1cf (pilot, run 44429970417, 36 games): risky play kills.** The gate passed. With TRUE, 7 of 18 characters die against 0 with the shipped FALSE (rescued 0, newly killed 7, McNemar p 0.016): Druid ×2, Necromancer ×2, Paladin, Rogue and Mage, all at CL2-4 on DL1-2. Every game plays differently, and mean max CL falls from 5.50 to 4.61. **Bin (RULES 18): TRUE is harmful** (p 0.016 at pilot size). The C Borg's switches-early (15 against 16 and 13 against 13 of 50) does not carry over to Parametrized-Borg.
 
 **#290, point-blank divisor for Rangers and Rogues on main f660aecc (pilot, then medium, big and full on their own starts, runs 44359581333, 44360811472, 44360836868 and 44367279069; all 200 Ranger and 200 Rogue starts of classes-1800, 1,200 games): Rangers do better with no point-blank penalty (lead).** The gate passed. Rangers: divisor 2 (shipped) 18/200 deaths, 1 11/200 (rescued 11, newly killed 4, p 0.12), 3 17/200; mean max CL 5.51 / 5.56 / 5.59. Rogues: 3 (shipped) 6/200, 2 8/200, 4 5/200 (4 plays the shipped keys in 151 starts). The earlier all-class tiers (starts 1-360, common 5 / lo / hi) had 23 deaths in every arm. **Bins (RULES 18):** Ranger 1 is **helpful** (a lead, p 0.12); Ranger 3 is **neutral**; Rogue 2 and 4 are **neutral** (8 and 5 deaths against 6); and the all-class common / lo / hi arms are **neutral**. Ranger divisor 1 goes to confirmation on fresh seeds (classes-1800-b Rangers).
 - **Confirmation (run 44440258841, the 200 Ranger starts of classes-1800-b, prespecified exact McNemar at 0.05): not confirmed.** Ranger divisor 1: 12 deaths against 15 (rescued 8, newly killed 5, p 0.58), mean max CL 5.55 against 5.67. Over both suites, 23 against 33 of 400. **Bin:** neutral, leaning helpful on deaths; safe to adopt, but it cannot be claimed to save Rangers.
@@ -895,7 +895,7 @@ Lower values send the Borg back for unknown items more often. Each return brings
 - **Scary stand off (#393):** 2 deaths against 1, **neutral**. **Detect Invisible after every rest (#393):** changes 16 games and **leans harmful on progress** (CL 5.00).
 - **Crows scary at CL1-2 (#408):** every arm plays ctl's keys in 18 of 18 games. The lines are in the list and crows appear, but the scare never fires on these starts, which have no crow death. **Not tested:** it needs the crow-death starts themselves.
 
-**Suite 1 smoke on borg-cemetery 3d1d0374 and borg-reborn-rs main 38858846 (run 44523525112, #183):** 18 of 18 encounters ran, none invalid or stopped; 9 deaths and 9 survivals. The class-value check that failed runs 44442676041 and 44446442326 passes on this pin.
+**Suite 1 smoke on borg-cemetery 3d1d0374 and Parametrized-Borg main 38858846 (run 44523525112, #183):** 18 of 18 encounters ran, none invalid or stopped; 9 deaths and 9 survivals. The class-value check that failed runs 44442676041 and 44446442326 passes on this pin.
 
 **#379, Rogue point-blank divisor 2: the fresh-seed confirmation does not hold (run 44524153538, the 200 Rogue starts of classes-1800-b, main 3ba17e2c).** Main's 3 8 deaths, 2 9 (0 / 1, p 1.0), CL 5.59 against 5.55. With the development starts: 16 against 19 (4 / 1). **Final bin:** Rogue 2 is neutral, safe to adopt but with no measured benefit.
 
@@ -910,7 +910,7 @@ Lower values send the Borg back for unknown items more often. Each return brings
 
 **#413, new flags on main HEAD 592c6984 (pilot 44560354236, small 44570516913; 108 starts per arm):** the three #637 flags (town wand, caster walk, whole bonus) play byte-identical games to on_sight alone in 18 of 18 pilot starts, so they are **not reached** in early games. ctl 4 deaths; onsight 4, foxtown 4 (12 of 108 games change), recall-rest (#640, 200 turns) 6 (1 / 3), phase-rule 5 (3 / 4, CL +0.21), errands 5 (0 / 1). **Bins:** onsight and foxtown neutral, as on 3ba17e2c; recall-rest neutral leaning worse; the Phase Door rule and errands re-checks run normally on the new main, but 108 starts cannot see their 3ba17e2c effects.
 
-**#383, the errands plan: confirmation and 200,000 turns (main 3ba17e2c).** Confirmation on classes-1800-b (1,800 fresh starts): none 128 deaths, **errands 117 (p 0.035)**, CL −0.09 and DL −0.08. Survival is confirmed, and DL just misses the prespecified −0.10 non-inferiority margin. At 200,000 turns (starts 1-360, pilot + small + medium): 23 against 22 (4 / 3), CL −0.07, **DL −0.23**. All of the depth cost is at CL7-14: mean ΔDL −0.29 at control CL7-9 and −1.60 at CL10-14, against +0.04 to +0.12 below CL7, where the caps are 1-2 and the survival lead is. **Bins:** helpful on deaths at 100k, with a depth cost that grows with game length. A variant that keeps the caps of 1-2 and takes the ambitious plan's caps after (`errands_plan_early.txt`) is proposed on borg-reborn-rs#674. It needs the file in a main commit before a pilot.
+**#383, the errands plan: confirmation and 200,000 turns (main 3ba17e2c).** Confirmation on classes-1800-b (1,800 fresh starts): none 128 deaths, **errands 117 (p 0.035)**, CL −0.09 and DL −0.08. Survival is confirmed, and DL just misses the prespecified −0.10 non-inferiority margin. At 200,000 turns (starts 1-360, pilot + small + medium): 23 against 22 (4 / 3), CL −0.07, **DL −0.23**. All of the depth cost is at CL7-14: mean ΔDL −0.29 at control CL7-9 and −1.60 at CL10-14, against +0.04 to +0.12 below CL7, where the caps are 1-2 and the survival lead is. **Bins:** helpful on deaths at 100k, with a depth cost that grows with game length. A variant that keeps the caps of 1-2 and takes the ambitious plan's caps after (`errands_plan_early.txt`) is proposed on Parametrized-Borg#674. It needs the file in a main commit before a pilot.
 
 **#369, floor3 Rogue confirmation (the 200 Rogue starts of classes-1800-b, main 3ba17e2c):** ctl 8 deaths, floor3 7 (7 / 6, p 1.0), CL +0.46. **Bin:** neutral on deaths, helpful on progress for Rogues. On main, floor3 is on #416's "not to ship" list for its all-class deaths (105 to 127).
 
@@ -924,7 +924,7 @@ Lower values send the Borg back for unknown items more often. Each return brings
 - **No bin from these runs.** Only "not reached" is a reading.
 - **Oil on random starts:** in the #415 casters pilot (40 starts, 592c6984), oil has 6 deaths against 2 (1 / 5, p 0.22). It buys 190 more flasks in total, and 27 fewer Cure Light Wounds and 11 fewer Phase Door. The extra deaths were not to oil-related situations. The per-class oil curves of #433 test it on random starts.
 
-**Studies on borg-reborn-rs main e5cc5469 and a87b4c96 (2026-11-19 evening; every gate passed):**
+**Studies on Parametrized-Borg main e5cc5469 and a87b4c96 (2026-11-19 evening; every gate passed):**
 - **The new base has a new death:** a CL3 Paladin (seed 766958386, classes-18) dies of poison in town at turn 5,100 in every arm on e5cc5469. The same start reached the cap on 0d8b61d7 and 592c6984.
 - **#426, ranged first against immobile attackers** (pilot 44599279288, 0d8b61d7):
   - deaths 0 → 1, a Blackguard to a yellow worm mass (the local run's case);
@@ -954,9 +954,9 @@ Lower values send the Borg back for unknown items more often. Each return brings
   - `borg_town_w_attack` 200: 3 deaths against 3 (3 / 3), CL +0.25;
   - it rescues the two CL1-2 deaths and adds three later ones.
   - **Bin:** neutral.
-  - The oil-curve arms wait for profile-writable class lines (borg-reborn-rs#696).
+  - The oil-curve arms wait for profile-writable class lines (Parametrized-Borg#696).
 
-**Studies on borg-reborn-rs main dbc92d18 and PR builds (2026-11-19/20).** Every gate passed: one binary, no config_error, every cell finished, no stalls or frozen-turn bursts.
+**Studies on Parametrized-Borg main dbc92d18 and PR builds (2026-11-19/20).** Every gate passed: one binary, no config_error, every cell finished, no stalls or frozen-turn bursts.
 - **#443, no detection prayer by panel below CL10 for the casters (`light_detect_evil_spell_min_level` 10, shipped by #703), small + medium (runs 44634350382, 44634363516; pilots on PR head 3ed059b6 and on dbc92d18):** 12 deaths in each arm, the same 12 characters. **CL +0.49 (±0.10)**, DL +0.14. Mage +1.50, Priest +1.25, Paladin +1.02, Necromancer +0.68, each interval above 0. Every Warrior, Rogue, Ranger, Blackguard and Druid game is identical. **Bin: helpful on progress, neutral on deaths**: the clearest progress effect of the day, supporting the shipped value.
 - **#433, the owner's per-class Phase Door and oil curves (#688) against all scales 100:**
   - On a87b4c96, starts 1-360: 13 against 9 deaths (8 / 4, p 0.39).
@@ -977,8 +977,8 @@ Lower values send the Borg back for unknown items more often. Each return brings
 
 **Later tiers and new pilots (2026-11-20; every gate passed unless noted):**
 - **#436, caster oil, medium** (44616509514, 120 caster starts, a87b4c96): `borg_town_w_attack` 200 has 4 deaths against 5 (5 / 4). With the pilot: 7 against 8 (8 / 7), DL −0.10. **Bin:** neutral.
-  - The cause is upstream: the pack stashes the oil the planner buys (borg-reborn-rs#712, below), so a higher buying weight can't work yet.
-- **#437, Blackguards and the Phase Door rule, medium** (44616480589, 30 Blackguard starts, a87b4c96): rule-off has 3 deaths against 0 (0 / 3). With the pilot, 3 against 0 on 40. **Bin:** leaning worse for rule-off. It doesn't support the Blackguard exception (borg-reborn-rs#673). Stopped here.
+  - The cause is upstream: the pack stashes the oil the planner buys (Parametrized-Borg#712, below), so a higher buying weight can't work yet.
+- **#437, Blackguards and the Phase Door rule, medium** (44616480589, 30 Blackguard starts, a87b4c96): rule-off has 3 deaths against 0 (0 / 3). With the pilot, 3 against 0 on 40. **Bin:** leaning worse for rule-off. It doesn't support the Blackguard exception (Parametrized-Borg#673). Stopped here.
 - **#428, errands on e5cc5469, medium** (44616539032, starts 91-360): 12 against 12 (2 / 2). Over 378 starts: errands 15 against 14 (2 / 3), CL −0.13, **DL −0.11**. **Bin:** neutral on deaths, leaning worse on progress. The 3ba17e2c survival gain is gone, because main's own deaths fell to 3.7%.
 - **#446, the errands plan as a depth cap (`prepared_depth_plan`, PR #701 head 8ffee286):**
   - pilot (44639042890, 100k): no deaths; the cap changes 4 of 18 games.
@@ -988,7 +988,7 @@ Lower values send the Borg back for unknown items more often. Each return brings
 - **#461, immobile creatures kept at range (`caution_ranged_vs_immobile` 0-3, PR #717 head 5af2f79f):**
   - pilot (44645867864): 1 death in every arm, the same worm mass.
   - Big, starts 361-900 (44649259904): mode 0: 22 deaths, mode 1: 22 (6 / 6), mode 2 (the PR's default): 24 (9 / 11), mode 3: 27 (10 / 15). **Druids 5 → 6 / 9 / 10.**
-  - **The gate fails on one cell:** mode 3 seed 1350297981 crashed with SIGABRT, "race 624 has no blow array" in `immobile_kept_at_range`, reproduced locally (borg-reborn-rs#726). Mode 2 runs the same code.
+  - **The gate fails on one cell:** mode 3 seed 1350297981 crashed with SIGABRT, "race 624 has no blow array" in `immobile_kept_at_range`, reproduced locally (Parametrized-Borg#726). Mode 2 runs the same code.
   - **Bins:** mode 1 neutral; modes 2 and 3 leaning worse. The default of 2 isn't supported.
 - **#460, the five breeder switches (PR #702 head 0a76dc19):**
   - pilot (44645872606, 8 arms): exit and crowd 0 deaths against 1; the four arms with `stoppable` each have 2, including the same CL1 floating-eye death.
@@ -998,21 +998,21 @@ Lower values send the Borg back for unknown items more often. Each return brings
   - **Bins:** rest leaning better, crowd neutral and safe, kill-first neutral, exit leaning worse. Breeders killed 2 of ctl's 13 deaths over pilot, small and medium.
 - **Suite 1 on main e5cc5469** (#183): small 26 of 90 (7e08c920: 26), medium 80 of 360 (85), big **228 of 900 (250)**.
   - In big, Priests −8, Rangers −5, Warriors −4, Mages −3. Necromancers are the only class up (+2).
-- **Cures and oil, from the retained logs (borg-reborn-rs#710):**
+- **Cures and oil, from the retained logs (Parametrized-Borg#710):**
   - **Cures quaffed fell** from 5.4 to 2.4-2.8 per game between 9ecbfd1e and e5cc5469. That's because there are fewer fights (melee notes 92 → 53; cures per melee note 0.059 → 0.053); the healing settings didn't change.
-  - **Bought, then stashed at home:** in 11-15 of 18 games on every recent main, and 36 of 40 caster games, the Borg buys Cure Serious Wounds and stashes them. Pack power rewards CSW only after max CL 10 (borg-reborn-rs#711, tested by #457).
-  - **Oil:** Flasks of oil count with launcher ammunition under a cap of 20 for non-Ranger/Warrior classes, so casters with a sling stash their oil (borg-reborn-rs#712). Two poisoned Druid deaths had their cures and oil in the home.
+  - **Bought, then stashed at home:** in 11-15 of 18 games on every recent main, and 36 of 40 caster games, the Borg buys Cure Serious Wounds and stashes them. Pack power rewards CSW only after max CL 10 (Parametrized-Borg#711, tested by #457).
+  - **Oil:** Flasks of oil count with launcher ammunition under a cap of 20 for non-Ranger/Warrior classes, so casters with a sling stash their oil (Parametrized-Borg#712). Two poisoned Druid deaths had their cures and oil in the home.
   - The Rust Borg throws 17-29 flasks per game; the C Borgs throw 4-5.
-- **Paladin 766958386, the yellow jelly** (borg-cemetery#79, dossier D-540138fafac2, borg-reborn-rs#713):
+- **Paladin 766958386, the yellow jelly** (borg-cemetery#79, dossier D-540138fafac2, Parametrized-Borg#713):
   - It meleed an adjacent yellow jelly for 120 game turns with 24 Flasks of oil unused, then died of poison in town.
   - #461's rule is the fix under test.
 
-**Results of 2026-11-20, afternoon (borg-reborn-rs on engine 574b618c; every gate passed unless noted):**
+**Results of 2026-11-20, afternoon (Parametrized-Borg on engine 574b618c; every gate passed unless noted):**
 - **Shipped main, full classes-1800 runs:**
   - **94032140** (#484, run 44679955697): **42 deaths of 1,800 (2.3%)**, CL 5.39, DL 2.00. Main now ships the depth cap (`prepared_depth_plan` 1, class values from #735). Against main dbc92d18 (66 deaths; different engine, so outcomes only), the falls are in the capped classes (Priest 10 → 3, Mage 13 → 9, Paladin 3 → 1), and those classes lose about 1.1-1.4 CL and 0.5 DL. A paired cap 1 against 0 check on this specimen has not been run.
   - **fde8025a** (#488, run 44681930409): **33 deaths of 1,800 (1.8%)**, CL 5.41, DL 1.98; all 33 on DL1-2, 24 at CL1-3. Against 3ba17e2c (105) deaths fell about threefold in every class except **Rangers: 12**, against 5 on 94032140 half an hour earlier (11 of the 12 survive there). The only Ranger-specific change between them is #725 (#716, arrows capped at 50). 10 of the 12 last attacks were melee with 24-86 arrows in the pack.
-- **#480, the shipped switches on main b895e352** (runs 44676098130, 44677651675; starts 1-360): `attack_throw_as_melee` off 20 deaths against 11 (6 / 15, p 0.078, Holm 0.39): **keep it on (leaning helpful)**. `town_store_only_overweight` off 8 (neutral). **Detection min level 10 for the casters: CL +0.53 ±0.09**, deaths 11 against 11 (Mage +1.62, Priest +1.27, Paladin +1.10, Necromancer +0.72); for every class +0.59. `caution_ranged_vs_immobile` 1: neutral. The fourth measurement with the same detection result; filed as borg-reborn-rs#744 (re-ship 10, undo #728).
-- **#475, our stairs leash for CL1-4 (`flow_leash` 1) on the re-pinned head 80646820** (run 44710808541, starts 1-360): 7 deaths against 6 (6 / 7, p 1.0), CL −0.14, 0 of 360 games identical. The earlier lead on 769132df (29 → 16 on starts 1-900) did not hold. **Bin: neutral.** The leash was dropped (borg-reborn-rs PR #734 closed); C's leash is now parameters on main (PR #755), screened in #506.
+- **#480, the shipped switches on main b895e352** (runs 44676098130, 44677651675; starts 1-360): `attack_throw_as_melee` off 20 deaths against 11 (6 / 15, p 0.078, Holm 0.39): **keep it on (leaning helpful)**. `town_store_only_overweight` off 8 (neutral). **Detection min level 10 for the casters: CL +0.53 ±0.09**, deaths 11 against 11 (Mage +1.62, Priest +1.27, Paladin +1.10, Necromancer +0.72); for every class +0.59. `caution_ranged_vs_immobile` 1: neutral. The fourth measurement with the same detection result; filed as Parametrized-Borg#744 (re-ship 10, undo #728).
+- **#475, our stairs leash for CL1-4 (`flow_leash` 1) on the re-pinned head 80646820** (run 44710808541, starts 1-360): 7 deaths against 6 (6 / 7, p 1.0), CL −0.14, 0 of 360 games identical. The earlier lead on 769132df (29 → 16 on starts 1-900) did not hold. **Bin: neutral.** The leash was dropped (Parametrized-Borg PR #734 closed); C's leash is now parameters on main (PR #755), screened in #506.
 - **#477, #736's three parts (stairs on a clean path, step-away, mobile threat) on 7750b604, pilot** (run 44676442008): no deaths in any arm; CL +0.11 shipped and +0.33 with step-away. Superseded by fde8025a (#488); step-away has no pilot on current main.
 - **#482, the breeder policy in the breeders-x4 world** (PR #740 e41eb758; small + medium 44709994372, 44710005901; big 44716984886):
   - Starts 1-360 against shipped p3 (8 deaths): p0 (C) 11, p1 12, p2 10, each with **CL −0.15 to −0.23 (interval below 0)**: harmful on progress. p4 8 and p5 6: neutral. **Shipped policy 3 is supported.**
@@ -1022,16 +1022,16 @@ Lower values send the Borg back for unknown items more often. Each return brings
 - **#501, the six flight fixes together on e8b3acfd** (pilot 44737523620; the 200 Ranger starts 44738419997; starts 1-360 44738432656, 44738444831):
   - Rangers 9 against 10 (1 / 2); all classes 5 against 6 (3 / 4), CL −0.09 ±0.09. **Bin: neutral on deaths, leaning slightly worse on progress.** As in #429, rescues on chosen death starts did not carry over to fresh starts.
   - Every death was re-recorded with its last screens ([report](https://claude.ai/artifact/SnqujSa3vHiJUebG9hLu87), borg-cemetery#86 and #87): 31 deaths in 22 games, 7 games byte-identical in both arms. 8 Rangers die at CL1 on DL1 with 58-80 arrows, the last attack melee in 6. The fixes don't reach this pattern, the largest group of early deaths.
-- **Zoo infrastructure:** cells record their engine (#476); saved-encounter suites refuse builds on another engine, so Suite 1 can't run on main from 14ad671a on (#473). borg-reborn-rs worlds (`borg_world`) are generated per cell and recorded (#486).
+- **Zoo infrastructure:** cells record their engine (#476); saved-encounter suites refuse builds on another engine, so Suite 1 can't run on main from 14ad671a on (#473). Parametrized-Borg worlds (`borg_world`) are generated per cell and recorded (#486).
 
 **Results of 2026-11-20, evening (pilots and small tiers only; descriptive, RULES 14; every gate passed unless noted):**
 - **#506, C's leash values on main ec0f3b28** (pilot 44769379993, re-pilot 44791716325; classes-18): the first pilot's `none` arm was config_error in 18 of 18 (`flow_leash_depth_margin -100`, bounds 0-127), the rest: loose 0 deaths (CL 6.17), margin0 CL 5.72, margin10 the same game as ctl in 14 of 18, tight 1. The re-pilot `none` = `{flow_leash_pickup_max_level: 0, flow_leash_stairs_max_level: 0}` against ctl: 1 death each (ctl the Druid 102023799; `none` a CL1 Mage on DL2, floating eye), 1 rescued / 1 newly killed, DL +0.22, 0 of 18 identical. A wash at 18 starts; a small tier of ctl, loose and none is the owner's call.
 - **#507, Recall wait (#754) on PR #762 613f1ba5** (pilot 44779354512): one death in every arm, the same Druid. `esc` plays ctl's keys in 17 of 18 starts (not tested on this suite); `nox` and `both` fire in 8 starts and move CL and DL by hundredths. Nothing to separate; stop at the pilot unless a Recall-heavy suite is asked for.
-- **#510, flight mode 3 (#757) on 50c23a5e:** pilot 44774313553 (10 arms): **gate failed for one cell**, `nodanger` Druid 934061548 froze at turn 65,803 (38,937 keys on one turn, gold unchanged); fixed upstream as borg-reborn-rs #775 (the town loop). `flight3` and `flight3r` rescued the one dead start with no one newly killed; `ranged`, `flee` and `hold` played ctl's keys in 18 of 18 (not tested alone). **Small tier** (ctl, flight3; starts 1-90; 44791789114): ctl 0 deaths, flight3 1 (Paladin 1584060551, poison, CL3), 15 of 90 identical, CL 5.90 against 6.00. **The pilot's rescue did not carry over.**
-- **#511, attack categories, winning fights, safe flight Recall on 78b8f297** (pilot 44774352123; 5 arms): no arm leads on survival. attack-sight 2 deaths (1 / 2), winning-fight 1 (1 / 1, CL 5.67), recall-safe 2 (0 / 1, CL 5.72; 10 of 18 identical), all 2 (1 / 2; best CL 6.33 and DL 2.44) against ctl 1. The new deaths are a Rogue (poison), Mage (wild cat), Necromancer (grey mushroom patch), Ranger (crow, and Fang), Rogue (crow). **The death report waits for a new build** (owner, 2026-11-20: some of the deaths are caused by things borg-reborn-rs wants to change first).
+- **#510, flight mode 3 (#757) on 50c23a5e:** pilot 44774313553 (10 arms): **gate failed for one cell**, `nodanger` Druid 934061548 froze at turn 65,803 (38,937 keys on one turn, gold unchanged); fixed upstream as Parametrized-Borg #775 (the town loop). `flight3` and `flight3r` rescued the one dead start with no one newly killed; `ranged`, `flee` and `hold` played ctl's keys in 18 of 18 (not tested alone). **Small tier** (ctl, flight3; starts 1-90; 44791789114): ctl 0 deaths, flight3 1 (Paladin 1584060551, poison, CL3), 15 of 90 identical, CL 5.90 against 6.00. **The pilot's rescue did not carry over.**
+- **#511, attack categories, winning fights, safe flight Recall on 78b8f297** (pilot 44774352123; 5 arms): no arm leads on survival. attack-sight 2 deaths (1 / 2), winning-fight 1 (1 / 1, CL 5.67), recall-safe 2 (0 / 1, CL 5.72; 10 of 18 identical), all 2 (1 / 2; best CL 6.33 and DL 2.44) against ctl 1. The new deaths are a Rogue (poison), Mage (wild cat), Necromancer (grey mushroom patch), Ranger (crow, and Fang), Rogue (crow). **The death report waits for a new build** (owner, 2026-11-20: some of the deaths are caused by things Parametrized-Borg wants to change first).
 - **#513, Phase Door first (#761) on 992e0351:** pilot 44774388022 (10 arms): nobody newly killed; `oil` CL 6.67 against 6.00, six arms rescued the one dead start, `ranger`, `floor` and `floorfirst` played ctl's keys in 15-16 of 18. **Small tier** (ctl, oil, phase; starts 1-90; 44791749875): ctl 0 deaths, `oil` 0 (CL 6.00, 9 of 90 identical), `phase` 2 (Ranger 129607500 and Priest 652511567, both CL1; CL 5.70, Ranger mean 4.9 against 5.8). **The pilot's `oil` lead did not carry over**, and `phase` newly killed two.
 - **What the pilots and small tiers say together:** at 18 starts one dead start (Druid 102023799 in every arm of every pilot of this build family) carries every "rescued"; at 90 starts ctl had no deaths, so nothing could be rescued and the new arms can only add deaths. A pilot lead on CL (oil +0.67, flight3 rescue) was not reproduced. The pilot is a gate, not a result.
-- **Parameters tested:** of the 2,229 `borg_param_*` settings in borg-reborn-rs main a04e5471, 102 have been varied in any zoo experiment and 37 in only one. Never: `power_` (774), `danger_` (256 of 257), `home_` (237), `sell_`, `wear_`, `item_`, `buy_`, `shopping_` (96), 209 of 258 `caution_`, 111 of 120 `escape_`, 38 of 42 `recover_`, 16 of 19 `prepared_`. The per-class `attack_preference_*` count is understated (the class sits in the name). The `prepared_` dive gates are the first calibration (#522).
+- **Parameters tested:** of the 2,229 `borg_param_*` settings in Parametrized-Borg main a04e5471, 102 have been varied in any zoo experiment and 37 in only one. Never: `power_` (774), `danger_` (256 of 257), `home_` (237), `sell_`, `wear_`, `item_`, `buy_`, `shopping_` (96), 209 of 258 `caution_`, 111 of 120 `escape_`, 38 of 42 `recover_`, 16 of 19 `prepared_`. The per-class `attack_preference_*` count is understated (the class sits in the name). The `prepared_` dive gates are the first calibration (#522).
 - **PR #521's queued pilots finished:** see the results on #518 (dive gates),
   #520 (P6 compatibility), #516 (flight), #517 (Phase Door), #522
   (preparedness) and #524 (weighted routing).
@@ -1065,8 +1065,8 @@ run links, arm counts, gates and provenance.
 | [#557](https://github.com/diegoami/borg-zoo/issues/557) Unseen settings, `2801ba18` | All 108 cells survived. Reverting throw-first left all 18 keys streams identical. Removing unseen bump or separate oil, or flattening the Phase curve, reduced mean CL. | The requested `d7e58cd` lacked the unseen-bump settings. |
 | [#558](https://github.com/diegoami/borg-zoo/issues/558) Flight ablation, `d7e58cd` | All 126 cells survived. Reverting threat weight or the fast-danger threshold changed play and raised mean CL in this pilot. The four other reversions matched shipped in 17–18 of 18 starts each. | The pilot could not rank survival. |
 | [#563](https://github.com/diegoami/borg-zoo/issues/563) Recall reserve, `ae904090` | The [collection retry](https://github.com/diegoami/borg-zoo/actions/runs/44894144699/attempts/2) archived all 54 cells with zero missing and no deaths. Each higher reserve changed play in 6 of 18 starts. The pilot report found only 2, 3 and 4 Recall reads followed by a purchase before the next read in the three arms. | The pilot gate passed. Exposure to the refill policy was sparse. |
-| [#566](https://github.com/diegoami/borg-zoo/issues/566) The deaths of shipped head `3b4924ba`, all 1,800 starts | 29 deaths against 33 on `fde8025a`; no start dies on both builds. Read one by one ([report](https://claude.ai/artifact/SPjLaJ4Z8BeBQp2qQr4BwF)): 7 fixable play (Phase Door under a no-teleport curse, resting by an invisible attacker, staying by a confuser), 7 kit (the restock rules ask for no cures or Phase Door at DL1–5; 15 of 29 die with no cures or no Phase Door, 13 of them with 10 gold or less), 15 matchup or luck (crows at CL1, floating eyes, paralysis traps). | borg-reborn-rs #829–#831, #837, #838, #840, #842; every death replays from borg-cemetery (#98, #100) |
-| [#576](https://github.com/diegoami/borg-zoo/issues/576) `caution_ranged_vs_immobile` 2, `3b4924ba` | Pilot: no deaths. Big (starts 361–900): shipped 6, immobile2 10 (3 rescued / 7 newly killed, p 0.34), ΔCL −0.05 ±0.08; the shipped arm replays #566's big run game for game. 5 of the 7 new deaths are to immobile monsters (a cure held while confused, then a confused stairs walk; a step away undone by the next flow; an unseen floating eye). **Leaning worse, as on 5af2f79f (#461): keep 0.** | borg-reborn-rs #837 (the gaps), #838 (a ranged-only list); borg-cemetery #101 |
+| [#566](https://github.com/diegoami/borg-zoo/issues/566) The deaths of shipped head `3b4924ba`, all 1,800 starts | 29 deaths against 33 on `fde8025a`; no start dies on both builds. Read one by one ([report](https://claude.ai/artifact/SPjLaJ4Z8BeBQp2qQr4BwF)): 7 fixable play (Phase Door under a no-teleport curse, resting by an invisible attacker, staying by a confuser), 7 kit (the restock rules ask for no cures or Phase Door at DL1–5; 15 of 29 die with no cures or no Phase Door, 13 of them with 10 gold or less), 15 matchup or luck (crows at CL1, floating eyes, paralysis traps). | Parametrized-Borg #829–#831, #837, #838, #840, #842; every death replays from borg-cemetery (#98, #100) |
+| [#576](https://github.com/diegoami/borg-zoo/issues/576) `caution_ranged_vs_immobile` 2, `3b4924ba` | Pilot: no deaths. Big (starts 361–900): shipped 6, immobile2 10 (3 rescued / 7 newly killed, p 0.34), ΔCL −0.05 ±0.08; the shipped arm replays #566's big run game for game. 5 of the 7 new deaths are to immobile monsters (a cure held while confused, then a confused stairs walk; a step away undone by the next flow; an unseen floating eye). **Leaning worse, as on 5af2f79f (#461): keep 0.** | Parametrized-Borg #837 (the gaps), #838 (a ranged-only list); borg-cemetery #101 |
 
 Related checks: [#520](https://github.com/diegoami/borg-zoo/issues/520)
 matched the exact native full45 builds in all 45 paired games.
@@ -1281,17 +1281,17 @@ cells in each attempt.
   broken. Nothing about M12 versus M13 can be read from this run; it is a
   harness failure, not a result. See [OPEN-WORK.md](OPEN-WORK.md).
 
-- **The borg-reborn-rs option-C pilot: the ladder errand looks better, on
+- **The Parametrized-Borg option-C pilot: the ladder errand looks better, on
   one development suite.**
   [`reborn-pilot-c-classes-1800`](https://diegoami.github.io/borg-zoo/runs/reborn-pilot-c-classes-1800/43702957409-1/index.html),
-  run 43702957409, 3,600 games on `classes-1800`, borg-reborn-rs at the
+  run 43702957409, 3,600 games on `classes-1800`, Parametrized-Borg at the
   option-C pilot pin: borg-rs's core without an errand died in 524/1,800
   (29.1%), the same core with `borg_reborn_errand = ladder` in 448/1,800
   (24.9%), paired 338 rescued against 262 newly killed. Median final level
   (4) and median deepest level (2) were the same in both arms.
   - Descriptive on one development suite: no confirmation suite has been run,
     so this is a lead, not a finding.
-  - The source contract is in borg-reborn-rs#227, whose first review round
+  - The source contract is in Parametrized-Borg#227, whose first review round
     found three blocking defects in the errand shell (leave hooks advancing
     the plan prematurely, bypassing the core's readiness and return-home
     decisions, and reporting restocking as success) and whose re-review found
@@ -1302,7 +1302,7 @@ cells in each attempt.
 
 - **The errands plan × M13 shopping pilot ran cleanly (borg-zoo#123).**
   `reborn-plan-m13-classes-18`, run 43845673921, 72 games on `classes-18`,
-  specimen `4.2.6-reborn-rust-plan-m13` (borg-reborn-rs `2f74e1c5`, without
+  specimen `4.2.6-reborn-rust-plan-m13` (Parametrized-Borg `2f74e1c5`, without
   the #355 survival fix). It passed its prespecified checks: every cell
   ended in `death` or `turn_cap`, none was `config_error` or needed a rerun,
   and all 36 plan cells recorded plan sha256 `922372ba…`. No cell ended
@@ -1317,7 +1317,7 @@ cells in each attempt.
 - **The five-arm pilot ran cleanly, and confirms the two specimens play the
   same game (borg-zoo#123).** `reborn-plans-m13-classes-18`, run
   43851628610, 90 games on `classes-18`, specimen
-  `4.2.6-reborn-rust-plans-m13` (borg-reborn-rs `1c4b351b`, without #355
+  `4.2.6-reborn-rust-plans-m13` (Parametrized-Borg `1c4b351b`, without #355
   and still with the borg-rs#90 loop).
   - Every cell ended in `death` or `turn_cap`. None was `config_error`,
     stalled or a key outlier, and none needs a rerun.
@@ -1343,7 +1343,7 @@ cells in each attempt.
 
 - **The 3×3 trip-policy pilot found a new frozen-turn livelock (borg-zoo#123).**
   `reborn-trip-3x3-classes-18`, run 43863985583, 162 games on
-  `4.2.6-reborn-rust-plans-m13-fix90` (borg-reborn-rs `8a0b57c8`: borg-rs#92's
+  `4.2.6-reborn-rust-plans-m13-fix90` (Parametrized-Borg `8a0b57c8`: borg-rs#92's
   Home guard and #88's additive trip policy). Plan (none, errand, ambitious)
   × (default, town planner, town planner + trip (2,4)).
   - Plumbing was clean: no `config_error`, and the loaded plans matched their pins.
@@ -1356,7 +1356,7 @@ cells in each attempt.
     frozen-turn bursts. At the frozen turns the Borg crosses the DL0/DL1
     stairs with no game time passing. The plan's town override ("loop town
     overrides the loop, target DL0") alternates with the core's "Fleeing
-    level … Leaving via up stairs". Reported as borg-reborn-rs#421.
+    level … Leaving via up stairs". Reported as Parametrized-Borg#421.
 
 - **Small tier of the #123 development study: gate passed.**
   `reborn-plan-m13-small`, run 43868362767, 450 games: starts 1–90 of
@@ -1373,7 +1373,7 @@ cells in each attempt.
 
   - Gate: no `config_error`; one binary; every loaded-plan copy matched its
     pin, and none appeared in the no-plan arms.
-  - The two stalls are both ambitious-town and both the borg-reborn-rs#421
+  - The two stalls are both ambitious-town and both the Parametrized-Borg#421
     stair livelock, reproduced locally. Half-Troll Rogue 926210318 had 2
     bursts, the largest 1,098 keys. Half-Orc Rogue 1269315224 had 9 bursts,
     the largest 8,992, and 51,937 keys (5 times its arm's median).
@@ -1386,7 +1386,7 @@ cells in each attempt.
 
 - **The #123 small tier repeated with the #423 survival fixes: gate passed (borg-zoo#138).**
   `reborn-survival-small`, run 43874782892, 450 games on
-  `4.2.6-reborn-rust-plans-m13-survival` (borg-reborn-rs `4ecb93d7`: flee
+  `4.2.6-reborn-rust-plans-m13-survival` (Parametrized-Borg `4ecb93d7`: flee
   healing #369 and Phase Door stock #380). The same 90 starts and five arms
   as `reborn-plan-m13-small`, trip policy off. It is a different game in every
   arm, control included, so the two runs are compared start by start and not
@@ -1402,15 +1402,15 @@ cells in each attempt.
 
   - Gate: no `config_error`; one binary; loaded plans matched their pins, and
     none appeared in the no-plan arms.
-  - The one stall is the same borg-reborn-rs#421 livelock as before: Half-Troll
+  - The one stall is the same Parametrized-Borg#421 livelock as before: Half-Troll
     Rogue 926210318, with identical bursts.
   - Deaths fell from 113 to 104 over the five arms. The largest drops are
     plan-town (23 to 18; caster deaths 18 to 12) and ambitious-town (29 to 23).
   - Descriptive only, at 10 starts per class. Medium waits for the owner.
 
-- **The borg-reborn-rs#421 fix removes the stair livelock: small tier passed (borg-zoo#141).**
+- **The Parametrized-Borg#421 fix removes the stair livelock: small tier passed (borg-zoo#141).**
   `reborn-livelock-small`, run 43882239507, 450 games on
-  `4.2.6-reborn-rust-plans-m13-livelock` (borg-reborn-rs `d3ebe3c0`, #428: the
+  `4.2.6-reborn-rust-plans-m13-livelock` (Parametrized-Borg `d3ebe3c0`, #428: the
   #421 fix on top of `4ecb93d7`). The same 90 starts and five arms as
   `reborn-survival-small`.
 
@@ -1433,7 +1433,7 @@ cells in each attempt.
 ## Correction: purchase bursts were counted as stalls (borg-zoo#205, 2026-11-17)
 
 Until #205 the frozen-turn check called any game turn with 1,000+ keys a
-stall, and named borg-rs#90 and borg-reborn-rs#421 (fixed by #428) whatever
+stall, and named borg-rs#90 and Parametrized-Borg#421 (fixed by #428) whatever
 the cause. A Ranger buying a stack of ammunition one copy per transaction
 also passes 1,000 keys: shop transactions take no game time. The check now
 reads the state log at the burst turn. When gold falls at least once per 25
@@ -1463,7 +1463,7 @@ Rangers 1222599014 (1,093, 121) and 1256116424 (1,121, 124).
 
 ## Town planner healing curve scale × reserve, speed 66 (borg-zoo#192, 2026-11-17)
 
-borg-reborn-rs e0aa2e0a (shipped defaults, no plan), healing speed 66, reserve
+Parametrized-Borg e0aa2e0a (shipped defaults, no plan), healing speed 66, reserve
 0/200/400 × curve scale 50/100/200; pilot (run 44125061301), then small and
 medium together (runs 44131018812, 44131024789): starts 1-360, 3,240 games,
 no config_error, 284 deaths, all reproduced in the cemetery. The c100 arms
@@ -1481,5 +1481,5 @@ worst curve at every reserve. Best: r400-c200, against r400-c100 +29 rescued
 comparisons. Mean level and depth are flat across arms. A lead for a
 prespecified confirmation (RULES 8), not a result.
 
-The borg-reborn-rs side, buying a planned purchase's copies in one
-transaction, is borg-reborn-rs#507 (PR #509).
+The Parametrized-Borg side, buying a planned purchase's copies in one
+transaction, is Parametrized-Borg#507 (PR #509).

@@ -12,7 +12,7 @@ settings, with early-game survival first?**
 
 | Piece | What it is |
 | --- | --- |
-| [Specimens](catalogue/specimens.json) | A Borg version: the game and Borg source at a pinned commit. The catalogue includes the original C Borg, better-borg-c milestones, borg-rs and borg-reborn-rs builds, and Neo/Mandos lanes. |
+| [Specimens](catalogue/specimens.json) | A Borg version: the game and Borg source at a pinned commit. The catalogue includes the original C Borg, better-borg-c milestones, borg-rs and Parametrized-Borg builds, and Neo/Mandos lanes. |
 | [Profiles](catalogue/profiles.json) · [Request a run](docs/PROFILES.md) | A configuration: the `borg.txt` settings a run uses. Validation is harness- and specimen-specific. Cells can carry the written configuration, native settings and a core resolution receipt. |
 | [Suites](catalogue/suites.json) | Frozen seed lists with a turn cap, time limits and a birth rule. |
 | [Experiments](experiments/) | Specimens × profiles × suites, with a control arm for paired comparison. |
@@ -79,13 +79,13 @@ catalogue file's top-level fields sweeps everything. The full sweep
 specimen) runs on pushes to `main` and nightly, so a regression in an
 unchanged experiment shows within a day.
 
-Automatic pilots: a borg-reborn-rs pull request into `track-p` labelled
+Automatic pilots: a Parametrized-Borg pull request into `track-p` labelled
 `zoo-pilot` is piloted without a request (head against its merge base,
 classes-1800 starts 1-45): [docs/AUTOPILOT.md](docs/AUTOPILOT.md).
 
 ## Deaths go to the cemetery
 
-When cemetery bundles are enabled (the default), each natural death of a borg-rs or borg-reborn-rs cell is replayed once with
+When cemetery bundles are enabled (the default), each natural death of a borg-rs or Parametrized-Borg cell is replayed once with
 full logs. Its key stream is checked against the cell's, and the result is
 uploaded as a death bundle in the run's `deaths-<specimen>-<shard>` artifacts
 (90 days). borg-cemetery imports a run's deaths as replayable dossiers with

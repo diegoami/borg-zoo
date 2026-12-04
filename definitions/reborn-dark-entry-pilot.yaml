@@ -1,4 +1,4 @@
-# borg-zoo#546: low-level dark-entry detection for Mages and Necromancers (borg-reborn-rs #796).
+# borg-zoo#546: low-level dark-entry detection for Mages and Necromancers (Parametrized-Borg #796).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-dark-entry-pilot.yaml
 name: reborn-dark-entry-pilot
 issue: 546
@@ -10,9 +10,9 @@ pilot: true
 
 specimen:
   name: 4.2.6-reborn-rust-dark-entry-cd0ed207
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: cd0ed20714c8cef623a9cd96ae25b819b4999d27
-  label: "borg-reborn-rs cd0ed207 (borg-reborn-rs #796): light_detect_dark_entry 0 and reserve_sp 2 as shipped."
+  label: "Parametrized-Borg cd0ed207 (Parametrized-Borg #796): light_detect_dark_entry 0 and reserve_sp 2 as shipped."
   scary_lists:
     scary_monsters.txt: 94631decb1f1a5d030aff6cca293dbb2a8402518ab811772b8caa7d903f2f049
 
@@ -26,7 +26,7 @@ arms:
   dark1: {borg_param_light_detect_dark_entry: 1}
 control: [ctl]
 owner_authorization: >-
-  2026-11-21: zoo owner, "do all of those" (the ideas offered) and the borg-reborn-rs request #796. Pilots and small runs, all classes; the Rangers are set aside.
+  2026-11-21: zoo owner, "do all of those" (the ideas offered) and the Parametrized-Borg request #796. Pilots and small runs, all classes; the Rangers are set aside.
 extra:
   retain_evidence: true
 

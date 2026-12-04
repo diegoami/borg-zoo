@@ -1,17 +1,17 @@
-# borg-zoo#192: town planner healing reserve {0, 400, 800} x speed {0, 66} on borg-reborn-rs main 7e08c920, pilot.
+# borg-zoo#192: town planner healing reserve {0, 400, 800} x speed {0, 66} on Parametrized-Borg main 7e08c920, pilot.
 # Copied from the run request; write the catalogue entries with: python3 -m zoo define definitions/reborn-heal-reserve-pilot.yaml
 name: reborn-heal-reserve-pilot
 issue: 192
-question: On borg-reborn-rs main 7e08c920, which healing reserve (0, 400, 800 percent of max HP) and healing speed (0, 66) should the town planner use?
+question: On Parametrized-Borg main 7e08c920, which healing reserve (0, 400, 800 percent of max HP) and healing speed (0, 66) should the town planner use?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-7e08c920
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 7e08c9202016a518872c4520c430add910f89aa0
   source: https://github.com/diegoami/borg-zoo/issues/192
   label: >-
-    borg-reborn-rs 7e08c920, main at the merge of #496 (#491): over 4d83dd26 it adds #489 (#483, rising
+    Parametrized-Borg 7e08c920, main at the merge of #496 (#491): over 4d83dd26 it adds #489 (#483, rising
     to town explores for an up staircase, caution_rising_explore_ticks 300) and #496 (town planner
     healing reserve, curve scale and healing speed; shipped borg.txt 400 / 100 / 66).
   plans:
@@ -38,7 +38,7 @@ vary:
 control: [r0, s0]
 
 owner_authorization: >-
-  2026-11-17: after borg-reborn-rs #491 / PR #496, the owner asked for a zoo pilot to calibrate the
+  2026-11-17: after Parametrized-Borg #491 / PR #496, the owner asked for a zoo pilot to calibrate the
   healing reserve and healing speed parameters.
 
 prespecified: |
@@ -51,4 +51,4 @@ prespecified: |
   Wounds, Healing) and gold on them against total gold spent; paired rescued and newly killed for each
   arm against the control on the same start, and the cells where play diverges. Watch level-1 casters
   with very low max HP at r800 (a 10-HP mage spent its starting gold on 8 Cure Light Wounds and died
-  in borg-reborn-rs CI). 18 starts per arm cannot show which value is best.
+  in Parametrized-Borg CI). 18 starts per arm cannot show which value is best.

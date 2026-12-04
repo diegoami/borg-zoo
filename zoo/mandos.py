@@ -24,7 +24,7 @@ Counters and caps, as Mandos defines them:
 
 Boundary: the record stops at the first Core loop boundary at or after the
 cap, never at the cap itself, so every cell's "boundary" is "after-key"
-(borg-reborn-rs's requested field, borg-zoo#30).
+(Parametrized-Borg's requested field, borg-zoo#30).
 
 Profiles: a snapshot with a measurement lane (mandos#215) declares its
 controller profile (`api2-plugin`) and command-stream profile

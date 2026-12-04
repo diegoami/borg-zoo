@@ -1,4 +1,4 @@
-# borg-zoo#227: no scary rule vs C's named list vs the damage rule at 60%, on borg-reborn-rs main a8ac685a, pilot.
+# borg-zoo#227: no scary rule vs C's named list vs the damage rule at 60%, on Parametrized-Borg main a8ac685a, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-scary-rule-pilot.yaml
 name: reborn-scary-rule-pilot
 issue: 227
@@ -17,7 +17,7 @@ arms:
 control: [ctl]
 owner_authorization: >-
   2026-11-17: the owner asked for a test of control vs the old flag (C's named list) vs the damage rule at 60% on
-  current main (borg-zoo#227). The named list's data-file version (borg-reborn-rs#518/#527, borg-zoo#228) is not merged
+  current main (borg-zoo#227). The named list's data-file version (Parametrized-Borg#518/#527, borg-zoo#228) is not merged
   yet, so this uses the compiled flag. Pilot first (RULES 16); small only on the owner's go.
 
 prespecified: |

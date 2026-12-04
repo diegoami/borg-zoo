@@ -4,7 +4,7 @@ name: reborn-room-stalls-diagnosis
 issue: 639
 question: >-
   Why do the room arm's 7 starts (6 borg_stopped, 1 wall_timeout) and the control's 1 start of the #612 small tier stop on 7f3d0d61, where the junk fix changed none
-  of the 180 games: lightless aborts, a think loop (borg-reborn-rs #936), or another stop?
+  of the 180 games: lightless aborts, a think loop (Parametrized-Borg #936), or another stop?
 pilot: true            # a study on its own suite (RULES 16)
 suites: [classes-1800-300k-room-stalls]
 specimens: [4.2.6-reborn-rust-town-room-junk-fix-7f3d0d61]

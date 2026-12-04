@@ -1,19 +1,19 @@
 name: reborn-stranded-no-upstair-1711-34ae-pilot
 issue: 944
-question: 'In the normal world, does stranding the Borg while no up staircase is known (borg-reborn-rs #1711 at 34ae0667:
+question: 'In the normal world, does stranding the Borg while no up staircase is known (Parametrized-Borg #1711 at 34ae0667:
   every leash off, C''s exploration) change deaths, CL5 by 100,000 turns, the games that never go below DL1 and time on DL1,
   against track-p ed809f47, both at shipped settings?'
 tier: pilot
 specimens:
 - name: 4.2.6-reborn-rust-trackp-ed809f47
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: ed809f47ca3bd3b3817a7aefda113f00b403a314
   label: 'track-p ed809f47 (merge of #1695): the control, the base of PR #1715; shipped borg-rs core.'
   scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
 - name: 4.2.6-reborn-rust-trackp-1711-34ae0667
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 34ae06679a07ebb98fea159bbae475f252764894
-  label: 'borg-reborn-rs PR #1715 head 34ae0667 (track-p ed809f47 + #1711): explore_stair_exit_stranded also strands with
+  label: 'Parametrized-Borg PR #1715 head 34ae0667 (track-p ed809f47 + #1711): explore_stair_exit_stranded also strands with
     no up staircase known, the stranded flow dropped when leashed again; teleport-traps-x8 world added; shipped borg-rs core.'
   scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
   worlds: {teleport-traps-x8: e1b604b459cb483966edd6cda5687c52835cbf397ac303aea750c133fd1817ff}

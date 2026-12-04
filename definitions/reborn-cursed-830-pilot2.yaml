@@ -1,9 +1,9 @@
-# borg-zoo#598: cursed equipment, second pilot at the final head af70b9e9 (borg-reborn-rs #830, PR #832).
+# borg-zoo#598: cursed equipment, second pilot at the final head af70b9e9 (Parametrized-Borg #830, PR #832).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-cursed-830-pilot2.yaml
 name: reborn-cursed-830-pilot2
 issue: 598
 question: >-
-  Does borg-reborn-rs#832 at its final head af70b9e9 (the five harmful curses come off at once, per slot, per item and
+  Does Parametrized-Borg#832 at its final head af70b9e9 (the five harmful curses come off at once, per slot, per item and
   per level; a trip to town for Remove Curse when a removable curse stays worn; no Remove Curse scroll for a pack item
   worth less than the scroll) play as the first pilot's 9cbe0348 did, without stalls or deaths?
 tier: pilot            # classes-18, 100,000 turns
@@ -11,9 +11,9 @@ tier: pilot            # classes-18, 100,000 turns
 specimens:
 - 4.2.6-reborn-rust-main-88d98537
 - name: 4.2.6-reborn-rust-cursed-af70b9e9
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: af70b9e9de453f182d34b76cc34e19133015ca9c
-  label: "borg-reborn-rs PR #832 head af70b9e9 (claude/gracious-feynman-3fxecr): cursed equipment (#830), shipped settings. Source-hash rust be77aae1...; harness/borg.txt 02e24e59... (same as the base)"
+  label: "Parametrized-Borg PR #832 head af70b9e9 (claude/gracious-feynman-3fxecr): cursed equipment (#830), shipped settings. Source-hash rust be77aae1...; harness/borg.txt 02e24e59... (same as the base)"
   plans: {}
   scary_lists:
     scary_monsters.txt: 9766d882edd205e416a716a9031284dd87de6f369a7ba13b6dc248f849473f7f
