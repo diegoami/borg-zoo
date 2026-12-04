@@ -1,0 +1,46 @@
+# borg-zoo#756: the b-900 status block at 100k - the first 900 starts of the fresh classes-1800-b block (100
+# per class, same class and race assignment as classes-1800; seeds no track-p status run has played) on the
+# current track-p head 5adfae90, shipped settings, single build (main is obsolete). Owner, 2026-12-04:
+# "can we do other 900 for 100k with different seeds" and "same for 500k, from its current head".
+# Write the catalogue entries with: python3 -m zoo define definitions/reborn-p8-5adfae90-b900.yaml
+name: reborn-p8-5adfae90-b900
+issue: 756
+question: >-
+  On 900 fresh starts (classes-1800-b, starts 1-900, 100 per class) at the 100,000-turn cap, what are the
+  current head's deaths, causes, CL5 and depth - and do they hold the fresh-block read beside the classes-1800
+  study (1 death in the full tier's 900, 2 in 1,800)?
+suite: classes-1800-b-900
+pilot: true
+specimen:
+  name: 4.2.6-reborn-rust-trackp-5adfae90
+  repository: diegoami/borg-reborn-rs
+  ref: 5adfae90569b0194e9d7deb7383441fabf2bef6a
+  kind: borg-rs
+  impl: rust
+  exact_turns: true
+  depth_stream: true
+  role: candidate
+  label: >-
+    Track P 5adfae90: PR 1747 merged (the #1745 ff-stairs fix, fast_fragile_stairs ships 1) on PR 1746's
+    merge; its play files are byte-identical to PR 1747 head 26ee0f7e, which borg-zoo#975 measured at 100k
+    (only ci/ files differ); shipped borg-rs core.
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-trackp-5adfae90
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: >-
+  2026-12-04, owner: "can we do other 900 for 100k with different seeds" and "same for 500k, from its current
+  head". pilot: true is the block's first run; the build and profile combination is gate-proven on
+  play-identical trees (the #756 status pilot on 608b670a and the #975 100k runs on 26ee0f7e).
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-04 before any result (borg-zoo#756). The first 900 starts of classes-1800-b (100 per class,
+  the same class and race assignment as classes-1800; seeds no track-p status run has played) in the normal
+  world at an exact 100,000-turn cap, shipped settings, zero overrides, GCC right-to-left argument evaluation,
+  one build (the current head 5adfae90; main is dropped as obsolete). Verify source and engine pins, assigned
+  births, exact cap, cell coverage; no configuration or harness errors; every stall and timeout reported per
+  arm (RULES 6). Report deaths and causes, CL5 by 100,000 turns (RULES 22), alive at the cap with CL5, median
+  final CL per class, and the leading killer. Reference beside (a fresh-seed read, not a paired comparison):
+  the classes-1800 status study on 608b670a (2 deaths in 1,800; 1 in the full tier's 900; both CL1 Ranger/wild
+  cat) and its 500k tier (4 in 900). Descriptive (RULES 14, 18); no claim beyond this block.

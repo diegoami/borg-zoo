@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-5adfae90-b900",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-5adfae90-b900.yaml",
+  "question": "On 900 fresh starts (classes-1800-b, starts 1-900, 100 per class) at the 100,000-turn cap, what are the current head's deaths, causes, CL5 and depth - and do they hold the fresh-block read beside the classes-1800 study (1 death in the full tier's 900, 2 in 1,800)?",
+  "description": "On 900 fresh starts (classes-1800-b, starts 1-900, 100 per class) at the 100,000-turn cap, what are the current head's deaths, causes, CL5 and depth - and do they hold the fresh-block read beside the classes-1800 study (1 death in the full tier's 900, 2 in 1,800)? Generated from definitions/reborn-p8-5adfae90-b900.yaml: 1 arms on 4.2.6-reborn-rust-trackp-5adfae90, suite classes-1800-b-900.",
+  "prespecified": "Fixed 2026-12-04 before any result (borg-zoo#756). The first 900 starts of classes-1800-b (100 per class, the same class and race assignment as classes-1800; seeds no track-p status run has played) in the normal world at an exact 100,000-turn cap, shipped settings, zero overrides, GCC right-to-left argument evaluation, one build (the current head 5adfae90; main is dropped as obsolete). Verify source and engine pins, assigned births, exact cap, cell coverage; no configuration or harness errors; every stall and timeout reported per arm (RULES 6). Report deaths and causes, CL5 by 100,000 turns (RULES 22), alive at the cap with CL5, median final CL per class, and the leading killer. Reference beside (a fresh-seed read, not a paired comparison): the classes-1800 status study on 608b670a (2 deaths in 1,800; 1 in the full tier's 900; both CL1 Ranger/wild cat) and its 500k tier (4 in 900). Descriptive (RULES 14, 18); no claim beyond this block.",
+  "pilot": true,
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-5adfae90"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-1800-b-900"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-5adfae90",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-04, owner: \"can we do other 900 for 100k with different seeds\" and \"same for 500k, from its current head\". pilot: true is the block's first run; the build and profile combination is gate-proven on play-identical trees (the #756 status pilot on 608b670a and the #975 100k runs on 26ee0f7e).",
+  "retain_evidence": true
+}

@@ -1,0 +1,30 @@
+# borg-zoo#756: the b-900 status block at the 500k cap - the same 900 fresh classes-1800-b starts on the
+# current track-p head 5adfae90, shipped settings, single build. Owner, 2026-12-04: "same for 500k, from its
+# current head". The 100k b-900 run (reborn-p8-5adfae90-b900) is its gate sibling; this definition adds the
+# longer cutoff. Write the catalogue entries with:
+# python3 -m zoo define definitions/reborn-p8-5adfae90-b900-500k.yaml
+name: reborn-p8-5adfae90-b900-500k
+issue: 756
+question: >-
+  On the same 900 fresh starts (classes-1800-b, starts 1-900) at a 500,000-turn cap, what are the current
+  head's deaths, causes, CL5 and depth, and what does the longer cap add over the b-900 100k read?
+suite: classes-1800-b-900-500k
+specimen: 4.2.6-reborn-rust-trackp-5adfae90
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-trackp-5adfae90
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: >-
+  2026-12-04, owner: "same for 500k, from its current head". Follows the b-900 100k run's gate (RULES
+  14/16); the build and profile combination is gate-proven on play-identical trees.
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-04 before any result (borg-zoo#756). The first 900 starts of classes-1800-b at an exact
+  500,000-turn cap, one arm (shipped settings), normal world, zero overrides, GCC right-to-left
+  argument evaluation, one build (the current head 5adfae90). Verify source and engine pins, assigned births,
+  exact cap, cell coverage; no configuration or harness errors; every stall and timeout reported (RULES 6).
+  Report deaths and causes, CL5 by 500,000 turns (RULES 22 at the cutoff), alive at the cap with CL5, median
+  final CL per class, deepest depth, and the leading killer - each paired per start against the same start's
+  b-900 100k-cap outcome (reborn-p8-5adfae90-b900, the study's own sibling): report the deaths the longer cap
+  adds and the games that first leave DL1 in the longer run. Reference beside: the classes-1800 500k tier on
+  608b670a (4 deaths in 900; the games that left DL1 only at 500k: 584/900). Descriptive (RULES 14, 18); no
+  claim beyond this block.
