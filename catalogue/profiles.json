@@ -15347,6 +15347,68 @@
         "borg_param_escape_phase_lost_poison_pending": 1,
         "borg_param_caution_breeder_policy": 2
       }
+    },
+    "reborn-p8-1740-breeder-rate-leave-pilot-old": {
+      "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm old.",
+      "settings": {
+        "borg_param_caution_breeder_rate_leave": 0,
+        "borg_param_caution_breeder_c_flee": 1,
+        "borg_param_caution_flee_recall_breeders": 5
+      }
+    },
+    "reborn-p8-1740-breeder-rate-leave-pilot-ship": {
+      "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm ship.",
+      "settings": {}
+    },
+    "reborn-p8-1740-breeder-rate-leave-pilot-third": {
+      "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm third.",
+      "settings": {
+        "borg_param_caution_breeder_leave_fraction_percent": 33
+      }
+    },
+    "reborn-p8-1740-breeder-rate-leave-pilot-old-x8": {
+      "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm old-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_rate_leave": 0,
+        "borg_param_caution_breeder_c_flee": 1,
+        "borg_param_caution_flee_recall_breeders": 5
+      }
+    },
+    "reborn-p8-1740-breeder-rate-leave-pilot-ship-x8": {
+      "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm ship-x8.",
+      "settings": {
+        "borg_world": "breeders-x8"
+      }
+    },
+    "reborn-p8-1740-breeder-rate-leave-pilot-third-x8": {
+      "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm third-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_leave_fraction_percent": 33
+      }
+    },
+    "reborn-p8-1740-breeder-rate-leave-paladin-old-x8": {
+      "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-paladin.yaml): arm old-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_rate_leave": 0,
+        "borg_param_caution_breeder_c_flee": 1,
+        "borg_param_caution_flee_recall_breeders": 5
+      }
+    },
+    "reborn-p8-1740-breeder-rate-leave-paladin-ship-x8": {
+      "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-paladin.yaml): arm ship-x8.",
+      "settings": {
+        "borg_world": "breeders-x8"
+      }
+    },
+    "reborn-p8-1740-breeder-rate-leave-paladin-third-x8": {
+      "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-paladin.yaml): arm third-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_leave_fraction_percent": 33
+      }
     }
   }
 }
