@@ -1,0 +1,606 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "reborn-p8-1740-breeder-rate-leave-pilot-old": {
+        "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm old.",
+        "settings": {
+          "borg_param_caution_breeder_c_flee": 1,
+          "borg_param_caution_breeder_rate_leave": 0,
+          "borg_param_caution_flee_recall_breeders": 5
+        },
+        "sha256": "a6bdda03c1db82897d529042b5712b9ef64aa7120c031dfbde487231a86776a9"
+      },
+      "reborn-p8-1740-breeder-rate-leave-pilot-old-x8": {
+        "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm old-x8.",
+        "settings": {
+          "borg_param_caution_breeder_c_flee": 1,
+          "borg_param_caution_breeder_rate_leave": 0,
+          "borg_param_caution_flee_recall_breeders": 5,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "108020bfca38425eb0dacfc6fa13f9fab8791e0a3a5973b8f7726f51b6c0b5ff"
+      },
+      "reborn-p8-1740-breeder-rate-leave-pilot-ship": {
+        "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm ship.",
+        "settings": {},
+        "sha256": "8d491bb47805780da7d5023254de742c6818de2a79ecac5dc9fda8ff4108dcd2"
+      },
+      "reborn-p8-1740-breeder-rate-leave-pilot-ship-x8": {
+        "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm ship-x8.",
+        "settings": {
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "44560086d07ff67b918d3b5486240b966122c274056989b0e7f531679c7e83bc"
+      },
+      "reborn-p8-1740-breeder-rate-leave-pilot-third": {
+        "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm third.",
+        "settings": {
+          "borg_param_caution_breeder_leave_fraction_percent": 33
+        },
+        "sha256": "6957e11b5f76b9040d2766014cbed7370bd843df9ecaea3ff83f2847b49bc51e"
+      },
+      "reborn-p8-1740-breeder-rate-leave-pilot-third-x8": {
+        "description": "borg-zoo#966 (reborn-p8-1740-breeder-rate-leave-pilot.yaml): arm third-x8.",
+        "settings": {
+          "borg_param_caution_breeder_leave_fraction_percent": 33,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "e74dd59283ee7e5426d084169ccd3c43603356501967cc13e392d2cc69f133e2"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-pr1742-605db87f": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "borg-reborn-rs PR 1742 head 605db87f (borg-reborn-rs#1740, breeders: leave, then flee, by the kills against the births; shipped on) on c96be5f6; shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "605db87f0568ea1f4b2c524e5c1917862d7f0cfe",
+        "repository": "diegoami/borg-reborn-rs",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
+        }
+      }
+    },
+    "suites": {
+      "classes-1800-small": {
+        "assigned_characters": {
+          "102088710": [
+            "Elf",
+            "Rogue"
+          ],
+          "1028557754": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "1042834709": [
+            "Gnome",
+            "Rogue"
+          ],
+          "10488336": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "1058178192": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "1071405808": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "1086352478": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1112777834": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "1149332291": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "1169386844": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "1199401383": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "1217781050": [
+            "Human",
+            "Priest"
+          ],
+          "1236782037": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "1248006956": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "1269315224": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "1272553636": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "1277697136": [
+            "Human",
+            "Rogue"
+          ],
+          "1285833235": [
+            "Gnome",
+            "Paladin"
+          ],
+          "129607500": [
+            "Human",
+            "Ranger"
+          ],
+          "1303043906": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1304510506": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "1326666591": [
+            "Gnome",
+            "Warrior"
+          ],
+          "1356248624": [
+            "Elf",
+            "Warrior"
+          ],
+          "1370868461": [
+            "Dwarf",
+            "Mage"
+          ],
+          "1417651640": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "1429594888": [
+            "Dunadan",
+            "Mage"
+          ],
+          "1478804878": [
+            "Elf",
+            "Priest"
+          ],
+          "1484503304": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "1515505937": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "1516096046": [
+            "Gnome",
+            "Druid"
+          ],
+          "1545553111": [
+            "High-Elf",
+            "Mage"
+          ],
+          "1552244183": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "1584060551": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "1629166764": [
+            "High-Elf",
+            "Druid"
+          ],
+          "167240942": [
+            "Gnome",
+            "Ranger"
+          ],
+          "1678303796": [
+            "Dunadan",
+            "Druid"
+          ],
+          "1678765969": [
+            "Elf",
+            "Druid"
+          ],
+          "1705599023": [
+            "Dwarf",
+            "Druid"
+          ],
+          "1751715076": [
+            "Human",
+            "Blackguard"
+          ],
+          "1758620521": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1759555484": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "176707408": [
+            "Human",
+            "Necromancer"
+          ],
+          "1834235471": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "1852741500": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1859521195": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "1956591784": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "2002578196": [
+            "Hobbit",
+            "Druid"
+          ],
+          "200986077": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "2022908874": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "2041201968": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "2093434235": [
+            "Gnome",
+            "Mage"
+          ],
+          "2097768768": [
+            "Human",
+            "Mage"
+          ],
+          "2109297965": [
+            "Human",
+            "Druid"
+          ],
+          "234773070": [
+            "Elf",
+            "Mage"
+          ],
+          "247227001": [
+            "High-Elf",
+            "Priest"
+          ],
+          "247597266": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "25404286": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "255960706": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "300461652": [
+            "Hobbit",
+            "Mage"
+          ],
+          "352388688": [
+            "Human",
+            "Paladin"
+          ],
+          "384988836": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "399497898": [
+            "Dunadan",
+            "Priest"
+          ],
+          "406779093": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "412975293": [
+            "Elf",
+            "Necromancer"
+          ],
+          "446353753": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "507571350": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "572215387": [
+            "Elf",
+            "Ranger"
+          ],
+          "584077430": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "60792140": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "63257248": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "652511567": [
+            "Gnome",
+            "Priest"
+          ],
+          "655965451": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "674811104": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "710244031": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "736866367": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "740860644": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "765432699": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "797610775": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "807773433": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "818961361": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "826156836": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "869093144": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "884072154": [
+            "Human",
+            "Warrior"
+          ],
+          "892923114": [
+            "Hobbit",
+            "Priest"
+          ],
+          "904568879": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "920137153": [
+            "Elf",
+            "Paladin"
+          ],
+          "926210318": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "957287853": [
+            "Elf",
+            "Blackguard"
+          ],
+          "979002123": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "99115049": [
+            "High-Elf",
+            "Ranger"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 100000,
+        "description": "Tier small of classes-1800 (RULES 14): starts 1-90 (10 per class), with each seed's classes-1800 character. The four tiers are disjoint and together are exactly classes-1800.",
+        "role": "development",
+        "saves": false,
+        "seeds": [
+          884072154,
+          2097768768,
+          2109297965,
+          1217781050,
+          176707408,
+          352388688,
+          1277697136,
+          129607500,
+          1751715076,
+          1859521195,
+          247597266,
+          507571350,
+          584077430,
+          1199401383,
+          1584060551,
+          1759555484,
+          1758620521,
+          446353753,
+          1356248624,
+          234773070,
+          1678765969,
+          1478804878,
+          412975293,
+          920137153,
+          102088710,
+          572215387,
+          957287853,
+          1515505937,
+          300461652,
+          2002578196,
+          892923114,
+          384988836,
+          765432699,
+          826156836,
+          1248006956,
+          2022908874,
+          1326666591,
+          2093434235,
+          1516096046,
+          652511567,
+          1236782037,
+          1285833235,
+          1042834709,
+          167240942,
+          1552244183,
+          736866367,
+          1370868461,
+          1705599023,
+          1303043906,
+          10488336,
+          797610775,
+          2041201968,
+          807773433,
+          25404286,
+          1058178192,
+          200986077,
+          1169386844,
+          1852741500,
+          1417651640,
+          674811104,
+          1269315224,
+          1071405808,
+          1304510506,
+          1028557754,
+          63257248,
+          869093144,
+          1086352478,
+          1112777834,
+          1956591784,
+          926210318,
+          60792140,
+          1484503304,
+          740860644,
+          1429594888,
+          1678303796,
+          399497898,
+          904568879,
+          818961361,
+          979002123,
+          1834235471,
+          255960706,
+          655965451,
+          1545553111,
+          1629166764,
+          247227001,
+          1272553636,
+          1149332291,
+          710244031,
+          99115049,
+          406779093
+        ],
+        "stall_seconds": 90,
+        "subset": {
+          "range": [
+            0,
+            90
+          ],
+          "suite": "classes-1800"
+        },
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-04 01:24 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-pr1742-605db87f",
+    "control_profile": "reborn-p8-1740-breeder-rate-leave-pilot-old",
+    "definition": "definitions/reborn-p8-1740-breeder-rate-leave-pilot.yaml",
+    "description": "On borg-reborn-rs PR 1742 head 605db87f (borg-reborn-rs#1740 shipped: caution_breeder_rate_leave 1, caution_breeder_c_flee 0, leave fraction 50), in the normal world and breeders-x8, does the breeder rate leave change deaths, CL5 by 100,000 turns and depth against the previous play (old), and does a leave at a third (fraction 33) do better or worse than at half? Does old replay the policy 3 arms of run 47214350835 key for key? Generated from definitions/reborn-p8-1740-breeder-rate-leave-pilot.yaml: 6 arms on 4.2.6-reborn-rust-pr1742-605db87f, suite classes-1800-small.",
+    "issue": 966,
+    "name": "reborn-p8-1740-breeder-rate-leave-pilot",
+    "owner_authorization": "2026-12-04, owner on borg-reborn-rs PR 1742: \"merge with settings on. File the zoo\"; the re-pinned request on borg-zoo#966 replaces the 85877978 version; dispatched at the owner's \"#966 has highest priority\".",
+    "pilot": true,
+    "prespecified": "Fixed 2026-12-04 before any result of this run (borg-zoo#966). One binary (PR 1742 head 605db87f, whose tree is\nthe track-p merge 13f25bc4), six profiles, classes-1800 starts 1-90, 100,000 exact turns, the normal world and\nbreeders-x8. Arms are compared only within a world; old and old-x8 are the controls.\n1. Gate. One binary. No config_error. Every cell ends in death, turn_cap or borg_stopped. The effective values\n   of caution_breeder_rate_leave, caution_breeder_c_flee, caution_flee_recall_breeders and\n   caution_breeder_leave_fraction_percent are as each arm names them, and each x8 arm has the same\n   borg_world_data_sha256.\n2. Identity. Every old cell plays the keys.log of the p3 cell at the same start in run 47214350835 (old against\n   p3, old-x8 against p3-x8). The notes can differ in wording because of borg-reborn-rs#1741, but the keys\n   should not. Any key difference is a bug.\n3. The rules act. Count, per arm, the \"# Leaving (breeders: ... (#1740)\", \"# Fleeing (breeders outpace the\n   kills) (#1740)\" and \"# Not leaving: no breeder known any more (#1740)\" notes. In ship and third, \"# Fleeing\n   (breeder level)\" and \"Ignoring breeders\" should be absent. A ship game with no (#1740) note and no C breeder\n   note in its old twin should be key-identical to that twin.\n4. For borg-reborn-rs#1744. After each \"# Leaving (breeders:\" note, how many game turns pass before the level\n   changes (finding 2: a leave that keeps hunting). After each (#1740) flee note, is the next action a stair\n   step taken before any attack (finding 1)?\n5. Outcomes, per world against its own old. Report: deaths and causes, CL at death, max CL, max DL and CL5 by\n   100,000 turns; paired rescued and newly killed games, and CL5 gained and lost (exact McNemar); third against\n   ship as well; the Paladin start separately. Descriptive. No claim of improvement (RULES 14); the fraction to\n   keep, the #1744 decisions and larger tiers are the owner's call after the pilot is read.",
+    "profiles": [
+      "reborn-p8-1740-breeder-rate-leave-pilot-old",
+      "reborn-p8-1740-breeder-rate-leave-pilot-ship",
+      "reborn-p8-1740-breeder-rate-leave-pilot-third",
+      "reborn-p8-1740-breeder-rate-leave-pilot-old-x8",
+      "reborn-p8-1740-breeder-rate-leave-pilot-ship-x8",
+      "reborn-p8-1740-breeder-rate-leave-pilot-third-x8"
+    ],
+    "question": "On borg-reborn-rs PR 1742 head 605db87f (borg-reborn-rs#1740 shipped: caution_breeder_rate_leave 1, caution_breeder_c_flee 0, leave fraction 50), in the normal world and breeders-x8, does the breeder rate leave change deaths, CL5 by 100,000 turns and depth against the previous play (old), and does a leave at a third (fraction 33) do better or worse than at half? Does old replay the policy 3 arms of run 47214350835 key for key?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-pr1742-605db87f"
+    ],
+    "suites": [
+      "classes-1800-small"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47238527848-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47238527848",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "cfb6b3c8ca3269919b8c20600adc1996a6a09fd0"
+}
