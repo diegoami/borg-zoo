@@ -3466,6 +3466,30 @@
       "wall_seconds": 5400,
       "stall_seconds": 180,
       "saves": false
+    },
+    "classes-1800-b-900": {
+      "description": "The first 900 starts of the fresh classes-1800-b block (100 per class, same class and race assignment as classes-1800) at the 100,000-turn cap: the b-900 status block of track-p 5adfae90 (borg-zoo#756) - seeds no track-p status run has played.",
+      "role": "confirmation",
+      "subset": {
+        "suite": "classes-1800-b",
+        "range": [0, 900]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
+    },
+    "classes-1800-b-900-500k": {
+      "description": "The first 900 starts of the fresh classes-1800-b block (100 per class) at a 500,000-turn cap: the b-900 status block of track-p 5adfae90 at the longer cutoff (borg-zoo#756).",
+      "role": "confirmation",
+      "subset": {
+        "suite": "classes-1800-b",
+        "range": [0, 900]
+      },
+      "cap": 500000,
+      "wall_seconds": 5400,
+      "stall_seconds": 180,
+      "saves": false
     }
   }
 }
