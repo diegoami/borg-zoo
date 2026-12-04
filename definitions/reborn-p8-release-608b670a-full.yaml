@@ -5,23 +5,23 @@
 name: reborn-p8-release-608b670a-full
 issue: 756
 question: >-
-  On the full tier of classes-1800 (starts 901-1800, 100 per class per build), does the track-p head 608b670a hold its death and
-  early-progress position against frozen main c75c62e6, on everything collected so far in this study?
+  On the full tier of classes-1800 (starts 901-1800, 100 per class), what are the track-p head 608b670a's deaths, CL5 by the cutoff and
+  stalls, on everything collected so far in this study? Main is dropped as obsolete (owner, 2026-12-04): the
+  head's own numbers are the baseline.
 suite: classes-1800-full
 specimens:
-- 4.2.6-reborn-rust-main-c75c62e6
 - 4.2.6-reborn-rust-trackp-608b670a
 profiles: [reborn-p8-release-gate-pilot-shipped]
-control_specimen: 4.2.6-reborn-rust-main-c75c62e6
-control_profile: reborn-p8-release-gate-pilot-shipped
 owner_authorization: >-
   2026-12-04, owner: "I need bigger samples for the head on track-p" (PR 1724 merged at their word). The tiers are
   the disjoint RULES 14 slices after the classes-1800-small pilot; each is analysed on everything collected so far.
 extra: {retain_evidence: true}
 prespecified: >-
-  Fixed 2026-12-04 before any result. starts 901-1800, 100 per class per build (classes-1800 full, the starts the pilot did not play) in
-  the normal world at 100,000 exact engine turns, shipped settings, zero profile overrides. Verify pins, births,
-  cap and coverage; no configuration or harness errors; every stall and timeout reported per arm (RULES 6).
-  Report deaths and causes, CL5 by 100,000 turns (RULES 22), alive at the cap with CL5, paired against main,
-  median final CL per class - each tier analysed on the study's collected starts so far. Descriptive; the P8
-  safety gate (no more deaths than main, no new leading killer) is read on the study in full.
+  Fixed 2026-12-04 before any result; amended the same day before dispatch: the owner drops main as
+  obsolete, so this tier runs the track-p head 608b670a alone. The starts 901-1800 (100 per class) of classes-1800 (the full
+  tier; the starts the pilot did not play) in the normal world at 100,000 exact engine turns, shipped
+  settings, zero profile overrides. Verify source and engine pins, assigned births, exact cap and cell
+  coverage; no configuration or harness errors; every stall and timeout reported per arm (RULES 6).
+  Report deaths and causes, CL5 by 100,000 turns (RULES 22), alive at the cap with CL5, and median final
+  CL per class - each tier analysed on the study's collected starts so far. Descriptive; the owner reads
+  the release call on the study's own numbers.
