@@ -1,0 +1,268 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "reborn-blind-ship-946-pilot-off": {
+        "description": "borg-zoo#946 (reborn-blind-ship-946-pilot.yaml): arm off.",
+        "settings": {
+          "borg_param_blind_heal_rounds": 0,
+          "borg_param_caution_blind_rod_curing": 0,
+          "borg_param_escape_phase_unseen_adjacent": 0,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1
+        },
+        "sha256": "29ce6dcb73e2706e6f2dbb0bac7938c4e81b0908be19a7c3b46c51597ad4f83d"
+      },
+      "reborn-blind-ship-946-pilot-off-x8": {
+        "description": "borg-zoo#946 (reborn-blind-ship-946-pilot.yaml): arm off-x8.",
+        "settings": {
+          "borg_param_blind_heal_rounds": 0,
+          "borg_param_caution_blind_rod_curing": 0,
+          "borg_param_escape_phase_unseen_adjacent": 0,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1,
+          "borg_world": "blinders-x8"
+        },
+        "sha256": "c9b327b15e16cfea2219c05e38d214aea6bdad888dcbecb106326e58d5ccfe15"
+      },
+      "reborn-blind-ship-946-pilot-ship": {
+        "description": "borg-zoo#946 (reborn-blind-ship-946-pilot.yaml): arm ship.",
+        "settings": {
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1
+        },
+        "sha256": "6cb9767b02d95a1ee74b52c0d53499f096ea26f92cd041cdc364cad479986fff"
+      },
+      "reborn-blind-ship-946-pilot-ship-x8": {
+        "description": "borg-zoo#946 (reborn-blind-ship-946-pilot.yaml): arm ship-x8.",
+        "settings": {
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none",
+          "borg_town_plan": 1,
+          "borg_world": "blinders-x8"
+        },
+        "sha256": "3fdd3d4fcef96c10df9186d25db365355e5c313333dc78ae9b0a3402b52cf033"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-blind-ship-931f3b5f": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "PR #1724 head 931f3b5f on track-p d6a9412c (#1716 merged): blind_heal_rounds 3, caution_blind_rod_curing 1, escape_phase_unseen_adjacent 1 shipped; worlds blinders-x4/x8.",
+        "ref": "931f3b5f93257a829bebcb638bafaa5951e96384",
+        "repository": "diegoami/borg-reborn-rs",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "blinders-x8": "cf0573d08b1fe49275959feb7faf9d963d938e3bdbe4a9c7e3ce953b92f2f050"
+        }
+      }
+    },
+    "suites": {
+      "classes-90-full-3m": {
+        "birth": "assigned",
+        "cap": 3000000,
+        "characters": {
+          "classes": [
+            "Warrior",
+            "Mage",
+            "Druid",
+            "Priest",
+            "Necromancer",
+            "Paladin",
+            "Rogue",
+            "Ranger",
+            "Blackguard"
+          ],
+          "races": [
+            "Human",
+            "Half-Elf",
+            "Elf",
+            "Hobbit",
+            "Gnome",
+            "Dwarf",
+            "Half-Orc",
+            "Half-Troll",
+            "Dunadan",
+            "High-Elf",
+            "Kobold"
+          ]
+        },
+        "description": "Full games to death or a 3,000,000-turn cap on 90 fresh starts, 10 per class, assigned births (classes dealt in turn, races cycled once per round), disjoint from classes-9-full: the small tier (RULES 14) after the 9-start full-game pilots, first for the blindness switches (borg-zoo#946).",
+        "role": "development",
+        "saves": false,
+        "seed_rule": {
+          "count": 90,
+          "generator": "sha256-v1"
+        },
+        "seeds": [
+          388313400,
+          720899242,
+          1364652667,
+          2064758914,
+          168078396,
+          516659021,
+          1681502336,
+          1922220197,
+          1397482594,
+          549976807,
+          1168834548,
+          425246779,
+          1410159924,
+          727579798,
+          50924552,
+          933889106,
+          1058567195,
+          1893830404,
+          672520378,
+          236408872,
+          1454865674,
+          1236616294,
+          1921998227,
+          2109384839,
+          1258488962,
+          606968996,
+          1810184261,
+          1374468244,
+          1984552601,
+          1526282739,
+          1397239307,
+          1767807858,
+          414669235,
+          441105473,
+          901959404,
+          429307712,
+          30661621,
+          1243896209,
+          814655419,
+          1341675215,
+          342711995,
+          2023408829,
+          1863162499,
+          641016204,
+          1295393354,
+          674521606,
+          1596845694,
+          60030966,
+          982093333,
+          969765882,
+          373558906,
+          2042877981,
+          590725588,
+          322636284,
+          2001094501,
+          1654324724,
+          332645981,
+          325362273,
+          785860645,
+          1365170921,
+          895268890,
+          601558221,
+          145477102,
+          122553467,
+          2066603422,
+          1948767831,
+          1574863278,
+          1898060348,
+          1741350863,
+          845663444,
+          254718669,
+          1003850158,
+          1585472798,
+          105070331,
+          1866185149,
+          969131561,
+          400620795,
+          1780924582,
+          1830150065,
+          1760800170,
+          1561469097,
+          1065815636,
+          252138004,
+          784669259,
+          562556431,
+          326398378,
+          1120576135,
+          1363535100,
+          349891556,
+          769219587
+        ],
+        "stall_seconds": 180,
+        "wall_seconds": 12600
+      }
+    }
+  },
+  "completed": "2026-12-04 17:20 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-blind-ship-931f3b5f",
+    "control_profile": "reborn-blind-ship-946-pilot-off",
+    "definition": "definitions/reborn-blind-ship-946-small.yaml",
+    "description": "On borg-reborn-rs 931f3b5f (#1716 merged, #1724 ships the switches on), on 90 fresh full-game starts in the normal world and in blinders-x8, do the blind heal (3 rounds of observed damage), the Rod of Curing first and the unseen-blow Phase rule, shipped on, change deaths, blind deaths and depth against the same build with them off? Generated from definitions/reborn-blind-ship-946-small.yaml: 4 arms on 4.2.6-reborn-rust-blind-ship-931f3b5f, suite classes-90-full-3m.",
+    "issue": 946,
+    "name": "reborn-blind-ship-946-small",
+    "owner_authorization": "2026-12-03, owner, after the pilot read of reborn-blind-ship-946-pilot (run 47121922157, 9 starts, \"a larger block is needed for any claim\"): \"do we have that zoo ? If not create it\".",
+    "prespecified": "Fixed 2026-12-03, before any result. The small tier (RULES 14) of the study whose pilot is\nreborn-blind-ship-946-pilot: the same specimen (931f3b5f) and the same four profiles, on classes-90-full-3m\n(90 new starts, 10 per class, assigned births, disjoint from the pilot's 9; 3,000,000-turn cap). 360 games.\nDescriptive (RULES 14, 18): ship against off in the normal world, ship-x8 against off-x8 in blinders-x8, paired by\nstart, each world with its own control; every value reported as harmful, neutral or helpful. No claim beyond this\nblock; the pilot's 9 starts are reported beside it, not pooled.\nGate: one binary; no config_error; effective settings per arm from params-core.json (blind_heal_rounds 3 / 0,\ncaution_blind_rod_curing 1 / 0, escape_phase_unseen_adjacent 1 / 0, blind_damage_window 30,\nescape_phase_unseen_blow_turns 20); the x8 cells record blinders-x8 with one borg_world_data_sha256; every cell ends\nin death, turn_cap or borg_stopped (a stall is reported with the ledger); all 360 cells counted.\nPrimary, per world: deaths (cause, DL, CL), rescued and newly killed pairs, and deaths while blind (blind at the\nlast state.log line); a paired sign test on deaths among discordant pairs. Also max CL and max DL per game, paired.\nAlso, from messages.log and state.log, per arm: \"You are blind\" count and game turns blind; \"# Fixing Blindness.\"\nand the item used; the new notes (\"# Blind: observed\", \"# Blind: healing with\", the \"# Blind: \u2026\" escapes,\n\"(Rod of Curing, #1712)\", \"an unseen attacker on an adjacent square (#1713)\") and, after each #1713 note, which\nPhase gate line followed; the Rod of Curing's confusion cures; at each death the cure potions and Rod of Curing\ncarried; identical games and the first turn each game diverges from its control twin. Per class.\nSurvival at DL20 and deeper is out of scope for this release.",
+    "profiles": [
+      "reborn-blind-ship-946-pilot-ship",
+      "reborn-blind-ship-946-pilot-off",
+      "reborn-blind-ship-946-pilot-ship-x8",
+      "reborn-blind-ship-946-pilot-off-x8"
+    ],
+    "question": "On borg-reborn-rs 931f3b5f (#1716 merged, #1724 ships the switches on), on 90 fresh full-game starts in the normal world and in blinders-x8, do the blind heal (3 rounds of observed damage), the Rod of Curing first and the unseen-blow Phase rule, shipped on, change deaths, blind deaths and depth against the same build with them off?",
+    "resource_budget": {
+      "max_parallel_jobs": 15,
+      "processes_per_job": 1
+    },
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "shards_by_specimen": {
+      "4.2.6-reborn-rust-blind-ship-931f3b5f": 30
+    },
+    "specimens": [
+      "4.2.6-reborn-rust-blind-ship-931f3b5f"
+    ],
+    "suites": [
+      "classes-90-full-3m"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47342360826-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47342360826",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "aa53d1e206c0a820a949471332feeb2514d1ed37"
+}
