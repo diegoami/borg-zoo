@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-1745-500k-small",
+  "issue": 975,
+  "definition": "definitions/reborn-p8-1745-500k-small.yaml",
+  "question": "On the classes-1800 starts 1-90 at a 500,000-turn cap, does the shipped ff-stairs rule die less, reach CL5 by the cutoff as often and hold depth and progress against its own off arm - and how does the 100k picture (0 deaths both arms, CL5 82 vs 77) change when the games run five times longer?",
+  "description": "On the classes-1800 starts 1-90 at a 500,000-turn cap, does the shipped ff-stairs rule die less, reach CL5 by the cutoff as often and hold depth and progress against its own off arm - and how does the 100k picture (0 deaths both arms, CL5 82 vs 77) change when the games run five times longer? Generated from definitions/reborn-p8-1745-500k-small.yaml: 2 arms on 4.2.6-reborn-rust-trackp-5adfae90, suite classes-1800-small-500k.",
+  "prespecified": "Fixed 2026-12-04 before any result (borg-zoo#975). The 90 starts of classes-1800-small at an exact 500,000-turn cap, both arms of the current head 5adfae90, normal world, zero other overrides, GCC right-to-left argument evaluation. Gate: one binary, no config_error, effective fast_fragile_stairs 0/1, every cell counted, stalls per RULES 6. Primary: deaths by 500,000 turns, paired per start - rescued and newly killed pairs with causes, the leading killer per arm, a sign test on discordant pairs; CL5 by 500,000 turns inclusive (RULES 22) with alive at the cap; max CL and max DL paired; mean CL and depth per class as diagnostics. Progress cost: games ending at CL1-3, and runs at max HP 28 or more against the off twin. From the retained evidence: both note counts (inside/outside the leash), games with each, first divergences, candidate flaws (death within 100 turns of a run or right after \"no run\"). Reference beside: the same pairs at the 100k cap (run 47394919845: 0 deaths both arms, CL5 82 vs 77). Descriptive (RULES 14, 18); no claim beyond this block.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-5adfae90"
+  ],
+  "profiles": [
+    "reborn-p8-1745-ff-stairs-safe-area-off",
+    "reborn-p8-1745-ff-stairs-safe-area-ship"
+  ],
+  "suites": [
+    "classes-1800-small-500k"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-5adfae90",
+  "control_profile": "reborn-p8-1745-ff-stairs-safe-area-off",
+  "owner_authorization": "2026-12-04, owner: \"complete the 975 batch with the current head (100k, 500k) and for sanity have some a few new seeds\". Follows the 500k pilot's gate (RULES 14/16); the pilot reborn-p8-1745-500k-deaths covers this specimen and profiles.",
+  "retain_evidence": true
+}

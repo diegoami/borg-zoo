@@ -1,0 +1,30 @@
+# borg-zoo#975: the sanity block - 45 fresh starts the ff-stairs arms have not played (classes-1800 starts
+# 361-405, 5 per class, from the big tier's slice) at the 500k cap on the current track-p head 5adfae90,
+# off against ship. Owner, 2026-12-04: "for sanity have some a few new seeds". Write the catalogue entries
+# with: python3 -m zoo define definitions/reborn-p8-1745-500k-sanity.yaml
+name: reborn-p8-1745-500k-sanity
+issue: 975
+question: >-
+  On 45 fresh starts (classes-1800 starts 361-405, 5 per class) at a 500,000-turn cap, does the shipped
+  ff-stairs rule hold its #975 shape - no new deaths against its own off arm, CL5 and depth as paired -
+  on seeds it has never played?
+suite: classes-1800-big-45-500k
+specimen: 4.2.6-reborn-rust-trackp-5adfae90
+profiles: [reborn-p8-1745-ff-stairs-safe-area-off, reborn-p8-1745-ff-stairs-safe-area-ship]
+control_specimen: 4.2.6-reborn-rust-trackp-5adfae90
+control_profile: reborn-p8-1745-ff-stairs-safe-area-off
+owner_authorization: >-
+  2026-12-04, owner: "complete the 975 batch with the current head (100k, 500k) and for sanity have some a
+  few new seeds". Follows the 500k pilot's gate (RULES 14/16).
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-04 before any result (borg-zoo#975). The 45 starts 361-405 of classes-1800 (5 per class, a
+  slice of the big tier's range; unplayed by every ff-stairs arm) at an exact 500,000-turn cap, both arms of
+  the current head 5adfae90, normal world, zero other overrides. Gate: one binary, no config_error,
+  effective fast_fragile_stairs 0/1, every cell counted, stalls per RULES 6. Report: deaths by 500,000 turns
+  paired per start (rescued/newly killed, causes, sign test on discordant pairs), CL5 by the cutoff inclusive
+  (RULES 22) with alive at the cap, max CL and max DL paired, mean CL and depth per class, games at CL1-3,
+  runs at max HP 28 or more, and both note counts (inside/outside the leash) from the retained evidence, with
+  candidate flaws (death within 100 turns of a run or right after "no run"). Reference beside: the same
+  starts' 100k-cap outcomes on 608b670a (the pre-fix play, run 47283997304 - a reference, not a paired
+  control, since the fix changes play). Descriptive (RULES 14, 18); no claim beyond this block.
