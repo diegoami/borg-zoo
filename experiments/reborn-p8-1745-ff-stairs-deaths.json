@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-1745-ff-stairs-deaths",
+  "issue": 973,
+  "definition": "definitions/reborn-p8-1745-ff-stairs-deaths.yaml",
+  "question": "Do the two wild-cat Ranger deaths of the 100k study (1756050355 turn 1,728; 413321922 turn 7,695) replay key for key on the control 608b670a, and does PR 1747 head 75de2ad6 (#1745 ff-stairs) save both from birth?",
+  "description": "Do the two wild-cat Ranger deaths of the 100k study (1756050355 turn 1,728; 413321922 turn 7,695) replay key for key on the control 608b670a, and does PR 1747 head 75de2ad6 (#1745 ff-stairs) save both from birth? Generated from definitions/reborn-p8-1745-ff-stairs-deaths.yaml: 1 arms on 4.2.6-reborn-rust-trackp-608b670a, 4.2.6-reborn-rust-pr1747-75de2ad6, suite classes-2-1745-rangers.",
+  "prespecified": "Fixed 2026-12-04 before any result (borg-zoo#973). Two seeds from birth (classes-1800 starts 1756050355 and 413321922), both specimens, shipped settings, zero overrides, normal world, 100,000 exact engine turns. Gate: one binary per specimen, no config_error, both cells counted per seed. On the control, the deaths replay key for key (1756050355 dies at turn 1,728 to a wild cat; 413321922 at turn 7,695; a key mismatch is a bug to report, not a result). On 1747: outcome, the note \"# Fast-fragile: stair scum is on ... running to the stairs (#1745)\" and what followed, first divergence from the control, and a death within 100 turns of a run is a candidate flaw. From the retained evidence. Expectation from local replays (direction only): both 1747 games alive at the cap, CL5 and CL6. One or two games are anecdotes.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-608b670a",
+    "4.2.6-reborn-rust-pr1747-75de2ad6"
+  ],
+  "profiles": [
+    "reborn-p8-1745-ff-stairs-shipped"
+  ],
+  "suites": [
+    "classes-2-1745-rangers"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-608b670a",
+  "control_profile": "reborn-p8-1745-ff-stairs-shipped",
+  "owner_authorization": "2026-12-04, owner on borg-reborn-rs: \"post PR and zoo experiments\" (PR 1747, #1745); the run request is borg-zoo#973 (\"do 973\"). The PR is not yet reviewed or merged; the zoo measures its pinned head.",
+  "retain_evidence": true
+}
