@@ -1,0 +1,130 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "reborn-p8-1745-ff-stairs-safe-area-off": {
+        "description": "borg-zoo#975 (reborn-p8-1745-ff-stairs-safe-area.yaml): arm off.",
+        "settings": {
+          "borg_param_fast_fragile_stairs": 0
+        },
+        "sha256": "d98fd5e32156c212009bd09400aad6c2e8939f8781a2740f9707d5b9a3fb848d"
+      },
+      "reborn-p8-1745-ff-stairs-safe-area-ship": {
+        "description": "borg-zoo#975 (reborn-p8-1745-ff-stairs-safe-area.yaml): arm ship.",
+        "settings": {},
+        "sha256": "8c9e3a140b4152c695d2aec08cfbee3a01fc2c13b53a348589713e938b13f0d1"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-pr1747-26ee0f7e": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "borg-reborn-rs PR 1747 head 26ee0f7e (borg-reborn-rs#1745: fast-fragile run for the stairs inside stair scum's safe area; fast_fragile_stairs ships 1) on track-p 4e42236e; shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "26ee0f7e331a263c7792e7620a6ce549c1326a75",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        }
+      }
+    },
+    "suites": {
+      "classes-3-1745-deaths": {
+        "assigned_characters": {
+          "1484503304": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "1756050355": [
+            "Gnome",
+            "Ranger"
+          ],
+          "413321922": [
+            "Half-Orc",
+            "Ranger"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 100000,
+        "description": "The three fast-fragile deaths of the ff-stairs studies: Gnome Ranger 1756050355 (turn 1,728), Half-Orc Ranger 413321922 (turn 7,695) and Half-Troll Blackguard 1484503304 (turn 780, the chase death #973 found), same births, 100,000 exact turns, to test the revised borg-reborn-rs#1745 rule from birth (borg-zoo#975).",
+        "role": "pilot",
+        "saves": false,
+        "seeds": [
+          1484503304,
+          413321922,
+          1756050355
+        ],
+        "stall_seconds": 90,
+        "subset": {
+          "seeds": [
+            1756050355,
+            413321922,
+            1484503304
+          ],
+          "suite": "classes-1800"
+        },
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-04 18:16 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-pr1747-26ee0f7e",
+    "control_profile": "reborn-p8-1745-ff-stairs-safe-area-off",
+    "definition": "definitions/reborn-p8-1745-ff-stairs-safe-area-deaths.yaml",
+    "description": "Do the three fast-fragile deaths replay on the off arm of PR 1747 head 26ee0f7e key for key (1756050355 turn 1,728; 413321922 turn 7,695; the Blackguard 1484503304's twin survived in #973), and does the ship arm save them inside stair scum's leash? Generated from definitions/reborn-p8-1745-ff-stairs-safe-area-deaths.yaml: 2 arms on 4.2.6-reborn-rust-pr1747-26ee0f7e, suite classes-3-1745-deaths.",
+    "issue": 975,
+    "name": "reborn-p8-1745-ff-stairs-safe-area-deaths",
+    "owner_authorization": "2026-12-04, owner on borg-reborn-rs: \"run the zoo experiments\"; borg-zoo#975 (\"run 975\"). The PR is not reviewed or merged; the zoo measures its pinned head.",
+    "prespecified": "Fixed 2026-12-04 before any result (borg-zoo#975). Three seeds from birth (classes-1800 starts 1756050355, 413321922, 1484503304), both arms of the same build (off = fast_fragile_stairs 0, ship = shipped 1), normal world, 100,000 exact engine turns. Gate: one binary, no config_error, all six cells counted. On off, the two Ranger deaths replay key for key (turns 1,728 and 7,695; their play hashes equal #973's control cells - a mismatch is a bug to report); the Blackguard's off twin survives (as in #973). On ship: outcome per seed, the revised notes (\"inside stair scum's leash: running to the stairs\" / \"outside stair scum's leash: no run\"), what followed, first divergence from the off twin, and a death within 100 turns of a run or right after \"no run\" is a candidate flaw. Reference: on the old head 75de2ad6 (#973) the ship arm saved all three' predecessors - 1756050355 and 413321922 from birth, and 1484503304 died in the chase at turn 780. Expectation from local replays (direction only): the revised rule saves all three. Games are anecdotes.",
+    "profiles": [
+      "reborn-p8-1745-ff-stairs-safe-area-off",
+      "reborn-p8-1745-ff-stairs-safe-area-ship"
+    ],
+    "question": "Do the three fast-fragile deaths replay on the off arm of PR 1747 head 26ee0f7e key for key (1756050355 turn 1,728; 413321922 turn 7,695; the Blackguard 1484503304's twin survived in #973), and does the ship arm save them inside stair scum's leash?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-pr1747-26ee0f7e"
+    ],
+    "suites": [
+      "classes-3-1745-deaths"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47394913841-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47394913841",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "6dfa0001024b7d79299799782788ff6e93197f9d"
+}
