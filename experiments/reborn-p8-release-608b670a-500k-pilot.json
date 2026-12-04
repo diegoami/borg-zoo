@@ -1,0 +1,25 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-release-608b670a-500k-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-release-608b670a-500k-pilot.yaml",
+  "question": "Does the track-p head 608b670a clear the build and configuration gate at a 500,000-turn cap on 18 matched births, and what do deaths, CL5 and depth look like when the games run five times longer than the 100k study?",
+  "description": "Does the track-p head 608b670a clear the build and configuration gate at a 500,000-turn cap on 18 matched births, and what do deaths, CL5 and depth look like when the games run five times longer than the 100k study? Generated from definitions/reborn-p8-release-608b670a-500k-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-608b670a, suite classes-18-500k.",
+  "prespecified": "Fixed 2026-12-04 before any result. 18 matched births (classes-1800 starts 1-18, one per class) in the normal world at an exact 500,000-turn cap, shipped settings, zero profile overrides, GCC right-to-left argument evaluation. Verify source and engine pins, assigned births, exact cap, cell coverage; no configuration or harness errors; every stall and timeout reported (RULES 6). Report deaths and causes, CL5 by 500,000 turns (RULES 22 at the new cutoff), alive at the cap with CL5, deepest depth, and median final CL per class. The 100k study (1,800 starts, 2 deaths, both CL1 Ranger/wild cat) is the reference: report whether any of the 18 starts outlives its 100k counterpart's outcome. Gate before the classes-1800-full-500k tier (starts 901-1800, 900 cells) on this head.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-608b670a"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18-500k"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-608b670a",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-04, owner: \"make longer runs of 500k turns or so\". Single build: main is dropped as obsolete (owner, 2026-12-04). The 900-start tier on classes-1800-full-500k follows once this gate is read.",
+  "retain_evidence": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-trackp-608b670a": 1
+  }
+}
