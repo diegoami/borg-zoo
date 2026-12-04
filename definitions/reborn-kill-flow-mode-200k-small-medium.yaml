@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-kill-flow-mode-200k-small-medium.yaml
 name: reborn-kill-flow-mode-200k-small-medium
 issue: 438
-question: On borg-reborn-rs f9c44b35 (PR #695), do the two modes that led the pilot (kill_flow_mode 1, targeted only; 3, never hunt) save games or progress against the C hunt, on starts 1-360 at 200,000 turns?
+question: On Parametrized-Borg f9c44b35 (PR #695), do the two modes that led the pilot (kill_flow_mode 1, targeted only; 3, never hunt) save games or progress against the C hunt, on starts 1-360 at 200,000 turns?
 suites:
 - classes-1800-200k-small
 - classes-1800-200k-medium

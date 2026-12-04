@@ -4,17 +4,17 @@
 #   python3 -m zoo define definitions/reborn-patch-x8-pilot.yaml
 # Its twin for patches-x4 is a draft (borg-zoo commit 3e7c95e), not defined.
 #
-# Specimen: borg-reborn-rs f46b4997, head of PR #976 (#969: attack_kill_on_sight_min_hp_percent, shipped 50) stacked on PR #971
+# Specimen: Parametrized-Borg f46b4997, head of PR #976 (#969: attack_kill_on_sight_min_hp_percent, shipped 50) stacked on PR #971
 # (#970: `favour`/`favour_weight` in scripts/make-world.py, harness/worlds/patches-x4.txt and patches-x8.txt: every race but the
 # grey mushroom patch gets its rarity times 4 or 8; depths unchanged), on track-p 4b2c2fcf. Arm floor0 is the play of 9085c266
 # at the patch.
 #
-# Local replays of the 13 deaths at the patch (11 killed by it, 2 by Grip while confused by it) at 9085c266 (borg-reborn-rs
+# Local replays of the 13 deaths at the patch (11 killed by it, 2 by Grip while confused by it) at 9085c266 (Parametrized-Borg
 # session notes, 2026-11-22): all 13 reproduce with the shipped settings. With the patch's attack line removed (`ranged`),
 # 8 games play the same keys up to the fatal patch and 7 of those 8 live to the cap. There the Borg rated the patch's danger
 # (408 against 15 HP), threw oil, drank Cure Light Wounds at HP 7, read Phase Door and recalled. attack_confused_by_direction 0
 # alone changed nothing in 11 of 13 (melee is allowed confused either way).
-# At f46b4997 (PR #976): floor 0 reproduces all 13; floor 50 leaves 1 (Grip, borg-reborn-rs#974), the 12 patch games diverging inside
+# At f46b4997 (PR #976): floor 0 reproduces all 13; floor 50 leaves 1 (Grip, Parametrized-Borg#974), the 12 patch games diverging inside
 # the fatal encounter; floor 33 leaves 2. Named cases show a direction, not an effect (RULES 14).
 name: reborn-patch-x8-pilot
 issue: 665
@@ -26,9 +26,9 @@ tier: pilot            # classes-18, 100,000 turns; then verysmall (45 starts) o
 
 specimen:
   name: 4.2.6-reborn-rust-pr976-f46b4997
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: f46b49976164233acabc3b114f946c1c104254f9
-  label: "borg-reborn-rs f46b4997, head of PR #976 (#969: kill-on-sight HP floor, shipped 50) stacked on #971 (#970: make-world favour, patches-x4/x8), on track-p 4b2c2fcf. scary_monsters.txt 5a4ec4b6... (comment change only), borg-rs core."
+  label: "Parametrized-Borg f46b4997, head of PR #976 (#969: kill-on-sight HP floor, shipped 50) stacked on #971 (#970: make-world favour, patches-x4/x8), on track-p 4b2c2fcf. scary_monsters.txt 5a4ec4b6... (comment change only), borg-rs core."
   scary_lists:
     scary_monsters.txt: 5a4ec4b6221f2487d19bd3146c9c36ed7e3a619b1bf9d14dbd9a8f14ba187690
   worlds:

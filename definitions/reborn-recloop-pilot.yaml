@@ -1,4 +1,4 @@
-# borg-zoo#786: the recovery-loop switches on borg-reborn-rs PR #1215 head 4f56f7fa (task/T1211-recovery-mana-loop; #1211's fix). Pilot tier (classes-18).
+# borg-zoo#786: the recovery-loop switches on Parametrized-Borg PR #1215 head 4f56f7fa (task/T1211-recovery-mana-loop; #1211's fix). Pilot tier (classes-18).
 # After #1215 merges, re-pin or keep the same commit hash (it is immutable). Write the catalogue entries with:
 # python3 -m zoo define definitions/reborn-recloop-pilot.yaml
 name: reborn-recloop-pilot
@@ -11,10 +11,10 @@ pilot: true            # first run of these arms on this specimen (RULES 16)
 
 specimen:
   name: 4.2.6-reborn-rust-recloop-4f56f7fa
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 4f56f7faa2f91a81a7d51944c1e24784af4d694e
   label: >-
-    borg-reborn-rs PR #1215 (into track-p) head 4f56f7fa on 2026-11-25 (task/T1211-recovery-mana-loop: defend_prep_mana_starved
+    Parametrized-Borg PR #1215 (into track-p) head 4f56f7fa on 2026-11-25 (task/T1211-recovery-mana-loop: defend_prep_mana_starved
     and recover_mana_rest_full_hp, both shipped 1; the DL19 recovery-loop fix of #1211): shipped harness/borg.txt c1861ecd...,
     scary_monsters.txt f35bfc49..., borg-rs core.
   scary_lists:
@@ -30,7 +30,7 @@ arms:
   shipped: {borg_param_defend_prep_mana_starved: 1, borg_param_recover_mana_rest_full_hp: 1}
 control: [ctl]
 owner_authorization: >-
-  2026-11-25: zoo owner, "yeah dispatch the zoo" (borg-zoo#786, the request of borg-reborn-rs#1211).
+  2026-11-25: zoo owner, "yeah dispatch the zoo" (borg-zoo#786, the request of Parametrized-Borg#1211).
 extra:
   retain_evidence: true
 

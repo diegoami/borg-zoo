@@ -10,7 +10,7 @@ GitHub before acting**: several sessions work here at once and Track P moves
 every few hours.
 
 **Pins.** Track P head `d6a9412c6c3479e0460109e2b26194fdb0f31618` (merge of
-borg-reborn-rs PR 1716; includes PR 1715, the #1711 rule, the device-stack
+Parametrized-Borg PR 1716; includes PR 1715, the #1711 rule, the device-stack
 work #1692/#1695, and the blind switches shipped at 0). Frozen main for the
 release comparisons is `c75c62e6`. The last measured release pin is `ea2e855d`.
 
@@ -138,9 +138,9 @@ before acting.
 - Merging with `gh pr merge` was refused by the permission layer on the one
   occasion the owner had not asked for it. Merge when the owner said to.
 
-## Two lines of borg-reborn-rs: baselines (owner, 2026-11-22, #645)
+## Two lines of Parametrized-Borg: baselines (owner, 2026-11-22, #645)
 
-borg-reborn-rs has two diverged lines. **track-p** is the working line (every source PR integrates there); **main** receives
+Parametrized-Borg has two diverged lines. **track-p** is the working line (every source PR integrates there); **main** receives
 reviewed milestone merges only (#822 merged track-p into main as `f57499d0` on 2026-11-21; main has since gained #900, which
 track-p does not have). A result is tied to its exact source, so "the current build" always names a line.
 
@@ -246,7 +246,7 @@ A request for a fix aimed at one situation (a crow, a grey mushroom patch, a bre
 world where the situation is much more frequent**, and the normal world. In the normal world the situation is a few games in a thousand, so a
 tier of 360 starts shows almost nothing; the enriched world shows whether the fix acts when it matters, and the normal world (paired by start
 against the baseline) shows whether it harms elsewhere. The ticket proposes the scenario; the zoo files a companion issue where it did not
-(#676-#683). The worlds exist: `harness/worlds/breeders-x4/x8` (breeders 4 and 8 times as likely, shallower) and, since borg-reborn-rs #970,
+(#676-#683). The worlds exist: `harness/worlds/breeders-x4/x8` (breeders 4 and 8 times as likely, shallower) and, since Parametrized-Borg #970,
 `favour = <race>` with `favour_weight = N` in `scripts/make-world.py` (`patches-x4`, `patches-x8`: the grey mushroom patch N times as likely,
 depth unchanged). The world tool is taken from the specimen's source, so the pinned build must contain #970. A new fix for a monster gets its own
 world (`favour = crow`, weight 4 or 8), pinned in the specimen's `worlds:` by sha256 as in #642, #659 and #678. Arms are compared only inside a
@@ -273,9 +273,9 @@ for catalogue JSON and FINDINGS prose. Merge only when
 
 - `/pilot-deaths`: replay a pilot's (or verysmall's) deaths from the run's own
   build and write `reports/NAME-deaths/` (`python3 -m zoo.death_report`). Each
-  report ends with a handover section for borg-reborn-rs. Offer it after every
+  report ends with a handover section for Parametrized-Borg. Offer it after every
   pilot gate.
-- `/rerun-suite`: a sanity check of one compatible borg-reborn-rs build on
+- `/rerun-suite`: a sanity check of one compatible Parametrized-Borg build on
   Suite 1 (`suite-run.yml`), using that commit's shipped `harness/borg.txt`
   by default. See [SUITE-RUNS](SUITE-RUNS.md#engine-compatibility).
 - `/profiles`: the named arm sets and the settings tried so far.
@@ -283,8 +283,8 @@ for catalogue JSON and FINDINGS prose. Merge only when
   one study read as one) and propose the best next experiments, each with a draft
   definition. Proposes only; the owner picks, and every new arm starts with a pilot
   (RULES 16).
-- `/propose-config`: propose changes to borg-reborn-rs main's shipped `harness/borg.txt`
-  from the zoo's evidence, one graded proposal per setting, and a borg-reborn-rs issue
+- `/propose-config`: propose changes to Parametrized-Borg main's shipped `harness/borg.txt`
+  from the zoo's evidence, one graded proposal per setting, and a Parametrized-Borg issue
   draft for the owner to file (the zoo never edits that repository, RULES 2).
 
 ## Status checked 2026-11-21
@@ -320,20 +320,20 @@ The 2026-11-20 closure batch and cleanup notes remain in this file's history.
 
 | Issue | State | What is needed |
 | --- | --- | --- |
-| [#123](https://github.com/diegoami/borg-zoo/issues/123) | Adapter merged (#125); four-arm pilot passed (run 43845673921); five-arm pilot passed (run 43851628610, play identical to the four-arm pilot in all 72 shared cells); five-arm specimen `4.2.6-reborn-rust-plans-m13` (1c4b351b, #354's merge; the same game as 2f74e1c5 plus the ambitious plan; no #355, which main reverted in #379) added with the five-arm pilot `reborn-plans-m13-classes-18`; the development run is **on hold** for the borg-rs#90 fix specimen (see below) | borg-reborn-rs errands plan × M13 shopping. The adapter now ships a specimen's pinned `"plans"` (`harness/plans/NAME`, hash-checked at build and run) as `OUT/user/NAME` when a profile sets `borg_plan`, records `plan: {name, sha256}` per cell and `plans` in the build manifest, treats exit status 2 without a summary as `config_error`, reports `borg_stopped` as its own outcome for plan specimens, and clears ambient `BORG_*` overrides. Specimen `4.2.6-reborn-rust-plan-m13` (2f74e1c5) and the four 2×2 profiles are in the catalogue; experiments `reborn-plan-m13-classes-18` (pilot, 72) and `reborn-plan-m13-classes-1800` (7,200) are defined. The ambitious arm runs on the five-arm specimen; the development prespecification is amended for it. For plan specimens the adapter also checks the core's copy of the loaded plan (`OUT/errands_plan.txt`) against the requested hash, and records a cell with 1,000+ keys at one game turn (borg-rs#90's oil store/take loop) as `stalled`, keeping its observed outcome. Proposed scale: a 72-game `classes-18` pilot, then 7,200 games on `classes-1800`. Two constraints are recorded in the issue: the ambitious plan did not deepen play within 100k turns (mean max DL 2.1 versus 3.6 for shopping alone), and an M13 town-planner stall (oil buy/store loop) is routed upstream as borg-rs#90, so that arm measures a known-defective configuration. |
+| [#123](https://github.com/diegoami/borg-zoo/issues/123) | Adapter merged (#125); four-arm pilot passed (run 43845673921); five-arm pilot passed (run 43851628610, play identical to the four-arm pilot in all 72 shared cells); five-arm specimen `4.2.6-reborn-rust-plans-m13` (1c4b351b, #354's merge; the same game as 2f74e1c5 plus the ambitious plan; no #355, which main reverted in #379) added with the five-arm pilot `reborn-plans-m13-classes-18`; the development run is **on hold** for the borg-rs#90 fix specimen (see below) | Parametrized-Borg errands plan × M13 shopping. The adapter now ships a specimen's pinned `"plans"` (`harness/plans/NAME`, hash-checked at build and run) as `OUT/user/NAME` when a profile sets `borg_plan`, records `plan: {name, sha256}` per cell and `plans` in the build manifest, treats exit status 2 without a summary as `config_error`, reports `borg_stopped` as its own outcome for plan specimens, and clears ambient `BORG_*` overrides. Specimen `4.2.6-reborn-rust-plan-m13` (2f74e1c5) and the four 2×2 profiles are in the catalogue; experiments `reborn-plan-m13-classes-18` (pilot, 72) and `reborn-plan-m13-classes-1800` (7,200) are defined. The ambitious arm runs on the five-arm specimen; the development prespecification is amended for it. For plan specimens the adapter also checks the core's copy of the loaded plan (`OUT/errands_plan.txt`) against the requested hash, and records a cell with 1,000+ keys at one game turn (borg-rs#90's oil store/take loop) as `stalled`, keeping its observed outcome. Proposed scale: a 72-game `classes-18` pilot, then 7,200 games on `classes-1800`. Two constraints are recorded in the issue: the ambitious plan did not deepen play within 100k turns (mean max DL 2.1 versus 3.6 for shopping alone), and an M13 town-planner stall (oil buy/store loop) is routed upstream as borg-rs#90, so that arm measures a known-defective configuration. |
 | [#114](https://github.com/diegoami/borg-zoo/issues/114) | Planning | Shared data storage and redesign of Borg zoo and cemetery. |
 | [#105](https://github.com/diegoami/borg-zoo/issues/105) | Ledger open | Post-fix Neo measurement ledger. The truth-corrected cohort and the books-509 cohort have since completed; their results need adding to `docs/FINDINGS.md`. |
 
 ## #123: switched to the borg-rs#90 fix
 
-borg-reborn-rs#415 (closes #368) merged as `8a0b57c8`, which vendors borg-rs `8c5d000a` (#92 Home guard, #88 additive trip policy). The development experiment now runs on `4.2.6-reborn-rust-plans-m13-fix90` with five arms, all with the trip policy off (owner decision): control, town, plan, plan-town and ambitious-town, 9,000 games. Its amended prespecification records the ref, the different source hash, the stall and key-outlier flags, and the earlier loop-era pilots that are not comparable. Whether the trip policy belongs in the study is tested by the 3×3 pilot `reborn-trip-3x3-classes-18` on the same specimen. It runs in tiers (RULES 14): the 3×3 pilot (run 43863985583) and the small tier (run 43868362767, gate passed) are done. Medium (`reborn-plan-m13-medium`, 1,350 games) waits for the owner's go. The stair livelock borg-reborn-rs#421 stalls about 1–2% of ambitious-town cells. The small tier's town against plan-town deaths (38, D0031–D0068) and their investigation are in borg-cemetery#19: the plan's extra deaths are mostly casters held in town-endpoint phases, who die at a lower level than their no-plan twins.
+Parametrized-Borg#415 (closes #368) merged as `8a0b57c8`, which vendors borg-rs `8c5d000a` (#92 Home guard, #88 additive trip policy). The development experiment now runs on `4.2.6-reborn-rust-plans-m13-fix90` with five arms, all with the trip policy off (owner decision): control, town, plan, plan-town and ambitious-town, 9,000 games. Its amended prespecification records the ref, the different source hash, the stall and key-outlier flags, and the earlier loop-era pilots that are not comparable. Whether the trip policy belongs in the study is tested by the 3×3 pilot `reborn-trip-3x3-classes-18` on the same specimen. It runs in tiers (RULES 14): the 3×3 pilot (run 43863985583) and the small tier (run 43868362767, gate passed) are done. Medium (`reborn-plan-m13-medium`, 1,350 games) waits for the owner's go. The stair livelock Parametrized-Borg#421 stalls about 1–2% of ambitious-town cells. The small tier's town against plan-town deaths (38, D0031–D0068) and their investigation are in borg-cemetery#19: the plan's extra deaths are mostly casters held in town-endpoint phases, who die at a lower level than their no-plan twins.
 
 ## Closed as obsolete (owner, 2026-11-16)
 
 - **#129**, PR92's Home fix with PR88's returns in borg-rs. Its specimen `4.2.6-rs-pr92-home-fix`, the experiment `rs-home-fix-returns` and its smoke stay in the catalogue, unused. The smoke (run 43858601495) is on the results branch. All six arm runs were cancelled before collecting: 43859526668, 43861258250, 43861270610, 43861283691, 43861297380 and 43861310431.
 - **#87**, the M13 per-mode arms. They won't be measured, and `m12-m13-explicit` won't be re-dispatched. `docs/M13-MEASUREMENT.md` stays as the record of that debt.
 
-#123 is the borg-reborn-rs study still being worked on. Its 3×3 pilot `reborn-trip-3x3-classes-18` crosses plan (none, errand, ambitious) with shopping (default, new inventory, new inventory + trip (2,4)), 162 games on `8a0b57c8`.
+#123 is the Parametrized-Borg study still being worked on. Its 3×3 pilot `reborn-trip-3x3-classes-18` crosses plan (none, errand, ambitious) with shopping (default, new inventory, new inventory + trip (2,4)), 162 games on `8a0b57c8`.
 
 ## Open pull requests
 

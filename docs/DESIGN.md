@@ -101,14 +101,14 @@ identical play between `4.2.6-rs-m2-c` and `4.2.6-rs-m2` is the M2 port's identi
 The matching better-borg-c version for `4.2.6-rs-mN` is `4.2.6-bbc-mN`, or `4.2.6`
 for M0.
 
-**borg-reborn-rs specimens** (borg-zoo#30; also kind `borg-rs`, `zoo/borgrs.py`).
+**Parametrized-Borg specimens** (borg-zoo#30; also kind `borg-rs`, `zoo/borgrs.py`).
 `4.2.6-reborn-rust`, `4.2.6-reborn-c-pristine` and `4.2.6-reborn-c-bbc-m7` are
-borg-reborn-rs commits of the three arms its own GOALS plan compares: the
+Parametrized-Borg commits of the three arms its own GOALS plan compares: the
 early reborn strategy (historical M1 pin) and two C controls (the original Borg and better-borg-c M7's Borg)
-built on borg-reborn-rs's own engine tree. `impl` selects `BORG_IMPL` as
-usual; the two controls use borg-reborn-rs's own control overlay (`c-pristine`,
+built on Parametrized-Borg's own engine tree. `impl` selects `BORG_IMPL` as
+usual; the two controls use Parametrized-Borg's own control overlay (`c-pristine`,
 `c-bbc-m7`), opaque to the zoo. All three declare `exact_turns` and
-`depth_stream`: borg-reborn-rs's `borgh` build supports both from this pin.
+`depth_stream`: Parametrized-Borg's `borgh` build supports both from this pin.
 `4.2.6-reborn-c-pristine`'s keys are a prefix of `4.2.6-rs-m0-c`'s on borg-rs's
 smoke suite, one key shorter: this specimen's `exact_turns` stops it exactly
 at the cap, while `4.2.6-rs-m0-c`'s tree has no `-exact-turns` and stops one
@@ -241,7 +241,7 @@ the commit set in `zoo/catalogue.py`). Three rules follow:
   later require explicit mode profiles, including M13 even though its
   shipped class-rule default is off. Tagged v2-v7 and the known M0 pin are
   pre-cutoff. Untagged unknown pins conservatively require explicit modes;
-  an explicit `mode_side` overrides this. Separate borg-reborn-rs trees and
+  an explicit `mode_side` overrides this. Separate Parametrized-Borg trees and
   specimens declaring `play_mode: single` are outside this legacy rule.
   Planning, paired statistics and the dashboard share `catalogue.mode_side`.
   The three legacy M8-M10 smoke definitions retain their implicit profiles
@@ -299,7 +299,7 @@ The record holds:
   `"after-key"` (borg-rs without the flag; Neo-original, which turns an
   after-cap death into `turn_cap`; Mandos, which stops at the first loop
   boundary at or after the cap). A survivor's final turn and depth are only
-  comparable at an exact boundary (borg-reborn-rs#30's `tools/endpoint.py`
+  comparable at an exact boundary (Parametrized-Borg#30's `tools/endpoint.py`
   refuses after-key survivors unless told otherwise);
 - the first turn at each depth mark, and, from the same sampled states, a
   `milestones` list: character level and max depth at 25/50/75/100% of the
@@ -315,7 +315,7 @@ The record holds:
 - configuration provenance: `profile_applied`, `profile_sha256`,
   `config_sha256`, `configuration_file` and, where supported,
   `native_reported_settings`, `effective_settings` and validation status;
-- on recent borg-reborn-rs builds, `settings_resolved` captures the core's
+- on recent Parametrized-Borg builds, `settings_resolved` captures the core's
   original `settings-resolved.json` text and SHA-256, class, canonical non-default
   map and a projection of written `borg_param_*` keys with per-key verdicts.
   A missing receipt is null. A malformed receipt has status `malformed`
@@ -494,13 +494,13 @@ on what else holds the queue.
 
 The 2026-11-21 [settings receipt pilot](https://github.com/diegoami/borg-zoo/actions/runs/44858664482)
 recorded a median cell wall time of 29.04 s and a maximum of 52.76 s over
-36 games on borg-reborn-rs `78fb330f` at 100,000 turns. Use measurements
+36 games on Parametrized-Borg `78fb330f` at 100,000 turns. Use measurements
 from the intended build and cap when sizing its shards.
 
 Public repositories have no Actions minute charge on standard runners. The owner's
 account budgets 20 concurrent jobs across workflows (its stated figure; up to 51 jobs ran at once on
-2026-11-23 to 28, counting only the zoo's `compare.yml` and borg-reborn-rs's `ci.yml`, so the real cap is
-at least that and unmeasured: borg-reborn-rs#1437). GitHub allows up to
+2026-11-23 to 28, counting only the zoo's `compare.yml` and Parametrized-Borg's `ci.yml`, so the real cap is
+at least that and unmeasured: Parametrized-Borg#1437). GitHub allows up to
 256 jobs in a workflow matrix and 6 hours per hosted job. See
 [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits).
 `compare.yml`'s own `run` job sets `timeout-minutes: 300` (5 hours).
@@ -568,7 +568,7 @@ from M8 onward inherits that default unchanged, so **before adding a
    logs no gold at all. A full net-worth figure needs an upstream change
    (value the gear at each sampled state) in whichever harness the owner
    wants it from; that is a change request to route to that harness's own
-   repository, the same way borg-reborn-rs's was routed here (#30), not
+   repository, the same way Parametrized-Borg's was routed here (#30), not
    something the zoo can add on its own.
 10. **A deep start for the Lunal arm.** The `lunal` profile is in the
     catalogue, but `borg_self_lunal` only enters the mode when the Borg is

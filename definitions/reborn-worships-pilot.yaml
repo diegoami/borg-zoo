@@ -5,16 +5,16 @@
 name: reborn-worships-pilot
 issue: 279
 question: >-
-  On borg-reborn-rs main 92fafc61, does turning on any one of the equipment borg_worships_* switches (damage, speed,
+  On Parametrized-Borg main 92fafc61, does turning on any one of the equipment borg_worships_* switches (damage, speed,
   hp, mana, ac; all shipped FALSE), which add bonuses to borg_power's equipment score, change how the Borg plays and
   survives?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-92fafc61
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 92fafc610ddfbddaf3fc361a5637e41b4a548916
-  label: "borg-reborn-rs 92fafc61, main at the merge of #561 (#558 breeder hunt by class). Ships caution_heal_when_outmatched 1 (min_loss compiled 50). Source-hash rust 42252512...; harness/borg.txt 552454b6..."
+  label: "Parametrized-Borg 92fafc61, main at the merge of #561 (#558 breeder hunt by class). Ships caution_heal_when_outmatched 1 (min_loss compiled 50). Source-hash rust 42252512...; harness/borg.txt 552454b6..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

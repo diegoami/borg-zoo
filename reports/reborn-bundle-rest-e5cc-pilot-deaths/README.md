@@ -23,9 +23,9 @@ Run [44599338458](https://github.com/diegoami/borg-zoo/actions/runs/44599338458)
 
 ## Handover: working on these deaths in the Borg's repository
 
-For a session in diegoami/borg-reborn-rs that changes parameters or code against these deaths. That repository owns the Borg; the zoo only measures, and any change is measured here later as a new specimen.
+For a session in diegoami/Parametrized-Borg that changes parameters or code against these deaths. That repository owns the Borg; the zoo only measures, and any change is measured here later as a new specimen.
 
-- **Build:** `diegoami/borg-reborn-rs` at `e5cc54697cf58338536ee34959d6d6780ccdddbc` (zoo specimen `4.2.6-reborn-rust-main-e5cc5469`): `BORG_IMPL=rust harness/build.sh`, or the run's CI artifact: `gh run download 44599338458 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-main-e5cc5469`.
+- **Build:** `diegoami/Parametrized-Borg` at `e5cc54697cf58338536ee34959d6d6780ccdddbc` (zoo specimen `4.2.6-reborn-rust-main-e5cc5469`): `BORG_IMPL=rust harness/build.sh`, or the run's CI artifact: `gh run download 44599338458 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-main-e5cc5469`.
 - **Settings:** each death's exact `user/borg.txt` is `evidence/<death>/borg.txt` (with its plan file, if the arm sets `borg_plan`, from the specimen's `harness/plans/`).
 - **Evidence:** `evidence/<death>/`: inventory at death, last 300 log lines, trip decisions, summary.
 

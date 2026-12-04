@@ -11,16 +11,16 @@
 name: reborn-prepared-calibration-pilot
 issue: 522
 question: >-
-  On borg-reborn-rs main a04e5471, do the dive gates' character-level, HP and Cure-potion minimums (prepared_dl2/dl34/dl59
+  On Parametrized-Borg main a04e5471, do the dive gates' character-level, HP and Cure-potion minimums (prepared_dl2/dl34/dl59
   and prepared_cure_min) hold the Borg shallower than it needs to be, or let it down too early? Which direction saves
   deaths or buys progress against the shipped values?
 tier: pilot            # classes-18, 100,000 turns; small tiers of the arms that lead, after the gate and the owner
 
 specimen:
   name: 4.2.6-reborn-rust-main-a04e5471
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: a04e54719cdd3e38312a55debae160fbe592952d
-  label: "borg-reborn-rs main a04e5471 (dive gates, flight switches shipped off, #755 leash, #754 Recall wait)."
+  label: "Parametrized-Borg main a04e5471 (dive gates, flight switches shipped off, #755 leash, #754 Recall wait)."
   scary_lists:
     scary_monsters.txt: 6ed446867c02c7dda00cfd79147e433a8810212eeb8dc129e608c4f3211c666d
 

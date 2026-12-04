@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-throw-as-melee-small.yaml
 name: reborn-throw-as-melee-small
 issue: 427
-question: On borg-reborn-rs 7c9b4cd1 (PR #687), does rating throws on melee's footing (attack_throw_as_melee) save games or progress, on starts 1-90?
+question: On Parametrized-Borg 7c9b4cd1 (PR #687), does rating throws on melee's footing (attack_throw_as_melee) save games or progress, on starts 1-90?
 suites: [classes-1800-small]
 specimen: 4.2.6-reborn-rust-t568-7c9b4cd1
 settings:
@@ -22,7 +22,7 @@ extra:
 prespecified: |
   Fixed 2026-11-19, after the pilot's gate (borg-zoo#427) and before any small-tier result was read. Small tier
   (RULES 14): starts 1-90, the same specimen and arms as the pilot; medium only after this gate and the owner.
-  ctl is shipped (the switch off; PR #687 has since merged into borg-reborn-rs main at 0).
+  ctl is shipped (the switch off; PR #687 has since merged into Parametrized-Borg main at 0).
   Gate:
   - no config_error; one binary; each arm's value in borg.txt and in params-core.json of the death replays;
   - every cell ends in death, turn_cap or borg_stopped; frozen-turn bursts classified and key outliers listed;

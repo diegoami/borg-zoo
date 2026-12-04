@@ -4,7 +4,7 @@ The zoo does not re-implement building or running. It loads the runner from a
 checkout of the pinned harness commit and calls its prepare() and run().
 
 The observer stops a run at engine turn T itself (the suite's cap), so every
-cell's "boundary" is "exact" (docs/DESIGN.md; borg-reborn-rs's requested
+cell's "boundary" is "exact" (docs/DESIGN.md; Parametrized-Borg's requested
 field, borg-zoo#30).
 """
 import hashlib

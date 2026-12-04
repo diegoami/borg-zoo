@@ -3,8 +3,8 @@
   "name": "reborn-cornered8e-medium",
   "issue": 224,
   "definition": "definitions/reborn-cornered8e-medium.yaml",
-  "question": "On borg-reborn-rs main 8e7dbad4, does cornered mode (caution_cornered 1, shipped) save games against off, and do its radius (2, 3) and big-level margin (0, 1) matter?",
-  "description": "On borg-reborn-rs main 8e7dbad4, does cornered mode (caution_cornered 1, shipped) save games against off, and do its radius (2, 3) and big-level margin (0, 1) matter? Generated from definitions/reborn-cornered8e-medium.yaml: 5 arms on 4.2.6-reborn-rust-main-8e7dbad4, suite classes-1800-medium.",
+  "question": "On Parametrized-Borg main 8e7dbad4, does cornered mode (caution_cornered 1, shipped) save games against off, and do its radius (2, 3) and big-level margin (0, 1) matter?",
+  "description": "On Parametrized-Borg main 8e7dbad4, does cornered mode (caution_cornered 1, shipped) save games against off, and do its radius (2, 3) and big-level margin (0, 1) matter? Generated from definitions/reborn-cornered8e-medium.yaml: 5 arms on 4.2.6-reborn-rust-main-8e7dbad4, suite classes-1800-medium.",
   "prespecified": "Fixed 2026-11-18, before any result of this expansion was read (borg-zoo#224). Medium tier after the pilot gate. The three cornered-off arms other than the control are left out: with cornered off, radius and margin have nothing to act on (the 6101ca01 pilot played them identically). Gate: no config_error; one binary; the\ncornered lines written in each arm; every cell ends in death, turn_cap or borg_stopped; stalls, purchase bursts and\nkey outliers listed. Descriptive: deaths and causes per class (CL1-3 deaths counted), mean max level and depth;\npaired rescued and newly killed against c0-r2-m0; from replays, cornered-mode notes (buffs, Monster Confusion)\nin each arm. 18 starts per arm cannot show whether cornered mode helps.",
   "specimens": [
     "4.2.6-reborn-rust-main-8e7dbad4"

@@ -1,4 +1,4 @@
-# borg-zoo#518: C Borg dive gates (borg-reborn-rs #768, PR #772). Write the catalogue entries with: python3 -m zoo define definitions/reborn-dive-gates-768-knobs-pilot.yaml
+# borg-zoo#518: C Borg dive gates (Parametrized-Borg #768, PR #772). Write the catalogue entries with: python3 -m zoo define definitions/reborn-dive-gates-768-knobs-pilot.yaml
 name: reborn-dive-gates-768-knobs-pilot
 question: How do the depth margin and class offsets affect deaths and depth on the merged C dive gates?
 issue: 518
@@ -38,7 +38,7 @@ arms:
     borg_param_prepared_mid_clevel_offset__blackguard: -1
 control: [shipped]
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs owner (issue filed from borg-reborn-rs #768 / PR #772); zoo owner, 2026-11-20: "yes go
+  2026-11-20: Parametrized-Borg owner (issue filed from Parametrized-Borg #768 / PR #772); zoo owner, 2026-11-20: "yes go
   ahead" (pilots and small runs only, no heavy jobs).
 extra:
   retain_evidence: true

@@ -32,7 +32,7 @@ Scripts are in `.claude/skills/death-report/scripts/`. Work in the session's scr
 
 2. **Source at the specimen's commit.** The bundles' `BUILD_ID` / specimen name the commit. Use a read-only clone in the scratchpad:
    ```sh
-   git clone https://github.com/diegoami/borg-reborn-rs W/src
+   git clone https://github.com/diegoami/Parametrized-Borg W/src
    git -C W/src checkout --detach COMMIT
    ```
    A complete owner checkout at `~/projects/borg-reborn-rs` can accelerate
@@ -55,7 +55,7 @@ Scripts are in `.claude/skills/death-report/scripts/`. Work in the session's scr
    - Don't touch other packs in `~/borg-play`.
 
 6. **Cemetery.** In a borg-cemetery clone in the scratchpad, on a `runs/DATE-...` branch:
-   - Run `python3 scripts/import_zoo_deaths.py --bundles W/selected --run-id RUN`. It calls `scripts/native/export-death.py`, which is what borg-reborn-rs `tools/export-death.py` forwards to.
+   - Run `python3 scripts/import_zoo_deaths.py --bundles W/selected --run-id RUN`. It calls `scripts/native/export-death.py`, which is what Parametrized-Borg `tools/export-death.py` forwards to.
    - Write `runs/DATE-NAME/README.md`: source, selection, a table of dossiers, observations, and the link to the report.
    - Check with `python3 scripts/death_ids.py --check` and `python3 -m unittest discover -s tests`.
    - Open a PR for the owner to review and merge (RULES 2).

@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-stairs-leash-806-small-medium.yaml
 name: reborn-stairs-leash-806-small-medium
 issue: 475
-question: On borg-reborn-rs 80646820 (PR
+question: On Parametrized-Borg 80646820 (PR
 suites:
 - classes-1800-small
 - classes-1800-medium
@@ -22,7 +22,7 @@ owner_authorization: '2026-11-20: the owner said "yes go" to the proposed tier a
 prespecified: |
   Small + medium after the re-pin's pilot (run 44707879479: ctl 1, level 0, grow 1 deaths of 18; level rescued ctl's death). grow is dropped, as after the first pilot.
   Same specimen and profiles as reborn-stairs-leash-806-pilot; no raw evidence at this size.
-  Fixed 2026-11-20, before any result on 80646820 was read (borg-reborn-rs#732, PR #734 re-pin). Pilot (RULES 16):
+  Fixed 2026-11-20, before any result on 80646820 was read (Parametrized-Borg#732, PR #734 re-pin). Pilot (RULES 16):
   the leash now limits methods 4 and 5 and the walk to items, and the base has the new engine and the depth plan on.
   ctl is shipped (C's leash). On 769132df, starts 1-900: level 16 against ctl 29 deaths (26 / 13, p 0.053), progress
   neutral; grow leaned harmful in its pilot. The re-pin's local preview (108 starts): off 2, level 4, grow 3 deaths.

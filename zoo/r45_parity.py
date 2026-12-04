@@ -1,6 +1,6 @@
 """Stage the Track R4.5 parity arms (borg-zoo#792) into harness/suite.sh layout.
 
-Each shard job ran borg-reborn-rs's own ``harness/suite.sh`` on a slice of the
+Each shard job ran Parametrized-Borg's own ``harness/suite.sh`` on a slice of the
 pinned suite and uploaded its partial output tree. This module merges one
 arm's shards into a single tree that ``harness/check-r45-suite.py`` (pin
 610aabe) accepts: the union of the cell directories, a manifest rewritten to

@@ -2,10 +2,10 @@ name: auto-pilot-report
 
 # borg-zoo#827: when the compare run of an automatic pilot (a run on an
 # `autopilot/*` branch) finishes, post its result: a comment on the standing
-# tracking issue of this repository, and also on the borg-reborn-rs pull
+# tracking issue of this repository, and also on the Parametrized-Borg pull
 # request when the repository secret ZOO_PILOT_COMMENT_TOKEN exists (a
 # fine-grained token with Issues and Pull requests write on
-# diegoami/borg-reborn-rs; the owner's to create). See docs/AUTOPILOT.md.
+# diegoami/Parametrized-Borg; the owner's to create). See docs/AUTOPILOT.md.
 on:
   workflow_run:
     workflows: [compare]

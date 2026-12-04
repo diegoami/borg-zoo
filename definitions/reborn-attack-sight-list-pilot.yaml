@@ -9,16 +9,16 @@
 name: reborn-attack-sight-list-pilot
 issue: 529
 question: >-
-  On borg-reborn-rs main c4163095, what do attack_on_sight and caution_winning_fight (both shipped 1) and the
+  On Parametrized-Borg main c4163095, what do attack_on_sight and caution_winning_fight (both shipped 1) and the
   kill-on-sight list (its breeder entries, its fast-fragile pair, its level cut of 50) do to deaths and progress,
   against each switch off?
 tier: pilot            # classes-18, 100,000 turns; a small tier of what leads after the gate and the owner
 
 specimen:
   name: 4.2.6-reborn-rust-main-c4163095
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: c41630959942bf318b5de3dfe7d9555bdb78820c
-  label: "borg-reborn-rs main c4163095: attack_on_sight 1 and caution_winning_fight 1 shipped (owner decision), flight switches off, #761 phase reserve off."
+  label: "Parametrized-Borg main c4163095: attack_on_sight 1 and caution_winning_fight 1 shipped (owner decision), flight switches off, #761 phase reserve off."
   scary_lists:
     scary_monsters.txt: 94631decb1f1a5d030aff6cca293dbb2a8402518ab811772b8caa7d903f2f049
 
@@ -69,7 +69,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-20, before any result of this build was read (borg-zoo#529; borg-reborn-rs #759, #760; #511's
+  Fixed 2026-11-20, before any result of this build was read (borg-zoo#529; Parametrized-Borg #759, #760; #511's
   pilot on 78b8f297 before they were shipped). Pilot (RULES 16); a small tier of what leads follows the gate and
   the owner. Eight arms, 18 starts each (144 games). All classes.
   Gate: no config_error; one binary; each arm's switch values in params-core.json and its list in the cell's user

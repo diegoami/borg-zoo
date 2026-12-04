@@ -1,13 +1,13 @@
 name: reborn-blind-1714-pilot
 issue: 946
-question: 'On borg-reborn-rs b74de291 (#1714, #1712, #1713), in the blinders-x8 world and in the normal world, does healing
+question: 'On Parametrized-Borg b74de291 (#1714, #1712, #1713), in the blinders-x8 world and in the normal world, does healing
   first while blind (3 rounds of observed damage), the Rod of Curing first, and the unseen-blow Phase rule change deaths,
   blind deaths and depth in full games?'
 tier: pilot
 suite: classes-9-full-3m
 specimen:
   name: 4.2.6-reborn-rust-blind-b74de291
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: b74de291aa9cd958042d7d894f8ccc0307a17c30
   label: 'branch claude/inspiring-knuth-sp7ie9 b74de291 on track-p ed809f47: blind_heal_rounds, caution_blind_rod_curing,
     escape_phase_unseen_adjacent, all shipped 0; worlds blinders-x4/x8.'

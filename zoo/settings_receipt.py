@@ -1,4 +1,4 @@
-"""The resolved-settings receipt of a borg-rs cell (borg-zoo#539, borg-reborn-rs#798).
+"""The resolved-settings receipt of a borg-rs cell (borg-zoo#539, Parametrized-Borg#798).
 
 The vendored core writes `settings-resolved.json` beside `params-core.json` when it attaches to a character:
 `{"schema": "borg-settings-resolved@1", "class_index": 7, "class_name": "ranger",

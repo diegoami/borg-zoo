@@ -1,15 +1,15 @@
 name: reborn-carry-speed-1680-pilot
 question: >-
-  On borg-reborn-rs#1682 (f4d171b9), do the dungeon slack in speed points (junk_slow_shed_slack_points 1) and the
+  On Parametrized-Borg#1682 (f4d171b9), do the dungeon slack in speed points (junk_slow_shed_slack_points 1) and the
   steeper town price (town_carry_speed_percent 30, growth 300) change deaths, depth or level against the earlier values
   (percent slack 40, price 10 / 200), and how do the slack and the price act alone? How often does the Borg sell or
-  drop Potions of Speed and cure potions for weight (borg-reborn-rs#1681)?
+  drop Potions of Speed and cure potions for weight (Parametrized-Borg#1681)?
 issue: 905
 tier: pilot
 suite: classes-1800-200k-pilot
 specimen:
   name: 4.2.6-reborn-rust-trackp-carry-f4d171b9
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: f4d171b996f5ac903046757159681f9d3a166047
   label: "PR #1682 head f4d171b9: carry slack in speed points, town price 30/300 (#1680), shipped borg-rs core."
   scary_lists:
@@ -40,7 +40,7 @@ prespecified: |
   Primary, per game: outcome at the cap (alive / death with cause / borg_stopped), max CL (ledger) and max DL.
   Also report, per game:
   - slowed-drop copies by kind (oil, Cure Light Wounds, food, ammunition, others), as in #895;
-  - Potions of Speed and cure potions sold or dropped ("# Selling" / "# Dropping" notes), for borg-reborn-rs#1681;
+  - Potions of Speed and cure potions sold or dropped ("# Selling" / "# Dropping" notes), for Parametrized-Borg#1681;
   - supplies bought by kind (copies and gold), town visits, and same-visit buy-backs;
   - identical games, and the first turn a game diverges from its old twin.
   Gate: one binary, no config_error, every cell ends in death, turn_cap or borg_stopped.

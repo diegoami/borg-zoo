@@ -21,7 +21,7 @@ cell's borg.txt (seed, race and class indices, cap, borg_txt_sha256, the
 profile's settings, zoo_* provenance), in the format of the zoo dossiers
 already in the cemetery.
 
-Only borg-rs cells (borg-rs and borg-reborn-rs) are bundled. A death of
+Only borg-rs cells (borg-rs and Parametrized-Borg) are bundled. A death of
 another harness kind is listed in the index as `unsupported`, never
 dropped. An experiment opts out with "cemetery_deaths": false.
 """

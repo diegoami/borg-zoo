@@ -1,8 +1,8 @@
-# borg-zoo#198, rerun: point-blank divisor 1/2/3/4 for Rangers and Rogues on the buy-quantity build (borg-reborn-rs PR #509).
+# borg-zoo#198, rerun: point-blank divisor 1/2/3/4 for Rangers and Rogues on the buy-quantity build (Parametrized-Borg PR #509).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-pb-class-buyqty-pilot.yaml
 name: reborn-pb-class-buyqty-pilot
 issue: 198
-question: With ammunition bought in one transaction (borg-reborn-rs#507, PR #509), which point-blank divisor (1, 2, 3, 4) suits Rangers, and which Rogues?
+question: With ammunition bought in one transaction (Parametrized-Borg#507, PR #509), which point-blank divisor (1, 2, 3, 4) suits Rangers, and which Rogues?
 suites: [classes-1800-small-rangers, classes-1800-small-rogues]   # the same 20 starts as reborn-pb-class-pilot
 pilot: true
 
@@ -15,7 +15,7 @@ profiles: [reborn-pb1, reborn-pb2, reborn-pb3, reborn-pb4]
 control_profile: reborn-pb2
 
 owner_authorization: >-
-  2026-11-17: the owner asked to redo reborn-pb-class-pilot on the borg-reborn-rs#509 build (buy quantity),
+  2026-11-17: the owner asked to redo reborn-pb-class-pilot on the Parametrized-Borg#509 build (buy quantity),
   after that build's own pilot (reborn-buy-qty-pilot, borg-zoo#205) passes its gate.
 
 prespecified: |

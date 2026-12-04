@@ -28,6 +28,15 @@ def read(path):
     return json.loads(Path(path).read_text())
 
 
+PARAMETRIZED_BORG_REPOSITORIES = {'diegoami/Parametrized-Borg', 'diegoami/borg-reborn-rs'}
+
+
+def matches_repository(actual, expected):
+    return actual == expected or (
+        expected == 'diegoami/Parametrized-Borg' and actual in PARAMETRIZED_BORG_REPOSITORIES
+    )
+
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -81,7 +90,7 @@ def validate_yaml(value):
 def definition_plan(value, path, root):
     validate_yaml(value)
     specimen = read(root / 'catalogue/specimens.json')['specimens'][value['specimen']]
-    if specimen['repository'] != 'diegoami/borg-reborn-rs' or not SHA.fullmatch(specimen['ref']):
+    if specimen['repository'] not in PARAMETRIZED_BORG_REPOSITORIES or not SHA.fullmatch(specimen['ref']):
         raise ValueError('only exact reborn source pins qualified')
     body = dict(value, schema='borg-zoo/saved-encounter-smoke@1', definition=Path(path).resolve().relative_to(root.resolve()).as_posix(),
                 source=dict(repository=specimen['repository'], commit=specimen['ref'], specimen=value['specimen'], snapshot=specimen),

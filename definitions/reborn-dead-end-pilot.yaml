@@ -1,18 +1,18 @@
-# borg-zoo#659: retreat and back-up refuse a dead end in the breeder worlds (borg-reborn-rs #881 part 2, PR #953), b157f9dd, pilot.
+# borg-zoo#659: retreat and back-up refuse a dead end in the breeder worlds (Parametrized-Borg #881 part 2, PR #953), b157f9dd, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-dead-end-pilot.yaml
 name: reborn-dead-end-pilot
 issue: 659
 question: >-
-  In the breeders-x4 and breeders-x8 worlds on borg-reborn-rs b157f9dd (PR #953), does refusing a dead end (mode 1) or a grid farther
+  In the breeders-x4 and breeders-x8 worlds on Parametrized-Borg b157f9dd (PR #953), does refusing a dead end (mode 1) or a grid farther
   from the way out than the Borg's own (mode 2) in the strategic retreat and the back-up save the games lost inside a one-exit lattice
   room of worm masses? Each world has its own control.
 tier: pilot            # classes-18, 100,000 turns, both worlds; small + medium (classes-1800 starts 1-360) after the gate and the owner
 
 specimen:
   name: 4.2.6-reborn-rust-dead-end-b157f9dd
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: b157f9dd083e4de08c551f78ad6ea38e33f140c7
-  label: "borg-reborn-rs PR #953 head b157f9dd (track-p 4b2c2fcf merged; #881 part 2: caution_retreat_dead_end compiled and shipped 0; not part 1, #897); harness/borg.txt e91e8914..., scary_monsters.txt ff831d0a...; worlds breeders-x4 a546fb51... and breeders-x8 9530ff13..."
+  label: "Parametrized-Borg PR #953 head b157f9dd (track-p 4b2c2fcf merged; #881 part 2: caution_retreat_dead_end compiled and shipped 0; not part 1, #897); harness/borg.txt e91e8914..., scary_monsters.txt ff831d0a...; worlds breeders-x4 a546fb51... and breeders-x8 9530ff13..."
   scary_lists:
     scary_monsters.txt: ff831d0a309105a114631f1763aeba591c181f54a9d124988f331b7461df7ef1
   worlds:
@@ -33,12 +33,12 @@ arms:
   d2-x8: {borg_world: breeders-x8, borg_param_caution_retreat_dead_end: 2}
 control: [ctl-x4]
 owner_authorization: >-
-  2026-11-22: borg-reborn-rs owner ("file the zoo request for part 2 in the breeder worlds"), filed as borg-zoo#659; zoo owner, 2026-11-22: "yes do all that" (the classes-18 pilot only; small + medium after the gate and the owner).
+  2026-11-22: Parametrized-Borg owner ("file the zoo request for part 2 in the breeder worlds"), filed as borg-zoo#659; zoo owner, 2026-11-22: "yes do all that" (the classes-18 pilot only; small + medium after the gate and the owner).
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-22, before any result of this build was read (borg-zoo#659; borg-reborn-rs #881, PR #953). Six profiles on one build, classes-18,
+  Fixed 2026-11-22, before any result of this build was read (borg-zoo#659; Parametrized-Borg #881, PR #953). Six profiles on one build, classes-18,
   18 starts each (108 cells), 100,000 exact engine turns, evidence retained: ctl, d1 and d2 in breeders-x4 and in breeders-x8 (a world's arms are
   compared only within that world). caution_retreat_dead_end_distance stays 6. Gate: no config_error; one binary; every cell records its world
   with the same borg_world_data_sha256 in every arm of that world; each arm's value in params-core.json; every cell ends in death, turn_cap or

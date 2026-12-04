@@ -1,5 +1,5 @@
-# borg-zoo#975: the small tier of the second ff-stairs measurement - borg-reborn-rs PR 1747 head 26ee0f7e
-# (borg-reborn-rs#1745 revised after #973's read: a fast-fragile monster in view sends the Borg to the stairs
+# borg-zoo#975: the small tier of the second ff-stairs measurement - Parametrized-Borg PR 1747 head 26ee0f7e
+# (Parametrized-Borg#1745 revised after #973's read: a fast-fragile monster in view sends the Borg to the stairs
 # only inside stair scum's leash; the new switch fast_fragile_stairs ships on), off against ship on the same
 # build. Owner, 2026-12-04: "run the zoo experiments", then "run 975". RULES 16 pilot first.
 # Write the catalogue entries with:
@@ -7,7 +7,7 @@
 name: reborn-p8-1745-ff-stairs-safe-area
 issue: 975
 question: >-
-  On borg-reborn-rs PR 1747 head 26ee0f7e (borg-reborn-rs#1745: a fast-fragile monster awake in view, with the
+  On Parametrized-Borg PR 1747 head 26ee0f7e (Parametrized-Borg#1745: a fast-fragile monster awake in view, with the
   Borg inside stair scum's leash, sends the Borg to the stairs instead of the attack), in the normal world, does
   the Borg die less, reach CL5 by 100,000 engine turns as often and reach the same depth, against the same build
   with the switch off (the play of the track-p head 4e42236e)?
@@ -23,7 +23,7 @@ specimen:
   depth_stream: true
   role: candidate
   label: >-
-    borg-reborn-rs PR 1747 head 26ee0f7e (borg-reborn-rs#1745: fast-fragile run for the stairs inside stair
+    Parametrized-Borg PR 1747 head 26ee0f7e (Parametrized-Borg#1745: fast-fragile run for the stairs inside stair
     scum's safe area; fast_fragile_stairs ships 1) on track-p 4e42236e; shipped borg-rs core.
   loop_checks: true
   scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
@@ -33,7 +33,7 @@ arms:
   ship: {}
 control: ['off']
 owner_authorization: >-
-  2026-12-04, owner on borg-reborn-rs: "run the zoo experiments" (PR 1747 at the new head, after the #973 read);
+  2026-12-04, owner on Parametrized-Borg: "run the zoo experiments" (PR 1747 at the new head, after the #973 read);
   borg-zoo#975 ("run 975"). The PR is not reviewed or merged; the zoo measures its pinned head.
 extra: {retain_evidence: true}
 prespecified: >-

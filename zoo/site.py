@@ -547,9 +547,9 @@ def consolidated_note(meta):
     if len(env.get('platforms', [])) > 1:
         differ.append('platform')
     if len(env.get('arg_orders', [])) > 1 or 'ltr' in env.get('arg_orders', []):
-        # borg-reborn-rs #855: an `ltr` compiler plays other games from the same seed, so arms built with different
+        # Parametrized-Borg #855: an `ltr` compiler plays other games from the same seed, so arms built with different
         # argument orders (or any `ltr` build) are not the same game and a pairing of them says nothing.
-        differ.append('argument order (arg_order, borg-reborn-rs #855)')
+        differ.append('argument order (arg_order, Parametrized-Borg #855)')
     what = ('They differ in: ' + ', '.join(differ) + '.') if differ else 'They share date, harness commit, compiler and platform.'
     return ('<p class="note">This experiment was run one arm per workflow run and consolidated here. '
             f'{what} Each arm plays the same seeds. Where the arms differ in any of these, a paired comparison '

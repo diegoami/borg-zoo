@@ -1,4 +1,4 @@
-# borg-zoo#186: attack_arrow_point_blank_divisor 1, 2, 5 on borg-reborn-rs main 4d83dd26 shipped defaults, pilot.
+# borg-zoo#186: attack_arrow_point_blank_divisor 1, 2, 5 on Parametrized-Borg main 4d83dd26 shipped defaults, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-main-pbd-pilot.yaml
 name: reborn-main-pbd-pilot
 issue: 186
@@ -7,11 +7,11 @@ tier: pilot            # classes-18: 9 classes x 2 seeds
 
 specimen:
   name: 4.2.6-reborn-rust-main-4d83dd26
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 4d83dd26ef6b510e80a8ff11464f1e49d02daaaa
   source: https://github.com/diegoami/borg-zoo/issues/186
   label: >-
-    borg-reborn-rs 4d83dd26, main at the merge of #495 (#485): fdaf18e5 with one more shipped line,
+    Parametrized-Borg 4d83dd26, main at the merge of #495 (#485): fdaf18e5 with one more shipped line,
     borg_param_attack_arrow_point_blank_divisor = 2. Same source-hash rust as fdaf18e5 (258ccc77107e...),
     so the same binary; harness/borg.txt 14dc3a57... is fdaf18e5's speed30 bundle defaults (no plan,
     errand none) plus that line.

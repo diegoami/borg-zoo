@@ -3,17 +3,17 @@
 name: reborn-outmatched-pilot
 issue: 270
 question: >-
-  On borg-reborn-rs main 4a482c58, does drinking a cure potion when hurt and outmatched (caution_heal_when_outmatched,
+  On Parametrized-Borg main 4a482c58, does drinking a cure potion when hurt and outmatched (caution_heal_when_outmatched,
   shipped 1) save games against not doing it, and does it matter whether it starts after 25, 50 (compiled) or 75
   percent of max HP is lost?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-4a482c58
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 4a482c58ab9ab86a663ed6549ef41d62046cf033
   label: >-
-    borg-reborn-rs 4a482c58, main after #539 (caution_scary_hurt_percent 50, caution_scary_afraid 1) and fba1c6e0
+    Parametrized-Borg 4a482c58, main after #539 (caution_scary_hurt_percent 50, caution_scary_afraid 1) and fba1c6e0
     (borg_trip_unknown_stacks 2, caution_stair_scum_threat 1). Shipped healing: common reserve 100, curve 125, real HP
     1, speed 66; class files curve/reserve Warrior 50/100, Mage 150/300, Druid 125/250, Priest 125/250, Necromancer
     150/300, Paladin 75/150, Rogue 100/200, Ranger 100/200, Blackguard 75/150.

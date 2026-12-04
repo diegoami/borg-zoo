@@ -62,13 +62,13 @@ This is the same game as in the #164 pilot report (same play hash).
 - **Gold:** 201.
 - **Death:** a wild cat brought it to 1/34 HP with a cut, after its last Cure Light Wounds potion and a failed teleport (`Fleeing (failed to teleport)`). It took the stairs twice. Then, still bleeding at 1 HP, it quaffed an unknown Light Yellow Potion, which was Blindness, and died of the wound 3 game turns later.
 
-## Handover: working on these deaths in borg-reborn-rs
+## Handover: working on these deaths in Parametrized-Borg
 
-This section is for a borg-reborn-rs session that changes parameters or code against these deaths. borg-reborn-rs owns the Borg. The zoo only measures, and any change is measured here later as a new specimen.
+This section is for a Parametrized-Borg session that changes parameters or code against these deaths. Parametrized-Borg owns the Borg. The zoo only measures, and any change is measured here later as a new specimen.
 
 ### What to start from
 
-- **Build:** borg-reborn-rs `193d9076747cd5c52e1fe1f6ea314570d8f3873a` (zoo specimen `4.2.6-reborn-rust-speed-fight`, binary sha256 `cdfee89a…`). Build it with `BORG_IMPL=rust harness/build.sh` (docs/ZOO-INTERFACE.md), or use CI's artifact `build-4.2.6-reborn-rust-speed-fight` from run 44054277431: `gh run download 44054277431 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-speed-fight`.
+- **Build:** Parametrized-Borg `193d9076747cd5c52e1fe1f6ea314570d8f3873a` (zoo specimen `4.2.6-reborn-rust-speed-fight`, binary sha256 `cdfee89a…`). Build it with `BORG_IMPL=rust harness/build.sh` (docs/ZOO-INTERFACE.md), or use CI's artifact `build-4.2.6-reborn-rust-speed-fight` from run 44054277431: `gh run download 44054277431 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-speed-fight`.
 - **Settings:** `evidence/borg-txt/` holds the exact `user/borg.txt` of the three replayed arms, written for the Rogue (race 0, class 6). They differ only in `borg_trip_unknown_stacks` (2, 3, 5). For another character, change `borg_respawn_race` and `borg_respawn_class`. No plan file is used.
 - **Evidence:** `evidence/<death>/` has `inventory-at-death.txt`, `messages-tail.log`, `trip-decisions.log`, `summary.json` and `borg-log.txt`.
 
@@ -107,4 +107,4 @@ In borg-zoo, `python3 -m zoo.deaths --experiment experiments/reborn-unknown-stac
 
 ### After a change
 
-Commit it in borg-reborn-rs with a PR there. Then ask the borg-zoo session for a new specimen at the merged commit and a pilot (or verysmall) of the same arms, to compare with run 44054277431.
+Commit it in Parametrized-Borg with a PR there. Then ask the borg-zoo session for a new specimen at the merged commit and a pilot (or verysmall) of the same arms, to compare with run 44054277431.

@@ -1,12 +1,12 @@
 # borg-zoo#401: screen of untested trip, Recall and breeder settings on main 3ba17e2c, lower and higher; pilot only.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-untested-caution-pilot.yaml
 #
-# Settings no experiment on a borg-reborn-rs specimen has changed, with borg.txt's "Impact" comment above 0;
+# Settings no experiment on a Parametrized-Borg specimen has changed, with borg.txt's "Impact" comment above 0;
 # the companion screen is reborn-untested-town-pilot (the same ctl profile).
 name: reborn-untested-caution-pilot
 issue: 401
 question: >-
-  On borg-reborn-rs main 3ba17e2c, which of the never-tested trip, Recall and breeder settings (town_explore_turns,
+  On Parametrized-Borg main 3ba17e2c, which of the never-tested trip, Recall and breeder settings (town_explore_turns,
   caution_recall_rest_turns, caution_breeder_easy_escape_steps, caution_flee_recall_chasers) change deaths or
   progress when lowered or raised?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
@@ -39,7 +39,7 @@ prespecified: |
   Fixed 2026-11-19, before any result of these profiles was read. Pilot screen (RULES 16): direction only, no claim.
   borg.txt's own impact (games of 6 that change): town_explore_turns 2000: 6; caution_recall_rest_turns 1000: 2;
   caution_breeder_easy_escape_steps 10: 1 (it is also the free-staircase distance of caution_scary_stand's test);
-  caution_flee_recall_chasers 6: 1. None was ever changed on a borg-reborn-rs specimen. params.rs bounds:
+  caution_flee_recall_chasers 6: 1. None was ever changed on a Parametrized-Borg specimen. params.rs bounds:
   recall_rest_turns 2-9999, easy_escape_steps 0-100, chasers 0-100.
   Gate:
   - no config_error; one binary; each arm's value in borg.txt and in params-core.json of the death replays;

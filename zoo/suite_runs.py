@@ -1,7 +1,7 @@
 """Run one Borg build and configuration on a frozen saved-encounter suite.
 
 A suite (scenario-suites/ID/suite.json) is a frozen bank of saved starts with its
-execution protocol. A run is one build (an exact borg-reborn-rs commit, by default
+execution protocol. A run is one build (an exact Parametrized-Borg commit, by default
 main's HEAD) with its own harness/borg.txt, unchanged unless the owner asks for a
 profile on top. It is a sanity check of that build: the run is reported alone, with
 no other arm. Runs grow in the suite's nested stages without replaying earlier cells.
@@ -67,7 +67,7 @@ def snapshot(source,name,profile=None,root=ROOT):
         (out/scary).write_bytes((source/'harness'/scary).read_bytes());files[scary]=n.sha(out/scary)
     tools=(source/'death-tools-pin.txt').read_text().strip()
     settings=dict(stock=True) if not profile else dict(profile=profile,values=chosen)
-    n.write(out/'provenance.json',dict(source=dict(repository='diegoami/borg-reborn-rs',commit=commit),settings=settings,native_tools=tools,files_sha256=files,
+    n.write(out/'provenance.json',dict(source=dict(repository='diegoami/Parametrized-Borg',commit=commit),settings=settings,native_tools=tools,files_sha256=files,
                                        source_sha256=subprocess.check_output(['bash',str(source/'harness/identity.sh'),'source-hash','rust'],text=True).strip()))
     files['provenance.json']=n.sha(out/'provenance.json')
     return dict(name=name,source=commit,native_tools=tools,settings=settings,inputs=dict(path=str(out.relative_to(root)),files=files))
@@ -78,8 +78,8 @@ def definition_plan(d,path,root):
     for key in ('question','prespecified','owner_authorization'):
         if not isinstance(d[key],str) or not d[key].strip():raise ValueError('suite run needs '+key)
     suite(root,d['suite'])
-    for pin,repo in ((d['source'],'diegoami/borg-reborn-rs'),(d['native_tools'],'diegoami/borg-cemetery')):
-        if pin['repository']!=repo or not n.SHA.fullmatch(pin['commit']):raise ValueError('exact pin required: '+repo)
+    for pin,repo in ((d['source'],'diegoami/Parametrized-Borg'),(d['native_tools'],'diegoami/borg-cemetery')):
+        if not n.matches_repository(pin['repository'], repo) or not n.SHA.fullmatch(pin['commit']):raise ValueError('exact pin required: '+repo)
     s=d['settings']
     if s!='stock' and (not isinstance(s,dict) or set(s)!={'profile'}):raise ValueError("settings is 'stock' or {profile: NAME}")
     inputs=root/d['inputs']['path']
@@ -146,7 +146,7 @@ def template(plan,case):
     text=config_text(ROOT/plan['arm']['inputs']['path'],dict(settings=plan['arm']['settings']),case['scenario']['race_idx'],case['scenario']['class_idx'])
     scary=plan['arm'].get('scary_list')
     if scary:
-        # borg-reborn-rs resolves an absolute borg_scary_list as it is (scary_list.rs).
+        # Parametrized-Borg resolves an absolute borg_scary_list as it is (scary_list.rs).
         path=n.local(ROOT/plan['arm']['inputs']['path'],scary['name'],scary['sha256'])
         text=SCARY_SETTING.sub('borg_scary_list = '+str(path.resolve()),text)
     return text
@@ -156,7 +156,7 @@ CLASSES=('warrior','mage','druid','priest','necromancer','paladin','rogue','rang
 
 
 def effective_row(params,name):
-    """The receipt row for a borg.txt parameter name. borg-reborn-rs #520 keeps per-class values
+    """The receipt row for a borg.txt parameter name. Parametrized-Borg #520 keeps per-class values
     (`<name>@<class>`, the legacy `<name>_<class>` and `attack_preference_<class>_<family>_permille`)
     as class_values of the general parameter; those come back as {value, origin, class}."""
     if name in params:return params[name]

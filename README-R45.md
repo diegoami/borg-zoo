@@ -1,7 +1,7 @@
 # Track R4.5 parity (borg-zoo#792)
 
 The owner's receiving task: paired native / check / switch runs of the pinned
-borg-reborn-rs harness suites, gated by `harness/check-r45-suite.py`.
+Parametrized-Borg harness suites, gated by `harness/check-r45-suite.py`.
 
 - `.github/workflows/r45-parity.yml` — dispatch workflow: 3 arms × shards run
   the pinned `harness/suite.sh` per slice (native `24be987` shadow off;

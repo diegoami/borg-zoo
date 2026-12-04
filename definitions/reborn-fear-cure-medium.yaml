@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-fear-cure-medium.yaml
 name: reborn-fear-cure-medium
 issue: 285
-question: On borg-reborn-rs main bb4e5d1c, does capping the fear cures the planner values at 2 (town_fear_cure_count 2, shipped) save gold without costing games, against the diminishing curve (0)?
+question: On Parametrized-Borg main bb4e5d1c, does capping the fear cures the planner values at 2 (town_fear_cure_count 2, shipped) save gold without costing games, against the diminishing curve (0)?
 tier: medium           # classes-1800-medium: starts 91-360, 30 per class
 
 specimen: 4.2.6-reborn-rust-main-bb4e5d1c
@@ -20,7 +20,7 @@ arms:
 control: [c2]
 
 prespecified: |
-  Fixed 2026-11-18, before any zoo result was read (owner request, borg-reborn-rs #516). Pilot passed (run 44309646816:
+  Fixed 2026-11-18, before any zoo result was read (owner request, Parametrized-Borg #516). Pilot passed (run 44309646816:
   no deaths; Boldness bought 5 at 2, 29 at 0); the owner asked for this medium tier. c2 is shipped and the control; c0 is the diminishing curve.
   Gate:
   - no config_error; one binary; the value written in both arms;

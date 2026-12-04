@@ -8,7 +8,7 @@
 name: reborn-death-bank38
 issue: 429
 question: >-
-  On borg-reborn-rs main 3ba17e2c, on the 233 starts where shipped main died, which deaths do the Phase Door rule,
+  On Parametrized-Borg main 3ba17e2c, on the 233 starts where shipped main died, which deaths do the Phase Door rule,
   calmed unlatch and the errands plan each prevent, and do their rescues add up when combined?
 suites: [classes-1800-deaths38, classes-1800-b-deaths38]
 pilot: true   # the study's first run on suites of its own (chosen starts)
@@ -22,11 +22,11 @@ settings:
 profile_prefix: reborn-bank38
 arms:
   ctl: {}   # shipped 3ba17e2c: no plan, Phase Door rule off, calmed 0
-  phase:    # borg-reborn-rs#662, confirmed in borg-zoo (reborn-phaserule38-thr-100)
+  phase:    # Parametrized-Borg#662, confirmed in borg-zoo (reborn-phaserule38-thr-100)
     borg_param_escape_phase_adjacent_rule: 1
     borg_param_escape_phase_lost_test: 0
     borg_param_escape_phase_lost_danger_percent: 100
-  calmed: {borg_param_caution_scary_unlatch_calmed: 1}   # borg-reborn-rs#672
+  calmed: {borg_param_caution_scary_unlatch_calmed: 1}   # Parametrized-Borg#672
   errands: {borg_plan: errands_plan.txt}   # borg-zoo#383
   all3:
     borg_param_escape_phase_adjacent_rule: 1

@@ -1,9 +1,9 @@
-# borg-zoo#571: P6 final candidate compatibility pilot (borg-reborn-rs #814): main 07aa4b1e against a3635ad8, shipped defaults.
+# borg-zoo#571: P6 final candidate compatibility pilot (Parametrized-Borg #814): main 07aa4b1e against a3635ad8, shipped defaults.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-p6-final-pilot.yaml
 name: reborn-p6-final-pilot
 issue: 571
 question: >-
-  Does borg-reborn-rs a3635ad8 (task/T814-p6-final-reconciliation: main 07aa4b1e merged with track-p 221a2504, the reviewed
+  Does Parametrized-Borg a3635ad8 (task/T814-p6-final-reconciliation: main 07aa4b1e merged with track-p 221a2504, the reviewed
   ten enchant/decurse parameters at their neutral defaults) play exactly as 07aa4b1e on the shipped defaults? The
   final-main reconciliation after reviewed #783; a compatibility check, not tuning or a survival study, and not a re-run of
   #520's old-pin study.
@@ -11,15 +11,15 @@ tier: pilot            # classes-18, 100,000 turns; an exact native45 follow-up,
 
 specimens:
   - name: 4.2.6-reborn-rust-main-07aa4b1e
-    repository: diegoami/borg-reborn-rs
+    repository: diegoami/Parametrized-Borg
     ref: 07aa4b1e92642b615e162773800979a97baf0dd6
-    label: "borg-reborn-rs main 07aa4b1e (accepted main): shipped harness/borg.txt, no overrides; writes settings-resolved.json; scary_monsters.txt 9766d882..."
+    label: "Parametrized-Borg main 07aa4b1e (accepted main): shipped harness/borg.txt, no overrides; writes settings-resolved.json; scary_monsters.txt 9766d882..."
     scary_lists:
       scary_monsters.txt: 9766d882edd205e416a716a9031284dd87de6f369a7ba13b6dc248f849473f7f
   - name: 4.2.6-reborn-rust-p6-final-a3635ad8
-    repository: diegoami/borg-reborn-rs
+    repository: diegoami/Parametrized-Borg
     ref: a3635ad80ceb04165aa1d465acd908c158e50478
-    label: "borg-reborn-rs task/T814-p6-final-reconciliation a3635ad8 (tree c960c16f; parents track-p 221a2504 and main 07aa4b1e): the ten enchant/decurse parameters (decurse_spell_fail 40, enchant_spell_fail 65, enchant_brand_spell_fail 65, enchant_plain_target 8, enchant_ammo_target 10, enchant_min_shooter_power 3, enchant_ammo_min_quantity 5, enchant_brand_min_quantity 20, enchant_dungeon_max_turns 5500, enchant_town_max_turns 3501) at their neutral defaults; engine 574b618c, donor 8c5d000a, native tool pin 46978936."
+    label: "Parametrized-Borg task/T814-p6-final-reconciliation a3635ad8 (tree c960c16f; parents track-p 221a2504 and main 07aa4b1e): the ten enchant/decurse parameters (decurse_spell_fail 40, enchant_spell_fail 65, enchant_brand_spell_fail 65, enchant_plain_target 8, enchant_ammo_target 10, enchant_min_shooter_power 3, enchant_ammo_min_quantity 5, enchant_brand_min_quantity 20, enchant_dungeon_max_turns 5500, enchant_town_max_turns 3501) at their neutral defaults; engine 574b618c, donor 8c5d000a, native tool pin 46978936."
     scary_lists:
       scary_monsters.txt: 9766d882edd205e416a716a9031284dd87de6f369a7ba13b6dc248f849473f7f
 control_specimen: 4.2.6-reborn-rust-main-07aa4b1e
@@ -33,12 +33,12 @@ arms:
   shipped: {}      # each build's shipped harness/borg.txt, no overrides; the ten new names are left at compiled defaults
 control: [shipped]
 owner_authorization: >-
-  2026-11-21: zoo owner, "do 571, first thing" (the pilot requested for borg-reborn-rs #814, owner there: "Do 814").
+  2026-11-21: zoo owner, "do 571, first thing" (the pilot requested for Parametrized-Borg #814, owner there: "Do 814").
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-21, before any result of these builds was read (borg-zoo#571; borg-reborn-rs #814, source RULES20). Standard
+  Fixed 2026-11-21, before any result of these builds was read (borg-zoo#571; Parametrized-Borg #814, source RULES20). Standard
   classes-18 pilot (RULES 16) on the two exact specimens, shipped harness/borg.txt defaults, borg-rs core, errand none, cap
   100,000; 36 games, evidence retained. Nothing is expanded automatically: the gate is returned first; an exact native45
   follow-up, if required, keeps the manifest sha256 7c81c28c03be3e6c188cb555fa8c917402bae0819d0791a1a810e031214d2eed

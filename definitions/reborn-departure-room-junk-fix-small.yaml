@@ -3,7 +3,7 @@
 name: reborn-departure-room-junk-fix-small
 issue: 639
 question: >-
-  On borg-reborn-rs 7f3d0d61 (c7ea18df plus the full-pack junk fix), do the 7 room stalls of the #612 small tier (6 borg_stopped, 1 wall_timeout) disappear, and
+  On Parametrized-Borg 7f3d0d61 (c7ea18df plus the full-pack junk fix), do the 7 room stalls of the #612 small tier (6 borg_stopped, 1 wall_timeout) disappear, and
   what do the four profiles do over 45 starts of classes-1800 at 300,000 turns?
 suites: [classes-1800-300k-verysmall]
 specimens: [4.2.6-reborn-rust-town-room-junk-fix-7f3d0d61]

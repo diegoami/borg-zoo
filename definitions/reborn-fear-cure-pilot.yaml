@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-fear-cure-pilot.yaml
 name: reborn-fear-cure-pilot
 issue: 285
-question: On borg-reborn-rs main bb4e5d1c, does capping the fear cures the planner values at 2 (town_fear_cure_count 2, shipped) save gold without costing games, against the diminishing curve (0)?
+question: On Parametrized-Borg main bb4e5d1c, does capping the fear cures the planner values at 2 (town_fear_cure_count 2, shipped) save gold without costing games, against the diminishing curve (0)?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-bb4e5d1c
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: bb4e5d1c1131a4d8f9f134c1a4dee267aa71dfc4
-  label: "borg-reborn-rs bb4e5d1c, main at the merge of #575 (#574 no breeder class values). Ships town_fear_cure_count 2. Source-hash rust 42252512...; harness/borg.txt cfc33a28..."
+  label: "Parametrized-Borg bb4e5d1c, main at the merge of #575 (#574 no breeder class values). Ships town_fear_cure_count 2. Source-hash rust 42252512...; harness/borg.txt cfc33a28..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -31,7 +31,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-18, before any zoo result was read (owner request, borg-reborn-rs #516). Pilot (RULES 16); larger
+  Fixed 2026-11-18, before any zoo result was read (owner request, Parametrized-Borg #516). Pilot (RULES 16); larger
   tiers only after this gate and the owner. c2 is shipped and the control; c0 is the diminishing curve.
   Gate:
   - no config_error; one binary; the value written in both arms;

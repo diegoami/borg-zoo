@@ -4,15 +4,15 @@
 name: reborn-detect-min-dbc-pilot
 issue: 443
 question: >-
-  On borg-reborn-rs main dbc92d18, does casting no detection prayer or spell by panel below CL10 for Priest, Paladin,
+  On Parametrized-Borg main dbc92d18, does casting no detection prayer or spell by panel below CL10 for Priest, Paladin,
   Mage, Necromancer and Druid (light_detect_evil_spell_min_level 10, shipped) change deaths or progress against C (0)?
 tier: pilot            # classes-18
 
 specimen:
   name: 4.2.6-reborn-rust-main-dbc92d18
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: dbc92d186e2708425314f9c21a1c32dfb27f4899
-  label: "borg-reborn-rs main dbc92d18, the merge of #703 (#685 detection min level 10 for the casters), after #686 (flask damage, 1514bde6) and #688 (class curves). Tree 794fb6fd; harness/borg.txt e876a25a..."
+  label: "Parametrized-Borg main dbc92d18, the merge of #703 (#685 detection min level 10 for the casters), after #686 (flask damage, 1514bde6) and #688 (class curves). Tree 794fb6fd; harness/borg.txt e876a25a..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

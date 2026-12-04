@@ -1,5 +1,5 @@
 # borg-zoo#792: the Track R4.5 parity pilot - three arms (native 24be987 shadow
-# off; candidate 83e28cd shadow check and switch) run the pinned borg-reborn-rs
+# off; candidate 83e28cd shadow check and switch) run the pinned Parametrized-Borg
 # harness suite (smoke = 3 starts x 20,000 turns; full = 45 starts x 100,000),
 # sharded; a staging job merges each arm's shards into the harness/suite.sh
 # layout and gates with harness/check-r45-suite.py (pin 610aabe).
@@ -61,10 +61,10 @@ jobs:
     env:
       SUITE: ${{ needs.plan.outputs.suite }}
     steps:
-      - name: Checkout the arm's pinned borg-reborn-rs
+      - name: Checkout the arm's pinned Parametrized-Borg
         uses: actions/checkout@v4
         with:
-          repository: diegoami/borg-reborn-rs
+          repository: diegoami/Parametrized-Borg
           ref: ${{ matrix.arm == 'native' && env.NATIVE_REF || env.CANDIDATE_REF }}
           path: source
       - name: Rust toolchain
@@ -129,7 +129,7 @@ jobs:
           path: zoo
       - uses: actions/checkout@v4
         with:
-          repository: diegoami/borg-reborn-rs
+          repository: diegoami/Parametrized-Borg
           ref: ${{ env.CHECKER_REF }}
           path: checker
       - name: Download every shard

@@ -1,4 +1,4 @@
-# borg-zoo#416: re-baseline on borg-reborn-rs main 592c6984 (after #664) of today's shipped candidates; pilot.
+# borg-zoo#416: re-baseline on Parametrized-Borg main 592c6984 (after #664) of today's shipped candidates; pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-rebase-main-pilot.yaml
 #
 # The specimen block is exactly PR #414's (borg-zoo#413, another session's new-flags pilot on the same ref), so the
@@ -6,15 +6,15 @@
 name: reborn-rebase-main-pilot
 issue: 416
 question: >-
-  On borg-reborn-rs main 592c6984, after #664 changed play, how do shipped main, the Phase Door rule, calmed unlatch,
+  On Parametrized-Borg main 592c6984, after #664 changed play, how do shipped main, the Phase Door rule, calmed unlatch,
   both together and the errands plan compare, against what they did on 3ba17e2c on the same starts?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-592c6984
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 592c69842d070108b05314b1e871a47e2f26f52a
-  label: "borg-reborn-rs 592c6984, main at the merge of #640 (after #664 low-value support, #653 town-kill follow-ups, #648 town Fox Form). harness/borg.txt 6e68ea22..."
+  label: "Parametrized-Borg 592c6984, main at the merge of #640 (after #664 low-value support, #653 town-kill follow-ups, #648 town Fox Form). harness/borg.txt 6e68ea22..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -25,7 +25,7 @@ settings:
   borg_reborn_core: borg-rs
   borg_reborn_errand: none
 
-# Main still ships the rule off and calmed 0 (borg-reborn-rs#662 and #672 are open).
+# Main still ships the rule off and calmed 0 (Parametrized-Borg#662 and #672 are open).
 profile_prefix: reborn-rebase59
 arms:
   shipped: {}

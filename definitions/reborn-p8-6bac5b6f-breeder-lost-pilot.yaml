@@ -1,4 +1,4 @@
-# borg-zoo#756, borg-reborn-rs#1740: does the "lost level" state (caution_breeder_stoppable, policy 3) help, against policy 2
+# borg-zoo#756, Parametrized-Borg#1740: does the "lost level" state (caution_breeder_stoppable, policy 3) help, against policy 2
 # (the same switches without it: no kill-first at any count, no lost latch, no lost-level Recall)? Owner, 2026-12-03.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-p8-6bac5b6f-breeder-lost-pilot.yaml
 name: reborn-p8-6bac5b6f-breeder-lost-pilot
@@ -21,7 +21,7 @@ arms:
 control: [p3]
 owner_authorization: >-
   2026-12-03, owner: "yes let us test it" (policy 2 against policy 3, normal world and breeders-x8), after the lost-level
-  analysis of Paladin 1285833235 (borg-zoo#756, borg-reborn-rs#1740).
+  analysis of Paladin 1285833235 (borg-zoo#756, Parametrized-Borg#1740).
 extra:
   retain_evidence: false
 

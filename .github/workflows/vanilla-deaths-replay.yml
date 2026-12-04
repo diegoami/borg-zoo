@@ -15,7 +15,7 @@ on:
         required: true
         default: '45726144431'
       pin:
-        description: 'borg-reborn-rs pin of the specimen'
+        description: 'Parametrized-Borg pin of the specimen'
         required: true
       frames:
         description: 'Screens per death for the report viewer'
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: diegoami/borg-reborn-rs
+          repository: diegoami/Parametrized-Borg
           ref: ${{ inputs.pin }}
           path: src
       - name: Download the death bundles from the evidence run

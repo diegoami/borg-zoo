@@ -28,7 +28,7 @@ TIERS = {'pilot': 'classes-18', 'verysmall': 'classes-1800-verysmall', 'small-re
 
 # Specimen defaults per repository; a definition can override any of them.
 SPECIMEN_DEFAULTS = {
-    'diegoami/borg-reborn-rs': {'kind': 'borg-rs', 'impl': 'rust', 'exact_turns': True,
+    'diegoami/Parametrized-Borg': {'kind': 'borg-rs', 'impl': 'rust', 'exact_turns': True,
                                 'depth_stream': True, 'role': 'candidate'},
     'diegoami/borg-rs': {'kind': 'borg-rs', 'impl': 'rust', 'depth_stream': True, 'role': 'candidate'},
 }

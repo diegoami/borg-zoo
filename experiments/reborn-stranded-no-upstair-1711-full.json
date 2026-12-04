@@ -3,8 +3,8 @@
   "name": "reborn-stranded-no-upstair-1711-full",
   "issue": 944,
   "definition": "definitions/reborn-stranded-no-upstair-1711-full.yaml",
-  "question": "Does stranding the Borg while no up staircase is known (borg-reborn-rs",
-  "description": "Does stranding the Borg while no up staircase is known (borg-reborn-rs Generated from definitions/reborn-stranded-no-upstair-1711-full.yaml: 1 arms on 4.2.6-reborn-rust-trackp-ea2e855d, 4.2.6-reborn-rust-trackp-1711-9c0a3865, suite classes-1800-full.",
+  "question": "Does stranding the Borg while no up staircase is known (Parametrized-Borg",
+  "description": "Does stranding the Borg while no up staircase is known (Parametrized-Borg Generated from definitions/reborn-stranded-no-upstair-1711-full.yaml: 1 arms on 4.2.6-reborn-rust-trackp-ea2e855d, 4.2.6-reborn-rust-trackp-1711-9c0a3865, suite classes-1800-full.",
   "prespecified": "Run the same 900 starts per build as the classes-1800 full block of release run 46960055294\n(matched births, normal world, 100,000 exact engine turns), both builds in this run. The shipped\nsettings are those of the pilot (run 46995469117). Verify one binary per specimen, no config_error,\nexplore_stair_exit_stranded 1 in both, the pins, birth tuples, turn caps and cell coverage before\nreading outcomes. As a control check, the ea2e855d cells should reproduce the release block's play\nhashes (run 46960055294; the two-death run already matched 2 of 2).\nCount every start. Primary: CL5 reached by 100,000 engine turns inclusive, known attainment out of\nall starts and paired progress among known pairs; deaths and causes, with rescued and newly killed\npairs; unfinished outcomes with reasons. Also the share of games that never go below DL1, depth\nat the cap, game turns on DL1, the first turn each game diverges from its ea2e855d twin, and the\ncounts of leash and stair-bounce notes. Report per class. Descriptive comparison (RULES 14):\nno claim beyond this block; any confirmation needs a separate unopened block. Survival at DL20 and\ndeeper is out of scope.",
   "specimens": [
     "4.2.6-reborn-rust-trackp-ea2e855d",

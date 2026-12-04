@@ -1,8 +1,8 @@
-# borg-zoo#224: cornered mode (0,1) x radius (2,3) x big-level margin (0,1), on borg-reborn-rs main 6101ca01, pilot.
+# borg-zoo#224: cornered mode (0,1) x radius (2,3) x big-level margin (0,1), on Parametrized-Borg main 6101ca01, pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-cornered8e-medium.yaml
 name: reborn-cornered8e-medium
 issue: 224
-question: On borg-reborn-rs main 8e7dbad4, does cornered mode (caution_cornered 1, shipped) save games against off, and do its radius (2, 3) and big-level margin (0, 1) matter?
+question: On Parametrized-Borg main 8e7dbad4, does cornered mode (caution_cornered 1, shipped) save games against off, and do its radius (2, 3) and big-level margin (0, 1) matter?
 tier: medium           # classes-1800-medium: starts 91-360, 30 per class
 
 specimen: 4.2.6-reborn-rust-main-8e7dbad4

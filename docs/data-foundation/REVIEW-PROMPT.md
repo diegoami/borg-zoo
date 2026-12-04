@@ -46,7 +46,7 @@ skeptical. A finding without a failure scenario is not a finding.
 ## What to check
 
 1. **Requirements coverage.** Map every deliverable and requirement in #114
-   (including the comment about borg-reborn-rs#320 and #308 plan state) to
+   (including the comment about Parametrized-Borg#320 and #308 plan state) to
    where the documents answer it. List anything missing or answered only by
    assertion.
 2. **Identity and invariants** (`ARCHITECTURE.md`). Are the identity tuples
@@ -62,7 +62,7 @@ skeptical. A finding without a failure scenario is not a finding.
    shard. Say whether fencing tokens are actually enforced by something, or
    only by convention.
 4. **Resume audit** (`RESUME.md`). Spot-check its claims against the pinned
-   sources it names (better-borg-c `9ca98661`, borg-reborn-rs `ec9058d1`,
+   sources it names (better-borg-c `9ca98661`, Parametrized-Borg `ec9058d1`,
    Mandos `d32b69f`). Is the qualification protocol enough to prove an
    exact continuation, including "checkpointing adds no action or RNG
    draw"? Is fresh-Borg restart kept strictly separate, as decision D4

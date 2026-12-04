@@ -4,7 +4,7 @@ name: reborn-lone-slow-confirm
 issue: 626
 question: >-
   On a seed block no decision has read (classes-1800-fresh, 1,800 starts), does the combination of the five switches of #878 (lone slow attack, no-fear Phase
-  and reserve, faint gate, fresh unseen-bump Phase) on borg-reborn-rs 296adfbf keep its lead of the development tiers (13 deaths against 25 in 900 starts, 20 rescued /
+  and reserve, faint gate, fresh unseen-bump Phase) on Parametrized-Borg 296adfbf keep its lead of the development tiers (13 deaths against 25 in 900 starts, 20 rescued /
   8 newly killed, exact p 0.036), against the shipped play of the same build?
 suites: [classes-1800-fresh]   # the fresh block, 1,800 starts, 100,000 turns
 specimens: [4.2.6-reborn-rust-lone-slow-296adfbf]

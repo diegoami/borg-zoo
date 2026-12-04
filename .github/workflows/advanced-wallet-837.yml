@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: diegoami/borg-reborn-rs
+          repository: diegoami/Parametrized-Borg
           ref: 6fbb7e3d345527c1d42f52db0001d28d6deb11b9
           path: wallet-source
           persist-credentials: false

@@ -5,15 +5,15 @@
 name: reborn-pbd3b-pilot
 issue: 379
 question: >-
-  On borg-reborn-rs main 3ba17e2c, do Rangers do better with point-blank divisor 1 (main 2) and Rogues with 2 (main 3)?
+  On Parametrized-Borg main 3ba17e2c, do Rangers do better with point-blank divisor 1 (main 2) and Rogues with 2 (main 3)?
 suites: [classes-1800-small-rangers, classes-1800-small-rogues]
 pilot: true   # the 10 Ranger and 10 Rogue starts of small
 
 specimen:
   name: 4.2.6-reborn-rust-main-3ba17e2c
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 3ba17e2c21ae203d2dd45fa53f1dbada87acba75
-  label: "borg-reborn-rs 3ba17e2c, main at the merge of #633. Ships attack_arrow_point_blank_divisor Ranger 2 and Rogue 3 (class files). Tree 23632fb4; source-hash rust bc79f0a6...; harness/borg.txt 617cc79c..."
+  label: "Parametrized-Borg 3ba17e2c, main at the merge of #633. Ships attack_arrow_point_blank_divisor Ranger 2 and Rogue 3 (class files). Tree 23632fb4; source-hash rust bc79f0a6...; harness/borg.txt 617cc79c..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

@@ -3,16 +3,16 @@
 name: reborn-trackp-353f5c09-verysmall
 issue: 695
 question: >-
-  What do the borg-rs core and shipped settings of borg-reborn-rs trackp at 353f5c09 do over classes-1800's verysmall slice (45 starts,
+  What do the borg-rs core and shipped settings of Parametrized-Borg trackp at 353f5c09 do over classes-1800's verysmall slice (45 starts,
   100,000 turns)? A baseline of the trackp line: a description, not a comparison.
 tier: verysmall
 pilot: true            # first run of this arm on this specimen (RULES 16)
 
 specimen:
   name: 4.2.6-reborn-rust-trackp-353f5c09
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 353f5c096af7f4a8532c387024230f817b98e879
-  label: "borg-reborn-rs LINE track-p, head 353f5c09 on 2026-11-23 (185 commits after 1c071812: ships stair_scum on by class, breadth-first, the light radius, unseen_belief 1, the #926 fast-fragile bundle, the #1066 Phase Door switches, the #1067 trap rules and others); shipped harness/borg.txt 03f101dc..., scary_monsters.txt 5a4ec4b6..., borg-rs core."
+  label: "Parametrized-Borg LINE track-p, head 353f5c09 on 2026-11-23 (185 commits after 1c071812: ships stair_scum on by class, breadth-first, the light radius, unseen_belief 1, the #926 fast-fragile bundle, the #1066 Phase Door switches, the #1067 trap rules and others); shipped harness/borg.txt 03f101dc..., scary_monsters.txt 5a4ec4b6..., borg-rs core."
   scary_lists:
     scary_monsters.txt: 5a4ec4b6221f2487d19bd3146c9c36ed7e3a619b1bf9d14dbd9a8f14ba187690
 
@@ -34,4 +34,4 @@ prespecified: |
   classes-1800, 100,000 turns, ladder tier verysmall. Gate: no config_error; one binary; every cell ends in death, turn_cap or borg_stopped; stalls,
   timeouts and wall timeouts counted apart. Report overall and per class: deaths and causes, CL and depth at death, survivors, alive at the cap having reached
   DL5, unfinished; paired by start against the abd0cce1 and 206cf4e7 baselines of the same starts; in particular grey mushroom patch deaths (and
-  confused-by-patch deaths) and any new leading killer. This is a progress baseline, not the P8 exit run (borg-reborn-rs PLAN.md). Descriptive (RULES 14).
+  confused-by-patch deaths) and any new leading killer. This is a progress baseline, not the P8 exit run (Parametrized-Borg PLAN.md). Descriptive (RULES 14).

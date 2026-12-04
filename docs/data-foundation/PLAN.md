@@ -151,7 +151,7 @@ Each becomes an issue in the repository named, once the owner agrees.
 | T10 | borg-cemetery | Rebase PR #2's model on foundation IDs (M5) |
 | T11 | borg-zoo | Salvage import and verification, before 2027-02-06 for raw evidence (M6) |
 | C1–C4 | better-borg-c | Named checkpoints, resume entry point, Borg memory and RNG serialisation, frozen calendar ([RESUME.md](RESUME.md#what-is-missing-by-owner)) |
-| R1–R2 | borg-reborn-rs | Rust Borg and plan state serialisation, checkpoint manifest; coordinate with #320 |
+| R1–R2 | Parametrized-Borg | Rust Borg and plan state serialisation, checkpoint manifest; coordinate with #320 |
 | N1, N2 | Mandos; neo-angband-borg-mod-tracker | Checkpoints in `zoo-run` and in the fork's `tools/zoo` runner, when a Neo long run is planned |
 | S1 | borg-zoo | Process-snapshot (CRIU) spike for the native C runner |
 

@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-dungeon-switch-screen.yaml
 name: reborn-dungeon-switch-screen
 issue: 465
-question: On borg-reborn-rs main 653f60ba, which of the dungeon switches main ships off (fleeing and stairs, the Recall wait, the scary unlatch, ranged against immobile monsters, the Phase Door fight test) saves or costs games against ctl?
+question: On Parametrized-Borg main 653f60ba, which of the dungeon switches main ships off (fleeing and stairs, the Recall wait, the scary unlatch, ranged against immobile monsters, the Phase Door fight test) saves or costs games against ctl?
 tier: pilot            # classes-18 gate, then small + medium (starts 1-360), 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-653f60ba
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 653f60ba4394a186c8a64ce7583cd71e1563dfb8
-  label: "borg-reborn-rs main 653f60ba. Source-hash rust 259512ad...; harness/borg.txt 6262fc55..."
+  label: "Parametrized-Borg main 653f60ba. Source-hash rust 259512ad...; harness/borg.txt 6262fc55..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

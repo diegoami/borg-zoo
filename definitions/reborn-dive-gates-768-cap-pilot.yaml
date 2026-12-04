@@ -1,17 +1,17 @@
-# borg-zoo#518: C Borg dive gates (borg-reborn-rs #768, PR #772). Write the catalogue entries with: python3 -m zoo define definitions/reborn-dive-gates-768-cap-pilot.yaml
+# borg-zoo#518: C Borg dive gates (Parametrized-Borg #768, PR #772). Write the catalogue entries with: python3 -m zoo define definitions/reborn-dive-gates-768-cap-pilot.yaml
 name: reborn-dive-gates-768-cap-pilot
 question: What changes when the shipped errands depth cap is replaced by C's dive gates?
 issue: 518
 tier: pilot
 specimens:
   - name: 4.2.6-reborn-rust-main-09a70906
-    repository: diegoami/borg-reborn-rs
+    repository: diegoami/Parametrized-Borg
     ref: 09a7090650bf837702d5ab3345a7401532114cf8
     label: Pre-merge main with the shipped errands depth cap enabled
     scary_lists:
       scary_monsters.txt: 6ed446867c02c7dda00cfd79147e433a8810212eeb8dc129e608c4f3211c666d
   - name: 4.2.6-reborn-rust-main-4e9af99e
-    repository: diegoami/borg-reborn-rs
+    repository: diegoami/Parametrized-Borg
     ref: 4e9af99ea51b531bdcf8c916ee6a37be72bef047
     label: Main at PR 772 with C's dive gates at their shipped values
     scary_lists:
@@ -25,7 +25,7 @@ arms:
 control_specimen: 4.2.6-reborn-rust-main-09a70906
 control: [shipped]
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs owner (issue filed from borg-reborn-rs #768 / PR #772); zoo owner, 2026-11-20: "yes go
+  2026-11-20: Parametrized-Borg owner (issue filed from Parametrized-Borg #768 / PR #772); zoo owner, 2026-11-20: "yes go
   ahead" (pilots and small runs only, no heavy jobs).
 extra:
   retain_evidence: true

@@ -1,9 +1,9 @@
-# borg-zoo#636: the small tier of the confused-attack study (borg-reborn-rs #867, PR #868), e8895f5e: ctl against confused-pb, classes-1800 starts 1-45 at 300,000 turns.
+# borg-zoo#636: the small tier of the confused-attack study (Parametrized-Borg #867, PR #868), e8895f5e: ctl against confused-pb, classes-1800 starts 1-45 at 300,000 turns.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-confused-attack-small.yaml
 name: reborn-confused-attack-small
 issue: 636
 question: >-
-  On borg-reborn-rs e8895f5e, over 45 starts of classes-1800 at 300,000 turns (5 per class), does the confused attack by direction with no point-blank penalty on throws
+  On Parametrized-Borg e8895f5e, over 45 starts of classes-1800 at 300,000 turns (5 per class), does the confused attack by direction with no point-blank penalty on throws
   (confused-pb) keep the pilot's lead (1 death against 3, 2 rescued / 0 newly killed) against the shipped play?
 suites: [classes-1800-300k-verysmall]
 specimens: [4.2.6-reborn-rust-confused-attack-e8895f5e]

@@ -5,14 +5,14 @@ suite: smoke
 question: Can both pinned core builds run and report the same shipped settings on engine c14fa18b?
 specimens:
   - name: 4.2.6-reborn-rust-trackp-85e5b72c
-    repository: diegoami/borg-reborn-rs
+    repository: diegoami/Parametrized-Borg
     ref: 85e5b72cc99e072348d20d6a08f4d89bf4f9b143
     label: Track P control, before the borg-rs v16 core refresh, on engine c14fa18b.
     loop_checks: true
     scary_lists:
       scary_monsters.txt: f35bfc49af22ee19a1ea0270d2ed471595bf3104813fc69891312d0fccece75c
   - name: 4.2.6-reborn-rust-core-v16-d8d88af5
-    repository: diegoami/borg-reborn-rs
+    repository: diegoami/Parametrized-Borg
     ref: d8d88af5d8ea2a0e717098dd002a2c85ee032801
     label: Candidate #1611, borg-rs v16 core refresh on engine c14fa18b.
     loop_checks: true

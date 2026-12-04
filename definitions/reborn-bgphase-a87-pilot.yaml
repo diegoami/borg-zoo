@@ -6,16 +6,16 @@
 name: reborn-bgphase-a87-pilot
 issue: 437
 question: >-
-  On borg-reborn-rs main a87b4c96, which ships the Phase Door rule and carries fewer Phase Door scrolls for
+  On Parametrized-Borg main a87b4c96, which ships the Phase Door rule and carries fewer Phase Door scrolls for
   Blackguards (curve 50), do Blackguards die less with the rule off?
 suites: [classes-1800-small-blackguards]
 pilot: true   # the 10 Blackguard starts of classes-1800-small
 
 specimen:
   name: 4.2.6-reborn-rust-main-a87b4c96
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: a87b4c96cff9cf636f95cbb9818526f22a025625
-  label: "borg-reborn-rs main a87b4c96, the merge of #688 (#682: town_phase_curve_scale_percent and town_oil_curve_scale_percent per class, the owner's values; Blackguard healing 100/200). Tree 9f0cda19; harness/borg.txt 63a4d1be..."
+  label: "Parametrized-Borg main a87b4c96, the merge of #688 (#682: town_phase_curve_scale_percent and town_oil_curve_scale_percent per class, the owner's values; Blackguard healing 100/200). Tree 9f0cda19; harness/borg.txt 63a4d1be..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

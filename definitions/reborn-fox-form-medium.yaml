@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-fox-form-medium.yaml
 name: reborn-fox-form-medium
 issue: 312
-question: On borg-reborn-rs main dbe99509, does a fleeing Druid that takes Fox Form (escape_fox_form 1) survive more often without costing anything?
+question: On Parametrized-Borg main dbe99509, does a fleeing Druid that takes Fox Form (escape_fox_form 1) survive more often without costing anything?
 tier: medium           # classes-1800-medium: starts 91-360, 30 per class
 
 specimen: 4.2.6-reborn-rust-main-dbe99509
@@ -24,7 +24,7 @@ owner_authorization: >-
 prespecified: |
   Medium tier (owner, 2026-11-19: promote the finished pilots) after the pilot gate (run 44365539348: no deaths).
   No raw evidence at this size.
-  Fixed 2026-11-18, before any zoo result was read (borg-reborn-rs#551, #594). Pilot (RULES 16).
+  Fixed 2026-11-18, before any zoo result was read (Parametrized-Borg#551, #594). Pilot (RULES 16).
   Gate:
   - no config_error; one binary; each arm's switch in its borg.txt and in params-core.json of the death replays;
   - every cell ends in death, turn_cap or borg_stopped; frozen-turn bursts classified and key outliers listed;

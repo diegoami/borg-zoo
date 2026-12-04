@@ -17,8 +17,8 @@ def fixture():
             save_sha256='c'*64,scenario_sha256='d'*64,suite='synthetic/bank/shards/000.json',outcomes=outcomes,pair='rescued',details={}))
     return dict(schema=s.SCHEMA,name='saved-study',tier='smoke',expected_cells=36,collected_cells=36,invalid_count=0,stopped_count=0,pairs=dict(rescued=18),cases=cases,
       run_url='https://github.com/diegoami/borg-zoo/actions/runs/1',evidence_url='https://github.com/diegoami/borg-cemetery',howto_url='https://github.com/diegoami/borg-cemetery/blob/main/docs/RUN-A-SCENARIO.md',
-      arms=[dict(id='baseline',source=dict(repository='diegoami/borg-reborn-rs',commit='a'*40),core='reborn',build=dict(binary_sha256='e'*64)),
-            dict(id='speed30',source=dict(repository='diegoami/borg-reborn-rs',commit='b'*40),core='borg-rs',build=dict(binary_sha256='f'*64),settings={'borg_param_attack_speed_fight_danger_tenths':30},errands_plan_sha256='1'*64)])
+      arms=[dict(id='baseline',source=dict(repository='diegoami/Parametrized-Borg',commit='a'*40),core='reborn',build=dict(binary_sha256='e'*64)),
+            dict(id='speed30',source=dict(repository='diegoami/Parametrized-Borg',commit='b'*40),core='borg-rs',build=dict(binary_sha256='f'*64),settings={'borg_param_attack_speed_fight_danger_tenths':30},errands_plan_sha256='1'*64)])
 
 
 class SavedSiteTest(unittest.TestCase):

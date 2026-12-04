@@ -40,7 +40,7 @@ class DefineTest(unittest.TestCase):
 issue: 1
 tier: pilot
 prespecified: p
-specimen: {name: s, repository: diegoami/borg-reborn-rs, ref: abc}
+specimen: {name: s, repository: diegoami/Parametrized-Borg, ref: abc}
 settings: {borg_town_plan: 1}
 '''
 
@@ -163,7 +163,7 @@ class ReportShowsDefinitionTest(unittest.TestCase):
                                               '(#1134: Cure Critical Wounds copies) change in deaths '
                                               'and progress, switched off?',
                                   'specimens': ['s'], 'profiles': ['p'], 'suites': []},
-                                 {'suites': {}, 'specimens': {'s': {'repository': 'diegoami/borg-reborn-rs'}},
+                                 {'suites': {}, 'specimens': {'s': {'repository': 'diegoami/Parametrized-Borg'}},
                                   'profiles': {}})
         self.assertIn('borg-zoo #750', both)
-        self.assertIn('borg-reborn-rs #1134', both)  # both tickets, zoo first (owner, 2026-11-24)
+        self.assertIn('Parametrized-Borg #1134', both)  # both tickets, zoo first (owner, 2026-11-24)

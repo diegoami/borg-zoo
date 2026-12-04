@@ -3,16 +3,16 @@
 name: reborn-recall-blow-worlds-pilot
 issue: 679
 question: >-
-  In the breeders-x4 and breeders-x8 worlds on borg-reborn-rs 201d56eb (PR #892), does the flight Recall blow model (poison priced as HP, status blows by
+  In the breeders-x4 and breeders-x8 worlds on Parametrized-Borg 201d56eb (PR #892), does the flight Recall blow model (poison priced as HP, status blows by
   their dice, a breeder's risk never refusing Recall) save the games in which the old rule refused Recall against worm masses, where the normal world
   changed no outcome in 360 starts? Each world has its own control.
 tier: pilot            # classes-18, 100,000 turns, both worlds (RULES 21)
 
 specimen:
   name: 4.2.6-reborn-rust-recall-blow-worlds-201d56eb
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 201d56ebcbd912355580a53ca3d8179f3b6fffba
-  label: "borg-reborn-rs task/880-recall-poison 201d56eb (PR #892; the build of reborn-recall-blow-pilot) with its breeders-x4 and breeders-x8 worlds pinned (RULES 21); harness/borg.txt eccabbbc..., scary_monsters.txt ff831d0a..."
+  label: "Parametrized-Borg task/880-recall-poison 201d56eb (PR #892; the build of reborn-recall-blow-pilot) with its breeders-x4 and breeders-x8 worlds pinned (RULES 21); harness/borg.txt eccabbbc..., scary_monsters.txt ff831d0a..."
   scary_lists:
     scary_monsters.txt: ff831d0a309105a114631f1763aeba591c181f54a9d124988f331b7461df7ef1
   worlds:

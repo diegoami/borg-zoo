@@ -3,7 +3,7 @@
 name: reborn-flight3-main-pilot
 issue: 516
 question: >-
-  On borg-reborn-rs main 09a70906 (PR #757 merged, mode 3 fixed), do the tuned flight and its single switches
+  On Parametrized-Borg main 09a70906 (PR #757 merged, mode 3 fixed), do the tuned flight and its single switches
   behave as on #510's build 50c23a5e, and save early deaths without new ones?
 tier: pilot            # classes-18, 100,000 turns; the 200 Rangers and small + medium wait for this gate and the owner
 
@@ -31,14 +31,14 @@ arms:
   cure: {borg_param_caution_recall_cure_min_loss_percent: 30}
 control: [ctl]
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs owner, "file the experiments" (issue filed as the tier after the pilot); zoo owner,
+  2026-11-20: Parametrized-Borg owner, "file the experiments" (issue filed as the tier after the pilot); zoo owner,
   2026-11-20: "yes go ahead" (a classes-18 pilot on the new build only; the Ranger and medium tiers wait for the owner).
 extra:
   retain_evidence: true
 
 prespecified: |
   Fixed 2026-11-20, before any result of this build was read (borg-zoo#516). Pilot (RULES 16) of the arms of #516 on
-  the exact build; nodanger waits for borg-reborn-rs #775; ranged, flee and hold never fired alone in #510.
+  the exact build; nodanger waits for Parametrized-Borg #775; ranged, flee and hold never fired alone in #510.
   Gate: no config_error; one binary; each arm's values in params-core.json; every cell ends in death, turn_cap or
   borg_stopped (stalls, timeouts and crashes kept apart); frozen-turn bursts classified; ctl plays as main 09a70906's
   shipped settings.

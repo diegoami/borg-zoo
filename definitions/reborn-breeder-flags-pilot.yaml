@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-breeder-flags-pilot.yaml
 name: reborn-breeder-flags-pilot
 issue: 460
-question: On borg-reborn-rs PR #702's head 0a76dc19, do the five breeder switches (#544 exit, #556 stoppable and avoid, #644 no rest with breeders, #690 slower-crowd exit), alone or combined, save or cost games against ctl?
+question: On Parametrized-Borg PR #702's head 0a76dc19, do the five breeder switches (#544 exit, #556 stoppable and avoid, #644 no rest with breeders, #690 slower-crowd exit), alone or combined, save or cost games against ctl?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr702-0a76dc19
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 0a76dc19d72128cee071840cf846323c9492bdb6
-  label: "borg-reborn-rs 0a76dc19, head of PR #702 (#690, unmerged; contains main dbc92d18): the five breeder switches, all shipped 0. Source-hash rust 8d3d089c...; harness/borg.txt 447831ae..."
+  label: "Parametrized-Borg 0a76dc19, head of PR #702 (#690, unmerged; contains main dbc92d18): the five breeder switches, all shipped 0. Source-hash rust 8d3d089c...; harness/borg.txt 447831ae..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

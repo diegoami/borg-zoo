@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-depth-plan-200k.yaml
 name: reborn-depth-plan-200k
 issue: 446
-question: On borg-reborn-rs 8ffee286 (PR
+question: On Parametrized-Borg 8ffee286 (PR
 suites:
 - classes-1800-200k-pilot
 - classes-1800-200k-small
@@ -25,7 +25,7 @@ owner_authorization: '2026-11-20: the owner said "go" to the proposed tiers afte
 prespecified: |
   200,000-turn tier, starts 1-90, after the 100,000-turn pilot's gate (run 44639042890: no deaths; formula changed 4 of 18 games, errands 7). The plan's depth cost was measured at 200k (#383).
   Same specimen and profiles as reborn-depth-plan-pilot; no raw evidence at this size.
-  Fixed 2026-11-19, before any zoo result was read (borg-reborn-rs#693, PR #701). Pilot (RULES 16); larger tiers
+  Fixed 2026-11-19, before any zoo result was read (Parametrized-Borg#693, PR #701). Pilot (RULES 16); larger tiers
   only after this gate and the owner. ctl is the shipped configuration (the cap off); errands is the plan file the
   zoo measured in #383.
   Gate:

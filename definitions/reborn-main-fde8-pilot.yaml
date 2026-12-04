@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-main-fde8-pilot.yaml
 name: reborn-main-fde8-pilot
 issue: 488
-question: What does borg-reborn-rs main fde8025a (engine 574b618c) play with its shipped settings?
+question: What does Parametrized-Borg main fde8025a (engine 574b618c) play with its shipped settings?
 tier: pilot            # classes-18
 
 specimen:
   name: 4.2.6-reborn-rust-main-fde8025a
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: fde8025a6dfa97fd5cd7eff817187c550a72f8f9
-  label: "borg-reborn-rs main fde8025a (merge of #739), on upstream Angband 574b618c (#730). Ships throw-as-melee 1, store-when-overweight 1, detection min level 0 (#728), recall wait-as-usual 1, #725 and #736. Tree dc66f457; harness/borg.txt 22e77be4..."
+  label: "Parametrized-Borg main fde8025a (merge of #739), on upstream Angband 574b618c (#730). Ships throw-as-melee 1, store-when-overweight 1, detection min level 0 (#728), recall wait-as-usual 1, #725 and #736. Tree dc66f457; harness/borg.txt 22e77be4..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

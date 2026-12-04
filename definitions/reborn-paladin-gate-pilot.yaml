@@ -1,4 +1,4 @@
-# borg-zoo#544: the Paladin DL3-4 max-HP preparedness gate, 45 against 50 (borg-reborn-rs #795).
+# borg-zoo#544: the Paladin DL3-4 max-HP preparedness gate, 45 against 50 (Parametrized-Borg #795).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-paladin-gate-pilot.yaml
 name: reborn-paladin-gate-pilot
 issue: 544
@@ -9,9 +9,9 @@ pilot: true
 
 specimen:
   name: 4.2.6-reborn-rust-paladin-gate-2fdfd41c
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 2fdfd41cf38fc8bfd3f875608fb0e5d9a065c3f5
-  label: "borg-reborn-rs 2fdfd41c (borg-reborn-rs #795): shipped settings, prepared_dl34_min_hp__paladin 50."
+  label: "Parametrized-Borg 2fdfd41c (Parametrized-Borg #795): shipped settings, prepared_dl34_min_hp__paladin 50."
   scary_lists:
     scary_monsters.txt: 94631decb1f1a5d030aff6cca293dbb2a8402518ab811772b8caa7d903f2f049
 
@@ -25,7 +25,7 @@ arms:
   hp45: {borg_param_prepared_dl34_min_hp__paladin: 45}
 control: [ctl]
 owner_authorization: >-
-  2026-11-21: zoo owner, "do all of those" (the ideas offered) and the borg-reborn-rs request #795 (proposal for owner review). Pilots and small runs, all classes; the Rangers are set aside.
+  2026-11-21: zoo owner, "do all of those" (the ideas offered) and the Parametrized-Borg request #795 (proposal for owner review). Pilots and small runs, all classes; the Rangers are set aside.
 extra:
   retain_evidence: true
 

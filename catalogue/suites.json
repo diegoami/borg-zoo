@@ -1259,7 +1259,7 @@
       "saves": false
     },
     "classes-1800-crowcat-deaths": {
-      "description": "The 32 starts of classes-1800 where shipped borg-reborn-rs main 3ba17e2c (reborn-errands38-none) died to a crow or a wild cat (borg-zoo#408): chosen starts for a mechanism check, not a random sample.",
+      "description": "The 32 starts of classes-1800 where shipped Parametrized-Borg main 3ba17e2c (reborn-errands38-none) died to a crow or a wild cat (borg-zoo#408): chosen starts for a mechanism check, not a random sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800",
@@ -1304,7 +1304,7 @@
       "saves": false
     },
     "classes-1800-deaths38": {
-      "description": "The 105 starts of classes-1800 where shipped borg-reborn-rs main 3ba17e2c (reborn-errands38-none) died (borg-zoo#429): a death-start bank for mechanism checks, chosen starts, not a random sample.",
+      "description": "The 105 starts of classes-1800 where shipped Parametrized-Borg main 3ba17e2c (reborn-errands38-none) died (borg-zoo#429): a death-start bank for mechanism checks, chosen starts, not a random sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800",
@@ -1567,7 +1567,7 @@
       "saves": false
     },
     "classes-1800-b-crowcat-deaths": {
-      "description": "The 23 starts of classes-1800-b where shipped borg-reborn-rs main 3ba17e2c (reborn-errands38-none) died to a crow or a wild cat (borg-zoo#408): chosen starts for a mechanism check, not a random sample.",
+      "description": "The 23 starts of classes-1800-b where shipped Parametrized-Borg main 3ba17e2c (reborn-errands38-none) died to a crow or a wild cat (borg-zoo#408): chosen starts for a mechanism check, not a random sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800-b",
@@ -1603,7 +1603,7 @@
       "saves": false
     },
     "classes-1800-b-deaths38": {
-      "description": "The 128 starts of classes-1800-b where shipped borg-reborn-rs main 3ba17e2c (reborn-errands38-none) died (borg-zoo#429): a death-start bank for mechanism checks, chosen starts, not a random sample.",
+      "description": "The 128 starts of classes-1800-b where shipped Parametrized-Borg main 3ba17e2c (reborn-errands38-none) died (borg-zoo#429): a death-start bank for mechanism checks, chosen starts, not a random sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800-b",
@@ -2512,7 +2512,7 @@
       "saves": false
     },
     "reborn-native-full45": {
-      "description": "The native full45 manifest of borg-reborn-rs (harness/suites/full at d0657712, sha256 7c81c28c03be3e6c188cb555fa8c917402bae0819d0791a1a810e031214d2eed): nine classes by five starts, seeds 1000-1044, race (class + k) % 11, explicit menu births, 100,000 game turns (borg-zoo#520). Not classes-1800's starts.",
+      "description": "The native full45 manifest of Parametrized-Borg (harness/suites/full at d0657712, sha256 7c81c28c03be3e6c188cb555fa8c917402bae0819d0791a1a810e031214d2eed): nine classes by five starts, seeds 1000-1044, race (class + k) % 11, explicit menu births, 100,000 game turns (borg-zoo#520). Not classes-1800's starts.",
       "role": "pilot",
       "external": true,
       "seeds": [
@@ -2942,7 +2942,7 @@
       "saves": false
     },
     "classes-1800-f57499d0-unfinished": {
-      "description": "The two starts of classes-1800 that did not finish on borg-reborn-rs main f57499d0 (borg-zoo#623): Blackguard 1410846136 (wall timeout after 900 s) and Druid 1370505797 (borg_stopped at turn 61,407). A wall limit of 3,600 s tells a slow game from a loop. Chosen starts for a diagnosis, not a sample.",
+      "description": "The two starts of classes-1800 that did not finish on Parametrized-Borg main f57499d0 (borg-zoo#623): Blackguard 1410846136 (wall timeout after 900 s) and Druid 1370505797 (borg_stopped at turn 61,407). A wall limit of 3,600 s tells a slow game from a loop. Chosen starts for a diagnosis, not a sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800",
@@ -2957,7 +2957,7 @@
       "saves": false
     },
     "reborn-cursed-torch-repros": {
-      "description": "The two starts of classes-1800 whose games end in the paralysis-torch take-off/re-wield loop on borg-reborn-rs ab775d48 and f57499d0 (borg-zoo#609, #623): Elf Blackguard 1965910635 and Kobold Druid 653243095, each with its classes-1800 character, for the cursed-torch fix (borg-reborn-rs #899, PR #900). Chosen starts for a repro, not a sample.",
+      "description": "The two starts of classes-1800 whose games end in the paralysis-torch take-off/re-wield loop on Parametrized-Borg ab775d48 and f57499d0 (borg-zoo#609, #623): Elf Blackguard 1965910635 and Kobold Druid 653243095, each with its classes-1800 character, for the cursed-torch fix (Parametrized-Borg #899, PR #900). Chosen starts for a repro, not a sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800",
@@ -2972,7 +2972,7 @@
       "saves": false
     },
     "classes-1800-trackp-9085c266-new-deaths": {
-      "description": "The 37 starts of classes-1800 that die on borg-reborn-rs track-p 9085c266 (borg-zoo#645 ladder) and survive on main f57499d0 (#623): 12 deaths to a grey mushroom patch, 5 wild cats, 4 crows and others, 10 of them Priests. Chosen starts for a diagnosis of the track-p regression, not a sample.",
+      "description": "The 37 starts of classes-1800 that die on Parametrized-Borg track-p 9085c266 (borg-zoo#645 ladder) and survive on main f57499d0 (#623): 12 deaths to a grey mushroom patch, 5 wild cats, 4 crows and others, 10 of them Priests. Chosen starts for a diagnosis of the track-p regression, not a sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800",
@@ -3022,7 +3022,7 @@
       "saves": false
     },
     "classes-1800-300k-room-stalls": {
-      "description": "The 8 starts of classes-1800-300k-verysmall that did not finish with the departure-room settings or the control on borg-reborn-rs 7f3d0d61 (borg-zoo#639): 6 borg_stopped and 1 wall_timeout in the room arm, 1 borg_stopped in ctl. Chosen starts for a diagnosis, not a sample.",
+      "description": "The 8 starts of classes-1800-300k-verysmall that did not finish with the departure-room settings or the control on Parametrized-Borg 7f3d0d61 (borg-zoo#639): 6 borg_stopped and 1 wall_timeout in the room arm, 1 borg_stopped in ctl. Chosen starts for a diagnosis, not a sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800-300k-verysmall",
@@ -3043,7 +3043,7 @@
       "saves": false
     },
     "classes-1800-leash-dl1-deaths": {
-      "description": "The 49 starts of classes-1800 (starts 901-1800) that died with ctl, light or light+leash in borg-zoo#702's full tier on borg-reborn-rs track-p 206cf4e7 (run 45082814576), played to 25,000 turns with notes retained, to see why the kit leash holds the Borg on DL1 (most of these deaths are at CL1-4, never below DL1). Chosen starts for a diagnosis, not a sample.",
+      "description": "The 49 starts of classes-1800 (starts 901-1800) that died with ctl, light or light+leash in borg-zoo#702's full tier on Parametrized-Borg track-p 206cf4e7 (run 45082814576), played to 25,000 turns with notes retained, to see why the kit leash holds the Borg on DL1 (most of these deaths are at CL1-4, never below DL1). Chosen starts for a diagnosis, not a sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800",
@@ -3105,7 +3105,7 @@
       "saves": false
     },
     "classes-1800-priest-light-slow": {
-      "description": "The 63 Priest starts of classes-1800 starts 1-900 where, on borg-reborn-rs track-p 206cf4e7, light (cave_light_engine_radius 1) reached CL5 more than 15,000 turns after ctl or not at all within 100,000 turns (borg-zoo#702's light ladder), played to 60,000 turns with notes retained to see why the light radius slows Priests. Chosen starts for a diagnosis, not a sample.",
+      "description": "The 63 Priest starts of classes-1800 starts 1-900 where, on Parametrized-Borg track-p 206cf4e7, light (cave_light_engine_radius 1) reached CL5 more than 15,000 turns after ctl or not at all within 100,000 turns (borg-zoo#702's light ladder), played to 60,000 turns with notes retained to see why the light radius slows Priests. Chosen starts for a diagnosis, not a sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800",
@@ -3181,7 +3181,7 @@
       "saves": false
     },
     "classes-1800-lvl1-206cf4e7-deaths": {
-      "description": "The 20 start seeds of classes-1800 that died in run 45070528012 (reborn-trackp-206cf4e7-full, borg-reborn-rs track-p 206cf4e7; borg-cemetery#138, study lvl1-deaths-trackp-206cf4e7), for borg-zoo#737's targeted check of the trap rules. Chosen starts, not a sample.",
+      "description": "The 20 start seeds of classes-1800 that died in run 45070528012 (reborn-trackp-206cf4e7-full, Parametrized-Borg track-p 206cf4e7; borg-cemetery#138, study lvl1-deaths-trackp-206cf4e7), for borg-zoo#737's targeted check of the trap rules. Chosen starts, not a sample.",
       "role": "development",
       "subset": {
         "suite": "classes-1800",
@@ -3280,7 +3280,7 @@
       "saves": false
     },
     "classes-2-1711-deaths": {
-      "description": "The two Track P ea2e855d release deaths of run 46960055294 (Elf Paladin 1194051723, Elf Druid 799968561), same births, 100,000 exact turns, to test borg-reborn-rs#1711 from birth (borg-zoo#944).",
+      "description": "The two Track P ea2e855d release deaths of run 46960055294 (Elf Paladin 1194051723, Elf Druid 799968561), same births, 100,000 exact turns, to test Parametrized-Borg#1711 from birth (borg-zoo#944).",
       "role": "pilot",
       "subset": {
         "suite": "classes-1800-full",
@@ -3331,7 +3331,7 @@
       "saves": false
     },
     "classes-1-1725-rogue": {
-      "description": "The Half-Troll Rogue 997402916 (start 663 of classes-900-p8-release-confirmation), same birth, 100,000 exact turns, to test borg-reborn-rs#1725 from birth (borg-zoo#957): it died at 14,659 on track-p d6a9412c.",
+      "description": "The Half-Troll Rogue 997402916 (start 663 of classes-900-p8-release-confirmation), same birth, 100,000 exact turns, to test Parametrized-Borg#1725 from birth (borg-zoo#957): it died at 14,659 on track-p d6a9412c.",
       "role": "pilot",
       "subset": {
         "suite": "classes-900-p8-release-confirmation",
@@ -3360,7 +3360,7 @@
       "saves": false
     },
     "classes-1-1740-paladin": {
-      "description": "The Gnome Paladin 1285833235 (a classes-1800 start; it died at 33,497, CL4, in every x8 arm of run 47159371704, its control included), same birth, 100,000 exact turns, to test borg-reborn-rs#1740 from birth (borg-zoo#966).",
+      "description": "The Gnome Paladin 1285833235 (a classes-1800 start; it died at 33,497, CL4, in every x8 arm of run 47159371704, its control included), same birth, 100,000 exact turns, to test Parametrized-Borg#1740 from birth (borg-zoo#966).",
       "role": "pilot",
       "subset": {
         "suite": "classes-1800",
@@ -3396,7 +3396,7 @@
       "saves": false
     },
     "classes-2-1745-rangers": {
-      "description": "The two wild-cat Ranger deaths of the head study (borg-zoo#756): Gnome Ranger 1756050355 (died at turn 1,728) and Half-Orc Ranger 413321922 (turn 7,695), same births, 100,000 exact turns, to test borg-reborn-rs#1745 ff-stairs from birth (borg-zoo#973).",
+      "description": "The two wild-cat Ranger deaths of the head study (borg-zoo#756): Gnome Ranger 1756050355 (died at turn 1,728) and Half-Orc Ranger 413321922 (turn 7,695), same births, 100,000 exact turns, to test Parametrized-Borg#1745 ff-stairs from birth (borg-zoo#973).",
       "role": "pilot",
       "subset": {
         "suite": "classes-1800",
@@ -3408,7 +3408,7 @@
       "saves": false
     },
     "classes-3-1745-deaths": {
-      "description": "The three fast-fragile deaths of the ff-stairs studies: Gnome Ranger 1756050355 (turn 1,728), Half-Orc Ranger 413321922 (turn 7,695) and Half-Troll Blackguard 1484503304 (turn 780, the chase death #973 found), same births, 100,000 exact turns, to test the revised borg-reborn-rs#1745 rule from birth (borg-zoo#975).",
+      "description": "The three fast-fragile deaths of the ff-stairs studies: Gnome Ranger 1756050355 (turn 1,728), Half-Orc Ranger 413321922 (turn 7,695) and Half-Troll Blackguard 1484503304 (turn 780, the chase death #973 found), same births, 100,000 exact turns, to test the revised Parametrized-Borg#1745 rule from birth (borg-zoo#975).",
       "role": "pilot",
       "subset": {
         "suite": "classes-1800",

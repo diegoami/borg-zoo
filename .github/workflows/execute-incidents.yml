@@ -40,7 +40,7 @@ jobs:
     env: {BORG_CEMETERY_DIR: '${{ github.workspace }}/native-tools'}
     steps:
       - uses: actions/checkout@v4
-        with: {repository: diegoami/borg-reborn-rs, ref: '${{ needs.pins.outputs.source }}', path: source, persist-credentials: false}
+        with: {repository: diegoami/Parametrized-Borg, ref: '${{ needs.pins.outputs.source }}', path: source, persist-credentials: false}
       - uses: actions/checkout@v4
         with: {repository: diegoami/borg-cemetery, ref: '${{ needs.pins.outputs.tools }}', path: native-tools, persist-credentials: false}
       - uses: dtolnay/rust-toolchain@1.100.0
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {repository: diegoami/borg-cemetery, ref: '${{ needs.pins.outputs.cemetery }}', path: cemetery, persist-credentials: false}
       - uses: actions/checkout@v4
-        with: {repository: diegoami/borg-reborn-rs, ref: '${{ needs.pins.outputs.source }}', path: source, persist-credentials: false}
+        with: {repository: diegoami/Parametrized-Borg, ref: '${{ needs.pins.outputs.source }}', path: source, persist-credentials: false}
       - uses: actions/download-artifact@v4
         with:
           name: balanced999-bank
@@ -113,7 +113,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {repository: diegoami/borg-cemetery, ref: '${{ needs.pins.outputs.cemetery }}', path: cemetery, persist-credentials: false}
       - uses: actions/checkout@v4
-        with: {repository: diegoami/borg-reborn-rs, ref: '${{ needs.pins.outputs.source }}', path: source, persist-credentials: false}
+        with: {repository: diegoami/Parametrized-Borg, ref: '${{ needs.pins.outputs.source }}', path: source, persist-credentials: false}
       - uses: actions/checkout@v4
         with: {repository: diegoami/borg-cemetery, ref: '${{ needs.pins.outputs.tools }}', path: native-tools, persist-credentials: false}
       - uses: actions/download-artifact@v4

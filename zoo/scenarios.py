@@ -18,7 +18,7 @@ import math
 
 from . import catalogue
 
-REPO = 'diegoami/borg-reborn-rs'
+REPO = 'diegoami/Parametrized-Borg'
 BANK_REPO = 'diegoami/borg-cemetery'
 COMMIT = re.compile(r'[0-9a-f]{40}')
 HEX = re.compile(r'[0-9a-f]{64}')

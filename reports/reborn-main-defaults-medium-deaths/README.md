@@ -67,7 +67,7 @@ All 270 games were replayed and every play hash matches CI. No game used an unkn
 - **Druid 460387443 fights with a Shovel (1d2).**
   - The pilot's Druid 102023799 did the same.
 
-### Where to look first in borg-reborn-rs
+### Where to look first in Parametrized-Borg
 
 1. **Spell casting without mana:** casting with SP below the spell's cost as a "critical attempt" (2 deaths by paralysis).
 2. **The cornered fight:** melee while fleeing at very low HP, oil flasks not thrown, and danger estimates far below the HP left (9 deaths end in melee).
@@ -77,9 +77,9 @@ All 270 games were replayed and every play hash matches CI. No game used an unkn
 
 ## Handover: working on these deaths in the Borg's repository
 
-For a session in diegoami/borg-reborn-rs that changes parameters or code against these deaths. That repository owns the Borg; the zoo only measures, and any change is measured here later as a new specimen.
+For a session in diegoami/Parametrized-Borg that changes parameters or code against these deaths. That repository owns the Borg; the zoo only measures, and any change is measured here later as a new specimen.
 
-- **Build:** `diegoami/borg-reborn-rs` at `fdaf18e52b402d9952f432109806b210cd2074ff` (zoo specimen `4.2.6-reborn-rust-main-fdaf18e5`): `BORG_IMPL=rust harness/build.sh`, or the run's CI artifact: `gh run download 44072424588 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-main-fdaf18e5`.
+- **Build:** `diegoami/Parametrized-Borg` at `fdaf18e52b402d9952f432109806b210cd2074ff` (zoo specimen `4.2.6-reborn-rust-main-fdaf18e5`): `BORG_IMPL=rust harness/build.sh`, or the run's CI artifact: `gh run download 44072424588 -R diegoami/borg-zoo -n build-4.2.6-reborn-rust-main-fdaf18e5`.
 - **Settings:** each death's exact `user/borg.txt` is `evidence/<death>/borg.txt` (with its plan file, if the arm sets `borg_plan`, from the specimen's `harness/plans/`).
 - **Evidence:** `evidence/<death>/`: inventory at death, last 300 log lines, trip decisions, summary.
 

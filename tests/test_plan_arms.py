@@ -1,4 +1,4 @@
-"""borg-reborn-rs errands-plan arms through the borg-rs adapter (borg-zoo#123)."""
+"""Parametrized-Borg errands-plan arms through the borg-rs adapter (borg-zoo#123)."""
 import copy
 import hashlib
 import json

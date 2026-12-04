@@ -1,4 +1,4 @@
-# borg-zoo#511: borg-reborn-rs PRs #763/#764: attack-on-sight categories, winning fight, safe flight Recall.
+# borg-zoo#511: Parametrized-Borg PRs #763/#764: attack-on-sight categories, winning fight, safe flight Recall.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-fight-recall-pilot.yaml
 name: reborn-fight-recall-pilot
 issue: 511
@@ -9,9 +9,9 @@ tier: pilot            # classes-18, 100,000 turns; a larger tier after the gate
 
 specimen:
   name: 4.2.6-reborn-rust-fight-recall-78b8f297
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 78b8f2972e1fbf8dabfb55ba34d94873e791d0e2
-  label: "borg-reborn-rs task/T758-recall-survival 78b8f297 (#763/#764, unmerged): categories, winning fight, safe flight Recall; shipped off. Source-hash rust c04cd1fe...; harness/borg.txt 94539bc5..."
+  label: "Parametrized-Borg task/T758-recall-survival 78b8f297 (#763/#764, unmerged): categories, winning fight, safe flight Recall; shipped off. Source-hash rust c04cd1fe...; harness/borg.txt 94539bc5..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -34,7 +34,7 @@ arms:
     borg_param_caution_recall_survival: 1
 control: [ctl]
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs owner, "queue the zoo jobs you require"; zoo owner, 2026-11-20: "pick up the open
+  2026-11-20: Parametrized-Borg owner, "queue the zoo jobs you require"; zoo owner, 2026-11-20: "pick up the open
   jobs" (pilots and small runs only, no heavy jobs).
 extra:
   retain_evidence: true

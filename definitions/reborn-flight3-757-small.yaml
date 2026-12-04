@@ -3,15 +3,15 @@
 name: reborn-flight3-757-small
 issue: 510
 question: >-
-  On borg-reborn-rs 50c23a5e (PR #757 with #751 mode 3), does the tuned flight with mode 3 save deaths or buy progress
+  On Parametrized-Borg 50c23a5e (PR #757 with #751 mode 3), does the tuned flight with mode 3 save deaths or buy progress
   over 90 starts?
 tier: small          # classes-1800 starts 1-90: 10 per class, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-flight3-50c23a5e
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 50c23a5eefde1a7838dcdb868c3d64afca309e4c
-  label: "borg-reborn-rs scratch/T751-mode3 50c23a5e: PR #757's switches, #751 mode 3, caution_desperate_ranged_first_reach; all shipped 0; not merged with main's #755. harness/borg.txt d71b7f24..."
+  label: "Parametrized-Borg scratch/T751-mode3 50c23a5e: PR #757's switches, #751 mode 3, caution_desperate_ranged_first_reach; all shipped 0; not merged with main's #755. harness/borg.txt d71b7f24..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9

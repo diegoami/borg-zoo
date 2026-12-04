@@ -6,7 +6,7 @@
 name: reborn-p8-1745-ff-stairs-pilot
 issue: 973
 question: >-
-  On borg-reborn-rs PR 1747 head 75de2ad6 (borg-reborn-rs#1745: with stair scum on, a fast-fragile monster
+  On Parametrized-Borg PR 1747 head 75de2ad6 (Parametrized-Borg#1745: with stair scum on, a fast-fragile monster
   awake in view sends the Borg to the stairs instead of the attack), in the normal world, does the Borg die
   less, reach CL5 by 100,000 engine turns as often, and reach the same depth, against the track-p head 608b670a?
 tier: small            # classes-1800 starts 1-90, 100,000 turns
@@ -18,7 +18,7 @@ profiles: [reborn-p8-1745-ff-stairs-shipped]
 control_specimen: 4.2.6-reborn-rust-trackp-608b670a
 control_profile: reborn-p8-1745-ff-stairs-shipped
 owner_authorization: >-
-  2026-12-04, owner on borg-reborn-rs: "post PR and zoo experiments" (PR 1747, #1745); run request borg-zoo#973
+  2026-12-04, owner on Parametrized-Borg: "post PR and zoo experiments" (PR 1747, #1745); run request borg-zoo#973
   ("do 973"). The PR is not yet reviewed or merged; the zoo measures its pinned head.
 extra: {retain_evidence: true}
 prespecified: >-

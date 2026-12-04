@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-rest-monster-pilot.yaml
 name: reborn-rest-monster-pilot
 issue: 419
-question: On borg-reborn-rs #645's head 348de3f7, does holding rests while an awake monster was on screen recently (recover_rest_monster_turns 100 or 200) kill or save games against off?
+question: On Parametrized-Borg #645's head 348de3f7, does holding rests while an awake monster was on screen recently (recover_rest_monster_turns 100 or 200) kill or save games against off?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-pr645-348de3f7
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 348de3f7127a8143f3fc914af4c5f42dca6ed046
-  label: "borg-reborn-rs 348de3f7, head of PR #645 (#615 rule a, unmerged; contains main 592c6984): no rod, HP/SP or mana rest while an awake monster that can move was on screen recently (recover_rest_monster_turns, _distance); shipped off. harness/borg.txt 74ff4c27..."
+  label: "Parametrized-Borg 348de3f7, head of PR #645 (#615 rule a, unmerged; contains main 592c6984): no rod, HP/SP or mana rest while an awake monster that can move was on screen recently (recover_rest_monster_turns, _distance); shipped off. harness/borg.txt 74ff4c27..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -33,7 +33,7 @@ owner_authorization: >-
   2026-11-19: the owner asked to take #615 (rule a) and #644 forward ("let us do 615 and 644"); pilot first (RULES 16).
 
 prespecified: |
-  Fixed 2026-11-19, before any zoo result was read (borg-reborn-rs#615 rule a, PR #645). Pilot (RULES 16).
+  Fixed 2026-11-19, before any zoo result was read (Parametrized-Borg#615 rule a, PR #645). Pilot (RULES 16).
   Gate:
   - no config_error; one binary; each arm's value in borg.txt and in params-core.json of the death replays;
   - every cell ends in death, turn_cap or borg_stopped; frozen-turn bursts classified and key outliers listed;

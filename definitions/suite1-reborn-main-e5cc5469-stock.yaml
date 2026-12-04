@@ -1,14 +1,14 @@
-# borg-zoo#183: Suite 1 (balanced999) on borg-reborn-rs main e5cc5469 with its own borg.txt, a sanity check of main.
-# Inputs frozen with: python3 -m zoo.suite_runs snapshot --source <borg-reborn-rs at e5cc5469> --name suite1-reborn-main-e5cc5469-stock
+# borg-zoo#183: Suite 1 (balanced999) on Parametrized-Borg main e5cc5469 with its own borg.txt, a sanity check of main.
+# Inputs frozen with: python3 -m zoo.suite_runs snapshot --source <Parametrized-Borg at e5cc5469> --name suite1-reborn-main-e5cc5469-stock
 # Write the generated definition with: python3 -m zoo define definitions/suite1-reborn-main-e5cc5469-stock.yaml
 kind: suite-run
 name: suite1-reborn-main-e5cc5469-stock
 folder: scenario-experiments
 issue: 183
-question: How does borg-reborn-rs main e5cc5469, with its own default settings, play the 999 saved encounters of Suite 1?
+question: How does Parametrized-Borg main e5cc5469, with its own default settings, play the 999 saved encounters of Suite 1?
 suite: suite1-v1
 source:
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   commit: e5cc54697cf58338536ee34959d6d6780ccdddbc
 settings: stock
 inputs:
@@ -22,7 +22,7 @@ native_tools:
   commit: a4c76ac57a3eea3357d6f0ade3709185eb2c43dc
 owner_authorization: >-
   2026-11-19: the owner said "do all them" to a proposed sanity run of Suite 1 on main e5cc5469, after
-  borg-reborn-rs shipped caution_scary_unlatch_calmed (#672) and the Phase Door rule (#662). Smoke first; later
+  Parametrized-Borg shipped caution_scary_unlatch_calmed (#672) and the Phase Door rule (#662). Smoke first; later
   stages each after the previous stage's gate.
 prespecified: |
   Fixed 2026-11-19, before any result was read (borg-zoo#183). A sanity check of main: the 999 saves of

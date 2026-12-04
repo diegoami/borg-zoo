@@ -40,7 +40,7 @@ jobs:
           import json, os, re
           d=json.load(open('scenario-experiments/cemetery-mixed-caster-encounters-smoke.json'))
           assert d['schema']=='borg-zoo/saved-encounter-smoke@1'
-          assert d['source']['repository']=='diegoami/borg-reborn-rs'
+          assert d['source']['repository']=='diegoami/Parametrized-Borg'
           assert d['bank']['repository']==d['native_tools']['repository']=='diegoami/borg-cemetery'
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               for name,pin in [('source',d['source']),('bank',d['bank']),('tools',d['native_tools'])]:
@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: diegoami/borg-reborn-rs
+          repository: diegoami/Parametrized-Borg
           ref: ${{ steps.pins.outputs.source }}
           path: source
           persist-credentials: false

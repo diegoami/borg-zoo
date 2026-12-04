@@ -1,15 +1,15 @@
-# borg-zoo#427: pilot requested by borg-reborn-rs, definition as given in the issue.
+# borg-zoo#427: pilot requested by Parametrized-Borg, definition as given in the issue.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-throw-as-melee-pilot.yaml
 name: reborn-throw-as-melee-pilot
 issue: 427
-question: On borg-reborn-rs 7c9b4cd1 (PR #687), does rating throws on melee's footing (attack_throw_as_melee) save games or progress?
+question: On Parametrized-Borg 7c9b4cd1 (PR #687), does rating throws on melee's footing (attack_throw_as_melee) save games or progress?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-t568-7c9b4cd1
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 7c9b4cd190fe20abe6916e587d38c93eb3d62da6
-  label: "borg-reborn-rs PR #687 head 7c9b4cd1 on main e5cc5469 (attack_throw_as_melee, shipped 0). Source-hash rust f246741d...; harness/borg.txt af3bf827..."
+  label: "Parametrized-Borg PR #687 head 7c9b4cd1 on main e5cc5469 (attack_throw_as_melee, shipped 0). Source-hash rust f246741d...; harness/borg.txt af3bf827..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -27,12 +27,12 @@ arms:
   throw: {borg_param_attack_throw_as_melee: 1}
 control: [ctl]
 owner_authorization: >-
-  2026-11-19: requested by the borg-reborn-rs owner in this issue; the owner of the zoo said "do all them" to the proposed pilots. Pilot first (RULES 16).
+  2026-11-19: requested by the Parametrized-Borg owner in this issue; the owner of the zoo said "do all them" to the proposed pilots. Pilot first (RULES 16).
 extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-19, before any zoo result was read (borg-reborn-rs#568, PR #687). Pilot (RULES 16); larger tiers
+  Fixed 2026-11-19, before any zoo result was read (Parametrized-Borg#568, PR #687). Pilot (RULES 16); larger tiers
   only after this gate and the owner. ctl is the shipped configuration (the switch off).
   Gate:
   - no config_error; one binary; each arm's value in borg.txt and in params-core.json of the death replays;

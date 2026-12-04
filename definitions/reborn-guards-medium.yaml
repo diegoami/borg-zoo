@@ -1,9 +1,9 @@
-# borg-zoo#742: medium tier of reborn-guards-pilot (the retreat guards shipped by borg-reborn-rs #1124, normal world, track-p 353f5c09).
+# borg-zoo#742: medium tier of reborn-guards-pilot (the retreat guards shipped by Parametrized-Borg #1124, normal world, track-p 353f5c09).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-guards-medium.yaml
 name: reborn-guards-medium
 issue: 742
 question: >-
-  On borg-reborn-rs track-p 353f5c09, did shipping the stair-route hold (128) and the retreat oscillation limit (3) help or hurt, which of them does the
+  On Parametrized-Borg track-p 353f5c09, did shipping the stair-route hold (128) and the retreat oscillation limit (3) help or hurt, which of them does the
   work, and do the switches still off add anything on top? Paired by start against the shipped control.
 tier: medium            # classes-1800 starts 91-360, 100,000 turns
 
@@ -22,7 +22,7 @@ arms:
   plus: {borg_param_caution_retreat_oscillation_backaway: 1, borg_param_caution_stairs_immobile_reach: 1, borg_param_caution_retreat_immobile_kill_turns: 3, borg_param_caution_poisoned_no_cure_retreat_hp_percent: 75}
 control: [ctl]
 owner_authorization: >-
-  2026-11-23: borg-reborn-rs owner, "can we make a bigger experiment" and "and also in the breeder world... but use the latest build" (borg-zoo#742). The larger tiers follow reborn-guards-pilot's gate.
+  2026-11-23: Parametrized-Borg owner, "can we make a bigger experiment" and "and also in the breeder world... but use the latest build" (borg-zoo#742). The larger tiers follow reborn-guards-pilot's gate.
 extra:
   retain_evidence: false
 

@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-phase-rule-pilot-2.yaml
 name: reborn-phase-rule-pilot-2
 issue: 347
-question: On borg-reborn-rs #612's head 4acf071f, does #584's Phase Door rule save or cost games against ctl, and which 'cannot win' test (threshold at 100 or 150 percent of the HP, the fight compared, the fight and the landing compared) works best?
+question: On Parametrized-Borg #612's head 4acf071f, does #584's Phase Door rule save or cost games against ctl, and which 'cannot win' test (threshold at 100 or 150 percent of the HP, the fight compared, the fight and the landing compared) works best?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-main-4acf071f
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 4acf071fbea098fd6d1d189032d1dd2298b90a8a
-  label: "borg-reborn-rs 4acf071f, main at the merge of #612 (#584 step 2): the owner's Phase Door rule behind escape_phase_adjacent_rule (0) with escape_phase_lost_test (1), all shipped off; also #622's caution_town_scary_levels_less = 3. Source-hash rust aacb842d...; harness/borg.txt 09170d73..."
+  label: "Parametrized-Borg 4acf071f, main at the merge of #612 (#584 step 2): the owner's Phase Door rule behind escape_phase_adjacent_rule (0) with escape_phase_lost_test (1), all shipped off; also #622's caution_town_scary_levels_less = 3. Source-hash rust aacb842d...; harness/borg.txt 09170d73..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -34,7 +34,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-19, before any result of this definition was read (borg-reborn-rs#584, PR #612; replaces
+  Fixed 2026-11-19, before any result of this definition was read (Parametrized-Borg#584, PR #612; replaces
   borg-zoo#334, whose run measured an earlier version). Pilot (RULES 16); small and larger only after this gate and
   the owner.
   Gate:

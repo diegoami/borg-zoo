@@ -1,18 +1,18 @@
-# borg-zoo#538: ranged reserve and town hunt against the DL1 shopping loop (borg-reborn-rs #789, PR #800).
+# borg-zoo#538: ranged reserve and town hunt against the DL1 shopping loop (Parametrized-Borg #789, PR #800).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-town-hunt-789-pilot.yaml
 name: reborn-town-hunt-789-pilot
 issue: 538
 question: >-
-  Do the opt-in ranged reserve and the advantage-based town hunt reduce the town <-> DL1 shopping loop (borg-reborn-rs
+  Do the opt-in ranged reserve and the advantage-based town hunt reduce the town <-> DL1 shopping loop (Parametrized-Borg
   #604, #385's earlier pilot) without new deaths, and does caution_winning_fight (which also decides town attacks,
   shipped 1) change what the town hunt does?
 tier: pilot            # classes-18, 100,000 turns; larger tiers after the gate and the owner
 
 specimen:
   name: 4.2.6-reborn-rust-town-hunt-8e0f20af
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 8e0f20af735b5c19986fdc119deb04cc0ed64391
-  label: "borg-reborn-rs task/T789-town-hunt 8e0f20af (PR #800): town_ranged_reserve and town_hunt, all shipped off. Source sha e5640d8f..., harness/borg.txt 5214f597..., scary_monsters.txt 9766d882..."
+  label: "Parametrized-Borg task/T789-town-hunt 8e0f20af (PR #800): town_ranged_reserve and town_hunt, all shipped off. Source sha e5640d8f..., harness/borg.txt 5214f597..., scary_monsters.txt 9766d882..."
   scary_lists:
     scary_monsters.txt: 9766d882edd205e416a716a9031284dd87de6f369a7ba13b6dc248f849473f7f
 
@@ -41,7 +41,7 @@ arms:
     borg_param_caution_winning_fight: 0
 control: [ctl]
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs session request (#789, PR #800); zoo owner, 2026-11-20: "do as advised" and "we have
+  2026-11-20: Parametrized-Borg session request (#789, PR #800); zoo owner, 2026-11-20: "do as advised" and "we have
   parameter caution_winning_fight for town attacks" (a pilot only, all classes).
 extra:
   retain_evidence: true

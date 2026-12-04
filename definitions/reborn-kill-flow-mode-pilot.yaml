@@ -1,17 +1,17 @@
-# borg-zoo#438: borg-reborn-rs#691's kill_flow_mode (the hunt removed in steps), the issue's definition as filed; owner 2026-11-19.
+# borg-zoo#438: Parametrized-Borg#691's kill_flow_mode (the hunt removed in steps), the issue's definition as filed; owner 2026-11-19.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-kill-flow-mode-pilot.yaml
 # The pin f9c44b35 is the head the request named; PR #695 has since merged (head b863f736).
 name: reborn-kill-flow-mode-pilot
 issue: 438
-question: On borg-reborn-rs f9c44b35 (PR #695), what is the hunt (borg_flow_kill) worth, removed in steps (kill_flow_mode 0-3), over games long enough to pass CL10?
+question: On Parametrized-Borg f9c44b35 (PR #695), what is the hunt (borg_flow_kill) worth, removed in steps (kill_flow_mode 0-3), over games long enough to pass CL10?
 suites: [classes-1800-200k-pilot]
 pilot: true   # 18 starts (2 per class), 200,000 engine turns
 
 specimen:
   name: 4.2.6-reborn-rust-t691-f9c44b35
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: f9c44b35f80539e26e992dea9f2b81dcd4c0a611
-  label: "borg-reborn-rs PR #695 head f9c44b35 on main a87b4c96 (kill_flow_mode, shipped 0). Source-hash rust 35346afd...; harness/borg.txt 1d38c4a4..."
+  label: "Parametrized-Borg PR #695 head f9c44b35 on main a87b4c96 (kill_flow_mode, shipped 0). Source-hash rust 35346afd...; harness/borg.txt 1d38c4a4..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -36,7 +36,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-19, before any zoo result was read (borg-reborn-rs#691, PR #695). Pilot (RULES 16) on the 200,000-turn
+  Fixed 2026-11-19, before any zoo result was read (Parametrized-Borg#691, PR #695). Pilot (RULES 16) on the 200,000-turn
   pilot suite, because the question is CL10 and above; larger tiers only after this gate and the owner. ctl is shipped.
   Gate:
   - no config_error; one binary; each arm's value in borg.txt and in params-core.json of the death replays;

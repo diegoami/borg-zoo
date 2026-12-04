@@ -3,7 +3,7 @@
 name: reborn-errands-main-200k-small
 issue: 383
 question: >-
-  On borg-reborn-rs main 3ba17e2c at 200,000 turns, where the errands plan's depth caps bind more, does the errands
+  On Parametrized-Borg main 3ba17e2c at 200,000 turns, where the errands plan's depth caps bind more, does the errands
   plan keep its survival lead without costing progress (starts 19-90)?
 specimens: [4.2.6-reborn-rust-main-3ba17e2c]
 suites: [classes-1800-200k-small]   # starts 19-90, 8 per class, 200,000 turns

@@ -2,7 +2,7 @@
 name: reborn-e-smoke
 folder: smoke
 description: |-
-  borg-reborn-rs milestone E (tag e) against its two C controls on the smoke suite: builds the new integration and checks it plays, before the full measurement. The C controls stay at m1, the last borg-reborn-rs tree that builds a C Borg; their harness/borg.txt has borg_self_scum TRUE (upstream's default), noted in #48.
+  Parametrized-Borg milestone E (tag e) against its two C controls on the smoke suite: builds the new integration and checks it plays, before the full measurement. The C controls stay at m1, the last Parametrized-Borg tree that builds a C Borg; their harness/borg.txt has borg_self_scum TRUE (upstream's default), noted in #48.
 specimens:
 - 4.2.6-reborn-rust-e
 - 4.2.6-reborn-c-pristine

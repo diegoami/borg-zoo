@@ -3,16 +3,16 @@
 name: reborn-trackp-abd0cce1-verysmall
 issue: 695
 question: >-
-  What do the borg-rs core and shipped settings of borg-reborn-rs trackp at abd0cce1 do over classes-1800's verysmall slice (45 starts,
+  What do the borg-rs core and shipped settings of Parametrized-Borg trackp at abd0cce1 do over classes-1800's verysmall slice (45 starts,
   100,000 turns)? A baseline of the trackp line: a description, not a comparison.
 tier: verysmall
 pilot: true            # first run of this arm on this specimen (RULES 16)
 
 specimen:
   name: 4.2.6-reborn-rust-trackp-abd0cce1
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: abd0cce19d7d1e25ff71e63f772227d37813efe6
-  label: "borg-reborn-rs LINE track-p, head abd0cce1 on 2026-11-22 (the newest build: #1047 ships the lone-slow bundle (#878/#1046), #953 dead-end retreat (off), #897, #1024 mold worlds, #1040 Recall restock, #996 cure before Phase, #1036 ships kill_live_zero_hp, #1002, #943 grouped messages, on top of 206cf4e7); shipped harness/borg.txt 9e4d9c97..., scary_monsters.txt 5a4ec4b6..., borg-rs core."
+  label: "Parametrized-Borg LINE track-p, head abd0cce1 on 2026-11-22 (the newest build: #1047 ships the lone-slow bundle (#878/#1046), #953 dead-end retreat (off), #897, #1024 mold worlds, #1040 Recall restock, #996 cure before Phase, #1036 ships kill_live_zero_hp, #1002, #943 grouped messages, on top of 206cf4e7); shipped harness/borg.txt 9e4d9c97..., scary_monsters.txt 5a4ec4b6..., borg-rs core."
   scary_lists:
     scary_monsters.txt: 5a4ec4b6221f2487d19bd3146c9c36ed7e3a619b1bf9d14dbd9a8f14ba187690
 
@@ -34,4 +34,4 @@ prespecified: |
   classes-1800, 100,000 turns, ladder tier verysmall. Gate: no config_error; one binary; every cell ends in death, turn_cap or borg_stopped; stalls,
   timeouts and wall timeouts counted apart. Report overall and per class: deaths and causes, CL and depth at death, survivors, alive at the cap having reached
   DL5, unfinished; paired by start against the 206cf4e7, 9085c266 and 4b2c2fcf baselines and main's (f57499d0, ab775d48); in particular grey mushroom patch deaths (and
-  confused-by-patch deaths) and any new leading killer. This is a progress baseline, not the P8 exit run (borg-reborn-rs PLAN.md). Descriptive (RULES 14).
+  confused-by-patch deaths) and any new leading killer. This is a progress baseline, not the P8 exit run (Parametrized-Borg PLAN.md). Descriptive (RULES 14).

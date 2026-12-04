@@ -4,7 +4,7 @@ No Neo engine, host or Borg decision implementation lives in the zoo. The
 runtime bundle is produced by the tracker proposal's tools-only driver.
 
 A death after the requested cap is turned into a turn_cap run (died_after_cap
-keeps it), so every cell's "boundary" is "after-key" (borg-reborn-rs's
+keeps it), so every cell's "boundary" is "after-key" (Parametrized-Borg's
 requested field, borg-zoo#30).
 """
 import hashlib

@@ -2,14 +2,14 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-stairs-leash-pilot.yaml
 name: reborn-stairs-leash-pilot
 issue: 475
-question: On borg-reborn-rs 769132df (PR #734), does a stairs leash for CL1-4 (flow_leash 1, by level; 2, growing with XP) save the early deaths, and at what progress cost?
+question: On Parametrized-Borg 769132df (PR #734), does a stairs leash for CL1-4 (flow_leash 1, by level; 2, growing with XP) save the early deaths, and at what progress cost?
 tier: pilot            # classes-18: 9 classes x 2 seeds, 100,000 turns
 
 specimen:
   name: 4.2.6-reborn-rust-t732-769132df
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 769132df7b44dea1d448d728974b8db45d754f81
-  label: "borg-reborn-rs PR #734 head 769132df (flow_leash, shipped 0). Source-hash rust bd0fbb94...; harness/borg.txt a72b51e6..."
+  label: "Parametrized-Borg PR #734 head 769132df (flow_leash, shipped 0). Source-hash rust bd0fbb94...; harness/borg.txt a72b51e6..."
   plans:
     errands_plan.txt: 084bc3e8999697bd8edf7fd302ea75d65b50ef2714afdd3a47354a1f24137e87
     errands_plan_ambitious.txt: c301858598cbb76d529fd49ef6c0c1c75332e4f229785e62459e46b986c6e0c9
@@ -32,7 +32,7 @@ extra:
   retain_evidence: true
 
 prespecified: |
-  Fixed 2026-11-20, before any zoo result was read (borg-reborn-rs#732, PR #734). Pilot (RULES 16); larger tiers
+  Fixed 2026-11-20, before any zoo result was read (Parametrized-Borg#732, PR #734). Pilot (RULES 16); larger tiers
   only after this gate and the owner. ctl is shipped (C's leash).
   Gate:
   - no config_error; one binary; each arm's value in borg.txt and in params-core.json of the death replays;

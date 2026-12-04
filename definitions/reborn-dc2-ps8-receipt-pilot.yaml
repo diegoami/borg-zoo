@@ -1,15 +1,15 @@
 name: reborn-dc2-ps8-receipt-pilot
 issue: 744
 question: >-
-  On borg-reborn-rs PR #1149 (c5501d3c, poison-x8), what do the dear-cure rows (Neutralize Poison, Cure Critical Wounds, the Recall gate) change in purchases per game, in the staples bought and in deaths, against the play before #1134, the same rows without the Recall gate, and what track-p ships after #1135?
+  On Parametrized-Borg PR #1149 (c5501d3c, poison-x8), what do the dear-cure rows (Neutralize Poison, Cure Critical Wounds, the Recall gate) change in purchases per game, in the staples bought and in deaths, against the play before #1134, the same rows without the Recall gate, and what track-p ships after #1135?
 tier: pilot            # classes-18, poison-x8, 100,000 turns
 pilot: true            # first run of these arms on this specimen (RULES 16)
 
 specimen:
   name: 4.2.6-reborn-rust-trackp-c5501d3c-pw
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: c5501d3c5aeac2449fc47ed6ca6efe2fbafdd894
-  label: "borg-reborn-rs track-p at the #1149 merge c5501d3c on 2026-11-23 (#1149 PR head 8aa716cd, after merging track-p #945/#947/#1148/#1161); world poison-x8 pinned (fb86c333...); shipped harness/borg.txt c225c180..., scary_monsters.txt 5a4ec4b6..., borg-rs core. track-p also ships caution_walk_away_immobile 1 (#1148) in every arm."
+  label: "Parametrized-Borg track-p at the #1149 merge c5501d3c on 2026-11-23 (#1149 PR head 8aa716cd, after merging track-p #945/#947/#1148/#1161); world poison-x8 pinned (fb86c333...); shipped harness/borg.txt c225c180..., scary_monsters.txt 5a4ec4b6..., borg-rs core. track-p also ships caution_walk_away_immobile 1 (#1148) in every arm."
   scary_lists:
     scary_monsters.txt: 5a4ec4b6221f2487d19bd3146c9c36ed7e3a619b1bf9d14dbd9a8f14ba187690
   worlds:

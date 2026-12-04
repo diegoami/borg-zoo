@@ -1,17 +1,17 @@
-# borg-zoo#517: #761 Phase Door first (borg-reborn-rs PR #778) merged with main 09a70906. Pilot on the new build first (RULES 16).
+# borg-zoo#517: #761 Phase Door first (Parametrized-Borg PR #778) merged with main 09a70906. Pilot on the new build first (RULES 16).
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-ranger-phase-pilot.yaml
 name: reborn-ranger-phase-pilot
 issue: 517
 question: >-
-  On borg-reborn-rs task/T761-ranger-phase 3c889f0f (#761 on main 09a70906), do the Ranger kit, Phase Door first, the
+  On Parametrized-Borg task/T761-ranger-phase 3c889f0f (#761 on main 09a70906), do the Ranger kit, Phase Door first, the
   oil curve and floor pickup behave as on #513's build 992e0351, without new deaths?
 tier: pilot            # classes-18, 100,000 turns; the 200 Rangers and small + medium wait for this gate and the owner
 
 specimen:
   name: 4.2.6-reborn-rust-ranger-phase-3c889f0f
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 3c889f0f3f55787506bf2bfcf1135e5bc86f6717
-  label: "borg-reborn-rs task/T761-ranger-phase 3c889f0f (PR #778): #513's code 992e0351 merged with main 09a70906 (PR #757 flight switches, all shipped off). Smoke at shipped settings 3/3 identical."
+  label: "Parametrized-Borg task/T761-ranger-phase 3c889f0f (PR #778): #513's code 992e0351 merged with main 09a70906 (PR #757 flight switches, all shipped off). Smoke at shipped settings 3/3 identical."
   scary_lists:
     scary_monsters.txt: 6ed446867c02c7dda00cfd79147e433a8810212eeb8dc129e608c4f3211c666d
 
@@ -45,7 +45,7 @@ arms:
     <<: [*ranger, *phase, *oil, *floor]
 control: [ctl]
 owner_authorization: >-
-  2026-11-20: borg-reborn-rs owner, "file the experiments" (issue filed as the tier after the pilot); zoo owner,
+  2026-11-20: Parametrized-Borg owner, "file the experiments" (issue filed as the tier after the pilot); zoo owner,
   2026-11-20: "yes go ahead" (a classes-18 pilot on the new build only; the Ranger and medium tiers wait for the owner).
 extra:
   retain_evidence: true

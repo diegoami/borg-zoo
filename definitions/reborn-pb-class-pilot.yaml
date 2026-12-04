@@ -1,8 +1,8 @@
-# borg-zoo#198: point-blank divisor 1/2/3/4 for Rangers and Rogues only, on borg-reborn-rs main e0aa2e0a (#498), pilot.
+# borg-zoo#198: point-blank divisor 1/2/3/4 for Rangers and Rogues only, on Parametrized-Borg main e0aa2e0a (#498), pilot.
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-pb-class-pilot.yaml
 name: reborn-pb-class-pilot
 issue: 198
-question: Which point-blank divisor (1, 2, 3, 4) suits Rangers, and which Rogues, on borg-reborn-rs main e0aa2e0a?
+question: Which point-blank divisor (1, 2, 3, 4) suits Rangers, and which Rogues, on Parametrized-Borg main e0aa2e0a?
 suites: [classes-1800-small-rangers, classes-1800-small-rogues]   # the 10 Ranger and 10 Rogue starts of classes-1800-small
 
 specimen: 4.2.6-reborn-rust-main-e0aa2e0a
@@ -19,7 +19,7 @@ vary:
 
 control: [pb2]
 owner_authorization: >-
-  2026-11-17: the owner asked (via borg-reborn-rs, borg-zoo#198) for a pilot of the point-blank divisor for
+  2026-11-17: the owner asked (via Parametrized-Borg, borg-zoo#198) for a pilot of the point-blank divisor for
   Rangers and Rogues only, values 1-4, on the 20 Ranger and Rogue starts of classes-1800-small.
 
 prespecified: |

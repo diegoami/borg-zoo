@@ -2,7 +2,7 @@
 # Write the catalogue entries with: python3 -m zoo define definitions/reborn-breeder-avoid-small-medium.yaml
 name: reborn-breeder-avoid-small-medium
 issue: 364
-question: 'On borg-reborn-rs PR #632''s head 985c772a, does #556''s breeder-colony avoidance (with or without the fight-through
+question: 'On Parametrized-Borg PR #632''s head 985c772a, does #556''s breeder-colony avoidance (with or without the fight-through
   fallback, and on top of #544''s breeder exit) save or cost games against ctl?'
 suites:
 - classes-1800-small
@@ -35,7 +35,7 @@ control:
 prespecified: |
   Small and medium tiers (starts 1-360, as borg-zoo#240) after the pilot gate passed with all arms neutral (RULES 18).
   Same specimen and profiles as reborn-breeder-avoid-pilot; no raw evidence at this size. Owner, 2026-11-19: "go ahead with the tiers you propose".
-  Fixed 2026-11-19, before any result of this definition was read (borg-reborn-rs#556, PR #632). Pilot (RULES 16);
+  Fixed 2026-11-19, before any result of this definition was read (Parametrized-Borg#556, PR #632). Pilot (RULES 16);
   small and medium (borg-zoo#240's tier, starts 1-360) only after this gate and the owner.
   Gate:
   - no config_error; one binary; each arm's values in borg.txt and in params-core.json of the death replays;

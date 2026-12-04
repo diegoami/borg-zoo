@@ -1,14 +1,14 @@
 name: reborn-blind-ship-946-pilot
 issue: 946
 question: >-
-  On borg-reborn-rs 931f3b5f (#1716 merged, #1724 ships the switches on), in the blinders-x8 world and in the
+  On Parametrized-Borg 931f3b5f (#1716 merged, #1724 ships the switches on), in the blinders-x8 world and in the
   normal world, do the blind heal (3 rounds of observed damage), the Rod of Curing first and the unseen-blow
   Phase rule, shipped on, change deaths, blind deaths and depth in full games against the same build with them off?
 tier: pilot
 suite: classes-9-full-3m
 specimen:
   name: 4.2.6-reborn-rust-blind-ship-931f3b5f
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 931f3b5f93257a829bebcb638bafaa5951e96384
   label: "PR #1724 head 931f3b5f on track-p d6a9412c (#1716 merged): blind_heal_rounds 3, caution_blind_rod_curing 1, escape_phase_unseen_adjacent 1 shipped; worlds blinders-x4/x8."
   scary_lists:

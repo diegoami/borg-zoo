@@ -1,6 +1,6 @@
 name: reborn-carry-shed-1666-pilot
 question: >-
-  On track-p 6934e683 (borg-reborn-rs#1675), do the town's loot room, the dungeon's slack past the departure
+  On track-p 6934e683 (Parametrized-Borg#1675), do the town's loot room, the dungeon's slack past the departure
   load and the priced pickups keep the Borg from shedding supplies it paid for, and do the price pair at
   20 / 50, room 0, slack 0 or 20, or all three off shed more, buy differently, or shift deaths, depth or level?
 issue: 895
@@ -8,7 +8,7 @@ tier: pilot
 suite: classes-1800-200k-pilot
 specimen:
   name: 4.2.6-reborn-rust-trackp-6934e683
-  repository: diegoami/borg-reborn-rs
+  repository: diegoami/Parametrized-Borg
   ref: 6934e683ba8b5c4b621f2e6bf238d5db13142f5b
   label: "track-p 6934e683: loot room, departure slack and priced pickups (#1667, PR #1675), shipped borg-rs core."
   scary_lists:
