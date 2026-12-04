@@ -1,0 +1,34 @@
+# borg-zoo#973: the Rangers block - the 200 ranger starts of classes-1800-full (the zoo's choice of the request's
+# "#488 or #756 Ranger starts": it is where the recurring death 1756050355 lives and where the 100k study already
+# has paired outcomes), on PR 1747 head 75de2ad6 (#1745 ff-stairs) against the track-p head 608b670a.
+# Owner, 2026-12-04: "post PR and zoo experiments", then "do 973". Write the catalogue entries with:
+# python3 -m zoo define definitions/reborn-p8-1745-ff-stairs-rangers.yaml
+name: reborn-p8-1745-ff-stairs-rangers
+issue: 973
+question: >-
+  On the 200 ranger starts of classes-1800-full, does PR 1747 head 75de2ad6 (borg-reborn-rs#1745 ff-stairs)
+  die less, reach CL5 by 100,000 turns as often, and hold depth and progress against the track-p head
+  608b670a - and how do the two 100k deaths of this suite change?
+suite: classes-1800-full-rangers
+specimens:
+- 4.2.6-reborn-rust-trackp-608b670a
+- 4.2.6-reborn-rust-pr1747-75de2ad6
+profiles: [reborn-p8-1745-ff-stairs-shipped]
+control_specimen: 4.2.6-reborn-rust-trackp-608b670a
+control_profile: reborn-p8-1745-ff-stairs-shipped
+owner_authorization: >-
+  2026-12-04, owner on borg-reborn-rs: "post PR and zoo experiments" (PR 1747, #1745); run request borg-zoo#973
+  ("do 973"). The PR is not yet reviewed or merged; the zoo measures its pinned head.
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-04 before any result (borg-zoo#973). The 200 ranger starts of classes-1800-full, both specimens,
+  shipped settings, zero overrides, normal world, 100,000 exact engine turns, GCC right-to-left argument
+  evaluation. Gate: one binary per specimen, no config_error, every cell counted (deaths, turn_cap, borg_stopped;
+  stalls reported per RULES 6). Primary: deaths by 100,000 turns, paired per start - rescued and newly killed
+  pairs with causes, the leading killer per arm, a sign test on discordant pairs; CL5 by 100,000 turns inclusive
+  (RULES 22) with alive at the cap; max CL and max DL paired. Progress cost: per class is one class here - report
+  the games that ended with fewer levels or turns at CL1-3. From the retained evidence: the count of
+  "# Fast-fragile: stair scum is on ... running to the stairs (#1745)" notes, games with one, first divergence
+  from the control, and any death within 100 turns of a run (candidate flaw). Beside this block, the same suite's
+  100k-cap outcomes of the head study (run 47284000769) are the reference: report how its two Ranger deaths
+  (1756050355; the suite's other starts) change. Descriptive (RULES 14, 18); no claim beyond this block.

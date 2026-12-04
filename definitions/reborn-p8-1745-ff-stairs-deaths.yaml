@@ -1,0 +1,41 @@
+# borg-zoo#973: the two wild-cat Ranger deaths of the head study (1756050355 turn 1,728; 413321922 turn 7,695)
+# from birth, on borg-reborn-rs PR 1747 head 75de2ad6 (#1745: with stair scum on, a fast-fragile monster in view
+# sends the Borg to the stairs) against the track-p head 608b670a. Owner, 2026-12-04: "post PR and zoo
+# experiments", then "do 973". The control should replay the deaths key for key; the 1747 arm should survive them
+# (local replays: alive, CL5 and CL6). This definition also creates the study's shared shipped profile.
+# Write the catalogue entries with:
+# python3 -m zoo define definitions/reborn-p8-1745-ff-stairs-deaths.yaml
+name: reborn-p8-1745-ff-stairs-deaths
+issue: 973
+question: >-
+  Do the two wild-cat Ranger deaths of the 100k study (1756050355 turn 1,728; 413321922 turn 7,695) replay key
+  for key on the control 608b670a, and does PR 1747 head 75de2ad6 (#1745 ff-stairs) save both from birth?
+suite: classes-2-1745-rangers
+specimens:
+- 4.2.6-reborn-rust-trackp-608b670a
+- name: 4.2.6-reborn-rust-pr1747-75de2ad6
+  repository: diegoami/borg-reborn-rs
+  ref: 75de2ad6f4978eb67d51b4bc57263410a4ce24e3
+  label: >-
+    borg-reborn-rs PR 1747 head 75de2ad6 (borg-reborn-rs#1745: with stair scum on, a fast-fragile monster awake
+    in view sends the Borg to the stairs; no new parameter) on track-p 608b670a; shipped borg-rs core.
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+profile_prefix: reborn-p8-1745-ff-stairs
+arms:
+  shipped: {}
+control_specimen: 4.2.6-reborn-rust-trackp-608b670a
+control_profile: reborn-p8-1745-ff-stairs-shipped
+owner_authorization: >-
+  2026-12-04, owner on borg-reborn-rs: "post PR and zoo experiments" (PR 1747, #1745); the run request is
+  borg-zoo#973 ("do 973"). The PR is not yet reviewed or merged; the zoo measures its pinned head.
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-04 before any result (borg-zoo#973). Two seeds from birth (classes-1800 starts 1756050355 and
+  413321922), both specimens, shipped settings, zero overrides, normal world, 100,000 exact engine turns. Gate:
+  one binary per specimen, no config_error, both cells counted per seed. On the control, the deaths replay key
+  for key (1756050355 dies at turn 1,728 to a wild cat; 413321922 at turn 7,695; a key mismatch is a bug to
+  report, not a result). On 1747: outcome, the note "# Fast-fragile: stair scum is on ... running to the stairs
+  (#1745)" and what followed, first divergence from the control, and a death within 100 turns of a run is a
+  candidate flaw. From the retained evidence. Expectation from local replays (direction only): both 1747 games
+  alive at the cap, CL5 and CL6. One or two games are anecdotes.
