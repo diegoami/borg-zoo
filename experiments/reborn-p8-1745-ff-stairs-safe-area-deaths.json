@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-1745-ff-stairs-safe-area-deaths",
+  "issue": 975,
+  "definition": "definitions/reborn-p8-1745-ff-stairs-safe-area-deaths.yaml",
+  "question": "Do the three fast-fragile deaths replay on the off arm of PR 1747 head 26ee0f7e key for key (1756050355 turn 1,728; 413321922 turn 7,695; the Blackguard 1484503304's twin survived in #973), and does the ship arm save them inside stair scum's leash?",
+  "description": "Do the three fast-fragile deaths replay on the off arm of PR 1747 head 26ee0f7e key for key (1756050355 turn 1,728; 413321922 turn 7,695; the Blackguard 1484503304's twin survived in #973), and does the ship arm save them inside stair scum's leash? Generated from definitions/reborn-p8-1745-ff-stairs-safe-area-deaths.yaml: 2 arms on 4.2.6-reborn-rust-pr1747-26ee0f7e, suite classes-3-1745-deaths.",
+  "prespecified": "Fixed 2026-12-04 before any result (borg-zoo#975). Three seeds from birth (classes-1800 starts 1756050355, 413321922, 1484503304), both arms of the same build (off = fast_fragile_stairs 0, ship = shipped 1), normal world, 100,000 exact engine turns. Gate: one binary, no config_error, all six cells counted. On off, the two Ranger deaths replay key for key (turns 1,728 and 7,695; their play hashes equal #973's control cells - a mismatch is a bug to report); the Blackguard's off twin survives (as in #973). On ship: outcome per seed, the revised notes (\"inside stair scum's leash: running to the stairs\" / \"outside stair scum's leash: no run\"), what followed, first divergence from the off twin, and a death within 100 turns of a run or right after \"no run\" is a candidate flaw. Reference: on the old head 75de2ad6 (#973) the ship arm saved all three' predecessors - 1756050355 and 413321922 from birth, and 1484503304 died in the chase at turn 780. Expectation from local replays (direction only): the revised rule saves all three. Games are anecdotes.",
+  "specimens": [
+    "4.2.6-reborn-rust-pr1747-26ee0f7e"
+  ],
+  "profiles": [
+    "reborn-p8-1745-ff-stairs-safe-area-off",
+    "reborn-p8-1745-ff-stairs-safe-area-ship"
+  ],
+  "suites": [
+    "classes-3-1745-deaths"
+  ],
+  "control": "4.2.6-reborn-rust-pr1747-26ee0f7e",
+  "control_profile": "reborn-p8-1745-ff-stairs-safe-area-off",
+  "owner_authorization": "2026-12-04, owner on borg-reborn-rs: \"run the zoo experiments\"; borg-zoo#975 (\"run 975\"). The PR is not reviewed or merged; the zoo measures its pinned head.",
+  "retain_evidence": true
+}

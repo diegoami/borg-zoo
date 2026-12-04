@@ -1,0 +1,33 @@
+# borg-zoo#975: the Rangers block - the 200 ranger starts of classes-1800-full on the revised #1745 rule
+# (PR 1747 head 26ee0f7e), off against ship on the same build; the same block #973 read on the old head.
+# Write the catalogue entries with:
+# python3 -m zoo define definitions/reborn-p8-1745-ff-stairs-safe-area-rangers.yaml
+name: reborn-p8-1745-ff-stairs-safe-area-rangers
+issue: 975
+question: >-
+  On the 200 ranger starts of classes-1800-full, does the revised #1745 rule (PR 1747 head 26ee0f7e) die less,
+  reach CL5 as often and hold depth and progress against its own off arm - and how does it compare with the old
+  head's ship arm on the same starts (#973)?
+suite: classes-1800-full-rangers
+specimen: 4.2.6-reborn-rust-pr1747-26ee0f7e
+profiles: [reborn-p8-1745-ff-stairs-safe-area-off, reborn-p8-1745-ff-stairs-safe-area-ship]
+control_specimen: 4.2.6-reborn-rust-pr1747-26ee0f7e
+control_profile: reborn-p8-1745-ff-stairs-safe-area-off
+owner_authorization: >-
+  2026-12-04, owner on borg-reborn-rs: "run the zoo experiments"; borg-zoo#975 ("run 975"). The PR is not
+  reviewed or merged; the zoo measures its pinned head.
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-04 before any result (borg-zoo#975). The 200 ranger starts of classes-1800-full, both arms of
+  the same build (off = fast_fragile_stairs 0, ship = shipped 1), normal world, 100,000 exact engine turns,
+  zero other overrides. Gate: one binary, no config_error, effective fast_fragile_stairs per arm, every cell
+  counted (deaths, turn_cap, borg_stopped; stalls per RULES 6). Primary: deaths by 100,000 turns, paired per
+  start - rescued and newly killed pairs with causes, the leading killer per arm, a sign test on discordant
+  pairs; CL5 by 100,000 turns inclusive (RULES 22) with alive at the cap; max CL and max DL paired. Progress
+  cost: games ending with fewer levels or turns at CL1-3, and every game whose run fired at max HP of 28 or
+  more. From the retained evidence: both note counts (inside/outside the leash), games with each, first
+  divergence, candidate flaws (death within 100 turns of a run or right after "no run"). Reference beside the
+  block: #973's same suite on the old head 75de2ad6 (control 608b670a vs old ship: 1 death rescued - the
+  recurring 1756050355 - 0 newly killed, CL5 89/89 both) and the 100k study's control outcomes
+  (results/reborn-p8-release-608b670a-full/47284000769-1/cells.jsonl). Descriptive (RULES 14, 18); no claim
+  beyond this block.
