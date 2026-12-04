@@ -3358,6 +3358,42 @@
         "races": ["Human", "Half-Elf", "Elf", "Hobbit", "Gnome", "Dwarf", "Half-Orc", "Half-Troll", "Dunadan", "High-Elf", "Kobold"]
       },
       "saves": false
+    },
+    "classes-1-1740-paladin": {
+      "description": "The Gnome Paladin 1285833235 (a classes-1800 start; it died at 33,497, CL4, in every x8 arm of run 47159371704, its control included), same birth, 100,000 exact turns, to test borg-reborn-rs#1740 from birth (borg-zoo#966).",
+      "role": "pilot",
+      "subset": {
+        "suite": "classes-1800",
+        "seeds": [1285833235]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
+    },
+    "classes-18-500k": {
+      "description": "The 18 classes-1800 starts (1 per class) at a 500,000-turn cap: the pilot of the 500k-turn studies (the cap classes mirror classes-18-300k).",
+      "role": "pilot",
+      "subset": {
+        "suite": "classes-1800",
+        "range": [0, 18]
+      },
+      "cap": 500000,
+      "wall_seconds": 5400,
+      "stall_seconds": 180,
+      "saves": false
+    },
+    "classes-1800-full-500k": {
+      "description": "The classes-1800 starts 901-1800 (100 per class) at a 500,000-turn cap: the 500k-turn tier on the deepest slice of the development suite.",
+      "role": "development",
+      "subset": {
+        "suite": "classes-1800",
+        "range": [900, 1800]
+      },
+      "cap": 500000,
+      "wall_seconds": 5400,
+      "stall_seconds": 180,
+      "saves": false
     }
   }
 }

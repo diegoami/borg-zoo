@@ -1,0 +1,28 @@
+# borg-zoo#966, borg-reborn-rs#1740: the Paladin from birth, the start that died in every x8 arm of run
+# 47159371704, on the PR 1742 head 605db87f build. Companion to reborn-p8-1740-breeder-rate-leave-pilot.
+# Write the catalogue entries with:
+# python3 -m zoo define definitions/reborn-p8-1740-breeder-rate-leave-paladin.yaml
+name: reborn-p8-1740-breeder-rate-leave-paladin
+issue: 966
+question: >-
+  Does the Gnome Paladin 1285833235 (died at 33,497, CL4, in every x8 arm of run 47159371704, its control
+  included), played again from birth on PR 1742 head 605db87f in breeders-x8, live to 100,000 turns with the
+  #1740 rate leave on (ship, third), where the old play died?
+suite: classes-1-1740-paladin
+specimen: 4.2.6-reborn-rust-pr1742-605db87f
+profile_prefix: reborn-p8-1740-breeder-rate-leave-paladin
+arms:
+  old-x8: {borg_world: breeders-x8, borg_param_caution_breeder_rate_leave: 0, borg_param_caution_breeder_c_flee: 1, borg_param_caution_flee_recall_breeders: 5}
+  ship-x8: {borg_world: breeders-x8}
+  third-x8: {borg_world: breeders-x8, borg_param_caution_breeder_leave_fraction_percent: 33}
+control: [old-x8]
+extra: {retain_evidence: true}
+owner_authorization: >-
+  2026-12-04, owner on borg-reborn-rs PR 1742: "merge with settings on. File the zoo"; the request on borg-zoo#966
+  names the Paladin from birth as part of the pilot.
+prespecified: |
+  One start from birth, three arms, breeders-x8, 100,000 exact turns. Gate as in
+  reborn-p8-1740-breeder-rate-leave-pilot. Expected from the local replay (diagnostics only): old-x8 dies at
+  33,497, CL4, as in the zoo; ship-x8 and third-x8 are alive at the cap at CL6; a failed teleport had already set
+  fleeing at 32,916, and the rate rules added no note of their own before that. Report the outcome, the death
+  turn and CL per arm, and the (#1740) notes. One game is an anecdote.

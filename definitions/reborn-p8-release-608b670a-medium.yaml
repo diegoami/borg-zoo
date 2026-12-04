@@ -1,0 +1,27 @@
+# borg-zoo#756: the medium tier of the track-p head 608b670a status study (the pilot reborn-p8-release-608b670a-pilot
+# played starts 1-90). Owner, 2026-12-04: "I need bigger samples for the head on track-p". starts 91-360, 30 per class per build,
+# 100,000 exact turns. Dispatched once the pilot's gate is read. Write the catalogue entries with:
+# python3 -m zoo define definitions/reborn-p8-release-608b670a-medium.yaml
+name: reborn-p8-release-608b670a-medium
+issue: 756
+question: >-
+  On the medium tier of classes-1800 (starts 91-360, 30 per class), what are the track-p head 608b670a's deaths, CL5 by the cutoff and
+  stalls, on everything collected so far in this study? Main is dropped as obsolete (owner, 2026-12-04): the
+  head's own numbers are the baseline.
+suite: classes-1800-medium
+specimens:
+- 4.2.6-reborn-rust-trackp-608b670a
+profiles: [reborn-p8-release-gate-pilot-shipped]
+owner_authorization: >-
+  2026-12-04, owner: "I need bigger samples for the head on track-p" (PR 1724 merged at their word). The tiers are
+  the disjoint RULES 14 slices after the classes-1800-small pilot; each is analysed on everything collected so far.
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-04 before any result; amended the same day before dispatch: the owner drops main as
+  obsolete, so this tier runs the track-p head 608b670a alone. The starts 91-360 (30 per class) of classes-1800 (the medium
+  tier; the starts the pilot did not play) in the normal world at 100,000 exact engine turns, shipped
+  settings, zero profile overrides. Verify source and engine pins, assigned births, exact cap and cell
+  coverage; no configuration or harness errors; every stall and timeout reported per arm (RULES 6).
+  Report deaths and causes, CL5 by 100,000 turns (RULES 22), alive at the cap with CL5, and median final
+  CL per class - each tier analysed on the study's collected starts so far. Descriptive; the owner reads
+  the release call on the study's own numbers.
