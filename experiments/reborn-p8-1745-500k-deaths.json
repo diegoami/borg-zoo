@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-1745-500k-deaths",
+  "issue": 975,
+  "definition": "definitions/reborn-p8-1745-500k-deaths.yaml",
+  "question": "At a 500,000-turn cap, do the three fast-fragile deaths replay on the off arm of the current head 5adfae90 key for key to their 100k games (1756050355 turn 1,728; 413321922 turn 7,695; the Blackguard 1484503304's twin surviving), and does the ship arm save all three over the longer run?",
+  "description": "At a 500,000-turn cap, do the three fast-fragile deaths replay on the off arm of the current head 5adfae90 key for key to their 100k games (1756050355 turn 1,728; 413321922 turn 7,695; the Blackguard 1484503304's twin surviving), and does the ship arm save all three over the longer run? Generated from definitions/reborn-p8-1745-500k-deaths.yaml: 2 arms on 4.2.6-reborn-rust-trackp-5adfae90, suite classes-3-1745-deaths-500k.",
+  "prespecified": "Fixed 2026-12-04 before any result (borg-zoo#975). Three seeds from birth (1756050355, 413321922, 1484503304), both arms of the current head (off = fast_fragile_stairs 0, ship = shipped 1), normal world, exact 500,000-turn cap. Gate: one binary, no config_error, all six cells counted, no stalls (RULES 6). On off: the two Ranger deaths replay at the same turns as their 100k games (1,728; 7,695) - the 500k cap only extends what happens after; the Blackguard's off twin survives. On ship: outcome per seed, the revised notes (inside/outside the leash), first divergence from the 100k ship games (play hashes beside the 100k cells of reborn-p8-1745-ff-stairs-safe-area-deaths, run 47394913841), and a death within 100 turns of a run is a candidate flaw. Games are anecdotes; the tier read is the gate for the small, rangers and sanity tiers of this completion.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-5adfae90"
+  ],
+  "profiles": [
+    "reborn-p8-1745-ff-stairs-safe-area-off",
+    "reborn-p8-1745-ff-stairs-safe-area-ship"
+  ],
+  "suites": [
+    "classes-3-1745-deaths-500k"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-5adfae90",
+  "control_profile": "reborn-p8-1745-ff-stairs-safe-area-off",
+  "owner_authorization": "2026-12-04, owner: \"complete the 975 batch with the current head (100k, 500k) and for sanity have some a few new seeds\". The 100k side stands from #975 (play-identical trees); this study adds the 500k cap and the fresh-seed sanity block.",
+  "retain_evidence": true
+}

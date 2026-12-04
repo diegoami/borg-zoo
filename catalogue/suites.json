@@ -3418,6 +3418,54 @@
       "wall_seconds": 900,
       "stall_seconds": 90,
       "saves": false
+    },
+    "classes-3-1745-deaths-500k": {
+      "description": "The three fast-fragile deaths of the ff-stairs studies (1756050355 turn 1,728; 413321922 turn 7,695; 1484503304 turn 780) at a 500,000-turn cap: the pilot of the #975 batch completion on track-p 5adfae90 (borg-zoo#975).",
+      "role": "pilot",
+      "subset": {
+        "suite": "classes-1800",
+        "seeds": [1756050355, 413321922, 1484503304]
+      },
+      "cap": 500000,
+      "wall_seconds": 5400,
+      "stall_seconds": 180,
+      "saves": false
+    },
+    "classes-1800-small-500k": {
+      "description": "The classes-1800 starts 1-90 (10 per class) at a 500,000-turn cap: the small tier of the #975 batch completion on track-p 5adfae90.",
+      "role": "development",
+      "subset": {
+        "suite": "classes-1800",
+        "range": [0, 90]
+      },
+      "cap": 500000,
+      "wall_seconds": 5400,
+      "stall_seconds": 180,
+      "saves": false
+    },
+    "classes-1800-full-rangers-500k": {
+      "description": "The Ranger starts of classes-1800-full (200 starts) at a 500,000-turn cap: the rangers block of the #975 batch completion on track-p 5adfae90.",
+      "role": "development",
+      "subset": {
+        "suite": "classes-1800-full",
+        "class": "Ranger"
+      },
+      "cap": 500000,
+      "wall_seconds": 5400,
+      "stall_seconds": 180,
+      "saves": false
+    },
+    "classes-1800-big-45-500k": {
+      "description": "The classes-1800 starts 361-405 (5 per class) at a 500,000-turn cap: 45 fresh starts for the #975 batch completion's sanity block - starts the ff-stairs arms have not played (the head study's big tier played them at 100k on 608b670a).",
+      "role": "development",
+      "subset": {
+        "suite": "classes-1800",
+        "range": [360, 405]
+      },
+      "cap": 500000,
+      "wall_seconds": 5400,
+      "stall_seconds": 180,
+      "saves": false
     }
   }
 }
