@@ -1,0 +1,21 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-939-merged-blackguard",
+  "issue": 939,
+  "definition": "definitions/reborn-939-merged-blackguard.yaml",
+  "question": "Does the original Blackguard seed encounter the recharge-prompt freeze on the merged Track P head?",
+  "description": "Does the original Blackguard seed encounter the recharge-prompt freeze on the merged Track P head? Generated from definitions/reborn-939-merged-blackguard.yaml: 1 arms on 4.2.6-reborn-rust-trackp-7d16b6fc, suite classes-939-blackguard-freeze.",
+  "prespecified": "Run Human Blackguard 270593607 from birth in the normal world with run 46873538181's\ncap20 profile and the targeted 1,750,000-turn cutoff. Report outcome, CL and DL,\nwhether it encountered the repeated recharge prompt, and any abnormal stops. Changes\nsince 3916bf7f may take this seed down a different path. Check for the actual prompt\nbefore treating a cap completion as replay evidence for that mechanism.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-7d16b6fc"
+  ],
+  "profiles": [
+    "reborn-level-feeling-1701-clevel-cap-pilot-cap20"
+  ],
+  "suites": [
+    "classes-939-blackguard-freeze"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-7d16b6fc",
+  "control_profile": "reborn-level-feeling-1701-clevel-cap-pilot-cap20",
+  "retain_evidence": true
+}

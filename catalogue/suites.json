@@ -3490,6 +3490,34 @@
       "wall_seconds": 5400,
       "stall_seconds": 180,
       "saves": false
+    },
+    "classes-939-druid-freeze": {
+      "description": "Zoo #939 stalled Human Druid from the b-900 release block, at the original 100,000-turn cap.",
+      "role": "pilot",
+      "subset": {
+        "suite": "classes-1800-b-900",
+        "seeds": [
+          1346242676
+        ]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
+    },
+    "classes-939-blackguard-freeze": {
+      "description": "Zoo #939 recharge prompt Human Blackguard with the #930 birth, through the 1,750,000-turn replay cutoff.",
+      "role": "pilot",
+      "subset": {
+        "suite": "classes-9-full-3m",
+        "seeds": [
+          270593607
+        ]
+      },
+      "cap": 1750000,
+      "wall_seconds": 12600,
+      "stall_seconds": 180,
+      "saves": false
     }
   }
 }

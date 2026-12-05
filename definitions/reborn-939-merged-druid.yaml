@@ -1,0 +1,27 @@
+name: reborn-939-merged-druid
+issue: 939
+question: Does the Human Druid stopped by the refused defense reach 100,000 turns on the Track P merge that carries the fix?
+suite: classes-939-druid-freeze
+specimens:
+- 4.2.6-reborn-rust-trackp-5adfae90
+- name: 4.2.6-reborn-rust-trackp-7d16b6fc
+  repository: diegoami/Parametrized-Borg
+  kind: borg-rs
+  impl: rust
+  exact_turns: true
+  depth_stream: true
+  role: candidate
+  ref: 7d16b6fcd834245378de614e19f9467af2481ebb
+  label: Track P after merging the two no-time-advance freeze fixes (Parametrized-Borg PR 1753).
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-trackp-5adfae90
+control_profile: reborn-p8-release-gate-pilot-shipped
+extra: {retain_evidence: true}
+prespecified: |
+  Replay Human Druid 1346242676 from birth in the normal world with shipped settings
+  and an exact 100,000-turn cap. Verify that the control matches the published game
+  in run 47442785857 through the stop at 29,148 turns. On the merged build, verify the
+  game advances past the stop and report outcome, cap, level and depth. Read the keys
+  and trace around first divergence. This targeted replay is descriptive.

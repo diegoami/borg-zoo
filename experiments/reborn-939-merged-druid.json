@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-939-merged-druid",
+  "issue": 939,
+  "definition": "definitions/reborn-939-merged-druid.yaml",
+  "question": "Does the Human Druid stopped by the refused defense reach 100,000 turns on the Track P merge that carries the fix?",
+  "description": "Does the Human Druid stopped by the refused defense reach 100,000 turns on the Track P merge that carries the fix? Generated from definitions/reborn-939-merged-druid.yaml: 1 arms on 4.2.6-reborn-rust-trackp-5adfae90, 4.2.6-reborn-rust-trackp-7d16b6fc, suite classes-939-druid-freeze.",
+  "prespecified": "Replay Human Druid 1346242676 from birth in the normal world with shipped settings\nand an exact 100,000-turn cap. Verify that the control matches the published game\nin run 47442785857 through the stop at 29,148 turns. On the merged build, verify the\ngame advances past the stop and report outcome, cap, level and depth. Read the keys\nand trace around first divergence. This targeted replay is descriptive.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-5adfae90",
+    "4.2.6-reborn-rust-trackp-7d16b6fc"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-939-druid-freeze"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-5adfae90",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "retain_evidence": true
+}
