@@ -15423,6 +15423,42 @@
     "reborn-p8-1745-ff-stairs-safe-area-ship": {
       "description": "borg-zoo#975 (reborn-p8-1745-ff-stairs-safe-area.yaml): arm ship.",
       "settings": {}
+    },
+    "pborg-slowwalk-1762-off": {
+      "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm off.",
+      "settings": {
+        "borg_param_caution_walk_away_slow": 0
+      }
+    },
+    "pborg-slowwalk-1762-ship": {
+      "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm ship.",
+      "settings": {}
+    },
+    "pborg-slowwalk-1762-first": {
+      "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm first.",
+      "settings": {
+        "borg_param_caution_walk_away_slow_first": 1
+      }
+    },
+    "pborg-slowwalk-1762-off-x8": {
+      "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm off-x8.",
+      "settings": {
+        "borg_world": "coins-x8",
+        "borg_param_caution_walk_away_slow": 0
+      }
+    },
+    "pborg-slowwalk-1762-ship-x8": {
+      "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm ship-x8.",
+      "settings": {
+        "borg_world": "coins-x8"
+      }
+    },
+    "pborg-slowwalk-1762-first-x8": {
+      "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm first-x8.",
+      "settings": {
+        "borg_world": "coins-x8",
+        "borg_param_caution_walk_away_slow_first": 1
+      }
     }
   }
 }

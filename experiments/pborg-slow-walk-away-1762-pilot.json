@@ -1,0 +1,27 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-slow-walk-away-1762-pilot",
+  "issue": 997,
+  "definition": "definitions/pborg-slow-walk-away-1762-pilot.yaml",
+  "question": "On Parametrized-Borg a40c1715 (PR 1764, #1762), do the slow walk-away rules (step back, hit and run, timing-aware danger) change deaths, poison deaths, CL5 by the cap and depth against the rules off, in the normal and the coins-x8 worlds; and does the slow step after borg_caution (shipped) or first in the think (caution_walk_away_slow_first 1) do better?",
+  "description": "On Parametrized-Borg a40c1715 (PR 1764, #1762), do the slow walk-away rules (step back, hit and run, timing-aware danger) change deaths, poison deaths, CL5 by the cap and depth against the rules off, in the normal and the coins-x8 worlds; and does the slow step after borg_caution (shipped) or first in the think (caution_walk_away_slow_first 1) do better? Generated from definitions/pborg-slow-walk-away-1762-pilot.yaml: 6 arms on 4.2.6-reborn-rust-pr1764-a40c1715, suite classes-18-500k.",
+  "prespecified": "Pilot (RULES 14) on the pinned build a40c1715f2847094a4a82df44928ca1037e6c087 (PR 1764 head at the request; the PR's later head\nf7fa6bb9 adds only a handover note). Suite classes-18-500k: the 18 starts of classes-1800 (1 per class) at an exact 500,000-turn cap,\nchosen because creeping coins are DL4 to DL10 monsters and at this cap about half of the earlier head's starts reached DL4 or deeper\n(borg-zoo run 47482019696, build fec275c1: maximum depth 4 to 10 in 9 of 18). Six arms, paired by start: off, ship and first in the\nnormal world, and the same three in the coins-x8 world (harness/worlds/coins-x8.txt, creeping copper, silver and gold coins and the\ngiant white tick 8x); a world's arms are compared only within that world. off = caution_walk_away_slow 0 (the earlier play); ship =\nthe shipped settings (slow step after borg_caution, slow_first 0); first = caution_walk_away_slow_first 1 (the slow step first in the\nthink, with the never-moving monsters' step).\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name\n(caution_walk_away_slow 0 in off, 1 in ship and first; slow_first 1 in first only; margin 6, hit 1, hit speed bonus 3, timing 1); the\nsame borg_world_data_sha256 in the three coins-x8 arms; the normal arms carry no world.\nReport per arm and world, paired by start against off: deaths and causes, poison deaths, CL5 by the cap, maximum depth, rescued and\nnewly killed pairs, identical plays. Does the rule act: count the notes by kind (\"Walk-away step from the creeping\" and the giant white\ntick, \"stepped in, a blow before stepping back (#1762)\", \"Leaving (walk-away: the slow\", the cornered note \"no square out of its\nreach\"), and report the potions quaffed and the poison taken within 50 game turns of a slow monster's first contact. Report cornered\nnotes and deaths within 20 game turns of one. ship against first on the same counts. A cell that never meets a slow monster says so.\nDescriptive; no claim of improvement. Worth taking further only if it adds no deaths and costs no CL5 or depth against off.",
+  "specimens": [
+    "4.2.6-reborn-rust-pr1764-a40c1715"
+  ],
+  "profiles": [
+    "pborg-slowwalk-1762-off",
+    "pborg-slowwalk-1762-ship",
+    "pborg-slowwalk-1762-first",
+    "pborg-slowwalk-1762-off-x8",
+    "pborg-slowwalk-1762-ship-x8",
+    "pborg-slowwalk-1762-first-x8"
+  ],
+  "suites": [
+    "classes-18-500k"
+  ],
+  "control": "4.2.6-reborn-rust-pr1764-a40c1715",
+  "control_profile": "pborg-slowwalk-1762-off",
+  "owner_authorization": "2026-12-05, owner: \"Do 997\" (borg-zoo#997, requested by the owner: \"we will need zoo with arms in normal and creeper coins world\"). RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+  "retain_evidence": true
+}
