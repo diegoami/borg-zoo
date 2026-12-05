@@ -3,8 +3,8 @@
   "name": "reborn-p8-stair-scum-1756-merged-pilot",
   "issue": 990,
   "definition": "definitions/reborn-p8-stair-scum-1756-merged-pilot.yaml",
-  "question": "Does the merged Track-P stair-scumming supply fix clear the pilot gate for a repeat of Zoo",
-  "description": "Does the merged Track-P stair-scumming supply fix clear the pilot gate for a repeat of Zoo Generated from definitions/reborn-p8-stair-scum-1756-merged-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-228547aa, suite classes-18.",
+  "question": "Does the merged Track-P stair-scumming supply fix clear the pilot gate for a repeat of Zoo #756?",
+  "description": "Does the merged Track-P stair-scumming supply fix clear the pilot gate for a repeat of Zoo #756? Generated from definitions/reborn-p8-stair-scum-1756-merged-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-228547aa, suite classes-18.",
   "prespecified": "Play the same 18 matched normal-world births per build as the earlier Zoo\n#990 pilot, at exactly 100,000 engine turns using each build's shipped\nsettings and zero profile overrides. Verify all 36 records, the source\nand engine pins, birth tuples, turn caps, and applied settings where\nreported. Verify the candidate's 24 max HP, level 4, and 250-turn early\nlight thresholds. Require zero configuration or harness errors and report\nevery death, stall, timeout or other abnormal outcome with its reason.\nReport CL5 by the cap and alive at cap with CL5. The intended full repeat\nis classes-1800 starts 901\u20131800, with zero candidate deaths and all 900\ncandidate games alive at cap.",
   "specimens": [
     "4.2.6-reborn-rust-main-c75c62e6",
