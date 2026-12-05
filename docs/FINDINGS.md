@@ -1,5 +1,26 @@
 # Findings
 
+## Low-light recovery pilots on Track P fec275c1
+
+[Zoo #990](https://github.com/diegoami/borg-zoo/issues/990#issuecomment-7432474492)
+measured the Track-P build after Parametrized-Borg #1759. Both pilots used
+the normal world and the builds' shipped settings with zero overrides.
+Neither pilot recorded deaths, stalls, other unfinished games or
+configuration errors.
+
+- **100,000 turns.** On 18 matched births per build, Track P `fec275c1`
+  and frozen main `c75c62e6` each had 18 games alive at cap and 17 alive
+  with CL5. Deepest depth was 3 on Track P and 6 on the control.
+  [Published cells](https://github.com/diegoami/borg-zoo/blob/results/results/reborn-p8-1759-low-light-100k-pilot/47482003409-1/cells.jsonl)
+- **500,000 turns.** On classes-1800 starts 1–18, all 18 Track P games
+  reached the cap alive and reached CL5 by then. Sixteen reached CL5 by
+  100,000 turns, and the deepest game reached DL10. This candidate-only
+  pilot uses a different set of starts from the paired pilot.
+  [Published cells](https://github.com/diegoami/borg-zoo/blob/results/results/reborn-p8-1759-low-light-500k-pilot/47482019696-1/cells.jsonl)
+
+The survival comparison is neutral at pilot size. The next tiers need
+owner approval after the pilot gates are read.
+
 ## P8 release gate after the danger-feeling fix
 
 The [Zoo #756 repeat](https://github.com/diegoami/borg-zoo/issues/756) compared
