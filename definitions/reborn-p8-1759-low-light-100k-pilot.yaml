@@ -1,0 +1,28 @@
+name: reborn-p8-1759-low-light-100k-pilot
+issue: 990
+question: Does the merged low-light fix clear the 100,000-turn gate against the established release control?
+tier: pilot
+specimens:
+  - 4.2.6-reborn-rust-main-c75c62e6
+  - name: 4.2.6-reborn-rust-trackp-fec275c1
+    repository: diegoami/Parametrized-Borg
+    ref: fec275c16af1a675e2e14f06fc3dc37774b5bd2f
+    label: Merged Track-P after Parametrized-Borg PR 1759
+    loop_checks: true
+    scary_lists:
+      scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: 'Owner requested 100k and 500k Zoo experiments after the reviewed #1759 fix.'
+extra: {retain_evidence: true}
+prespecified: |
+  Play the same 18 matched normal-world births per build as the earlier Zoo
+  #990 pilot, at exactly 100,000 engine turns using each build's shipped
+  settings and zero profile overrides. Verify all 36 records, source and
+  engine pins, birth tuples, turn caps and applied settings where reported.
+  Verify the candidate's 24 max HP, level 4, two 250-fuel-turn thresholds
+  and lightless stop enabled. Require zero configuration or harness errors.
+  Report every death, stall, timeout or other abnormal outcome with its
+  reason. Report CL5 by 100,000 turns and alive at cap with CL5. In
+  particular report any exhausted dark-recovery stop as a stall.
