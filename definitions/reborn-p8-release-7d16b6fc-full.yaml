@@ -1,0 +1,31 @@
+name: reborn-p8-release-7d16b6fc-full
+issue: 756
+question: Does the promotion candidate of Parametrized-Borg PR 1752 (Track P 7d16b6fc, with the freeze fixes of PR 1753) meet the
+  P8 survival gate on the release block, and how does its early progress compare with frozen main?
+tier: full
+specimens:
+- 4.2.6-reborn-rust-main-c75c62e6
+- 4.2.6-reborn-rust-trackp-7d16b6fc
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: '2026-12-05, owner: "I approve the gate", on the release gate request for promotion PR 1752 (borg-zoo#756),
+  conditional on the exact-build pilot reborn-p8-release-7d16b6fc-pilot (run 47463062874) reading clean. The block is
+  dispatched only if the gate is clean.'
+extra: {retain_evidence: false}
+prespecified: 'Run the same 900 starts per build as the classes-1800 full block of reborn-p8-release-post1701-full (run
+  46866994157) and reborn-p8-release-6bac5b6f-full (classes-1800 starts 901-1800, 100 per class), with matched births in the
+  normal world, to 100,000 exact engine turns. Use GCC right-to-left argument evaluation and each build''s pinned shipped
+  settings, profiles, scary lists and plans, with zero overrides. Verify the pins (Track P
+  7d16b6fcd834245378de614e19f9467af2481ebb, main c75c62e6f7dc5275136cfbfb9799795eacf4baec), birth tuples, turn caps and cell
+  coverage before reading the outcomes.
+
+  Count every start. Report deaths and causes on both arms, rescued and newly killed pairs, and unfinished or abnormal
+  outcomes (wall timeouts, keys_without_time stalls) with reasons. The owner''s target is 0 Track P deaths and all 900 Track P
+  games alive at the cap. The safety gate requires no more deaths than main, no new leading killer, and no open ship blocker
+  under the Track P PLAN.md. The primary progress endpoint is CL5 reached by 100,000 engine turns inclusive, with known
+  attainment out of all starts and paired progress among known pairs. Report alive at the cap with CL5 separately. Include
+  per-class character levels and dungeon depths, and keep DL5 as a diagnostic. This block was read for earlier Track P
+  candidates: report it as a release comparison, not a confirmation. Any confirmation claim requires a separate unopened block.
+
+  '
