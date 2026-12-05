@@ -26,12 +26,14 @@ prespecified: >-
   exact engine turns, GCC right-to-left argument evaluation, each build's shipped settings, profiles, scary list and plans, zero
   profile overrides; one binary per build. Builds: track-p 496cb43667059b2121fbc9d632d5d12dcdd043b6 (the head: PR 1768 merged on
   PR 1764) and the control track-p fec275c16af1a675e2e14f06fc3dc37774b5bd2f (the PR 1760 promotion candidate). The shared
-  difference between them is the #1762 slow walk-away rules and the #1763 curves (Neutralize Poison curve 200 x 1, Detect
+  difference between them is the #1762 slow walk-away rules (step first) and the #1763 curves (Neutralize Poison curve 200 x 1, Detect
   Invisible curve 150, no poison or Detect Invisible floors). Main is not a control (owner, 2026-12-04: obsolete).
   Gate: one binary per build; no config_error; every cell ends in death, turn_cap or borg_stopped; stalls and wall timeouts
   reported start by start with their reasons; the births match across the builds; the effective settings of the head are the shipped
   ones (town_neutralize_curve_percent 200, town_neutralize_curve_count 1, town_invisible_curve_percent 150,
-  town_prepared_poison 0, town_prepared_invisible 0, caution_walk_away_slow 1, caution_walk_away_slow_first 0).
+  town_prepared_poison 0, town_prepared_invisible 0, caution_walk_away_slow 1, caution_walk_away_slow_first 1: the slow step runs first in the think, as the owner's choice shipped
+  in PR 1764; the pilot reborn-p8-496cb436-pilot's text said 0 and was wrong, checked against borg-core/src/params.rs and
+  harness/pborg.yaml at 496cb436).
   Report per build: deaths and causes (poison deaths separately), CL5 by 100,000 turns (RULES 22), alive at the cap with CL5, median
   final CL and maximum depth per class; paired against the control: rescued and newly killed starts, identical plays; stalls. For
   every death in either build, the same start's outcome in the other. Purchases of Neutralize Poison and Detect Invisible per game
