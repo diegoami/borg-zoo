@@ -1,0 +1,29 @@
+name: reborn-p8-1759-low-light-full
+issue: 990
+question: Does the promotion candidate of Parametrized-Borg PR 1760 (Track P fec275c1, PR 1759 merged) keep all 900 release-block games alive at the
+  cap, against frozen main?
+tier: full
+specimens:
+- 4.2.6-reborn-rust-main-c75c62e6
+- 4.2.6-reborn-rust-trackp-fec275c1
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: '2026-12-05, owner: "yes I approve it of course", after the exact-build pilot reborn-p8-1759-low-light-100k-pilot
+  (run 47482003409) read clean.'
+extra: {retain_evidence: false}
+prespecified: 'Run the same 900 starts per build as reborn-p8-release-7d16b6fc-full (run 47464511633; classes-1800 starts
+  901-1800, 100 per class), with matched births in the normal world, to 100,000 exact engine turns. Use GCC right-to-left
+  argument evaluation and each build''s pinned shipped settings, profiles, scary lists and plans, with zero overrides.
+  Verify the pins (Track P fec275c16af1a675e2e14f06fc3dc37774b5bd2f, main c75c62e6f7dc5275136cfbfb9799795eacf4baec), birth
+  tuples, turn caps and cell coverage before reading the outcomes.
+
+  Count every start. Report deaths and causes on both arms, rescued and newly killed pairs, and unfinished or abnormal
+  outcomes (wall timeouts, keys_without_time stalls, exhausted dark-recovery stops) with reasons. The owner''s target is 0
+  Track P deaths and all 900 Track P games alive at the cap. The safety gate requires no more deaths than main, no new
+  leading killer, and no open ship blocker. The primary progress endpoint is CL5 reached by 100,000 engine turns inclusive;
+  report alive at the cap with CL5 separately, per-class character levels and dungeon depths, and DL5 as a diagnostic.
+  Compare with run 47464511633 (7d16b6fc, same block) without pooling: it is another build. This block was read for earlier
+  candidates: a release comparison, not a confirmation. Any confirmation claim requires a separate unopened block.
+
+  '
