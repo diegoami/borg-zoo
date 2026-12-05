@@ -1,0 +1,26 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "c-982-import-modes-smoke",
+  "issue": 982,
+  "definition": "definitions/c-982-import-modes-smoke.yaml",
+  "question": "Does the official Angband master 57ec343de import (patched-borg-c main 7e5d0f0, src/borg byte-identical to pre-import main 0847a73) change play under each explicit mode profile?",
+  "description": "Does the official Angband master 57ec343de import (patched-borg-c main 7e5d0f0, src/borg byte-identical to pre-import main 0847a73) change play under each explicit mode profile? Generated from definitions/c-982-import-modes-smoke.yaml: 4 arms on 4.2.6-bbc-0847a73, 4.2.6-bbc-7e5d0f0, suite smoke.",
+  "prespecified": "Fixed 2026-12-05 before any result (borg-zoo#982). 24 cells: the import pair (4.2.6-bbc-0847a73,\n4.2.6-bbc-7e5d0f0) x the four explicit mode profiles (normal, lunal, c-munchkin-only,\nc-unrestricted) x the frozen smoke cohort v1 (seeds 11/29/47, 20,000 engine turns). Gate: one\nobserver build per specimen, the applied configuration text matching the arm's explicit options\n(config check per arm), every cell counted, stalls reported per RULES 6. Expectation under #982:\nplay unchanged across the import boundary. Read: per mode, pair each start across the pair (same\nseed, same arm) - outcome, play hash equality, and first divergences with turns; count native\nMunchkin and Lunal action notes separately from the configured permission, and treat a missing\nmode entry as an exposure result (zoo #54). Descriptive (RULES 14, 18); no claim beyond this smoke;\nthe v16 tag is deliberately not in this pair (PR 567 confounds it).",
+  "specimens": [
+    "4.2.6-bbc-0847a73",
+    "4.2.6-bbc-7e5d0f0"
+  ],
+  "profiles": [
+    "normal",
+    "lunal",
+    "c-munchkin-only",
+    "c-unrestricted"
+  ],
+  "suites": [
+    "smoke"
+  ],
+  "control": "4.2.6-bbc-0847a73",
+  "control_profile": "normal",
+  "owner_authorization": "Zoo #982 (filed from patched-borg-c#570/PR 571); owner, 2026-12-05: \"do 982\". Records the new patched-borg-c runtime pins (pre-import main 0847a73, new main 7e5d0f0 on engine base 57ec343de) and runs each explicit mode profile of the zoo #54 restart on the import pair. Expectation, not a result: play unchanged, because no Borg code and no engine path the Borg exercises is known to have changed; a pilot is enough to check that (a full suite stays the zoo's call).",
+  "retain_evidence": true
+}

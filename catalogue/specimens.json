@@ -4028,6 +4028,22 @@
       "label": "Native C impact v16 on official Angband c14fa18b, approved Zoo #846 runtime pin.",
       "source": "https://github.com/diegoami/patched-borg-c/commit/83e3827614c5812889e7fd79e1154f64352c7452"
     },
+    "4.2.6-bbc-0847a73": {
+      "kind": "better-borg-c",
+      "repository": "diegoami/patched-borg-c",
+      "ref": "0847a733fb2b1ecf184e832ac7447126e717d5ce",
+      "mode_side": "post",
+      "label": "patched-borg-c pre-import main 0847a73 (Zoo #982): official Angband c14fa18b, Borg bytes = v16 plus PR 567 (class-specific munchkin start now opt-in).",
+      "source": "https://github.com/diegoami/patched-borg-c/commit/0847a733fb2b1ecf184e832ac7447126e717d5ce"
+    },
+    "4.2.6-bbc-7e5d0f0": {
+      "kind": "better-borg-c",
+      "repository": "diegoami/patched-borg-c",
+      "ref": "7e5d0f0a1a2e7ce46282443c76346efd5bd619e4",
+      "mode_side": "post",
+      "label": "patched-borg-c new main 7e5d0f0 (Zoo #982): official Angband master 57ec343de imported (21 commits past c14fa18b); src/borg byte-identical to pre-import main 0847a73 - seven upstream Borg commits deliberately skipped, no carry retired.",
+      "source": "https://github.com/diegoami/patched-borg-c/commit/7e5d0f0a1a2e7ce46282443c76346efd5bd619e4"
+    },
     "4.2.6-reborn-rust-trackp-85e5b72c": {
       "kind": "borg-rs",
       "impl": "rust",
