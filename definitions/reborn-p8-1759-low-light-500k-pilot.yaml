@@ -1,0 +1,18 @@
+name: reborn-p8-1759-low-light-500k-pilot
+issue: 990
+question: How does the merged low-light fix fare at 500,000 turns on the established longer-run pilot suite?
+suite: classes-18-500k
+specimens: [4.2.6-reborn-rust-trackp-fec275c1]
+profiles: [reborn-p8-release-gate-pilot-shipped]
+owner_authorization: 'Owner requested 100k and 500k Zoo experiments after the reviewed #1759 fix. Follow the established candidate-only longer pilot.'
+extra: {retain_evidence: true}
+prespecified: |
+  Play 18 normal-world births at exactly 500,000 engine turns using the
+  candidate's shipped settings and zero profile overrides. Verify all 18
+  records, source and engine pins, birth tuples, turn caps and settings.
+  Require zero configuration or harness errors. Report deaths and causes,
+  exhausted dark-recovery stops and other unfinished outcomes, reached CL5
+  by 100,000 turns, alive at 100,000 with CL5, alive at 500,000, deepest
+  depth and final CL by class. These are classes-1800 starts 1-18. The short
+  paired pilot uses classes-18, which has a different seed assignment.
+  Inspect the pilot and get owner approval before any larger tier.

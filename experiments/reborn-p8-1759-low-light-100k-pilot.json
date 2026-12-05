@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-1759-low-light-100k-pilot",
+  "issue": 990,
+  "definition": "definitions/reborn-p8-1759-low-light-100k-pilot.yaml",
+  "question": "Does the merged low-light fix clear the 100,000-turn gate against the established release control?",
+  "description": "Does the merged low-light fix clear the 100,000-turn gate against the established release control? Generated from definitions/reborn-p8-1759-low-light-100k-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-fec275c1, suite classes-18.",
+  "prespecified": "Play the same 18 matched normal-world births per build as the earlier Zoo\n#990 pilot, at exactly 100,000 engine turns using each build's shipped\nsettings and zero profile overrides. Verify all 36 records, source and\nengine pins, birth tuples, turn caps and applied settings where reported.\nVerify the candidate's 24 max HP, level 4, two 250-fuel-turn thresholds\nand lightless stop enabled. Require zero configuration or harness errors.\nReport every death, stall, timeout or other abnormal outcome with its\nreason. Report CL5 by 100,000 turns and alive at cap with CL5. In\nparticular report any exhausted dark-recovery stop as a stall.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c75c62e6",
+    "4.2.6-reborn-rust-trackp-fec275c1"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-c75c62e6",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "Owner requested 100k and 500k Zoo experiments after the reviewed #1759 fix.",
+  "retain_evidence": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-1759-low-light-500k-pilot",
+  "issue": 990,
+  "definition": "definitions/reborn-p8-1759-low-light-500k-pilot.yaml",
+  "question": "How does the merged low-light fix fare at 500,000 turns on the established longer-run pilot suite?",
+  "description": "How does the merged low-light fix fare at 500,000 turns on the established longer-run pilot suite? Generated from definitions/reborn-p8-1759-low-light-500k-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-fec275c1, suite classes-18-500k.",
+  "prespecified": "Play 18 normal-world births at exactly 500,000 engine turns using the\ncandidate's shipped settings and zero profile overrides. Verify all 18\nrecords, source and engine pins, birth tuples, turn caps and settings.\nRequire zero configuration or harness errors. Report deaths and causes,\nexhausted dark-recovery stops and other unfinished outcomes, reached CL5\nby 100,000 turns, alive at 100,000 with CL5, alive at 500,000, deepest\ndepth and final CL by class. These are classes-1800 starts 1-18. The short\npaired pilot uses classes-18, which has a different seed assignment.\nInspect the pilot and get owner approval before any larger tier.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-fec275c1"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18-500k"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-fec275c1",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "Owner requested 100k and 500k Zoo experiments after the reviewed #1759 fix. Follow the established candidate-only longer pilot.",
+  "retain_evidence": true
+}
