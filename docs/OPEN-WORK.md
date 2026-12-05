@@ -3,7 +3,103 @@
 The [Track P play-style candidate index](PLAY-STYLE-CANDIDATES.md) lists
 plausible changes and neutral settings available to adopt for play style.
 
+## Pickup after the 2026-12-05 session
+
+State at about 03:30 UTC on 2026-12-05. **Recheck every status below against
+GitHub before acting**: several sessions work here at once and Track P moves
+every few hours.
+
+**Pins.** Track P head `5adfae90569b0194e9d7deb7383441fabf2bef6a` (PR 1747
+merged — the #1745 ff-stairs fix ships `fast_fragile_stairs` 1; its play files
+are byte-identical to `26ee0f7e`, which #975 measured). PR 1724 (blind
+switches) merged before it. **Owner, 2026-12-04: main is obsolete for status
+studies — status runs are single-build, shipped-only, no control arms.**
+
+**Completed this session (reads posted; evidence on the results branch):**
+
+- **#973 ff-stairs reads**: both Ranger deaths saved key-for-key on the fix
+  arm; the far-stairs chase flaw found — newly killed Half-Troll Blackguard
+  1484503304 at turn 780 (note fires at 721 with stairs 7 off; no attack
+  fallback while the cat chases).
+- **#975**: the safe-area 100k reads, then the shipped-only 500k block
+  `reborn-p8-1745-500k-shipped` (run `47446000657`, 235 cells, PR #981): 0
+  deaths, CL5 235/235, every 100k-paired start alive at both caps; ff-stairs
+  note counts from the retained evidence (2,649 outside-leash refusals, 816
+  inside-leash runs, 582 runs at HP≥28). The "200 ranger starts" prose was a
+  session error — `classes-1800-full` has **100** Ranger starts (the same 100
+  the 100k rangers run played); corrected in PR #984.
+- **b-900 status blocks** (owner: "other 900 for 100k with different seeds",
+  defined in PR #980, which also repaired `define --check` after the
+  SPECIMEN_DEFAULTS migration left a #979 specimen kind-less): 100k run
+  `47442785857` (0 deaths, CL5 807/900) and 500k run `47442791963` (2 deaths —
+  a grey mushroom patch, and a CL7 starvation in town flagged as a candidate
+  flaw; CL5 898/900; 814/900 left DL1; both paired against the 100k block).
+- **#982 (patched-borg-c engine import)**: pins recorded in PR #983 —
+  `4.2.6-bbc-0847a73` (pre-import main) and `4.2.6-bbc-7e5d0f0` (official
+  Angband master `57ec343de`, src/borg byte-identical to `0847a73`, verified
+  via the compare API before recording); both added to `MODE_CUTOFF_POST`. The
+  import-pair modes smoke (run `47456062234`, 24 cells, four explicit mode
+  profiles) read on #982: **play identical across the boundary** — 12/12 pairs
+  same play hash, same per-cell note counts; applied config verified per arm;
+  the silent lunal-only arm matches #54's own 20k-turn caveat.
+- **PR #875** (level-30 integration proof) merged on the owner's word.
+
+**The #939 freeze family — two mechanisms; fix spec committed.** All stalls
+are `keys_without_time`. (a) The original: activation auto-repeat + a flushed
+answer key leaves the RECHARGE prompt open (#939's trace read). (b) A sibling
+found 2026-12-05: a shapechanged eat refusal (`eat_in_current_shape` returns
+false by design) leaves the think with **no command** and even the space/ESC
+fallbacks advance nothing — Human Druid 1346242676 at turn 29,148 (replays
+deterministically in both b-900 runs), plus a third seed in the b-900 500k:
+Half-Troll Paladin 192174584 at turn 292,202. The fix task spec for a
+borg-reborn-rs session is committed at
+[session-prompts/2026-12-05-939-freeze-fix.md](session-prompts/2026-12-05-939-freeze-fix.md)
+(machine-independent — artifact names, play hashes, both mechanisms).
+
+### Waiting on the owner (hand-offs; specs live in docs/session-prompts/)
+
+- [2026-12-05-939-freeze-fix.md](session-prompts/2026-12-05-939-freeze-fix.md)
+  → a borg-reborn-rs fix session. Do not merge; CI green + report is the
+  deliverable; the zoo re-runs the three stall seeds after merge.
+- [2026-12-05-head-deaths-analysis.md](session-prompts/2026-12-05-head-deaths-analysis.md)
+  → a death-analysis session: the five head deaths (608b670a, 100k/500k) plus
+  the #973 chase death added as the sixth case on 2026-12-05. Produces a
+  Cemetery PR; Cemetery PRs are never merged by the zoo.
+- [2026-12-05-ranger-quaff-for-reply.md](session-prompts/2026-12-05-ranger-quaff-for-reply.md)
+  → the quaff_for_reply veto issue text + fix task (Ranger 1756050355 dies
+  with 3 CLW undrunk; the owner files the issue).
+- [2026-12-05-1727-dead-end-world.md](session-prompts/2026-12-05-1727-dead-end-world.md)
+  → a constructed dead-end world for the #1727 walk-away rule (needs
+  make-world.py knobs; the zoo cannot build it).
+- Still open from the [2026-12-03 pickup](#pickup-after-the-2026-12-03-session)
+  unless GitHub says otherwise: the #944/#945 re-pinned runs (`34ae0667` vs
+  `ed809f47`), the larger level-feeling tier size (#929/#930), and Cemetery
+  PRs for review.
+
+**Traps learned this session:**
+
+- Smoke-folder experiments write their experiment JSON to `smoke/<name>.json`,
+  not `experiments/` — the compare workflow's experiment input takes the smoke
+  path.
+- `mode_side` on a better-borg-c specimen is the **mode-cutoff side** (whether
+  the build honors `borg_munchkin_by_class`), not a comparison side; new
+  post-cutoff patched-borg-c pins must also be added to `MODE_CUTOFF_POST` in
+  `zoo/catalogue.py` or the #54 catalogue test fails (PR #983).
+- `gh run download` fails intermittently on recent artifacts; the direct zip
+  endpoint (`gh api .../actions/artifacts/<id>/zip`) is the fallback.
+- Nothing in this handover depends on workstation-local files: the previous
+  session's /tmp scratch was swept (receipt on the workstation only), and every
+  artifact referenced above is re-downloadable from Actions.
+
 ## Pickup after the 2026-12-03 session
+
+> Superseded by the [2026-12-05 pickup](#pickup-after-the-2026-12-05-session)
+> for: the pins (Track P is now `5adfae90`, with 1724/1747 merged), #946 (read
+> at `b74de291` and posted), the d6a9412c successor runs (superseded by the
+> 608b670a/5adfae90 status blocks), and #944/#945 - the owner later
+> reprioritized the b-900 seeds ("other 900 for 100k with different seeds").
+> The owner decisions listed there stand unless GitHub says otherwise.
+
 
 State at about 01:00 UTC on 2026-12-03. **Recheck every status below against
 GitHub before acting**: several sessions work here at once and Track P moves
