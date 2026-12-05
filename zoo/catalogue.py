@@ -27,6 +27,8 @@ MODE_CUTOFF_POST = {
     '9ccb2aaeebc56ad6aeb35b668f112f0f58b142f8',  # 4.2.6-bbc-m13
     '646ebfc2a3a80a0caf87f1ab72fe4bcee0d94343',  # 4.2.6-bbc-m15
     '83e3827614c5812889e7fd79e1154f64352c7452',  # 4.2.6-bbc-m16
+    '0847a733fb2b1ecf184e832ac7447126e717d5ce',  # 4.2.6-bbc-0847a73 (pre-import main, Zoo #982)
+    '7e5d0f0a1a2e7ce46282443c76346efd5bd619e4',  # 4.2.6-bbc-7e5d0f0 (engine import 57ec343de, Zoo #982)
 }
 
 # The settings whose built-in default drifts across the cutoff, plus the
