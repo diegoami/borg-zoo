@@ -1,0 +1,148 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "pborg-curves-1763-invisible": {
+        "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm invisible.",
+        "settings": {
+          "borg_param_town_neutralize_before_invisible": 0,
+          "borg_param_town_neutralize_curve_percent": 0,
+          "borg_param_town_neutralize_repeatable_percent": 100,
+          "borg_param_town_prepared_poison": 2
+        },
+        "sha256": "350082e8035bbf4e7ab72bacb2a25710dc85a0665175d18a18003b8e3e36a205"
+      },
+      "pborg-curves-1763-neutralize": {
+        "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm neutralize.",
+        "settings": {
+          "borg_param_town_invisible_curve_percent": 100,
+          "borg_param_town_invisible_see_as_spell": 0,
+          "borg_param_town_prepared_invisible": 3
+        },
+        "sha256": "62ca54a621a775f51a46efffa27187ecbb347ace5d8c9b4ca40b57ec63247bcd"
+      },
+      "pborg-curves-1763-off": {
+        "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm off.",
+        "settings": {
+          "borg_param_town_invisible_curve_percent": 100,
+          "borg_param_town_invisible_see_as_spell": 0,
+          "borg_param_town_neutralize_before_invisible": 0,
+          "borg_param_town_neutralize_curve_percent": 0,
+          "borg_param_town_neutralize_repeatable_percent": 100,
+          "borg_param_town_prepared_invisible": 3,
+          "borg_param_town_prepared_poison": 2
+        },
+        "sha256": "46ae35cf457a8fec7001c4508116f33f583fa5d7892bbfbc81f7d775632b1f13"
+      },
+      "pborg-curves-1763-ship": {
+        "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm ship.",
+        "settings": {},
+        "sha256": "5156c50a6563d41287dcd0515dcc3f8fcc4d832ef20b156217dcd6cbf8e0efba"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-trackp-496cb436": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Track P 496cb436: PR 1768 (#1763) merged on fc7a4c73 (#1762). Neutralize Poison curve 200x1 (every carried poison cure counts; a repeatable cure leaves 25 percent), Detect Invisible curve 150 (See Invisible as a spell), no poison or Detect Invisible floors, the potion before the scroll; all shipped. Shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "496cb43667059b2121fbc9d632d5d12dcdd043b6",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "poison-x8": "fb86c333c80e048da19e68e7e15efc63df49134f91124ecb5168165558e5de0d"
+        }
+      }
+    },
+    "suites": {
+      "classes-1762-ranger-coins": {
+        "assigned_characters": {
+          "494434901": [
+            "Half-Elf",
+            "Ranger"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 100000,
+        "description": "Half-Elf Ranger 494434901 from the classes-1800 full block (borg-zoo run 47483234718): poisoned to death by creeping copper coins on DL1 at turn 38,250 on Track P fec275c1. Parametrized-Borg#1762, borg-zoo#997.",
+        "role": "pilot",
+        "saves": false,
+        "seeds": [
+          494434901
+        ],
+        "stall_seconds": 90,
+        "subset": {
+          "seeds": [
+            494434901
+          ],
+          "suite": "classes-1800-full"
+        },
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-05 19:38 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-trackp-496cb436",
+    "control_profile": "pborg-curves-1763-off",
+    "definition": "definitions/pborg-poison-invisible-curves-1763-ranger.yaml",
+    "description": "Does Half-Elf Ranger 494434901, poisoned to death on DL1 at turn 38,250 on Track P fec275c1, survive to the 100,000-turn cap on track-p 496cb436 (#1763), and what does it buy, with both curves off, each alone, and shipped? Generated from definitions/pborg-poison-invisible-curves-1763-ranger.yaml: 4 arms on 4.2.6-reborn-rust-trackp-496cb436, suite classes-1762-ranger-coins.",
+    "issue": 999,
+    "name": "pborg-poison-invisible-curves-1763-ranger",
+    "owner_authorization": "2026-12-05, owner: \"when done do the zoo\" (borg-zoo#999: the Ranger from birth is part of the request).",
+    "prespecified": "Four cells (the Ranger's seed, normal world), 100,000 exact turns, on the pinned build 496cb43667059b2121fbc9d632d5d12dcdd043b6, the\nsame binary as pborg-poison-invisible-curves-1763-pilot. Track-p now carries #1762 (slow walk-away, shipped), so the off arm is not\nexpected to replay the fec275c1 death. Report each arm's outcome, level, depth, the copies of Neutralize Poison and Detect Invisible\nbought and the turn of the first, the first poison taken and how it was cured. Local runs at the PR head reported the shipped arm\nalive at the cap. Four cells are an observation, not a measurement.",
+    "profiles": [
+      "pborg-curves-1763-off",
+      "pborg-curves-1763-neutralize",
+      "pborg-curves-1763-invisible",
+      "pborg-curves-1763-ship"
+    ],
+    "question": "Does Half-Elf Ranger 494434901, poisoned to death on DL1 at turn 38,250 on Track P fec275c1, survive to the 100,000-turn cap on track-p 496cb436 (#1763), and what does it buy, with both curves off, each alone, and shipped?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-trackp-496cb436"
+    ],
+    "suites": [
+      "classes-1762-ranger-coins"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47560238029-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47560238029",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "4c5bbe2bee132e92790ad6d040e986bc1f021924"
+}
