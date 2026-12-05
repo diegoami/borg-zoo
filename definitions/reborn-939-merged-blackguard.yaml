@@ -1,0 +1,15 @@
+name: reborn-939-merged-blackguard
+issue: 939
+question: Does the original Blackguard seed encounter the recharge-prompt freeze on the merged Track P head?
+suite: classes-939-blackguard-freeze
+specimen: 4.2.6-reborn-rust-trackp-7d16b6fc
+profiles: [reborn-level-feeling-1701-clevel-cap-pilot-cap20]
+control_specimen: 4.2.6-reborn-rust-trackp-7d16b6fc
+control_profile: reborn-level-feeling-1701-clevel-cap-pilot-cap20
+extra: {retain_evidence: true}
+prespecified: |
+  Run Human Blackguard 270593607 from birth in the normal world with run 46873538181's
+  cap20 profile and the targeted 1,750,000-turn cutoff. Report outcome, CL and DL,
+  whether it encountered the repeated recharge prompt, and any abnormal stops. Changes
+  since 3916bf7f may take this seed down a different path. Check for the actual prompt
+  before treating a cap completion as replay evidence for that mechanism.
