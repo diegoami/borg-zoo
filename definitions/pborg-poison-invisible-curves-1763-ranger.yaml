@@ -1,0 +1,23 @@
+name: pborg-poison-invisible-curves-1763-ranger
+issue: 999
+question: >-
+  Does Half-Elf Ranger 494434901, poisoned to death on DL1 at turn 38,250 on Track P fec275c1, survive to the 100,000-turn cap on
+  track-p 496cb436 (#1763), and what does it buy, with both curves off, each alone, and shipped?
+tier: pilot
+specimen: 4.2.6-reborn-rust-trackp-496cb436
+suite: classes-1762-ranger-coins
+profile_prefix: pborg-curves-1763
+arms:
+  "off": {borg_param_town_neutralize_before_invisible: 0, borg_param_town_neutralize_curve_percent: 0, borg_param_town_neutralize_repeatable_percent: 100, borg_param_town_prepared_poison: 2, borg_param_town_invisible_curve_percent: 100, borg_param_town_invisible_see_as_spell: 0, borg_param_town_prepared_invisible: 3}
+  neutralize: {borg_param_town_invisible_curve_percent: 100, borg_param_town_invisible_see_as_spell: 0, borg_param_town_prepared_invisible: 3}
+  invisible: {borg_param_town_neutralize_before_invisible: 0, borg_param_town_neutralize_curve_percent: 0, borg_param_town_neutralize_repeatable_percent: 100, borg_param_town_prepared_poison: 2}
+  ship: {}
+control: ["off"]
+owner_authorization: '2026-12-05, owner: "when done do the zoo" (borg-zoo#999: the Ranger from birth is part of the request).'
+extra: {retain_evidence: true}
+prespecified: |
+  Four cells (the Ranger's seed, normal world), 100,000 exact turns, on the pinned build 496cb43667059b2121fbc9d632d5d12dcdd043b6, the
+  same binary as pborg-poison-invisible-curves-1763-pilot. Track-p now carries #1762 (slow walk-away, shipped), so the off arm is not
+  expected to replay the fec275c1 death. Report each arm's outcome, level, depth, the copies of Neutralize Poison and Detect Invisible
+  bought and the turn of the first, the first poison taken and how it was cured. Local runs at the PR head reported the shipped arm
+  alive at the cap. Four cells are an observation, not a measurement.

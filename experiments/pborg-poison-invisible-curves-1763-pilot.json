@@ -1,0 +1,29 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-poison-invisible-curves-1763-pilot",
+  "issue": 999,
+  "definition": "definitions/pborg-poison-invisible-curves-1763-pilot.yaml",
+  "question": "On Parametrized-Borg track-p 496cb436 (PR 1768 merged, #1763), do the Neutralize Poison and Detect Invisible curves (no floors) change purchases, deaths, poison deaths, CL5 by 100,000 turns and depth against the earlier play, in the normal and poison-x8 worlds; and what does each curve do alone?",
+  "description": "On Parametrized-Borg track-p 496cb436 (PR 1768 merged, #1763), do the Neutralize Poison and Detect Invisible curves (no floors) change purchases, deaths, poison deaths, CL5 by 100,000 turns and depth against the earlier play, in the normal and poison-x8 worlds; and what does each curve do alone? Generated from definitions/pborg-poison-invisible-curves-1763-pilot.yaml: 8 arms on 4.2.6-reborn-rust-trackp-496cb436, suite classes-18.",
+  "prespecified": "Pilot (RULES 14) on the pinned build 496cb43667059b2121fbc9d632d5d12dcdd043b6 (track-p after PR 1768; the request's earlier pin\nbceb1ff0 is the PR head, the same tree before the merge commit). Suite classes-18: 18 starts, 100,000 engine turns. Eight arms,\npaired by start: off, neutralize, invisible and ship in the normal world, and the same four in the poison-x8 world; a world's arms\nare compared only within that world. off = the track-p play before #1763 (no Neutralize Poison curve, the shared poison row 2, the\n#831 curve at 100, the prepared Detect Invisible row 3, no See Invisible rule, no precedence); neutralize = the poison changes only;\ninvisible = the Detect Invisible changes only; ship = the shipped settings.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name;\nthe same borg_world_data_sha256 in the four poison-x8 arms; the normal arms carry no world.\nReport per arm and world, paired by start against off: purchases per game of Neutralize Poison and Detect Invisible (copies bought,\n\"# Buying\"), the game turn of the first of each; deaths and causes, poison deaths, CL5 by the cap, alive at the cap with CL5, maximum\ndepth; rescued and newly killed pairs, identical plays. Small purses: what the first visits buy of Cure Light Wounds, Phase Door, flasks\nof oil and missiles in each arm, by class and starting gold. Descriptive; no claim of improvement.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-496cb436"
+  ],
+  "profiles": [
+    "pborg-curves-1763-off",
+    "pborg-curves-1763-neutralize",
+    "pborg-curves-1763-invisible",
+    "pborg-curves-1763-ship",
+    "pborg-curves-1763-off-x8",
+    "pborg-curves-1763-neutralize-x8",
+    "pborg-curves-1763-invisible-x8",
+    "pborg-curves-1763-ship-x8"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-496cb436",
+  "control_profile": "pborg-curves-1763-off",
+  "owner_authorization": "2026-12-05, owner: \"we need a zoo, but we ship it on\" (Parametrized-Borg#1763), then \"when done do the zoo\" after PR 1768 merged into track-p (borg-zoo#999). RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+  "retain_evidence": true
+}

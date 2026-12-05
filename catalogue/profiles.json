@@ -15459,6 +15459,77 @@
         "borg_world": "coins-x8",
         "borg_param_caution_walk_away_slow_first": 1
       }
+    },
+    "pborg-curves-1763-off": {
+      "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm off.",
+      "settings": {
+        "borg_param_town_neutralize_before_invisible": 0,
+        "borg_param_town_neutralize_curve_percent": 0,
+        "borg_param_town_neutralize_repeatable_percent": 100,
+        "borg_param_town_prepared_poison": 2,
+        "borg_param_town_invisible_curve_percent": 100,
+        "borg_param_town_invisible_see_as_spell": 0,
+        "borg_param_town_prepared_invisible": 3
+      }
+    },
+    "pborg-curves-1763-neutralize": {
+      "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm neutralize.",
+      "settings": {
+        "borg_param_town_invisible_curve_percent": 100,
+        "borg_param_town_invisible_see_as_spell": 0,
+        "borg_param_town_prepared_invisible": 3
+      }
+    },
+    "pborg-curves-1763-invisible": {
+      "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm invisible.",
+      "settings": {
+        "borg_param_town_neutralize_before_invisible": 0,
+        "borg_param_town_neutralize_curve_percent": 0,
+        "borg_param_town_neutralize_repeatable_percent": 100,
+        "borg_param_town_prepared_poison": 2
+      }
+    },
+    "pborg-curves-1763-ship": {
+      "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm ship.",
+      "settings": {}
+    },
+    "pborg-curves-1763-off-x8": {
+      "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm off-x8.",
+      "settings": {
+        "borg_world": "poison-x8",
+        "borg_param_town_neutralize_before_invisible": 0,
+        "borg_param_town_neutralize_curve_percent": 0,
+        "borg_param_town_neutralize_repeatable_percent": 100,
+        "borg_param_town_prepared_poison": 2,
+        "borg_param_town_invisible_curve_percent": 100,
+        "borg_param_town_invisible_see_as_spell": 0,
+        "borg_param_town_prepared_invisible": 3
+      }
+    },
+    "pborg-curves-1763-neutralize-x8": {
+      "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm neutralize-x8.",
+      "settings": {
+        "borg_world": "poison-x8",
+        "borg_param_town_invisible_curve_percent": 100,
+        "borg_param_town_invisible_see_as_spell": 0,
+        "borg_param_town_prepared_invisible": 3
+      }
+    },
+    "pborg-curves-1763-invisible-x8": {
+      "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm invisible-x8.",
+      "settings": {
+        "borg_world": "poison-x8",
+        "borg_param_town_neutralize_before_invisible": 0,
+        "borg_param_town_neutralize_curve_percent": 0,
+        "borg_param_town_neutralize_repeatable_percent": 100,
+        "borg_param_town_prepared_poison": 2
+      }
+    },
+    "pborg-curves-1763-ship-x8": {
+      "description": "borg-zoo#999 (pborg-poison-invisible-curves-1763-pilot.yaml): arm ship-x8.",
+      "settings": {
+        "borg_world": "poison-x8"
+      }
     }
   }
 }
