@@ -1,0 +1,27 @@
+name: reborn-p8-release-7d16b6fc-pilot
+issue: 756
+question: Does the promotion candidate of Parametrized-Borg PR 1752 (Track P 7d16b6fc, with the freeze fixes of PR 1753) with
+  frozen main clear the build and configuration gate for the 900-start release block?
+tier: pilot
+specimens:
+- 4.2.6-reborn-rust-main-c75c62e6
+- 4.2.6-reborn-rust-trackp-7d16b6fc
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: '2026-12-05, owner: "#756 has priority for Track-p release", on the release gate request for promotion
+  PR 1752 (borg-zoo#756). RULES 16: this pilot runs first; the 900-start block is defined and dispatched only after its gate
+  is read and the owner approves advancement.'
+extra: {retain_evidence: true}
+prespecified: 'Run 18 matched birth tuples per build in the normal world at 100,000 exact engine turns using GCC right-to-left
+  argument evaluation. Use each build''s shipped PBorg settings, class profiles, scary list and plans with zero profile
+  overrides. Verify all 36 cells and the expected source and engine pins (Track P 7d16b6fcd834245378de614e19f9467af2481ebb,
+  frozen main c75c62e6f7dc5275136cfbfb9799795eacf4baec), births, exact cap and applied configurations. On Track P, verify the
+  shipped level-feeling threshold 3 with character-level cutoff 51 and the settings added since 6bac5b6f at their shipped
+  values, including fast_fragile_stairs 1 (PR 1747). Require zero configuration or harness errors and report any abnormal
+  outcome, including a wall timeout or keys_without_time stall, with its reason. Report deaths and causes, CL5 reached by
+  the cap, and alive at the cap with CL5. This is the build and configuration gate for the repeat of the established
+  classes-1800 starts 901-1800 block (900 matched starts per build, 100,000 exact turns); the owner''s confirmation target
+  for that block is 0 Track P deaths and all 900 Track P games alive at the cap.
+
+  '
