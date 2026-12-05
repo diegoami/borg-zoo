@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-496cb436-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-496cb436-pilot.yaml",
+  "question": "Do the track-p head 496cb436 (PR 1768 merged) and the previous head fec275c1 clear the build and configuration gate with the shipped settings, before the big tier of classes-1800?",
+  "description": "Do the track-p head 496cb436 (PR 1768 merged) and the previous head fec275c1 clear the build and configuration gate with the shipped settings, before the big tier of classes-1800? Generated from definitions/reborn-p8-496cb436-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-fec275c1, 4.2.6-reborn-rust-trackp-496cb436, suite classes-18.",
+  "prespecified": "18 matched birth tuples per build in the normal world at 100,000 exact engine turns, GCC right-to-left argument evaluation, each build's shipped settings, profiles, scary list and plans, zero profile overrides. Verify all 36 cells, the source and engine pins (496cb43667059b2121fbc9d632d5d12dcdd043b6 and fec275c16af1a675e2e14f06fc3dc37774b5bd2f), births, exact cap and the head's applied settings (town_neutralize_curve_percent 200, town_neutralize_curve_count 1, town_invisible_curve_percent 150, town_prepared_poison 0, town_prepared_invisible 0, caution_walk_away_slow 1, caution_walk_away_slow_first 0). Require zero configuration or harness errors and report any abnormal outcome with its reason. Report deaths and causes, CL5 by 100,000 turns and alive at the cap with CL5. This is the build and configuration gate before reborn-p8-496cb436-big.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-fec275c1",
+    "4.2.6-reborn-rust-trackp-496cb436"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-fec275c1",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-05, owner: \"Make a big experiment with the head on track-p\". RULES 16: this pilot runs first; the big tier reborn-p8-496cb436-big is dispatched once its gate is read.",
+  "retain_evidence": true
+}
