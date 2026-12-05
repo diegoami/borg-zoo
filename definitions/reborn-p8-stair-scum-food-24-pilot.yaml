@@ -1,0 +1,27 @@
+name: reborn-p8-stair-scum-food-24-pilot
+issue: 990
+question: Does the post-promotion stair-scumming supply fix clear the build and configuration gate for a repeat of Zoo #756?
+tier: pilot
+specimens:
+  - 4.2.6-reborn-rust-main-c75c62e6
+  - name: 4.2.6-reborn-rust-trackp-cb88a115
+    repository: diegoami/Parametrized-Borg
+    ref: cb88a1159daf5893b716ade736e48ca3b3e11d23
+    label: Track P candidate from PR 1756 with the stair-scumming food and light guard and 24 HP cutoff
+    loop_checks: true
+    scary_lists:
+      scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: 'Owner requested a Zoo rerun after fixing food and light and lowering the stair-scumming cutoff to 24 HP. The full block requires an inspected pilot and owner approval.'
+extra: {retain_evidence: true}
+prespecified: |
+  Play 18 matched normal-world births per build at exactly 100,000 engine turns
+  using each build's shipped settings and zero profile overrides. Verify all
+  36 records, the source and engine pins, birth tuples, turn caps, and applied
+  settings where reported. Check the candidate's shipped 24 HP cutoff.
+  Require zero configuration or harness errors and report any death, stall
+  or timeout with its reason. Report CL5 by the cap and alive at cap with CL5.
+  The intended full repeat is the established classes-1800 starts 901–1800,
+  with zero candidate deaths and all 900 candidate games alive at cap.

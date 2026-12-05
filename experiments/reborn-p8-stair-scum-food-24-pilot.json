@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-stair-scum-food-24-pilot",
+  "issue": 990,
+  "definition": "definitions/reborn-p8-stair-scum-food-24-pilot.yaml",
+  "question": "Does the post-promotion stair-scumming supply fix clear the build and configuration gate for a repeat of Zoo",
+  "description": "Does the post-promotion stair-scumming supply fix clear the build and configuration gate for a repeat of Zoo Generated from definitions/reborn-p8-stair-scum-food-24-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-c75c62e6, 4.2.6-reborn-rust-trackp-cb88a115, suite classes-18.",
+  "prespecified": "Play 18 matched normal-world births per build at exactly 100,000 engine turns\nusing each build's shipped settings and zero profile overrides. Verify all\n36 records, the source and engine pins, birth tuples, turn caps, and applied\nsettings where reported. Check the candidate's shipped 24 HP cutoff.\nRequire zero configuration or harness errors and report any death, stall\nor timeout with its reason. Report CL5 by the cap and alive at cap with CL5.\nThe intended full repeat is the established classes-1800 starts 901\u20131800,\nwith zero candidate deaths and all 900 candidate games alive at cap.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c75c62e6",
+    "4.2.6-reborn-rust-trackp-cb88a115"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-c75c62e6",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "Owner requested a Zoo rerun after fixing food and light and lowering the stair-scumming cutoff to 24 HP. The full block requires an inspected pilot and owner approval.",
+  "retain_evidence": true
+}
