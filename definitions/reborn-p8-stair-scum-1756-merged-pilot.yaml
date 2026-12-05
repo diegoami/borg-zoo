@@ -1,0 +1,29 @@
+name: reborn-p8-stair-scum-1756-merged-pilot
+issue: 990
+question: Does the merged Track-P stair-scumming supply fix clear the pilot gate for a repeat of Zoo #756?
+tier: pilot
+specimens:
+  - 4.2.6-reborn-rust-main-c75c62e6
+  - name: 4.2.6-reborn-rust-trackp-228547aa
+    repository: diegoami/Parametrized-Borg
+    ref: 228547aa4c58d31a837bdbd817052b3a2e7ef195
+    label: Merged Track-P after Parametrized-Borg PR 1756
+    loop_checks: true
+    scary_lists:
+      scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-main-c75c62e6
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: 'Owner requested merging the reviewed fix and starting the Zoo after CI passes. A larger run requires inspection and fresh owner approval.'
+extra: {retain_evidence: true}
+prespecified: |
+  Play the same 18 matched normal-world births per build as the earlier Zoo
+  #990 pilot, at exactly 100,000 engine turns using each build's shipped
+  settings and zero profile overrides. Verify all 36 records, the source
+  and engine pins, birth tuples, turn caps, and applied settings where
+  reported. Verify the candidate's 24 max HP, level 4, and 250-turn early
+  light thresholds. Require zero configuration or harness errors and report
+  every death, stall, timeout or other abnormal outcome with its reason.
+  Report CL5 by the cap and alive at cap with CL5. The intended full repeat
+  is classes-1800 starts 901–1800, with zero candidate deaths and all 900
+  candidate games alive at cap.
