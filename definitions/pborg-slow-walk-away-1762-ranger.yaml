@@ -1,0 +1,24 @@
+name: pborg-slow-walk-away-1762-ranger
+issue: 997
+question: >-
+  Does Half-Elf Ranger 494434901, poisoned to death by creeping copper coins on DL1 at turn 38,250 on Track P fec275c1, survive
+  to the 100,000-turn cap with the slow walk-away rules of Parametrized-Borg a40c1715 (PR 1764, #1762): shipped (slow step after
+  borg_caution) and slow_first 1, against the rules off?
+tier: pilot
+specimen: 4.2.6-reborn-rust-pr1764-a40c1715
+suite: classes-1762-ranger-coins
+profile_prefix: pborg-slowwalk-1762
+arms:
+  "off": {borg_param_caution_walk_away_slow: 0}
+  ship: {}
+  first: {borg_param_caution_walk_away_slow_first: 1}
+control: ["off"]
+owner_authorization: '2026-12-05, owner: "Do 997" (the Ranger from birth is part of the request).'
+extra: {retain_evidence: true}
+prespecified: |
+  Three cells (the Ranger's seed, normal world, shipped settings but for the named switch), 100,000 exact turns, on the pinned build
+  a40c1715f2847094a4a82df44928ca1037e6c087, the same binary as pborg-slow-walk-away-1762-pilot. Verify that the off arm plays the
+  zoo game of run 47483234718 key for key (10,274 keys, play_sha256 0531fb15a93cf0c13be2b43059e54772c2795f94fd843e0e755bb29d7eda8409)
+  to the death at turn 38,250. Report each arm's outcome, level, depth, the first contact with the coins, the potions quaffed and the
+  poison taken within 50 game turns of it, and whether the arm steps back. Local runs of the issue reported ship dying key for key and
+  first alive at CL6; this run reads what the zoo's build does. Three cells are an observation, not a measurement.
