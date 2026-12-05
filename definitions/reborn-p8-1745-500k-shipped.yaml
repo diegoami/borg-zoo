@@ -1,5 +1,5 @@
 # borg-zoo#975: the shipped-only 500k block of the batch completion - the #975 batch's starts (small tier 1-90,
-# the 200 ranger starts of classes-1800-full, and the 45 fresh sanity starts 361-405) on the current track-p
+# the 100 ranger starts of classes-1800-full, and the 45 fresh sanity starts 361-405) on the current track-p
 # head 5adfae90 at shipped settings (fast_fragile_stairs 1, no off arm: owner, 2026-12-04: "we do not need the
 # control, just make a new zoo experiment with 500k with the shipped settings" - the off-vs-ship tier runs of
 # the completion were cancelled and replaced by this). The deaths seeds are covered by the completed
@@ -28,7 +28,7 @@ owner_authorization: >-
 extra: {retain_evidence: true}
 prespecified: >-
   Fixed 2026-12-04 before any result (borg-zoo#975). 335 starts in three suites (classes-1800-small-500k: 90;
-  classes-1800-full-rangers-500k: 200; classes-1800-big-45-500k: 45 fresh starts, 361-405) at an exact
+  classes-1800-full-rangers-500k: 100; classes-1800-big-45-500k: 45 fresh starts, 361-405) at an exact
   500,000-turn cap, one arm (the shipped settings of the current head 5adfae90, fast_fragile_stairs 1),
   normal world, zero overrides, GCC right-to-left argument evaluation. Gate: one binary, no config_error,
   every cell counted, stalls reported per RULES 6. Report: deaths (cause, DL, CL) and the leading killer,

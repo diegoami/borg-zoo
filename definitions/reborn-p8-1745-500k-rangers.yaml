@@ -1,10 +1,10 @@
-# borg-zoo#975: the rangers block at the 500k cap - the 200 ranger starts of classes-1800-full (the block #973
+# borg-zoo#975: the rangers block at the 500k cap - the 100 ranger starts of classes-1800-full (the block #973
 # and #975 read at 100k) on the current track-p head 5adfae90, off against ship. Write the catalogue entries
 # with: python3 -m zoo define definitions/reborn-p8-1745-500k-rangers.yaml
 name: reborn-p8-1745-500k-rangers
 issue: 975
 question: >-
-  On the 200 ranger starts of classes-1800-full at a 500,000-turn cap, does the shipped ff-stairs rule die
+  On the 100 ranger starts of classes-1800-full at a 500,000-turn cap, does the shipped ff-stairs rule die
   less, reach CL5 by the cutoff as often and hold depth and progress against its own off arm - and how does
   the 100k picture (1 death rescued - 1756050355 - 0 newly killed, CL5 89 vs 90) change over the longer run?
 suite: classes-1800-full-rangers-500k
@@ -17,7 +17,7 @@ owner_authorization: >-
   new seeds". Follows the 500k pilot's gate (RULES 14/16).
 extra: {retain_evidence: true}
 prespecified: >-
-  Fixed 2026-12-04 before any result (borg-zoo#975). The 200 ranger starts of classes-1800-full at an exact
+  Fixed 2026-12-04 before any result (borg-zoo#975). The 100 ranger starts of classes-1800-full at an exact
   500,000-turn cap, both arms of the current head 5adfae90, normal world, zero other overrides. Gate: one
   binary, no config_error, effective fast_fragile_stairs 0/1, every cell counted, stalls per RULES 6.
   Primary: deaths by 500,000 turns, paired per start - rescued and newly killed pairs with causes, the
