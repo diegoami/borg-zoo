@@ -1,0 +1,241 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "pborg-slowwalk-1762-first": {
+        "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm first.",
+        "settings": {
+          "borg_param_caution_walk_away_slow_first": 1
+        },
+        "sha256": "680e5645c5c2e609fa3f84b0a1b60c87c65506cb4842ba1c04d3d6cdcdb5f867"
+      },
+      "pborg-slowwalk-1762-first-x8": {
+        "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm first-x8.",
+        "settings": {
+          "borg_param_caution_walk_away_slow_first": 1,
+          "borg_world": "coins-x8"
+        },
+        "sha256": "0a103a1cd2adfa64375e45c6596a7d6804521f3fef81072f4fd130f31f874cec"
+      },
+      "pborg-slowwalk-1762-off": {
+        "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm off.",
+        "settings": {
+          "borg_param_caution_walk_away_slow": 0
+        },
+        "sha256": "e9e14ac034a63b5a55b3ada60e1d1dc5e0c6762751f1606bee1999d9c453f884"
+      },
+      "pborg-slowwalk-1762-off-x8": {
+        "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm off-x8.",
+        "settings": {
+          "borg_param_caution_walk_away_slow": 0,
+          "borg_world": "coins-x8"
+        },
+        "sha256": "8759c323eaec54573e814296926faecd0004b1d71463644d9469e7eb06fc3ed8"
+      },
+      "pborg-slowwalk-1762-ship": {
+        "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm ship.",
+        "settings": {},
+        "sha256": "a293ade14e90916b0fc270eeb8798731a820e577002fa0b20ab4177406e4a527"
+      },
+      "pborg-slowwalk-1762-ship-x8": {
+        "description": "borg-zoo#997 (pborg-slow-walk-away-1762-pilot.yaml): arm ship-x8.",
+        "settings": {
+          "borg_world": "coins-x8"
+        },
+        "sha256": "ffbe93129c45f34123b9215d2088cf0c9f3dc86c729ca557cf709f3d32d9a73d"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-pr1764-a40c1715": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "PR 1764 head a40c1715 on track-p fec275c1 (#1762: slow walk-away monsters; caution_walk_away_slow, _slow_hit, _slow_timing shipped 1, _slow_first shipped 0); shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "a40c1715f2847094a4a82df44928ca1037e6c087",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "coins-x8": "c6e81ebc66677795982c90fd730a7c84a6d513f6e2f10a4c542bbecc58984b4d"
+        }
+      }
+    },
+    "suites": {
+      "classes-18-500k": {
+        "assigned_characters": {
+          "1199401383": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "1217781050": [
+            "Human",
+            "Priest"
+          ],
+          "1277697136": [
+            "Human",
+            "Rogue"
+          ],
+          "129607500": [
+            "Human",
+            "Ranger"
+          ],
+          "1584060551": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "1751715076": [
+            "Human",
+            "Blackguard"
+          ],
+          "1758620521": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1759555484": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "176707408": [
+            "Human",
+            "Necromancer"
+          ],
+          "1859521195": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "2097768768": [
+            "Human",
+            "Mage"
+          ],
+          "2109297965": [
+            "Human",
+            "Druid"
+          ],
+          "247597266": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "352388688": [
+            "Human",
+            "Paladin"
+          ],
+          "446353753": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "507571350": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "584077430": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "884072154": [
+            "Human",
+            "Warrior"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 500000,
+        "description": "The 18 classes-1800 starts (1 per class) at a 500,000-turn cap: the pilot of the 500k-turn studies (the cap classes mirror classes-18-300k).",
+        "role": "pilot",
+        "saves": false,
+        "seeds": [
+          884072154,
+          2097768768,
+          2109297965,
+          1217781050,
+          176707408,
+          352388688,
+          1277697136,
+          129607500,
+          1751715076,
+          1859521195,
+          247597266,
+          507571350,
+          584077430,
+          1199401383,
+          1584060551,
+          1759555484,
+          1758620521,
+          446353753
+        ],
+        "stall_seconds": 180,
+        "subset": {
+          "range": [
+            0,
+            18
+          ],
+          "suite": "classes-1800"
+        },
+        "wall_seconds": 5400
+      }
+    }
+  },
+  "completed": "2026-12-05 14:28 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-pr1764-a40c1715",
+    "control_profile": "pborg-slowwalk-1762-off",
+    "definition": "definitions/pborg-slow-walk-away-1762-pilot.yaml",
+    "description": "On Parametrized-Borg a40c1715 (PR 1764, #1762), do the slow walk-away rules (step back, hit and run, timing-aware danger) change deaths, poison deaths, CL5 by the cap and depth against the rules off, in the normal and the coins-x8 worlds; and does the slow step after borg_caution (shipped) or first in the think (caution_walk_away_slow_first 1) do better? Generated from definitions/pborg-slow-walk-away-1762-pilot.yaml: 6 arms on 4.2.6-reborn-rust-pr1764-a40c1715, suite classes-18-500k.",
+    "issue": 997,
+    "name": "pborg-slow-walk-away-1762-pilot",
+    "owner_authorization": "2026-12-05, owner: \"Do 997\" (borg-zoo#997, requested by the owner: \"we will need zoo with arms in normal and creeper coins world\"). RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+    "prespecified": "Pilot (RULES 14) on the pinned build a40c1715f2847094a4a82df44928ca1037e6c087 (PR 1764 head at the request; the PR's later head\nf7fa6bb9 adds only a handover note). Suite classes-18-500k: the 18 starts of classes-1800 (1 per class) at an exact 500,000-turn cap,\nchosen because creeping coins are DL4 to DL10 monsters and at this cap about half of the earlier head's starts reached DL4 or deeper\n(borg-zoo run 47482019696, build fec275c1: maximum depth 4 to 10 in 9 of 18). Six arms, paired by start: off, ship and first in the\nnormal world, and the same three in the coins-x8 world (harness/worlds/coins-x8.txt, creeping copper, silver and gold coins and the\ngiant white tick 8x); a world's arms are compared only within that world. off = caution_walk_away_slow 0 (the earlier play); ship =\nthe shipped settings (slow step after borg_caution, slow_first 0); first = caution_walk_away_slow_first 1 (the slow step first in the\nthink, with the never-moving monsters' step).\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name\n(caution_walk_away_slow 0 in off, 1 in ship and first; slow_first 1 in first only; margin 6, hit 1, hit speed bonus 3, timing 1); the\nsame borg_world_data_sha256 in the three coins-x8 arms; the normal arms carry no world.\nReport per arm and world, paired by start against off: deaths and causes, poison deaths, CL5 by the cap, maximum depth, rescued and\nnewly killed pairs, identical plays. Does the rule act: count the notes by kind (\"Walk-away step from the creeping\" and the giant white\ntick, \"stepped in, a blow before stepping back (#1762)\", \"Leaving (walk-away: the slow\", the cornered note \"no square out of its\nreach\"), and report the potions quaffed and the poison taken within 50 game turns of a slow monster's first contact. Report cornered\nnotes and deaths within 20 game turns of one. ship against first on the same counts. A cell that never meets a slow monster says so.\nDescriptive; no claim of improvement. Worth taking further only if it adds no deaths and costs no CL5 or depth against off.",
+    "profiles": [
+      "pborg-slowwalk-1762-off",
+      "pborg-slowwalk-1762-ship",
+      "pborg-slowwalk-1762-first",
+      "pborg-slowwalk-1762-off-x8",
+      "pborg-slowwalk-1762-ship-x8",
+      "pborg-slowwalk-1762-first-x8"
+    ],
+    "question": "On Parametrized-Borg a40c1715 (PR 1764, #1762), do the slow walk-away rules (step back, hit and run, timing-aware danger) change deaths, poison deaths, CL5 by the cap and depth against the rules off, in the normal and the coins-x8 worlds; and does the slow step after borg_caution (shipped) or first in the think (caution_walk_away_slow_first 1) do better?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-pr1764-a40c1715"
+    ],
+    "suites": [
+      "classes-18-500k"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47528023512-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47528023512",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "97d47383a9139d72bc811f2fda5a36afa9a87a89"
+}
