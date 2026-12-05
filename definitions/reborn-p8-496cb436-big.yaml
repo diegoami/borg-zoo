@@ -1,0 +1,39 @@
+# borg-zoo#756: the big tier of the track-p head 496cb436 (PR 1768 merged: the Neutralize Poison and Detect Invisible curves, #1763,
+# on the slow walk-away rules, #1762). Owner, 2026-12-05: "Make a big experiment with the head on track-p". classes-1800 starts
+# 361-900, 60 per class, 100,000 exact turns, with the previous head fec275c1 (the PR 1760 candidate) as the control in the same run.
+# Write the catalogue entries with: python3 -m zoo define definitions/reborn-p8-496cb436-big.yaml
+name: reborn-p8-496cb436-big
+issue: 756
+question: >-
+  On the big tier of classes-1800 (starts 361-900, 60 per class), what are the track-p head 496cb436's deaths, poison deaths,
+  CL5 by the cutoff, alive at the cap and stalls, and how do they compare, start by start, with the previous head fec275c1
+  played in the same run?
+tier: big
+suite: classes-1800-big
+specimens:
+- 4.2.6-reborn-rust-trackp-fec275c1
+- 4.2.6-reborn-rust-trackp-496cb436
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-trackp-fec275c1
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: >-
+  2026-12-05, owner: "Make a big experiment with the head on track-p". Pilot gates read: the exact-build pilot of this head
+  (borg-zoo#999, run 47560235038: 144 cells, no config error) and the earlier heads' tiers. RULES 14: the big tier is a
+  disjoint slice (starts 361-900) of the development suite; larger tiers are the owner's call after this gate is read.
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-05 before any result. The starts 361-900 (60 per class, 540 per build) of classes-1800, normal world, 100,000
+  exact engine turns, GCC right-to-left argument evaluation, each build's shipped settings, profiles, scary list and plans, zero
+  profile overrides; one binary per build. Builds: track-p 496cb43667059b2121fbc9d632d5d12dcdd043b6 (the head: PR 1768 merged on
+  PR 1764) and the control track-p fec275c16af1a675e2e14f06fc3dc37774b5bd2f (the PR 1760 promotion candidate). The shared
+  difference between them is the #1762 slow walk-away rules and the #1763 curves (Neutralize Poison curve 200 x 1, Detect
+  Invisible curve 150, no poison or Detect Invisible floors). Main is not a control (owner, 2026-12-04: obsolete).
+  Gate: one binary per build; no config_error; every cell ends in death, turn_cap or borg_stopped; stalls and wall timeouts
+  reported start by start with their reasons; the births match across the builds; the effective settings of the head are the shipped
+  ones (town_neutralize_curve_percent 200, town_neutralize_curve_count 1, town_invisible_curve_percent 150,
+  town_prepared_poison 0, town_prepared_invisible 0, caution_walk_away_slow 1, caution_walk_away_slow_first 0).
+  Report per build: deaths and causes (poison deaths separately), CL5 by 100,000 turns (RULES 22), alive at the cap with CL5, median
+  final CL and maximum depth per class; paired against the control: rescued and newly killed starts, identical plays; stalls. For
+  every death in either build, the same start's outcome in the other. Purchases of Neutralize Poison and Detect Invisible per game
+  and the turn of the first one, from the retained messages, as in the #999 read. Descriptive; no claim of improvement (RULES 14);
+  any confirmation claim needs a block no decision has read.
