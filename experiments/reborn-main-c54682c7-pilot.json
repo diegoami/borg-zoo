@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-main-c54682c7-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-main-c54682c7-pilot.yaml",
+  "question": "Does the exact head of main, c54682c7 (PR 1769), clear the build and configuration gate with the shipped settings, and is its source the one measured as track-p 496cb436 (the same tree)?",
+  "description": "Does the exact head of main, c54682c7 (PR 1769), clear the build and configuration gate with the shipped settings, and is its source the one measured as track-p 496cb436 (the same tree)? Generated from definitions/reborn-main-c54682c7-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-c54682c7, suite classes-18.",
+  "prespecified": "18 matched birth tuples (classes-18) in the normal world at 100,000 exact engine turns, GCC right-to-left argument evaluation, the shipped settings, profiles, scary list and plans of the commit, zero profile overrides. Verify all 18 cells, the source and engine pins (c54682c758671832da45b562f146c4a841230e4e), births, exact cap and the shipped settings (town_neutralize_curve_percent 200, town_neutralize_curve_count 1, town_invisible_curve_percent 150, town_prepared_poison 0, town_prepared_invisible 0, caution_walk_away_slow 1, caution_walk_away_slow_first 1). The commit's tree equals 496cb436's (git rev-parse ^{tree} 88c18313...): compare its source_sha256 with the cells of track-p 496cb436 (run 47584481753) and report whether the plays are the same games. Require zero configuration or harness errors; report any abnormal outcome with its reason, deaths and causes, CL5 by 100,000 turns and alive at the cap. This is the gate before reborn-main-c54682c7-b900.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c54682c7"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-c54682c7",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-06, owner: \"As of now we just want normal runs on main head to see if we can release\". RULES 16: this pilot runs first; reborn-main-c54682c7-b900 is dispatched once its gate is read.",
+  "retain_evidence": true
+}

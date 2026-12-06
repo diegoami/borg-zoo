@@ -4677,6 +4677,20 @@
       "worlds": {
         "poison-x8": "fb86c333c80e048da19e68e7e15efc63df49134f91124ecb5168165558e5de0d"
       }
+    },
+    "4.2.6-reborn-rust-main-c54682c7": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/Parametrized-Borg",
+      "ref": "c54682c758671832da45b562f146c4a841230e4e",
+      "label": "Main after PR 1769 (track-p 496cb436 promoted: the #1763 curves on the #1762 slow walk-away rules); the same tree as 496cb436; shipped borg-rs core.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      }
     }
   }
 }
