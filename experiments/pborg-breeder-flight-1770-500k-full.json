@@ -1,0 +1,25 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-breeder-flight-1770-500k-full",
+  "issue": 1010,
+  "definition": "definitions/pborg-breeder-flight-1770-500k-full.yaml",
+  "question": "On the 900 starts of the release block at 500,000 turns, on Parametrized-Borg main 25725c28 (breeder hunt, corridor stand, unarmed flight, sleeping monsters not skipped, Priest oil 12/15, all shipped), what are the deaths, causes, CL5 and depth, and how do they compare start by start with run 47596044777 (track-p 496cb436)?",
+  "description": "On the 900 starts of the release block at 500,000 turns, on Parametrized-Borg main 25725c28 (breeder hunt, corridor stand, unarmed flight, sleeping monsters not skipped, Priest oil 12/15, all shipped), what are the deaths, causes, CL5 and depth, and how do they compare start by start with run 47596044777 (track-p 496cb436)? Generated from definitions/pborg-breeder-flight-1770-500k-full.yaml: 1 arms on 4.2.6-reborn-rust-main-25725c28, suite classes-1800-full-500k.",
+  "prespecified": "Fixed 2026-12-06 before any result of this run. Suite classes-1800-full-500k in the normal world at an exact 500000-turn cap, the shipped settings of main 25725c28, zero profile overrides; one binary. Verify the pin, assigned births, exact cap and cell coverage; no configuration or harness errors; every stall and timeout reported start by start with its reason. Report deaths and causes, CL5 by the cap, alive at the cap with CL5, deepest depth, median final CL and depth per class; paired start by start with the control (run 47596044777 (track-p 496cb436)): identical, rescued, newly killed, both dead; any start alive at the control and dead here is listed. Flags, not ship-blocks (the owner decides): CL5 by the cap more than 3 percentage points below the control; leaving DL1 at 500k more than 5 points below the control. The known deaths (Priest 161940965 block B 100k; Necromancer 1595974567 block A 500k) are reported alive or dead. Starts where the unarmed flight fired, the levels left and whether they later levelled, from the retained notes. Descriptive (RULES 14); no improvement is claimed from 0 or 1 deaths in 900. The pilots' gates (borg-zoo#1010) were not yet read when this was dispatched.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-25725c28"
+  ],
+  "profiles": [
+    "pborg-flight-1770-ship"
+  ],
+  "suites": [
+    "classes-1800-full-500k"
+  ],
+  "control": "4.2.6-reborn-rust-main-25725c28",
+  "control_profile": "pborg-flight-1770-ship",
+  "owner_authorization": "2026-12-06, owner: \"Dispatch them, but also main\", answered for T1, T2 and T4 (Parametrized-Borg#1770, borg-zoo#1010), before the pilots' gates were read. No control rerun: the existing 496cb436 runs are the control.",
+  "retain_evidence": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-main-25725c28": 24
+  }
+}
