@@ -1,5 +1,30 @@
 # Findings
 
+## borg-rs 4.2.6-impact-v17 against patched-borg-c 4.2.6-impact-v17: pilot (#1006, 2026-12-06)
+
+The [Zoo #1006](https://github.com/diegoami/borg-zoo/issues/1006) pilot played
+three arms on the 18 starts of `classes-18`, profile `normal` (all four mode
+settings off), 100,000 exact turns: the native C Borg `4.2.6-bbc-m17`
+(`e08c901e`), the Rust Borg `4.2.6-rs-m17` and the C Borg of the same borg-rs
+tree `4.2.6-rs-m17-c` (`44545ac5`), all on Angband `57ec343de`. The first run
+([47644093038](https://github.com/diegoami/borg-zoo/actions/runs/47644093038))
+had set `exact_turns` and `depth_stream` on the Rust specimen only, so the C
+role stopped 0 to 675 turns past the cap in the 9 capped games; the corrected
+run ([47659781368](https://github.com/diegoami/borg-zoo/actions/runs/47659781368),
+`rs-m17-equivalence-pilot-2`) is the reference.
+
+All three arms agree on outcome, turn, level, depth and cause in 18 of 18 starts
+(9 deaths, 9 caps each). `rs-m17` and `rs-m17-c` are identical in keys, messages
+and state in 18 of 18 once the Rust log's one leading key is set aside, and the
+native end state (turn, energy, decisions, both RNG states, hp, level, depth)
+equals both in 18 of 18. No Rust-port divergence and no engine difference showed.
+The differences are in the harness and the logs: the leading key (`startup_acks`),
+four retired-mode warnings, start-up notes, two terminal notes, and the native
+observer's sparse `milestones` and `first_turn_at_depth`. `play_sha256` (a hash
+of `keys.log`) is never equal between an `impl rust` and an `impl c` cell, so it
+is not an equivalence test across those roles. This is 18 starts at one profile
+and not a claim for 900. The next tier is the owner's call.
+
 ## P8 release gate after the danger-feeling fix
 
 The [Zoo #756 repeat](https://github.com/diegoami/borg-zoo/issues/756) compared
