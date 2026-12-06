@@ -1,0 +1,26 @@
+# borg-zoo#1010, Parametrized-Borg#1770: the five changes at 500,000 turns, off against shipped.
+name: pborg-breeder-flight-1770-500k-pilot
+issue: 1010
+question: >-
+  On Parametrized-Borg main 25725c28, do the five shipped changes (together) change deaths, CL5, depth and leaving DL1 by 500,000 turns against all five at their earlier values?
+tier: pilot
+suite: classes-18-500k
+specimen:
+  name: 4.2.6-reborn-rust-main-25725c28
+  repository: diegoami/Parametrized-Borg
+  ref: 25725c28f27cbec86f8d9e206e4e10538a92c9ac
+  label: "Parametrized-Borg main 25725c28 (PR 1772 promoted track-p 1a33c449; PR 1771, #1770). Breeder hunt before pickup, sleeping monsters not skipped, corridor stand, unarmed flight, Priest oil staple 12 and knee 15, all shipped. Shipped borg-rs core."
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+  worlds: {breeders-x8: 9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de}
+profile_prefix: pborg-flight-1770-500k
+arms:
+  "off": {borg_param_kill_flow_sleeping_close: 0, borg_param_caution_breeder_hunt_before_take: 0, borg_param_caution_breeder_choke: 0, borg_param_caution_unarmed_leave: 0, borg_param_town_staple_oil__priest: 8, borg_param_town_oil_flasks__priest: 10}
+  ship: {}
+control: ["off"]
+owner_authorization: '2026-12-06, owner: "Promote the main and dispatch the zoo with latest head" (Parametrized-Borg#1770, borg-zoo#1010). RULES 14: a pilot; larger tiers are the owner''s call after the gate is read.'
+extra: {retain_evidence: true}
+prespecified: |
+  Pilot (RULES 14), fixed 2026-12-06 before any result. Suite classes-18-500k: 18 starts, 500,000 engine turns, one binary (main 25725c28), arms off and ship (as pborg-breeder-flight-1770-switches-pilot), paired by start.
+  Gate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout; the effective settings are as the arms name.
+  Report: deaths and causes, CL5 by the cap, maximum depth, starts that left DL1; rescued and newly killed pairs, identical plays. Descriptive; no claim of improvement.

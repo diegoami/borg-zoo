@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-breeder-flight-1770-500k-pilot",
+  "issue": 1010,
+  "definition": "definitions/pborg-breeder-flight-1770-500k-pilot.yaml",
+  "question": "On Parametrized-Borg main 25725c28, do the five shipped changes (together) change deaths, CL5, depth and leaving DL1 by 500,000 turns against all five at their earlier values?",
+  "description": "On Parametrized-Borg main 25725c28, do the five shipped changes (together) change deaths, CL5, depth and leaving DL1 by 500,000 turns against all five at their earlier values? Generated from definitions/pborg-breeder-flight-1770-500k-pilot.yaml: 2 arms on 4.2.6-reborn-rust-main-25725c28, suite classes-18-500k.",
+  "prespecified": "Pilot (RULES 14), fixed 2026-12-06 before any result. Suite classes-18-500k: 18 starts, 500,000 engine turns, one binary (main 25725c28), arms off and ship (as pborg-breeder-flight-1770-switches-pilot), paired by start.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout; the effective settings are as the arms name.\nReport: deaths and causes, CL5 by the cap, maximum depth, starts that left DL1; rescued and newly killed pairs, identical plays. Descriptive; no claim of improvement.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-25725c28"
+  ],
+  "profiles": [
+    "pborg-flight-1770-500k-off",
+    "pborg-flight-1770-500k-ship"
+  ],
+  "suites": [
+    "classes-18-500k"
+  ],
+  "control": "4.2.6-reborn-rust-main-25725c28",
+  "control_profile": "pborg-flight-1770-500k-off",
+  "owner_authorization": "2026-12-06, owner: \"Promote the main and dispatch the zoo with latest head\" (Parametrized-Borg#1770, borg-zoo#1010). RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+  "retain_evidence": true
+}

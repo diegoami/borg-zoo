@@ -15530,6 +15530,125 @@
       "settings": {
         "borg_world": "poison-x8"
       }
+    },
+    "pborg-flight-1770-500k-off": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-500k-pilot.yaml): arm off.",
+      "settings": {
+        "borg_param_kill_flow_sleeping_close": 0,
+        "borg_param_caution_breeder_hunt_before_take": 0,
+        "borg_param_caution_breeder_choke": 0,
+        "borg_param_caution_unarmed_leave": 0,
+        "borg_param_town_staple_oil__priest": 8,
+        "borg_param_town_oil_flasks__priest": 10
+      }
+    },
+    "pborg-flight-1770-500k-ship": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-500k-pilot.yaml): arm ship.",
+      "settings": {}
+    },
+    "pborg-flight-1770-default": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-ctl-ship-pilot.yaml): arm default.",
+      "settings": {}
+    },
+    "pborg-flight-1770-off": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm off.",
+      "settings": {
+        "borg_param_kill_flow_sleeping_close": 0,
+        "borg_param_caution_breeder_hunt_before_take": 0,
+        "borg_param_caution_breeder_choke": 0,
+        "borg_param_caution_unarmed_leave": 0,
+        "borg_param_town_staple_oil__priest": 8,
+        "borg_param_town_oil_flasks__priest": 10
+      }
+    },
+    "pborg-flight-1770-ship": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm ship.",
+      "settings": {}
+    },
+    "pborg-flight-1770-no_sleeper": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_sleeper.",
+      "settings": {
+        "borg_param_kill_flow_sleeping_close": 0
+      }
+    },
+    "pborg-flight-1770-no_hunt": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_hunt.",
+      "settings": {
+        "borg_param_caution_breeder_hunt_before_take": 0
+      }
+    },
+    "pborg-flight-1770-no_choke": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_choke.",
+      "settings": {
+        "borg_param_caution_breeder_choke": 0
+      }
+    },
+    "pborg-flight-1770-no_unarmed": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_unarmed.",
+      "settings": {
+        "borg_param_caution_unarmed_leave": 0
+      }
+    },
+    "pborg-flight-1770-old_oil": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm old_oil.",
+      "settings": {
+        "borg_param_town_staple_oil__priest": 8,
+        "borg_param_town_oil_flasks__priest": 10
+      }
+    },
+    "pborg-flight-1770-off-x8": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm off-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_kill_flow_sleeping_close": 0,
+        "borg_param_caution_breeder_hunt_before_take": 0,
+        "borg_param_caution_breeder_choke": 0,
+        "borg_param_caution_unarmed_leave": 0,
+        "borg_param_town_staple_oil__priest": 8,
+        "borg_param_town_oil_flasks__priest": 10
+      }
+    },
+    "pborg-flight-1770-ship-x8": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm ship-x8.",
+      "settings": {
+        "borg_world": "breeders-x8"
+      }
+    },
+    "pborg-flight-1770-no_sleeper-x8": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_sleeper-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_kill_flow_sleeping_close": 0
+      }
+    },
+    "pborg-flight-1770-no_hunt-x8": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_hunt-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_hunt_before_take": 0
+      }
+    },
+    "pborg-flight-1770-no_choke-x8": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_choke-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_choke": 0
+      }
+    },
+    "pborg-flight-1770-no_unarmed-x8": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_unarmed-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_unarmed_leave": 0
+      }
+    },
+    "pborg-flight-1770-old_oil-x8": {
+      "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm old_oil-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_town_staple_oil__priest": 8,
+        "borg_param_town_oil_flasks__priest": 10
+      }
     }
   }
 }

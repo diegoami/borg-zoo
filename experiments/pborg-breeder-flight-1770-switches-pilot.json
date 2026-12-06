@@ -1,0 +1,35 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-breeder-flight-1770-switches-pilot",
+  "issue": 1010,
+  "definition": "definitions/pborg-breeder-flight-1770-switches-pilot.yaml",
+  "question": "On Parametrized-Borg main 25725c28, in the normal world and in breeders-x8, what does each of the five shipped changes (sleeping monsters not skipped, breeder hunt before pickup, corridor stand, unarmed flight, Priest oil) do alone against all five at their earlier values, in deaths, CL5 by 100,000 turns and depth? Does the zoo accept the __priest class suffix in an override?",
+  "description": "On Parametrized-Borg main 25725c28, in the normal world and in breeders-x8, what does each of the five shipped changes (sleeping monsters not skipped, breeder hunt before pickup, corridor stand, unarmed flight, Priest oil) do alone against all five at their earlier values, in deaths, CL5 by 100,000 turns and depth? Does the zoo accept the __priest class suffix in an override? Generated from definitions/pborg-breeder-flight-1770-switches-pilot.yaml: 14 arms on 4.2.6-reborn-rust-main-25725c28, suite classes-18.",
+  "prespecified": "Pilot (RULES 14), fixed 2026-12-06 before any result. Suite classes-18: 18 starts, 100,000 engine turns, one binary (main 25725c28). Fourteen arms, paired by start: off (all five changes at their earlier values), ship (the shipped settings), and no_sleeper, no_hunt, no_choke, no_unarmed, old_oil (one change at its earlier value, the others shipped), each in the normal world and in breeders-x8 (suffix -x8). A world's arms are compared only within that world; off and off-x8 are the controls. off = kill_flow_sleeping_close 0, caution_breeder_hunt_before_take 0, caution_breeder_choke 0, caution_unarmed_leave 0, Priest town_staple_oil 8 and town_oil_flasks 10.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name, including the __priest values; the same borg_world_data_sha256 in all breeders-x8 arms; the normal arms carry no world. In the normal world, off must play as track-p 496cb436 does on these starts (compared against the ctl arm of pborg-breeder-flight-1770-ctl-ship-pilot, same suite).\nReport per arm and world, paired by start against the world's off: deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs, identical plays; starts where the unarmed flight fired and the levels left; Priest flasks bought and thrown. Descriptive; no claim of improvement.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-25725c28"
+  ],
+  "profiles": [
+    "pborg-flight-1770-off",
+    "pborg-flight-1770-ship",
+    "pborg-flight-1770-no_sleeper",
+    "pborg-flight-1770-no_hunt",
+    "pborg-flight-1770-no_choke",
+    "pborg-flight-1770-no_unarmed",
+    "pborg-flight-1770-old_oil",
+    "pborg-flight-1770-off-x8",
+    "pborg-flight-1770-ship-x8",
+    "pborg-flight-1770-no_sleeper-x8",
+    "pborg-flight-1770-no_hunt-x8",
+    "pborg-flight-1770-no_choke-x8",
+    "pborg-flight-1770-no_unarmed-x8",
+    "pborg-flight-1770-old_oil-x8"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-25725c28",
+  "control_profile": "pborg-flight-1770-off",
+  "owner_authorization": "2026-12-06, owner: \"Promote the main and dispatch the zoo with latest head\" (Parametrized-Borg#1770, borg-zoo#1010). RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+  "retain_evidence": true
+}
