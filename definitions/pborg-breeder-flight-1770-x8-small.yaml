@@ -1,0 +1,16 @@
+# borg-zoo#1010, Parametrized-Borg#1770: the five changes in breeders-x8 on the small tier (RULES 21), as borg-zoo#966's small tier.
+name: pborg-breeder-flight-1770-x8-small
+issue: 1010
+question: >-
+  In breeders-x8 on classes-1800 starts 1-90 at 100,000 turns, on Parametrized-Borg main 25725c28, do the shipped changes together (ship-x8) and each breeder or flight change switched off alone (no_hunt, no_choke, no_unarmed, no_sleeper) change deaths, CL5 and depth against all five at their earlier values (off-x8)?
+tier: small
+specimens:
+- 4.2.6-reborn-rust-main-25725c28
+profiles: [pborg-flight-1770-off-x8, pborg-flight-1770-ship-x8, pborg-flight-1770-no_sleeper-x8, pborg-flight-1770-no_hunt-x8, pborg-flight-1770-no_choke-x8, pborg-flight-1770-no_unarmed-x8]
+control_specimen: 4.2.6-reborn-rust-main-25725c28
+control_profile: pborg-flight-1770-off-x8
+owner_authorization: >-
+  2026-12-06, owner: "Dispatch them, but also main", answered for T1, T2 and T4 (Parametrized-Borg#1770, borg-zoo#1010), before the pilots' gates were read. No control rerun: the existing 496cb436 runs are the control.
+extra: {retain_evidence: false}
+prespecified: >-
+  Fixed 2026-12-06 before any result. breeders-x8 (world data sha256 9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de), classes-1800 starts 1-90, 100,000 exact turns, one binary (main 25725c28). Six arms paired by start against off-x8 (all five changes at their earlier values, the earlier play): ship-x8, no_sleeper-x8, no_hunt-x8, no_choke-x8, no_unarmed-x8. Gate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the same borg_world_data_sha256 in every arm. Report per arm: deaths and causes, breeder deaths apart, CL5 by 100,000 turns, maximum depth; rescued and newly killed pairs and identical plays against off-x8. The pilots' gates (borg-zoo#1010) were not yet read when this was dispatched. Descriptive (RULES 14).
