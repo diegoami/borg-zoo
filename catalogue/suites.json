@@ -3479,6 +3479,21 @@
       "stall_seconds": 90,
       "saves": false
     },
+    "classes-1800-b-rest-900": {
+      "description": "The second 900 starts (901-1800) of the fresh classes-1800-b block (100 per class, same class and race assignment as classes-1800) at the 100,000-turn cap: seeds no track-p status run has played (the first 900 are classes-1800-b-900). The release confirmation block for the exact main head c54682c7 (borg-zoo#756).",
+      "role": "confirmation",
+      "subset": {
+        "suite": "classes-1800-b",
+        "range": [
+          900,
+          1800
+        ]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
+    },
     "classes-1800-b-900-500k": {
       "description": "The first 900 starts of the fresh classes-1800-b block (100 per class) at a 500,000-turn cap: the b-900 status block of track-p 5adfae90 at the longer cutoff (borg-zoo#756).",
       "role": "confirmation",

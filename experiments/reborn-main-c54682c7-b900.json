@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-main-c54682c7-b900",
+  "issue": 756,
+  "definition": "definitions/reborn-main-c54682c7-b900.yaml",
+  "question": "On 900 fresh starts (classes-1800-b starts 901-1800, 100 per class) in the normal world, does the exact head of main, c54682c7, keep every start alive to the 100,000-turn cap, and what are its deaths, CL5 by the cutoff and stalls?",
+  "description": "On 900 fresh starts (classes-1800-b starts 901-1800, 100 per class) in the normal world, does the exact head of main, c54682c7, keep every start alive to the 100,000-turn cap, and what are its deaths, CL5 by the cutoff and stalls? Generated from definitions/reborn-main-c54682c7-b900.yaml: 1 arms on 4.2.6-reborn-rust-main-c54682c7, suite classes-1800-b-rest-900.",
+  "prespecified": "Fixed 2026-12-06 before any result. The 900 starts 901-1800 of classes-1800-b (100 per class, the classes-1800 race cycle), seeds no track-p status run has played, in the normal world at 100,000 exact engine turns, GCC right-to-left argument evaluation, the shipped settings, profiles, scary list and plans of main c54682c758671832da45b562f146c4a841230e4e, zero profile overrides; one binary. Verify the pin, assigned births, exact cap and cell coverage; no configuration or harness errors; every stall and timeout reported start by start with its reason (RULES 6). The owner's target is 0 deaths and all 900 alive at the cap. Report deaths and causes (poison deaths apart), CL5 by 100,000 turns (RULES 22), alive at the cap with CL5, median final CL and maximum depth per class, DL5 as a diagnostic; and, for S1's notes, deaths, CL, depth and alive at DL5. No control build runs here; the same tree (track-p 496cb436) read 900/900 alive on the release block (run 47590638138) and the previous head fec275c1 read 899/900 there, builds and blocks reported as such, not pooled. Descriptive (RULES 14); this block is unread, so a confirmation claim on it is possible only for what it measures.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-c54682c7"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-1800-b-rest-900"
+  ],
+  "control": "4.2.6-reborn-rust-main-c54682c7",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-06, owner: \"As of now we just want normal runs on main head to see if we can release\". The pilot gate (reborn-main-c54682c7-pilot) is read first (RULES 16). One build: the release decision is about this commit.",
+  "retain_evidence": false
+}
