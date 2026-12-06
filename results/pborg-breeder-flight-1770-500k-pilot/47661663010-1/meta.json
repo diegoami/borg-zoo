@@ -1,0 +1,212 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "pborg-flight-1770-500k-off": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-500k-pilot.yaml): arm off.",
+        "settings": {
+          "borg_param_caution_breeder_choke": 0,
+          "borg_param_caution_breeder_hunt_before_take": 0,
+          "borg_param_caution_unarmed_leave": 0,
+          "borg_param_kill_flow_sleeping_close": 0,
+          "borg_param_town_oil_flasks__priest": 10,
+          "borg_param_town_staple_oil__priest": 8
+        },
+        "sha256": "b4541e3f6684ebc8fe62ade7d8c5b7e648d382a4b4fcecfd17abb0564197390a"
+      },
+      "pborg-flight-1770-500k-ship": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-500k-pilot.yaml): arm ship.",
+        "settings": {},
+        "sha256": "df8269630e5730f0aed32e1b7c69f8b27770c4041bf9ed5bde8a3dadf0c50631"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-main-25725c28": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Parametrized-Borg main 25725c28 (PR 1772 promoted track-p 1a33c449; PR 1771, #1770). Breeder hunt before pickup, sleeping monsters not skipped, corridor stand, unarmed flight, Priest oil staple 12 and knee 15, all shipped. Shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "25725c28f27cbec86f8d9e206e4e10538a92c9ac",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
+        }
+      }
+    },
+    "suites": {
+      "classes-18-500k": {
+        "assigned_characters": {
+          "1199401383": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "1217781050": [
+            "Human",
+            "Priest"
+          ],
+          "1277697136": [
+            "Human",
+            "Rogue"
+          ],
+          "129607500": [
+            "Human",
+            "Ranger"
+          ],
+          "1584060551": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "1751715076": [
+            "Human",
+            "Blackguard"
+          ],
+          "1758620521": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1759555484": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "176707408": [
+            "Human",
+            "Necromancer"
+          ],
+          "1859521195": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "2097768768": [
+            "Human",
+            "Mage"
+          ],
+          "2109297965": [
+            "Human",
+            "Druid"
+          ],
+          "247597266": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "352388688": [
+            "Human",
+            "Paladin"
+          ],
+          "446353753": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "507571350": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "584077430": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "884072154": [
+            "Human",
+            "Warrior"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 500000,
+        "description": "The 18 classes-1800 starts (1 per class) at a 500,000-turn cap: the pilot of the 500k-turn studies (the cap classes mirror classes-18-300k).",
+        "role": "pilot",
+        "saves": false,
+        "seeds": [
+          884072154,
+          2097768768,
+          2109297965,
+          1217781050,
+          176707408,
+          352388688,
+          1277697136,
+          129607500,
+          1751715076,
+          1859521195,
+          247597266,
+          507571350,
+          584077430,
+          1199401383,
+          1584060551,
+          1759555484,
+          1758620521,
+          446353753
+        ],
+        "stall_seconds": 180,
+        "subset": {
+          "range": [
+            0,
+            18
+          ],
+          "suite": "classes-1800"
+        },
+        "wall_seconds": 5400
+      }
+    }
+  },
+  "completed": "2026-12-06 14:46 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-main-25725c28",
+    "control_profile": "pborg-flight-1770-500k-off",
+    "definition": "definitions/pborg-breeder-flight-1770-500k-pilot.yaml",
+    "description": "On Parametrized-Borg main 25725c28, do the five shipped changes (together) change deaths, CL5, depth and leaving DL1 by 500,000 turns against all five at their earlier values? Generated from definitions/pborg-breeder-flight-1770-500k-pilot.yaml: 2 arms on 4.2.6-reborn-rust-main-25725c28, suite classes-18-500k.",
+    "issue": 1010,
+    "name": "pborg-breeder-flight-1770-500k-pilot",
+    "owner_authorization": "2026-12-06, owner: \"Promote the main and dispatch the zoo with latest head\" (Parametrized-Borg#1770, borg-zoo#1010). RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+    "prespecified": "Pilot (RULES 14), fixed 2026-12-06 before any result. Suite classes-18-500k: 18 starts, 500,000 engine turns, one binary (main 25725c28), arms off and ship (as pborg-breeder-flight-1770-switches-pilot), paired by start.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout; the effective settings are as the arms name.\nReport: deaths and causes, CL5 by the cap, maximum depth, starts that left DL1; rescued and newly killed pairs, identical plays. Descriptive; no claim of improvement.",
+    "profiles": [
+      "pborg-flight-1770-500k-off",
+      "pborg-flight-1770-500k-ship"
+    ],
+    "question": "On Parametrized-Borg main 25725c28, do the five shipped changes (together) change deaths, CL5, depth and leaving DL1 by 500,000 turns against all five at their earlier values?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-main-25725c28"
+    ],
+    "suites": [
+      "classes-18-500k"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47661663010-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47661663010",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "338a293e5f574aed27c9ff32d26f16199384af4a"
+}
