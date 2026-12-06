@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "rs-m17-equivalence-small",
+  "issue": 1006,
+  "definition": "definitions/rs-m17-equivalence-small.yaml",
+  "question": "Does borg-rs 4.2.6-impact-v17 (Rust) still play the same games as its own C Borg and as patched-borg-c 4.2.6-impact-v17 on 90 starts, start by start?",
+  "description": "Small tier (RULES 14) of the equivalence check, after the pilot `rs-m17-equivalence-pilot-2` (run 47659781368, 18 of 18 starts equal in keys, messages and state between the Rust and C roles of the borg-rs tree, and the native end state equal to both).\nThe same three arms and profile `normal` (all four mode settings off) on classes-1800-small (starts 1-90, 10 per class, 100,000 exact turns), all in one workflow run (RULES 7): patched-borg-c 4.2.6-impact-v17 (bbc-m17, e08c901e), borg-rs 4.2.6-impact-v17 as the Rust Borg (rs-m17, 44545ac5) and the same borg-rs tree as the C Borg under the borgh frontend (rs-m17-c). All three link Angband 57ec343de.\nEvidence is retained so the per-start comparison of keys, messages and state, and of the native end state, can be repeated at this size. The pilot found no Rust-port divergence; this tier can find one the 18 starts did not reach, and every difference is classified as engine/frontend, a fork delta or a Rust port defect. Descriptive only (RULES 8). Nothing larger without the owner's call.",
+  "specimens": [
+    "4.2.6-bbc-m17",
+    "4.2.6-rs-m17",
+    "4.2.6-rs-m17-c"
+  ],
+  "profiles": [
+    "normal"
+  ],
+  "suites": [
+    "classes-1800-small"
+  ],
+  "control": "4.2.6-bbc-m17",
+  "control_profile": "normal",
+  "owner_authorization": "2026-12-06: the owner approved the small tier proposed after the corrected pilot read on #1006 (\"Do it\"). Dispatch waits for the other session's #1010 runs to clear the runner slots (RULES 23).",
+  "retain_evidence": true
+}
