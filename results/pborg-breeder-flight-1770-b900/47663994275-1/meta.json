@@ -1,0 +1,4609 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "pborg-flight-1770-ship": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm ship.",
+        "settings": {},
+        "sha256": "24b489f6e5bc4727a7767f0fc33c8d2519ef42259f8571a6a27f461d4fc5d249"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-main-25725c28": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Parametrized-Borg main 25725c28 (PR 1772 promoted track-p 1a33c449; PR 1771, #1770). Breeder hunt before pickup, sleeping monsters not skipped, corridor stand, unarmed flight, Priest oil staple 12 and knee 15, all shipped. Shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "25725c28f27cbec86f8d9e206e4e10538a92c9ac",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
+        }
+      }
+    },
+    "suites": {
+      "classes-1800-b-rest-900": {
+        "assigned_characters": {
+          "1000276985": [
+            "Elf",
+            "Ranger"
+          ],
+          "1001079490": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "1002897427": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "1003524466": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "1010259608": [
+            "Human",
+            "Druid"
+          ],
+          "1010936104": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "1015439563": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "1015497031": [
+            "Gnome",
+            "Mage"
+          ],
+          "1016711124": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1020954090": [
+            "Kobold",
+            "Blackguard"
+          ],
+          "1022105021": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1022664707": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "1026736064": [
+            "Gnome",
+            "Paladin"
+          ],
+          "1026825664": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "1026867398": [
+            "Elf",
+            "Paladin"
+          ],
+          "1027731826": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1028686756": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1031168396": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "1033180565": [
+            "Dunadan",
+            "Druid"
+          ],
+          "1033449192": [
+            "Human",
+            "Druid"
+          ],
+          "1033792876": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "1036746738": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "1038582": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "1038818190": [
+            "Gnome",
+            "Mage"
+          ],
+          "103987289": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "1040914175": [
+            "Human",
+            "Paladin"
+          ],
+          "1042299747": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "1042914298": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "1043696317": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "104591072": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "1046062898": [
+            "Human",
+            "Necromancer"
+          ],
+          "1049245392": [
+            "Kobold",
+            "Warrior"
+          ],
+          "1050633950": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "1051383421": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1051963417": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "105299986": [
+            "Elf",
+            "Paladin"
+          ],
+          "1055246598": [
+            "High-Elf",
+            "Druid"
+          ],
+          "1056989510": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1061641042": [
+            "Gnome",
+            "Mage"
+          ],
+          "1064291521": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "1066134640": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "1066760088": [
+            "Elf",
+            "Necromancer"
+          ],
+          "1067262757": [
+            "Human",
+            "Druid"
+          ],
+          "1070301880": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "1074369736": [
+            "Human",
+            "Necromancer"
+          ],
+          "1074475580": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "1075824917": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "1078237633": [
+            "Elf",
+            "Warrior"
+          ],
+          "108148863": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "1082510447": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "1083829234": [
+            "High-Elf",
+            "Mage"
+          ],
+          "108503363": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "1086064860": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "1086454921": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "1088615116": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "1088640123": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "1089865041": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1096385291": [
+            "Elf",
+            "Druid"
+          ],
+          "1099413981": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "1100998621": [
+            "Gnome",
+            "Druid"
+          ],
+          "1101697992": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1116575297": [
+            "Gnome",
+            "Druid"
+          ],
+          "1118536818": [
+            "Human",
+            "Paladin"
+          ],
+          "1119140850": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "1129784240": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "1133413622": [
+            "Kobold",
+            "Ranger"
+          ],
+          "1133492796": [
+            "Human",
+            "Rogue"
+          ],
+          "1134795353": [
+            "Kobold",
+            "Paladin"
+          ],
+          "1135121723": [
+            "Kobold",
+            "Warrior"
+          ],
+          "113756689": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "1140631775": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "1141162517": [
+            "Human",
+            "Priest"
+          ],
+          "11416035": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "1142055294": [
+            "High-Elf",
+            "Druid"
+          ],
+          "1143839788": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "1148287293": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "1150668985": [
+            "Human",
+            "Mage"
+          ],
+          "1150707789": [
+            "Elf",
+            "Necromancer"
+          ],
+          "1150962136": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "1156126810": [
+            "Human",
+            "Mage"
+          ],
+          "1158280360": [
+            "Gnome",
+            "Paladin"
+          ],
+          "1160844786": [
+            "Elf",
+            "Necromancer"
+          ],
+          "1161859855": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "1162431011": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "1164608306": [
+            "Elf",
+            "Necromancer"
+          ],
+          "1167803026": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1170719458": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "1172236289": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1172420364": [
+            "Gnome",
+            "Paladin"
+          ],
+          "1173018570": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "1175377594": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1178665734": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1178772142": [
+            "Dunadan",
+            "Mage"
+          ],
+          "1180846035": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "1181218435": [
+            "High-Elf",
+            "Mage"
+          ],
+          "1191467820": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1191470917": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "1195224869": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "1198994146": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "1200347626": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1200812082": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "120095920": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "1202213828": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1202324636": [
+            "Gnome",
+            "Paladin"
+          ],
+          "1205967185": [
+            "Dunadan",
+            "Druid"
+          ],
+          "1209010174": [
+            "Human",
+            "Blackguard"
+          ],
+          "1211900911": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "121481533": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "1216438547": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "1219576897": [
+            "Hobbit",
+            "Druid"
+          ],
+          "1223365607": [
+            "Kobold",
+            "Blackguard"
+          ],
+          "1224584531": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "122988995": [
+            "Gnome",
+            "Paladin"
+          ],
+          "123147471": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "1232181414": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "1234381318": [
+            "High-Elf",
+            "Mage"
+          ],
+          "123533198": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "1235589551": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "1238047878": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "123860213": [
+            "Gnome",
+            "Priest"
+          ],
+          "1241593738": [
+            "Kobold",
+            "Blackguard"
+          ],
+          "1242209657": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1244106735": [
+            "Human",
+            "Rogue"
+          ],
+          "1248189787": [
+            "Gnome",
+            "Rogue"
+          ],
+          "124964036": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "125041520": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1250691128": [
+            "Gnome",
+            "Rogue"
+          ],
+          "1253578239": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "1254893248": [
+            "Elf",
+            "Druid"
+          ],
+          "1256015074": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "1256520584": [
+            "Human",
+            "Warrior"
+          ],
+          "125751597": [
+            "Gnome",
+            "Paladin"
+          ],
+          "1260146135": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "1261072133": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1263059874": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "1265384643": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "1265840587": [
+            "Kobold",
+            "Mage"
+          ],
+          "12663178": [
+            "Gnome",
+            "Warrior"
+          ],
+          "1267364895": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "1276262072": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "1279165744": [
+            "Kobold",
+            "Ranger"
+          ],
+          "1283598774": [
+            "Elf",
+            "Priest"
+          ],
+          "1289623916": [
+            "Kobold",
+            "Priest"
+          ],
+          "1290679426": [
+            "Human",
+            "Warrior"
+          ],
+          "1291914616": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "1292649905": [
+            "Elf",
+            "Priest"
+          ],
+          "1303140304": [
+            "Kobold",
+            "Necromancer"
+          ],
+          "1317541993": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "1318150739": [
+            "Kobold",
+            "Necromancer"
+          ],
+          "1319651710": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "1324727092": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "1325373373": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1328651646": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "1328803522": [
+            "Gnome",
+            "Priest"
+          ],
+          "1330553412": [
+            "Human",
+            "Paladin"
+          ],
+          "1333434033": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "1334170293": [
+            "Human",
+            "Druid"
+          ],
+          "1338157164": [
+            "Gnome",
+            "Warrior"
+          ],
+          "1339636800": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "1339847186": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "1343094539": [
+            "Elf",
+            "Priest"
+          ],
+          "1348126269": [
+            "Elf",
+            "Rogue"
+          ],
+          "1349550168": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "135220377": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "1353230862": [
+            "Human",
+            "Priest"
+          ],
+          "1354010556": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "1354389580": [
+            "Gnome",
+            "Druid"
+          ],
+          "1354543488": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "1357454920": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1358889627": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "1359460628": [
+            "Dwarf",
+            "Druid"
+          ],
+          "1359520034": [
+            "Kobold",
+            "Priest"
+          ],
+          "1359901866": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "1361109760": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "1362433572": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "1364489137": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "1365369554": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "1368249818": [
+            "Elf",
+            "Ranger"
+          ],
+          "1371968653": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "1375463144": [
+            "Human",
+            "Blackguard"
+          ],
+          "1381787612": [
+            "Human",
+            "Rogue"
+          ],
+          "1382953359": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "1383011618": [
+            "Hobbit",
+            "Druid"
+          ],
+          "1384712754": [
+            "Elf",
+            "Paladin"
+          ],
+          "1385133751": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "1387872565": [
+            "Kobold",
+            "Priest"
+          ],
+          "1394027517": [
+            "Elf",
+            "Mage"
+          ],
+          "139593295": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "1396330385": [
+            "Dunadan",
+            "Mage"
+          ],
+          "1397422566": [
+            "Kobold",
+            "Paladin"
+          ],
+          "1397501367": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "1399818582": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "140156080": [
+            "Dwarf",
+            "Mage"
+          ],
+          "1406363886": [
+            "Gnome",
+            "Mage"
+          ],
+          "141292840": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1418149594": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "1419143792": [
+            "Gnome",
+            "Druid"
+          ],
+          "1422549376": [
+            "Elf",
+            "Mage"
+          ],
+          "1423735179": [
+            "Kobold",
+            "Warrior"
+          ],
+          "1425811083": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1432761578": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "1433155909": [
+            "Kobold",
+            "Druid"
+          ],
+          "143637545": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "1437714233": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "1439031265": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "1442259981": [
+            "Human",
+            "Warrior"
+          ],
+          "1443198416": [
+            "Human",
+            "Priest"
+          ],
+          "1444825310": [
+            "Elf",
+            "Blackguard"
+          ],
+          "1445761753": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "144929624": [
+            "Dwarf",
+            "Druid"
+          ],
+          "1450976768": [
+            "Human",
+            "Priest"
+          ],
+          "14539461": [
+            "Kobold",
+            "Necromancer"
+          ],
+          "1461539016": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "146306300": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "1463499359": [
+            "Elf",
+            "Priest"
+          ],
+          "1463873200": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "1466281456": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "1466591002": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "1469069855": [
+            "Human",
+            "Necromancer"
+          ],
+          "1470461647": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "1472387900": [
+            "Gnome",
+            "Ranger"
+          ],
+          "1480802338": [
+            "Gnome",
+            "Rogue"
+          ],
+          "148470249": [
+            "Human",
+            "Paladin"
+          ],
+          "1488916289": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "1489390310": [
+            "Kobold",
+            "Paladin"
+          ],
+          "1496736219": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "1498087044": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "1505630661": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "1505847450": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1511710646": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "1514683553": [
+            "Hobbit",
+            "Druid"
+          ],
+          "1516819548": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "1519637008": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "1520682353": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "1522608786": [
+            "Hobbit",
+            "Mage"
+          ],
+          "1527819743": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "1529880843": [
+            "Kobold",
+            "Druid"
+          ],
+          "1538470046": [
+            "Elf",
+            "Ranger"
+          ],
+          "1542597541": [
+            "Dwarf",
+            "Druid"
+          ],
+          "1544021603": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "1544486395": [
+            "Kobold",
+            "Necromancer"
+          ],
+          "1544852775": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "1546216601": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "1549306391": [
+            "Elf",
+            "Druid"
+          ],
+          "1553145579": [
+            "High-Elf",
+            "Ranger"
+          ],
+          "1554279988": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "1556215310": [
+            "Kobold",
+            "Priest"
+          ],
+          "1559829314": [
+            "Dunadan",
+            "Priest"
+          ],
+          "156030417": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "156091991": [
+            "Elf",
+            "Druid"
+          ],
+          "1562247591": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "1563121118": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "1565805341": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "1566972269": [
+            "Kobold",
+            "Mage"
+          ],
+          "1567660469": [
+            "Human",
+            "Necromancer"
+          ],
+          "1570362980": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "157255547": [
+            "High-Elf",
+            "Druid"
+          ],
+          "1575206563": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "1578306420": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "1579321526": [
+            "Kobold",
+            "Blackguard"
+          ],
+          "1579372246": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "1579596342": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "1579838553": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1579937274": [
+            "Kobold",
+            "Paladin"
+          ],
+          "1581050126": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1581318542": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "1582275723": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "158499230": [
+            "Gnome",
+            "Ranger"
+          ],
+          "1588325287": [
+            "Dunadan",
+            "Druid"
+          ],
+          "1590919451": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "1591186509": [
+            "Human",
+            "Necromancer"
+          ],
+          "1593466856": [
+            "High-Elf",
+            "Mage"
+          ],
+          "1599901598": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "160093088": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "1601705793": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "1603237607": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "1606532087": [
+            "Gnome",
+            "Priest"
+          ],
+          "1606535646": [
+            "Dunadan",
+            "Mage"
+          ],
+          "1608503485": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "1608856571": [
+            "Kobold",
+            "Mage"
+          ],
+          "1610883009": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1610969360": [
+            "Dwarf",
+            "Druid"
+          ],
+          "1611244199": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "1612585218": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1613157620": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "161940965": [
+            "Elf",
+            "Priest"
+          ],
+          "1625381930": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "162752946": [
+            "Hobbit",
+            "Mage"
+          ],
+          "1631271300": [
+            "Gnome",
+            "Rogue"
+          ],
+          "1631988624": [
+            "Human",
+            "Mage"
+          ],
+          "1633174591": [
+            "Human",
+            "Mage"
+          ],
+          "163766984": [
+            "Kobold",
+            "Priest"
+          ],
+          "1641529339": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "1641897451": [
+            "Elf",
+            "Paladin"
+          ],
+          "1643123420": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "1652770292": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1653793447": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "1655193857": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "165556059": [
+            "Elf",
+            "Rogue"
+          ],
+          "1656749929": [
+            "Elf",
+            "Blackguard"
+          ],
+          "1657315337": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "1661549184": [
+            "Elf",
+            "Warrior"
+          ],
+          "166388155": [
+            "Hobbit",
+            "Druid"
+          ],
+          "1665667485": [
+            "Kobold",
+            "Ranger"
+          ],
+          "1666900187": [
+            "Dwarf",
+            "Mage"
+          ],
+          "1668651268": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "167026650": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "1675316889": [
+            "Human",
+            "Blackguard"
+          ],
+          "1675320549": [
+            "Human",
+            "Druid"
+          ],
+          "1676828619": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "1677822819": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "1682632394": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "1682675953": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "168544356": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "1688643823": [
+            "Gnome",
+            "Druid"
+          ],
+          "1689238410": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1689362538": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "1691307604": [
+            "Kobold",
+            "Necromancer"
+          ],
+          "1692811081": [
+            "Kobold",
+            "Rogue"
+          ],
+          "1696410943": [
+            "Human",
+            "Paladin"
+          ],
+          "1698357236": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "1701064073": [
+            "Dunadan",
+            "Mage"
+          ],
+          "1701561070": [
+            "High-Elf",
+            "Ranger"
+          ],
+          "1701610217": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "1702034201": [
+            "Kobold",
+            "Blackguard"
+          ],
+          "1706614380": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "1708053750": [
+            "Gnome",
+            "Druid"
+          ],
+          "1709962362": [
+            "Gnome",
+            "Mage"
+          ],
+          "1710702227": [
+            "Kobold",
+            "Druid"
+          ],
+          "1711813321": [
+            "Gnome",
+            "Druid"
+          ],
+          "1716920133": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "1720259443": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1720728179": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "1721749134": [
+            "Elf",
+            "Ranger"
+          ],
+          "1722404188": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "1722866441": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "1723335135": [
+            "Dwarf",
+            "Mage"
+          ],
+          "1723460676": [
+            "Hobbit",
+            "Druid"
+          ],
+          "1726840172": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "1728892281": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "1733251635": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1733515616": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "1733775190": [
+            "Hobbit",
+            "Mage"
+          ],
+          "173694145": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "1740871779": [
+            "High-Elf",
+            "Druid"
+          ],
+          "1741104331": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1741188240": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "1742394457": [
+            "Elf",
+            "Warrior"
+          ],
+          "174274032": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "1747158852": [
+            "Elf",
+            "Blackguard"
+          ],
+          "1750916017": [
+            "Gnome",
+            "Warrior"
+          ],
+          "1753803729": [
+            "Elf",
+            "Blackguard"
+          ],
+          "1755243518": [
+            "Elf",
+            "Ranger"
+          ],
+          "1755324783": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "1762698341": [
+            "Kobold",
+            "Rogue"
+          ],
+          "1762732521": [
+            "Hobbit",
+            "Priest"
+          ],
+          "176380084": [
+            "Elf",
+            "Mage"
+          ],
+          "1767712570": [
+            "Human",
+            "Ranger"
+          ],
+          "1768558482": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "1768611470": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "1769025050": [
+            "Human",
+            "Mage"
+          ],
+          "1774003717": [
+            "Kobold",
+            "Mage"
+          ],
+          "1774704045": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "1778517404": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "1780103152": [
+            "Kobold",
+            "Paladin"
+          ],
+          "1787981940": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "1789499635": [
+            "Elf",
+            "Druid"
+          ],
+          "1791541691": [
+            "Human",
+            "Warrior"
+          ],
+          "1794790940": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "1794892635": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "1795739358": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "1796488259": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "1797476319": [
+            "High-Elf",
+            "Ranger"
+          ],
+          "1799832606": [
+            "Human",
+            "Priest"
+          ],
+          "18046447": [
+            "Kobold",
+            "Ranger"
+          ],
+          "1804891537": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "1806245857": [
+            "Kobold",
+            "Mage"
+          ],
+          "1808369119": [
+            "Gnome",
+            "Mage"
+          ],
+          "1810349826": [
+            "Gnome",
+            "Paladin"
+          ],
+          "1812412584": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "1817416614": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "1823724730": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "1826876464": [
+            "Elf",
+            "Ranger"
+          ],
+          "1827902092": [
+            "High-Elf",
+            "Mage"
+          ],
+          "1830640437": [
+            "Elf",
+            "Warrior"
+          ],
+          "1831337738": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "1831990509": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "1837070403": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "1838709505": [
+            "Kobold",
+            "Priest"
+          ],
+          "1840258389": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "1840355187": [
+            "Human",
+            "Necromancer"
+          ],
+          "1840832686": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "184184817": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "184403050": [
+            "Human",
+            "Priest"
+          ],
+          "1844190421": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "1845814339": [
+            "Gnome",
+            "Priest"
+          ],
+          "1850512604": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "185556548": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "1855723689": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "1856689205": [
+            "Gnome",
+            "Priest"
+          ],
+          "1858848888": [
+            "Gnome",
+            "Mage"
+          ],
+          "1859278104": [
+            "Human",
+            "Ranger"
+          ],
+          "1861580233": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "1862035987": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "1862214557": [
+            "Gnome",
+            "Warrior"
+          ],
+          "186303548": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "186489373": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "1865346681": [
+            "Hobbit",
+            "Druid"
+          ],
+          "1865895662": [
+            "Elf",
+            "Rogue"
+          ],
+          "1867519949": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1869229716": [
+            "Elf",
+            "Rogue"
+          ],
+          "1871309485": [
+            "Elf",
+            "Priest"
+          ],
+          "1871312122": [
+            "Dwarf",
+            "Mage"
+          ],
+          "1879380572": [
+            "Gnome",
+            "Warrior"
+          ],
+          "1881158892": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "1884861455": [
+            "Human",
+            "Rogue"
+          ],
+          "1886433155": [
+            "Human",
+            "Necromancer"
+          ],
+          "1886796135": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1892154555": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "189583096": [
+            "High-Elf",
+            "Mage"
+          ],
+          "1900975401": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "1901536844": [
+            "Elf",
+            "Warrior"
+          ],
+          "1901861654": [
+            "Human",
+            "Mage"
+          ],
+          "1902268183": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1903002607": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "1904943626": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "1910510980": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "1911611703": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "191295128": [
+            "Dunadan",
+            "Druid"
+          ],
+          "1913964780": [
+            "Gnome",
+            "Ranger"
+          ],
+          "1914478230": [
+            "Elf",
+            "Mage"
+          ],
+          "1914763252": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "1918996003": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "1919511273": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "1920167945": [
+            "Gnome",
+            "Warrior"
+          ],
+          "1923644723": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "1924215065": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "1924476814": [
+            "Human",
+            "Ranger"
+          ],
+          "1925654048": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "1926617358": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "1926699365": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "1930879893": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "1934827845": [
+            "Hobbit",
+            "Mage"
+          ],
+          "1936327621": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "1939450298": [
+            "Kobold",
+            "Priest"
+          ],
+          "1941323644": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "1944217924": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "19466098": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "1947939492": [
+            "Human",
+            "Priest"
+          ],
+          "195135142": [
+            "Gnome",
+            "Ranger"
+          ],
+          "1952752390": [
+            "High-Elf",
+            "Mage"
+          ],
+          "1954249569": [
+            "Elf",
+            "Mage"
+          ],
+          "195577983": [
+            "Human",
+            "Ranger"
+          ],
+          "1958246283": [
+            "Human",
+            "Warrior"
+          ],
+          "1960410418": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "196447411": [
+            "Kobold",
+            "Priest"
+          ],
+          "1964930283": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "1969537575": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "1973082656": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "1974114484": [
+            "Gnome",
+            "Rogue"
+          ],
+          "197806254": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "19826806": [
+            "Dwarf",
+            "Druid"
+          ],
+          "1982882223": [
+            "Human",
+            "Blackguard"
+          ],
+          "198381678": [
+            "High-Elf",
+            "Ranger"
+          ],
+          "1985750655": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "1986610931": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1987195964": [
+            "Dwarf",
+            "Mage"
+          ],
+          "1987704522": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "1990461170": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "1991185818": [
+            "Gnome",
+            "Priest"
+          ],
+          "1995686697": [
+            "Gnome",
+            "Warrior"
+          ],
+          "199913419": [
+            "Kobold",
+            "Warrior"
+          ],
+          "2001064467": [
+            "Elf",
+            "Necromancer"
+          ],
+          "200123237": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "2001591134": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "2002716051": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "2003626000": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "2008168391": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "2013667959": [
+            "Kobold",
+            "Blackguard"
+          ],
+          "2015970560": [
+            "Kobold",
+            "Necromancer"
+          ],
+          "2016020657": [
+            "Gnome",
+            "Ranger"
+          ],
+          "2016260606": [
+            "Human",
+            "Necromancer"
+          ],
+          "2017526355": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "2020937713": [
+            "Human",
+            "Mage"
+          ],
+          "2023405006": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "2028012267": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "2028326516": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "2031711341": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "2031879980": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "2041905110": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "2042067623": [
+            "Elf",
+            "Druid"
+          ],
+          "2042594314": [
+            "Kobold",
+            "Druid"
+          ],
+          "2045819784": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "2048681061": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "2051213357": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "2054345041": [
+            "Gnome",
+            "Paladin"
+          ],
+          "2054392492": [
+            "High-Elf",
+            "Ranger"
+          ],
+          "2054430475": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "205574252": [
+            "Elf",
+            "Druid"
+          ],
+          "2056901780": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "206471078": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "2067144253": [
+            "Elf",
+            "Blackguard"
+          ],
+          "2069585912": [
+            "Elf",
+            "Mage"
+          ],
+          "2072720691": [
+            "Hobbit",
+            "Mage"
+          ],
+          "2072924545": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "2074448177": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "2075495512": [
+            "Kobold",
+            "Ranger"
+          ],
+          "2079547128": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "2084214346": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "2090276175": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "2090868286": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "2096148305": [
+            "Dunadan",
+            "Druid"
+          ],
+          "2098273441": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "2104728485": [
+            "Gnome",
+            "Priest"
+          ],
+          "2104924695": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "2105747903": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "2108999293": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "2111512197": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "211327064": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "2115828654": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "2124344323": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "2125721852": [
+            "Dwarf",
+            "Priest"
+          ],
+          "2126804524": [
+            "Hobbit",
+            "Priest"
+          ],
+          "2127212580": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "2127761796": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "2131246330": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "2132402933": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "2133116148": [
+            "Hobbit",
+            "Priest"
+          ],
+          "213329629": [
+            "Dunadan",
+            "Druid"
+          ],
+          "2133349591": [
+            "Gnome",
+            "Paladin"
+          ],
+          "2133463787": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "2136659651": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "2137102264": [
+            "High-Elf",
+            "Priest"
+          ],
+          "2138463277": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "2139699375": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "215606335": [
+            "Dwarf",
+            "Mage"
+          ],
+          "227954654": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "229274722": [
+            "Hobbit",
+            "Priest"
+          ],
+          "232318946": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "235235322": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "24295895": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "247507319": [
+            "Gnome",
+            "Rogue"
+          ],
+          "24982351": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "24987318": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "251738583": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "252382288": [
+            "Elf",
+            "Druid"
+          ],
+          "252715819": [
+            "Gnome",
+            "Ranger"
+          ],
+          "254683596": [
+            "Elf",
+            "Druid"
+          ],
+          "257835843": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "258063704": [
+            "Gnome",
+            "Priest"
+          ],
+          "258339091": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "263687987": [
+            "High-Elf",
+            "Priest"
+          ],
+          "26859582": [
+            "High-Elf",
+            "Mage"
+          ],
+          "269815769": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "274124089": [
+            "Dunadan",
+            "Mage"
+          ],
+          "274581295": [
+            "Gnome",
+            "Warrior"
+          ],
+          "277495293": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "278202987": [
+            "Dwarf",
+            "Priest"
+          ],
+          "279677514": [
+            "Human",
+            "Blackguard"
+          ],
+          "280605534": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "280854382": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "282941939": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "289536216": [
+            "Elf",
+            "Priest"
+          ],
+          "291857115": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "292288166": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "295220465": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "297864292": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "299577590": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "300352207": [
+            "High-Elf",
+            "Druid"
+          ],
+          "303098313": [
+            "Gnome",
+            "Priest"
+          ],
+          "305635718": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "305717522": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "306358266": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "312290974": [
+            "Elf",
+            "Warrior"
+          ],
+          "312656640": [
+            "Dunadan",
+            "Druid"
+          ],
+          "31383533": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "314516764": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "314671548": [
+            "Dwarf",
+            "Mage"
+          ],
+          "318517961": [
+            "Gnome",
+            "Druid"
+          ],
+          "324839063": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "325697753": [
+            "Human",
+            "Paladin"
+          ],
+          "328073767": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "330938889": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "331035141": [
+            "Gnome",
+            "Rogue"
+          ],
+          "331498833": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "336778836": [
+            "Gnome",
+            "Mage"
+          ],
+          "336957858": [
+            "Gnome",
+            "Ranger"
+          ],
+          "337521898": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "337837153": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "338715060": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "343281011": [
+            "Kobold",
+            "Ranger"
+          ],
+          "358223083": [
+            "Kobold",
+            "Ranger"
+          ],
+          "360080812": [
+            "Gnome",
+            "Druid"
+          ],
+          "366362913": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "367626082": [
+            "Kobold",
+            "Rogue"
+          ],
+          "367780068": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "368842980": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "369106978": [
+            "Dwarf",
+            "Mage"
+          ],
+          "370079045": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "371580027": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "373138086": [
+            "High-Elf",
+            "Ranger"
+          ],
+          "373504190": [
+            "Human",
+            "Paladin"
+          ],
+          "381574272": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "38287409": [
+            "High-Elf",
+            "Druid"
+          ],
+          "382879135": [
+            "Elf",
+            "Rogue"
+          ],
+          "382970074": [
+            "Human",
+            "Druid"
+          ],
+          "385755960": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "387178549": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "387750842": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "3901942": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "396924026": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "398051682": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "399579284": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "403656222": [
+            "Elf",
+            "Blackguard"
+          ],
+          "408044035": [
+            "Kobold",
+            "Mage"
+          ],
+          "413256198": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "41507077": [
+            "High-Elf",
+            "Priest"
+          ],
+          "417319224": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "417667030": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "420241020": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "421460038": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "423238688": [
+            "Kobold",
+            "Druid"
+          ],
+          "424931057": [
+            "Dunadan",
+            "Priest"
+          ],
+          "434872301": [
+            "Human",
+            "Druid"
+          ],
+          "436290308": [
+            "Human",
+            "Rogue"
+          ],
+          "437021882": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "437356923": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "438415534": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "439420605": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "441918021": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "442080634": [
+            "Dunadan",
+            "Druid"
+          ],
+          "443370257": [
+            "Human",
+            "Blackguard"
+          ],
+          "44426195": [
+            "High-Elf",
+            "Druid"
+          ],
+          "444561891": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "449057869": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "44989531": [
+            "Dwarf",
+            "Druid"
+          ],
+          "453090705": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "459702991": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "460096745": [
+            "Elf",
+            "Warrior"
+          ],
+          "461144952": [
+            "Kobold",
+            "Blackguard"
+          ],
+          "461333610": [
+            "Dunadan",
+            "Mage"
+          ],
+          "463611627": [
+            "Kobold",
+            "Rogue"
+          ],
+          "465015860": [
+            "Kobold",
+            "Druid"
+          ],
+          "468655023": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "473090660": [
+            "Kobold",
+            "Druid"
+          ],
+          "476067800": [
+            "Hobbit",
+            "Mage"
+          ],
+          "476563962": [
+            "Kobold",
+            "Mage"
+          ],
+          "479395818": [
+            "Elf",
+            "Paladin"
+          ],
+          "48241917": [
+            "Gnome",
+            "Ranger"
+          ],
+          "483018998": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "483251308": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "485575873": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "488494746": [
+            "Elf",
+            "Blackguard"
+          ],
+          "489333104": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "49011627": [
+            "Hobbit",
+            "Druid"
+          ],
+          "493431325": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "495289913": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "500109716": [
+            "Elf",
+            "Priest"
+          ],
+          "50254665": [
+            "Hobbit",
+            "Priest"
+          ],
+          "506333685": [
+            "Elf",
+            "Paladin"
+          ],
+          "508536744": [
+            "Kobold",
+            "Warrior"
+          ],
+          "508932410": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "509275828": [
+            "Dwarf",
+            "Priest"
+          ],
+          "510053898": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "512957630": [
+            "Dwarf",
+            "Mage"
+          ],
+          "51424091": [
+            "Dwarf",
+            "Priest"
+          ],
+          "515667812": [
+            "Dunadan",
+            "Mage"
+          ],
+          "516366214": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "516825526": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "523451220": [
+            "Elf",
+            "Necromancer"
+          ],
+          "533351466": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "534670932": [
+            "Kobold",
+            "Warrior"
+          ],
+          "537771314": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "538062765": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "540272748": [
+            "Elf",
+            "Rogue"
+          ],
+          "540349066": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "543017110": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "544173272": [
+            "Human",
+            "Blackguard"
+          ],
+          "545255681": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "545680401": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "545829148": [
+            "Dwarf",
+            "Rogue"
+          ],
+          "546335180": [
+            "Elf",
+            "Warrior"
+          ],
+          "547130177": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "548296701": [
+            "Hobbit",
+            "Mage"
+          ],
+          "549276530": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "549636577": [
+            "Kobold",
+            "Necromancer"
+          ],
+          "552018435": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "552188726": [
+            "Kobold",
+            "Necromancer"
+          ],
+          "554114469": [
+            "Elf",
+            "Ranger"
+          ],
+          "555837936": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "556774294": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "557188671": [
+            "Elf",
+            "Warrior"
+          ],
+          "558196609": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "55859652": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "559258042": [
+            "Elf",
+            "Mage"
+          ],
+          "560269874": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "564172173": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "566565635": [
+            "Human",
+            "Priest"
+          ],
+          "566907324": [
+            "Human",
+            "Mage"
+          ],
+          "572386952": [
+            "Human",
+            "Druid"
+          ],
+          "577739659": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "579416533": [
+            "Hobbit",
+            "Druid"
+          ],
+          "580614130": [
+            "Kobold",
+            "Paladin"
+          ],
+          "581324544": [
+            "Kobold",
+            "Paladin"
+          ],
+          "584410815": [
+            "Kobold",
+            "Rogue"
+          ],
+          "589552307": [
+            "Human",
+            "Warrior"
+          ],
+          "591333485": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "591403254": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "591983418": [
+            "Kobold",
+            "Warrior"
+          ],
+          "592257890": [
+            "Elf",
+            "Necromancer"
+          ],
+          "594928554": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "594952458": [
+            "Human",
+            "Necromancer"
+          ],
+          "595474041": [
+            "Human",
+            "Priest"
+          ],
+          "600424402": [
+            "Elf",
+            "Mage"
+          ],
+          "600939196": [
+            "Dunadan",
+            "Blackguard"
+          ],
+          "601579761": [
+            "Kobold",
+            "Paladin"
+          ],
+          "6027914": [
+            "Kobold",
+            "Warrior"
+          ],
+          "606204044": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "60782646": [
+            "Gnome",
+            "Rogue"
+          ],
+          "608625199": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "611043662": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "61218000": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "617865343": [
+            "High-Elf",
+            "Ranger"
+          ],
+          "617917346": [
+            "Kobold",
+            "Blackguard"
+          ],
+          "618782801": [
+            "Kobold",
+            "Druid"
+          ],
+          "621923673": [
+            "Half-Orc",
+            "Mage"
+          ],
+          "623424164": [
+            "Dunadan",
+            "Druid"
+          ],
+          "625468814": [
+            "Human",
+            "Paladin"
+          ],
+          "625693510": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "628114811": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "631850973": [
+            "Elf",
+            "Necromancer"
+          ],
+          "633826483": [
+            "Dwarf",
+            "Priest"
+          ],
+          "639361505": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "644889334": [
+            "Kobold",
+            "Druid"
+          ],
+          "645086541": [
+            "Half-Troll",
+            "Warrior"
+          ],
+          "645208177": [
+            "Dunadan",
+            "Paladin"
+          ],
+          "646527086": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "64813137": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "64874524": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "649459063": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "650042899": [
+            "Elf",
+            "Blackguard"
+          ],
+          "657139148": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "658485540": [
+            "Elf",
+            "Rogue"
+          ],
+          "662456967": [
+            "Human",
+            "Ranger"
+          ],
+          "669011796": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "669551069": [
+            "Dunadan",
+            "Priest"
+          ],
+          "670656376": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "672041932": [
+            "Human",
+            "Blackguard"
+          ],
+          "674591704": [
+            "Half-Orc",
+            "Druid"
+          ],
+          "678729674": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "679838927": [
+            "Human",
+            "Mage"
+          ],
+          "680398670": [
+            "Elf",
+            "Paladin"
+          ],
+          "681766814": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "682747635": [
+            "Kobold",
+            "Blackguard"
+          ],
+          "683037062": [
+            "High-Elf",
+            "Druid"
+          ],
+          "684024453": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "686818939": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "687819134": [
+            "Kobold",
+            "Necromancer"
+          ],
+          "687971107": [
+            "Half-Orc",
+            "Necromancer"
+          ],
+          "688038640": [
+            "Kobold",
+            "Priest"
+          ],
+          "693694354": [
+            "Kobold",
+            "Ranger"
+          ],
+          "695153500": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "696586416": [
+            "Hobbit",
+            "Priest"
+          ],
+          "701191150": [
+            "Elf",
+            "Paladin"
+          ],
+          "70182527": [
+            "Human",
+            "Ranger"
+          ],
+          "702594756": [
+            "Kobold",
+            "Rogue"
+          ],
+          "703524400": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "703812250": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "709540002": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "70999782": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "710327538": [
+            "High-Elf",
+            "Ranger"
+          ],
+          "717096928": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "718847240": [
+            "Dwarf",
+            "Necromancer"
+          ],
+          "71958246": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "729869554": [
+            "Kobold",
+            "Warrior"
+          ],
+          "731787324": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "733866599": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "734651040": [
+            "Hobbit",
+            "Warrior"
+          ],
+          "738291009": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "739470394": [
+            "Half-Troll",
+            "Rogue"
+          ],
+          "743163601": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "743548902": [
+            "Dwarf",
+            "Druid"
+          ],
+          "744872860": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "745189393": [
+            "Hobbit",
+            "Paladin"
+          ],
+          "747241334": [
+            "Dunadan",
+            "Priest"
+          ],
+          "751447575": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "752454161": [
+            "Human",
+            "Rogue"
+          ],
+          "766260604": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "767143416": [
+            "Human",
+            "Ranger"
+          ],
+          "770015914": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "77301665": [
+            "High-Elf",
+            "Ranger"
+          ],
+          "776346251": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "783923353": [
+            "Human",
+            "Rogue"
+          ],
+          "78796137": [
+            "Elf",
+            "Blackguard"
+          ],
+          "788971102": [
+            "Hobbit",
+            "Necromancer"
+          ],
+          "789693885": [
+            "Elf",
+            "Priest"
+          ],
+          "79101813": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "794028721": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "794126188": [
+            "Dwarf",
+            "Druid"
+          ],
+          "794392432": [
+            "Elf",
+            "Paladin"
+          ],
+          "794716634": [
+            "Elf",
+            "Mage"
+          ],
+          "795890418": [
+            "High-Elf",
+            "Blackguard"
+          ],
+          "796023677": [
+            "Elf",
+            "Ranger"
+          ],
+          "798037422": [
+            "Gnome",
+            "Blackguard"
+          ],
+          "800142983": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "800416274": [
+            "Hobbit",
+            "Mage"
+          ],
+          "804173111": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "804562475": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "805789797": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "808846077": [
+            "Human",
+            "Warrior"
+          ],
+          "809782798": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "810027385": [
+            "Human",
+            "Rogue"
+          ],
+          "810245796": [
+            "Gnome",
+            "Rogue"
+          ],
+          "811655494": [
+            "Hobbit",
+            "Rogue"
+          ],
+          "812577349": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "813136683": [
+            "Human",
+            "Paladin"
+          ],
+          "816824053": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "821604927": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "822694207": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "822805601": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "824045720": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "824180472": [
+            "High-Elf",
+            "Rogue"
+          ],
+          "82444537": [
+            "Human",
+            "Warrior"
+          ],
+          "825259278": [
+            "Dunadan",
+            "Mage"
+          ],
+          "827795403": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "831704639": [
+            "High-Elf",
+            "Priest"
+          ],
+          "83189782": [
+            "Dunadan",
+            "Necromancer"
+          ],
+          "832064062": [
+            "Elf",
+            "Rogue"
+          ],
+          "832652844": [
+            "Gnome",
+            "Ranger"
+          ],
+          "838204632": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "843884188": [
+            "Half-Orc",
+            "Ranger"
+          ],
+          "844544054": [
+            "Half-Troll",
+            "Druid"
+          ],
+          "845723538": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "84787245": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "84808455": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "849040585": [
+            "Human",
+            "Druid"
+          ],
+          "851115918": [
+            "Dunadan",
+            "Warrior"
+          ],
+          "853496582": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "858033727": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "858237674": [
+            "Half-Troll",
+            "Blackguard"
+          ],
+          "861308098": [
+            "Kobold",
+            "Rogue"
+          ],
+          "862403556": [
+            "Kobold",
+            "Ranger"
+          ],
+          "864260206": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "866425066": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "870192068": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "872104300": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "874662376": [
+            "Kobold",
+            "Mage"
+          ],
+          "874993142": [
+            "Kobold",
+            "Rogue"
+          ],
+          "877078539": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "883661776": [
+            "Dunadan",
+            "Ranger"
+          ],
+          "884887081": [
+            "Half-Troll",
+            "Mage"
+          ],
+          "886832451": [
+            "Half-Orc",
+            "Warrior"
+          ],
+          "888577157": [
+            "Human",
+            "Blackguard"
+          ],
+          "892431961": [
+            "High-Elf",
+            "Necromancer"
+          ],
+          "893398313": [
+            "Elf",
+            "Necromancer"
+          ],
+          "894276459": [
+            "High-Elf",
+            "Paladin"
+          ],
+          "894913876": [
+            "Dwarf",
+            "Warrior"
+          ],
+          "895502103": [
+            "Dunadan",
+            "Mage"
+          ],
+          "900372619": [
+            "Half-Orc",
+            "Blackguard"
+          ],
+          "901430831": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "901775266": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "904970668": [
+            "Elf",
+            "Rogue"
+          ],
+          "905995292": [
+            "Kobold",
+            "Rogue"
+          ],
+          "910799430": [
+            "Dwarf",
+            "Ranger"
+          ],
+          "92314864": [
+            "Half-Troll",
+            "Paladin"
+          ],
+          "923903455": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "926161511": [
+            "Elf",
+            "Ranger"
+          ],
+          "926340705": [
+            "Gnome",
+            "Warrior"
+          ],
+          "926385170": [
+            "Gnome",
+            "Necromancer"
+          ],
+          "927359894": [
+            "Human",
+            "Warrior"
+          ],
+          "928644028": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "930457481": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "936312379": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "936325802": [
+            "Dunadan",
+            "Rogue"
+          ],
+          "941966166": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "943968971": [
+            "Hobbit",
+            "Mage"
+          ],
+          "944975879": [
+            "Hobbit",
+            "Druid"
+          ],
+          "945207160": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "946067755": [
+            "Kobold",
+            "Paladin"
+          ],
+          "948577369": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "948994973": [
+            "Dwarf",
+            "Blackguard"
+          ],
+          "952219167": [
+            "Dwarf",
+            "Paladin"
+          ],
+          "954240668": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "954315367": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "954814764": [
+            "High-Elf",
+            "Mage"
+          ],
+          "96032544": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "965733666": [
+            "Half-Orc",
+            "Rogue"
+          ],
+          "966427527": [
+            "Gnome",
+            "Mage"
+          ],
+          "969855854": [
+            "High-Elf",
+            "Warrior"
+          ],
+          "973802653": [
+            "Human",
+            "Ranger"
+          ],
+          "974069559": [
+            "Half-Troll",
+            "Necromancer"
+          ],
+          "975430413": [
+            "Human",
+            "Rogue"
+          ],
+          "979894644": [
+            "High-Elf",
+            "Druid"
+          ],
+          "981668418": [
+            "Dwarf",
+            "Druid"
+          ],
+          "982299383": [
+            "Hobbit",
+            "Blackguard"
+          ],
+          "98620555": [
+            "Half-Orc",
+            "Paladin"
+          ],
+          "989110787": [
+            "Hobbit",
+            "Ranger"
+          ],
+          "992091022": [
+            "Half-Troll",
+            "Ranger"
+          ],
+          "994301665": [
+            "Kobold",
+            "Mage"
+          ],
+          "99845600": [
+            "Human",
+            "Ranger"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 100000,
+        "description": "The second 900 starts (901-1800) of the fresh classes-1800-b block (100 per class, same class and race assignment as classes-1800) at the 100,000-turn cap: seeds no track-p status run has played (the first 900 are classes-1800-b-900). The release confirmation block for the exact main head c54682c7 (borg-zoo#756).",
+        "role": "confirmation",
+        "saves": false,
+        "seeds": [
+          1720728179,
+          1211900911,
+          776346251,
+          1610883009,
+          2048681061,
+          324839063,
+          305635718,
+          483018998,
+          1263059874,
+          460096745,
+          1954249569,
+          252382288,
+          1871309485,
+          1150707789,
+          1641897451,
+          1348126269,
+          796023677,
+          2067144253,
+          734651040,
+          800416274,
+          1383011618,
+          1242209657,
+          1590919451,
+          495289913,
+          493431325,
+          1516819548,
+          1022664707,
+          1750916017,
+          1808369119,
+          1711813321,
+          1856689205,
+          1150962136,
+          1810349826,
+          1250691128,
+          195135142,
+          794028721,
+          453090705,
+          512957630,
+          1542597541,
+          1581050126,
+          1445761753,
+          952219167,
+          1706614380,
+          168544356,
+          330938889,
+          1969537575,
+          1317541993,
+          1918996003,
+          1101697992,
+          687971107,
+          291857115,
+          1382953359,
+          1195224869,
+          1794790940,
+          1082510447,
+          884887081,
+          844544054,
+          516366214,
+          974069559,
+          1728892281,
+          547130177,
+          1768611470,
+          858237674,
+          232318946,
+          1701064073,
+          1033180565,
+          1016711124,
+          83189782,
+          1579596342,
+          1603237607,
+          883661776,
+          1238047878,
+          280854382,
+          26859582,
+          44426195,
+          1325373373,
+          108148863,
+          1936327621,
+          824180472,
+          1701561070,
+          1689362538,
+          1135121723,
+          1806245857,
+          618782801,
+          1939450298,
+          687819134,
+          1397422566,
+          367626082,
+          1279165744,
+          1223365607,
+          1442259981,
+          1156126810,
+          1010259608,
+          595474041,
+          1591186509,
+          1040914175,
+          810027385,
+          99845600,
+          544173272,
+          1371968653,
+          337521898,
+          3901942,
+          1689238410,
+          805789797,
+          1655193857,
+          1796488259,
+          608625199,
+          1774704045,
+          1661549184,
+          1394027517,
+          1254893248,
+          1283598774,
+          1164608306,
+          1384712754,
+          832064062,
+          926161511,
+          1747158852,
+          1987704522,
+          548296701,
+          1514683553,
+          696586416,
+          1161859855,
+          733866599,
+          811655494,
+          989110787,
+          1570362980,
+          1920167945,
+          1061641042,
+          360080812,
+          258063704,
+          120095920,
+          122988995,
+          1480802338,
+          832652844,
+          1086064860,
+          1973082656,
+          1723335135,
+          981668418,
+          2125721852,
+          2098273441,
+          864260206,
+          1823724730,
+          1216438547,
+          591403254,
+          1578306420,
+          621923673,
+          674591704,
+          2079547128,
+          1173018570,
+          98620555,
+          2105747903,
+          1432761578,
+          1010936104,
+          645086541,
+          1565805341,
+          2072924545,
+          872104300,
+          516825526,
+          657139148,
+          280605534,
+          371580027,
+          1362433572,
+          1850512604,
+          1396330385,
+          312656640,
+          1612585218,
+          1544852775,
+          1253578239,
+          1511710646,
+          123533198,
+          1033792876,
+          1985750655,
+          954814764,
+          1055246598,
+          2137102264,
+          681766814,
+          543017110,
+          1653793447,
+          373138086,
+          387178549,
+          729869554,
+          1566972269,
+          2042594314,
+          1556215310,
+          1303140304,
+          1489390310,
+          584410815,
+          18046447,
+          2013667959,
+          1791541691,
+          1150668985,
+          1033449192,
+          1141162517,
+          2016260606,
+          813136683,
+          975430413,
+          767143416,
+          1982882223,
+          79101813,
+          1001079490,
+          1038582,
+          560269874,
+          295220465,
+          1787981940,
+          923903455,
+          1886796135,
+          1862035987,
+          312290974,
+          1422549376,
+          1096385291,
+          161940965,
+          523451220,
+          105299986,
+          1869229716,
+          1368249818,
+          650042899,
+          1608503485,
+          1522608786,
+          166388155,
+          50254665,
+          788971102,
+          2124344323,
+          1546216601,
+          1812412584,
+          1088640123,
+          1862214557,
+          966427527,
+          1354389580,
+          1991185818,
+          926385170,
+          1202324636,
+          1631271300,
+          48241917,
+          1260146135,
+          2136659651,
+          1666900187,
+          1359460628,
+          1202213828,
+          1276262072,
+          577739659,
+          1831337738,
+          1180846035,
+          948994973,
+          449057869,
+          1333434033,
+          1232181414,
+          804173111,
+          646527086,
+          468655023,
+          19466098,
+          2127212580,
+          1837070403,
+          398051682,
+          1339636800,
+          611043662,
+          84787245,
+          1064291521,
+          92314864,
+          739470394,
+          2001591134,
+          1075824917,
+          1328651646,
+          274124089,
+          623424164,
+          424931057,
+          1066134640,
+          1722404188,
+          766260604,
+          438415534,
+          600939196,
+          485575873,
+          1181218435,
+          38287409,
+          1175377594,
+          1611244199,
+          1498087044,
+          1904943626,
+          710327538,
+          1861580233,
+          591983418,
+          1608856571,
+          1433155909,
+          688038640,
+          14539461,
+          1134795353,
+          1692811081,
+          343281011,
+          461144952,
+          808846077,
+          1631988624,
+          572386952,
+          1443198416,
+          594952458,
+          325697753,
+          1133492796,
+          1924476814,
+          888577157,
+          2127761796,
+          1267364895,
+          297864292,
+          1505847450,
+          945207160,
+          437021882,
+          827795403,
+          669011796,
+          1319651710,
+          1078237633,
+          794716634,
+          205574252,
+          500109716,
+          592257890,
+          506333685,
+          1865895662,
+          1721749134,
+          78796137,
+          1722866441,
+          1733775190,
+          1723460676,
+          2126804524,
+          1031168396,
+          1581318542,
+          1562247591,
+          2028326516,
+          96032544,
+          1338157164,
+          1406363886,
+          318517961,
+          303098313,
+          877078539,
+          1158280360,
+          810245796,
+          252715819,
+          11416035,
+          385755960,
+          1987195964,
+          743548902,
+          1178665734,
+          366362913,
+          670656376,
+          1676828619,
+          870192068,
+          2133463787,
+          1002897427,
+          299577590,
+          396924026,
+          1028686756,
+          1625381930,
+          1399818582,
+          809782798,
+          1919511273,
+          1778517404,
+          2002716051,
+          538062765,
+          368842980,
+          1902268183,
+          459702991,
+          1964930283,
+          186303548,
+          901430831,
+          1256015074,
+          1520682353,
+          1178772142,
+          213329629,
+          1167803026,
+          156030417,
+          124964036,
+          292288166,
+          2023405006,
+          1643123420,
+          738291009,
+          1593466856,
+          1740871779,
+          831704639,
+          821604927,
+          113756689,
+          1162431011,
+          77301665,
+          1960410418,
+          1049245392,
+          874662376,
+          644889334,
+          1838709505,
+          552188726,
+          580614130,
+          905995292,
+          358223083,
+          1702034201,
+          1256520584,
+          1633174591,
+          1334170293,
+          1947939492,
+          1840355187,
+          1330553412,
+          1381787612,
+          1767712570,
+          672041932,
+          251738583,
+          71958246,
+          1099413981,
+          399579284,
+          1042914298,
+          545255681,
+          941966166,
+          2090868286,
+          2108999293,
+          1830640437,
+          176380084,
+          2042067623,
+          1463499359,
+          1066760088,
+          479395818,
+          540272748,
+          554114469,
+          488494746,
+          1129784240,
+          1934827845,
+          1219576897,
+          2133116148,
+          703812250,
+          306358266,
+          510053898,
+          1733515616,
+          1200812082,
+          1879380572,
+          1038818190,
+          1688643823,
+          1845814339,
+          2090276175,
+          2054345041,
+          1974114484,
+          336957858,
+          61218000,
+          305717522,
+          215606335,
+          144929624,
+          633826483,
+          1466591002,
+          743163601,
+          1914763252,
+          625693510,
+          901775266,
+          886832451,
+          1657315337,
+          1990461170,
+          1867519949,
+          1892154555,
+          838204632,
+          965733666,
+          1349550168,
+          900372619,
+          1140631775,
+          186489373,
+          1354010556,
+          1261072133,
+          1701610217,
+          822805601,
+          709540002,
+          992091022,
+          24982351,
+          851115918,
+          825259278,
+          1588325287,
+          1357454920,
+          139593295,
+          556774294,
+          936325802,
+          717096928,
+          1505630661,
+          1930879893,
+          189583096,
+          300352207,
+          1056989510,
+          684024453,
+          2074448177,
+          421460038,
+          2054392492,
+          370079045,
+          508536744,
+          994301665,
+          1529880843,
+          1359520034,
+          1318150739,
+          1780103152,
+          1762698341,
+          862403556,
+          1579321526,
+          589552307,
+          2020937713,
+          1675320549,
+          184403050,
+          1469069855,
+          148470249,
+          752454161,
+          1859278104,
+          443370257,
+          174274032,
+          1844190421,
+          1088615116,
+          558196609,
+          338715060,
+          2031711341,
+          1527819743,
+          277495293,
+          2131246330,
+          1742394457,
+          559258042,
+          156091991,
+          789693885,
+          893398313,
+          701191150,
+          382879135,
+          1755243518,
+          403656222,
+          695153500,
+          162752946,
+          944975879,
+          1720259443,
+          1579372246,
+          1926617358,
+          258339091,
+          1003524466,
+          1418149594,
+          12663178,
+          336778836,
+          1419143792,
+          123860213,
+          337837153,
+          1026736064,
+          60782646,
+          1472387900,
+          1148287293,
+          731787324,
+          140156080,
+          44989531,
+          278202987,
+          143637545,
+          1119140850,
+          1613157620,
+          1582275723,
+          853496582,
+          1677822819,
+          1364489137,
+          206471078,
+          1089865041,
+          628114811,
+          564172173,
+          1794892635,
+          235235322,
+          1575206563,
+          1143839788,
+          108503363,
+          2115828654,
+          1172236289,
+          1840258389,
+          420241020,
+          1601705793,
+          1855723689,
+          2139699375,
+          1439031265,
+          461333610,
+          191295128,
+          1559829314,
+          552018435,
+          1795739358,
+          703524400,
+          1470461647,
+          1086454921,
+          1026825664,
+          1827902092,
+          979894644,
+          1986610931,
+          892431961,
+          1554279988,
+          1923644723,
+          617865343,
+          1359901866,
+          6027914,
+          476563962,
+          473090660,
+          1289623916,
+          549636577,
+          946067755,
+          463611627,
+          2075495512,
+          617917346,
+          82444537,
+          566907324,
+          1067262757,
+          1450976768,
+          1046062898,
+          625468814,
+          436290308,
+          195577983,
+          1209010174,
+          439420605,
+          1682675953,
+          866425066,
+          1200347626,
+          24987318,
+          367780068,
+          770015914,
+          1027731826,
+          1488916289,
+          1901536844,
+          2069585912,
+          254683596,
+          1343094539,
+          631850973,
+          1026867398,
+          904970668,
+          1000276985,
+          1444825310,
+          64813137,
+          943968971,
+          1865346681,
+          229274722,
+          314516764,
+          745189393,
+          489333104,
+          549276530,
+          982299383,
+          1995686697,
+          1858848888,
+          1100998621,
+          2104728485,
+          1036746738,
+          125751597,
+          1248189787,
+          158499230,
+          798037422,
+          686818939,
+          369106978,
+          19826806,
+          509275828,
+          1170719458,
+          282941939,
+          123147471,
+          910799430,
+          555837936,
+          1074475580,
+          1925654048,
+          1324727092,
+          141292840,
+          1397501367,
+          816824053,
+          540349066,
+          537771314,
+          2111512197,
+          591333485,
+          1911611703,
+          1437714233,
+          1579838553,
+          1900975401,
+          135220377,
+          167026650,
+          173694145,
+          1050633950,
+          2084214346,
+          1606535646,
+          442080634,
+          1191467820,
+          441918021,
+          1599901598,
+          649459063,
+          639361505,
+          55859652,
+          121481533,
+          1234381318,
+          683037062,
+          263687987,
+          1641529339,
+          894276459,
+          1563121118,
+          1797476319,
+          1698357236,
+          199913419,
+          1774003717,
+          465015860,
+          1387872565,
+          2015970560,
+          1579937274,
+          874993142,
+          1133413622,
+          1020954090,
+          1290679426,
+          1901861654,
+          849040585,
+          1799832606,
+          1567660469,
+          1118536818,
+          1244106735,
+          973802653,
+          1675316889,
+          1817416614,
+          930457481,
+          160093088,
+          125041520,
+          822694207,
+          1741188240,
+          744872860,
+          257835843,
+          954240668,
+          557188671,
+          600424402,
+          1549306391,
+          1292649905,
+          2001064467,
+          794392432,
+          165556059,
+          1826876464,
+          1753803729,
+          1265384643,
+          476067800,
+          579416533,
+          1652770292,
+          1042299747,
+          1015439563,
+          1291914616,
+          2132402933,
+          104591072,
+          274581295,
+          1709962362,
+          1116575297,
+          1328803522,
+          1461539016,
+          2133349591,
+          247507319,
+          1913964780,
+          1944217924,
+          146306300,
+          314671548,
+          1610969360,
+          51424091,
+          718847240,
+          1903002607,
+          2041905110,
+          185556548,
+          64874524,
+          2028012267,
+          184184817,
+          1910510980,
+          2056901780,
+          1726840172,
+          387750842,
+          200123237,
+          1358889627,
+          197806254,
+          1831990509,
+          269815769,
+          1365369554,
+          1022105021,
+          31383533,
+          812577349,
+          2045819784,
+          2017526355,
+          1544021603,
+          2003626000,
+          895502103,
+          1205967185,
+          669551069,
+          1682632394,
+          606204044,
+          1385133751,
+          533351466,
+          483251308,
+          969855854,
+          1952752390,
+          157255547,
+          1741104331,
+          2104924695,
+          1768558482,
+          1924215065,
+          1553145579,
+          1804891537,
+          534670932,
+          1265840587,
+          423238688,
+          163766984,
+          1544486395,
+          581324544,
+          702594756,
+          693694354,
+          682747635,
+          1958246283,
+          1769025050,
+          434872301,
+          566565635,
+          1074369736,
+          1696410943,
+          783923353,
+          662456967,
+          279677514,
+          417319224,
+          444561891,
+          858033727,
+          331498833,
+          804562475,
+          1224584531,
+          845723538,
+          1425811083,
+          1235589551,
+          546335180,
+          1914478230,
+          1789499635,
+          289536216,
+          1160844786,
+          680398670,
+          658485540,
+          1538470046,
+          1656749929,
+          1755324783,
+          2072720691,
+          49011627,
+          1762732521,
+          417667030,
+          211327064,
+          1840832686,
+          678729674,
+          1354543488,
+          926340705,
+          1015497031,
+          1708053750,
+          1606532087,
+          227954654,
+          1172420364,
+          331035141,
+          2016020657,
+          2031879980,
+          894913876,
+          1871312122,
+          794126188,
+          1733251635,
+          508932410,
+          24295895,
+          545829148,
+          1198994146,
+          936312379,
+          1519637008,
+          1339847186,
+          2054430475,
+          1051383421,
+          413256198,
+          1361109760,
+          381574272,
+          843884188,
+          1070301880,
+          1881158892,
+          2138463277,
+          1043696317,
+          800142983,
+          1926699365,
+          1941323644,
+          1716920133,
+          751447575,
+          1496736219,
+          1668651268,
+          515667812,
+          2096148305,
+          747241334,
+          824045720,
+          645208177,
+          70999782,
+          328073767,
+          1191470917,
+          545680401,
+          1083829234,
+          1142055294,
+          41507077,
+          2051213357,
+          1463873200,
+          2008168391,
+          198381678,
+          795890418,
+          1423735179,
+          408044035,
+          1710702227,
+          196447411,
+          1691307604,
+          601579761,
+          861308098,
+          1665667485,
+          1241593738,
+          927359894,
+          679838927,
+          382970074,
+          1353230862,
+          1886433155,
+          373504190,
+          1884861455,
+          70182527,
+          1375463144,
+          84808455,
+          1051963417,
+          1466281456,
+          954315367,
+          948577369,
+          103987289,
+          594928554,
+          437356923,
+          928644028
+        ],
+        "stall_seconds": 90,
+        "subset": {
+          "range": [
+            900,
+            1800
+          ],
+          "suite": "classes-1800-b"
+        },
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-06 15:15 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-main-25725c28",
+    "control_profile": "pborg-flight-1770-ship",
+    "definition": "definitions/pborg-breeder-flight-1770-b900.yaml",
+    "description": "On the 900 fresh starts of classes-1800-b (starts 901-1800) at 100,000 turns, on Parametrized-Borg main 25725c28 (breeder hunt, corridor stand, unarmed flight, sleeping monsters not skipped, Priest oil 12/15, all shipped), what are the deaths, causes, CL5 and depth, and how do they compare start by start with run 47597619282 (main c54682c7)? Generated from definitions/pborg-breeder-flight-1770-b900.yaml: 1 arms on 4.2.6-reborn-rust-main-25725c28, suite classes-1800-b-rest-900.",
+    "issue": 1010,
+    "name": "pborg-breeder-flight-1770-b900",
+    "owner_authorization": "2026-12-06, owner: \"Dispatch them, but also main\", answered for T1, T2 and T4 (Parametrized-Borg#1770, borg-zoo#1010), before the pilots' gates were read. No control rerun: the existing 496cb436 runs are the control.",
+    "prespecified": "Fixed 2026-12-06 before any result of this run. Suite classes-1800-b-rest-900 in the normal world at an exact 100000-turn cap, the shipped settings of main 25725c28, zero profile overrides; one binary. Verify the pin, assigned births, exact cap and cell coverage; no configuration or harness errors; every stall and timeout reported start by start with its reason. Report deaths and causes, CL5 by the cap, alive at the cap with CL5, deepest depth, median final CL and depth per class; paired start by start with the control (run 47597619282 (main c54682c7)): identical, rescued, newly killed, both dead; any start alive at the control and dead here is listed. Flags, not ship-blocks (the owner decides): CL5 by the cap more than 3 percentage points below the control; leaving DL1 at 500k more than 5 points below the control. The known deaths (Priest 161940965 block B 100k; Necromancer 1595974567 block A 500k) are reported alive or dead. Starts where the unarmed flight fired, the levels left and whether they later levelled, from the retained notes. Descriptive (RULES 14); no improvement is claimed from 0 or 1 deaths in 900. The pilots' gates (borg-zoo#1010) were not yet read when this was dispatched.",
+    "profiles": [
+      "pborg-flight-1770-ship"
+    ],
+    "question": "On the 900 fresh starts of classes-1800-b (starts 901-1800) at 100,000 turns, on Parametrized-Borg main 25725c28 (breeder hunt, corridor stand, unarmed flight, sleeping monsters not skipped, Priest oil 12/15, all shipped), what are the deaths, causes, CL5 and depth, and how do they compare start by start with run 47597619282 (main c54682c7)?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-main-25725c28"
+    ],
+    "suites": [
+      "classes-1800-b-rest-900"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47663994275-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47663994275",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "e76e8a3d84f77904a038ef8acfb217394804a7e3"
+}
