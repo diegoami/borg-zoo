@@ -1,0 +1,29 @@
+# borg-zoo#756: the 500k-turn tier of the track-p head 496cb436: the 900 starts of the release block (classes-1800 starts 901-1800,
+# the deepest slice) at a 500,000-turn cap. Owner, 2026-12-06: "Nvm let us do 500k". Dispatched once the 500k pilot's gate is read.
+# 24 shards: a 500k game costs several minutes of wall, as in the 608b670a study.
+# Write the catalogue entries with: python3 -m zoo define definitions/reborn-p8-496cb436-500k-full.yaml
+name: reborn-p8-496cb436-500k-full
+issue: 756
+question: >-
+  On the classes-1800 starts 901-1800 (100 per class) at a 500,000-turn cap, what are the track-p head 496cb436's deaths, causes,
+  CL5 and depth, and how do they compare with the same starts at the 100k cap (run 47590638138)?
+suite: classes-1800-full-500k
+specimens:
+- 4.2.6-reborn-rust-trackp-496cb436
+profiles: [reborn-p8-release-gate-pilot-shipped]
+owner_authorization: >-
+  2026-12-06, owner: "Nvm let us do 500k" (in place of a further 100k run, after the head's 100k full tier read 0 deaths in 900).
+  Single build: main is dropped as obsolete (owner, 2026-12-04). The tier follows the 500k pilot's gate (RULES 14/16).
+extra:
+  retain_evidence: true
+  shards_by_specimen: {'4.2.6-reborn-rust-trackp-496cb436': 24}
+prespecified: >-
+  Fixed 2026-12-06 before any result. The starts 901-1800 of classes-1800 (100 per class) in the normal world at an exact 500,000-turn
+  cap, the head's shipped settings, zero profile overrides, GCC right-to-left argument evaluation; one binary. Verify source and engine
+  pins (496cb43667059b2121fbc9d632d5d12dcdd043b6), assigned births, exact cap, cell coverage and the head's shipped settings (as the
+  pilot); no configuration or harness errors; every stall and timeout reported start by start with its reason (RULES 6). Report deaths
+  and causes (poison deaths apart), CL5 by 500,000 turns (RULES 22 at the new cutoff), alive at the cap with CL5, deepest depth, median
+  final CL and depth per class; paired against the same starts' outcomes at the 100k cap on the same build (run 47590638138, 900 alive)
+  where both exist: the deaths the longer cap adds and the games the longer cap lets leave DL1. Purchases of Neutralize Poison and
+  Detect Invisible per game and the turn of the first one, from the retained messages. The owner's target stays 0 deaths and all 900
+  alive at the cap. Not a confirmation: these starts were read for earlier builds. Descriptive (RULES 14).

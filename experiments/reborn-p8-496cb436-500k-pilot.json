@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-496cb436-500k-pilot",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-496cb436-500k-pilot.yaml",
+  "question": "How does the track-p head 496cb436 fare at 500,000 turns on the established longer-run pilot suite?",
+  "description": "How does the track-p head 496cb436 fare at 500,000 turns on the established longer-run pilot suite? Generated from definitions/reborn-p8-496cb436-500k-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-496cb436, suite classes-18-500k.",
+  "prespecified": "Play the 18 starts of classes-1800 (1 per class) in the normal world at exactly 500,000 engine turns with the head's shipped settings\nand zero profile overrides, GCC right-to-left argument evaluation. Verify all 18 records, the source and engine pins\n(496cb43667059b2121fbc9d632d5d12dcdd043b6), birth tuples, turn caps and the head's shipped settings (town_neutralize_curve_percent 200,\ntown_neutralize_curve_count 1, town_invisible_curve_percent 150, town_prepared_poison 0, town_prepared_invisible 0,\ncaution_walk_away_slow 1, caution_walk_away_slow_first 1). Require zero configuration or harness errors. Report deaths and causes,\nstalls and wall timeouts with their reasons, CL5 by 500,000 turns, alive at the cap, deepest depth and final CL by class, and the\nwall time of the longest cell (the tier's shard count follows it). This is the gate before reborn-p8-496cb436-500k-full.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-496cb436"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18-500k"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-496cb436",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-06, owner: \"Nvm let us do 500k\". Single build, as the earlier 500k studies of the head (main is obsolete, owner 2026-12-04). RULES 16: this pilot runs first; the 900-start tier reborn-p8-496cb436-500k-full is dispatched once its gate is read.",
+  "retain_evidence": true
+}

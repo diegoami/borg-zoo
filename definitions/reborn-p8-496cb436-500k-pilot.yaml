@@ -1,0 +1,22 @@
+# borg-zoo#756: the 500k-turn pilot of the track-p head 496cb436 (RULES 16), before its 900-start 500k tier. Owner, 2026-12-06:
+# "Nvm let us do 500k" (after the 100k full tier of the head, run 47590638138: 900/900 alive). Candidate-only, as the established
+# longer pilots (classes-18-500k: the 18 starts of classes-1800 at a 500,000-turn cap).
+# Write the catalogue entries with: python3 -m zoo define definitions/reborn-p8-496cb436-500k-pilot.yaml
+name: reborn-p8-496cb436-500k-pilot
+issue: 756
+question: How does the track-p head 496cb436 fare at 500,000 turns on the established longer-run pilot suite?
+suite: classes-18-500k
+specimens: [4.2.6-reborn-rust-trackp-496cb436]
+profiles: [reborn-p8-release-gate-pilot-shipped]
+owner_authorization: >-
+  2026-12-06, owner: "Nvm let us do 500k". Single build, as the earlier 500k studies of the head (main is obsolete, owner 2026-12-04).
+  RULES 16: this pilot runs first; the 900-start tier reborn-p8-496cb436-500k-full is dispatched once its gate is read.
+extra: {retain_evidence: true}
+prespecified: |
+  Play the 18 starts of classes-1800 (1 per class) in the normal world at exactly 500,000 engine turns with the head's shipped settings
+  and zero profile overrides, GCC right-to-left argument evaluation. Verify all 18 records, the source and engine pins
+  (496cb43667059b2121fbc9d632d5d12dcdd043b6), birth tuples, turn caps and the head's shipped settings (town_neutralize_curve_percent 200,
+  town_neutralize_curve_count 1, town_invisible_curve_percent 150, town_prepared_poison 0, town_prepared_invisible 0,
+  caution_walk_away_slow 1, caution_walk_away_slow_first 1). Require zero configuration or harness errors. Report deaths and causes,
+  stalls and wall timeouts with their reasons, CL5 by 500,000 turns, alive at the cap, deepest depth and final CL by class, and the
+  wall time of the longest cell (the tier's shard count follows it). This is the gate before reborn-p8-496cb436-500k-full.
