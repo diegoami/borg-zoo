@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "rs-m17-equivalence-pilot",
+  "issue": 1006,
+  "definition": "definitions/rs-m17-equivalence-pilot.yaml",
+  "question": "Does borg-rs 4.2.6-impact-v17 (Rust) play the same games as its own C Borg and as patched-borg-c 4.2.6-impact-v17, start by start?",
+  "description": "Pilot of exactly three arms on classes-18, all in one workflow run (RULES 16, 7), profile `normal` (all four mode settings pinned off) on every arm:\npatched-borg-c 4.2.6-impact-v17 (bbc-m17, e08c901e), borg-rs 4.2.6-impact-v17 as the Rust Borg (rs-m17, 44545ac5) and the same borg-rs tree\nas the C Borg under the borgh frontend (rs-m17-c). All three link Angband 57ec343de. borg-rs removed the munchkin and Lunal modes (borg-rs#60),\nso the one profile all three can run is the unrestricted/normal one with modes off; patched-borg-c v17 ships those modes off as well\n(borg_munchkin_start, borg_munchkin_by_class since I-003, borg_lunal_mode and borg_self_lunal all FALSE), so `normal` states what its default does.\nThe three shipped borg.txt files are not byte-equal (the Rust-only borg_town_* and buy-strategy keys, the removed-modes text, and the munchkin\nconditions in the value rules, which are no-ops with the modes off); the read lists them. Descriptive only (RULES 8): per start, whether rs-m17\nequals rs-m17-c exactly, and how bbc-m17 compares.",
+  "specimens": [
+    "4.2.6-bbc-m17",
+    "4.2.6-rs-m17",
+    "4.2.6-rs-m17-c"
+  ],
+  "profiles": [
+    "normal"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-bbc-m17",
+  "control_profile": "normal",
+  "owner_authorization": "2026-12-06: the owner asked the zoo session to verify that borg-rs 4.2.6-impact-v17 is equivalent to patched-borg-c 4.2.6-impact-v17, pilot first on classes-18; the next tier waits for the owner's call (RULES 14, 16).",
+  "retain_evidence": true
+}
