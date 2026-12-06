@@ -1,0 +1,24 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-breeder-flight-1770-ctl-ship-pilot",
+  "issue": 1010,
+  "definition": "definitions/pborg-breeder-flight-1770-ctl-ship-pilot.yaml",
+  "question": "On Parametrized-Borg main 25725c28 (breeder hunt, corridor stand, unarmed flight, sleeping monsters not skipped and the Priest oil staple 12 and knee 15, all shipped), against track-p 496cb436, how many of the 18 starts play differently at 100,000 and at 500,000 turns, and do deaths, CL5 and depth change?",
+  "description": "On Parametrized-Borg main 25725c28 (breeder hunt, corridor stand, unarmed flight, sleeping monsters not skipped and the Priest oil staple 12 and knee 15, all shipped), against track-p 496cb436, how many of the 18 starts play differently at 100,000 and at 500,000 turns, and do deaths, CL5 and depth change? Generated from definitions/pborg-breeder-flight-1770-ctl-ship-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-496cb436, 4.2.6-reborn-rust-main-25725c28, suite classes-18, classes-18-500k.",
+  "prespecified": "Pilot (RULES 14), fixed 2026-12-06 before any result. Two builds, no overrides: track-p 496cb436 (control) and main 25725c28 (tree identical to track-p 1a33c449). Suites classes-18 (100,000 turns) and classes-18-500k (500,000 turns), 18 starts each, paired by start.\nGate: one binary per specimen; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout.\nReport per suite: how many starts play differently (play hash), deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs, identical plays. Descriptive; no claim of improvement from 18 starts.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-496cb436",
+    "4.2.6-reborn-rust-main-25725c28"
+  ],
+  "profiles": [
+    "pborg-flight-1770-default"
+  ],
+  "suites": [
+    "classes-18",
+    "classes-18-500k"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-496cb436",
+  "control_profile": "pborg-flight-1770-default",
+  "owner_authorization": "2026-12-06, owner: \"Promote the main and dispatch the zoo with latest head\" (Parametrized-Borg#1770, borg-zoo#1010). RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+  "retain_evidence": true
+}

@@ -1,0 +1,27 @@
+# borg-zoo#1010, Parametrized-Borg#1770 (PR 1771, promoted by PR 1772): the earlier play (track-p 496cb436) against main 25725c28, no overrides.
+name: pborg-breeder-flight-1770-ctl-ship-pilot
+issue: 1010
+question: >-
+  On Parametrized-Borg main 25725c28 (breeder hunt, corridor stand, unarmed flight, sleeping monsters not skipped and the Priest oil staple 12 and knee 15, all shipped), against track-p 496cb436, how many of the 18 starts play differently at 100,000 and at 500,000 turns, and do deaths, CL5 and depth change?
+tier: pilot
+suites: [classes-18, classes-18-500k]
+specimens:
+  - 4.2.6-reborn-rust-trackp-496cb436
+  - name: 4.2.6-reborn-rust-main-25725c28
+    repository: diegoami/Parametrized-Borg
+    ref: 25725c28f27cbec86f8d9e206e4e10538a92c9ac
+    label: "Parametrized-Borg main 25725c28 (PR 1772 promoted track-p 1a33c449; PR 1771, #1770). Breeder hunt before pickup, sleeping monsters not skipped, corridor stand, unarmed flight, Priest oil staple 12 and knee 15, all shipped. Shipped borg-rs core."
+    loop_checks: true
+    scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+    worlds: {breeders-x8: 9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de}
+profile_prefix: pborg-flight-1770
+arms:
+  default: {}
+control_specimen: 4.2.6-reborn-rust-trackp-496cb436
+control_profile: pborg-flight-1770-default
+owner_authorization: '2026-12-06, owner: "Promote the main and dispatch the zoo with latest head" (Parametrized-Borg#1770, borg-zoo#1010). RULES 14: a pilot; larger tiers are the owner''s call after the gate is read.'
+extra: {retain_evidence: true}
+prespecified: |
+  Pilot (RULES 14), fixed 2026-12-06 before any result. Two builds, no overrides: track-p 496cb436 (control) and main 25725c28 (tree identical to track-p 1a33c449). Suites classes-18 (100,000 turns) and classes-18-500k (500,000 turns), 18 starts each, paired by start.
+  Gate: one binary per specimen; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout.
+  Report per suite: how many starts play differently (play hash), deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs, identical plays. Descriptive; no claim of improvement from 18 starts.
