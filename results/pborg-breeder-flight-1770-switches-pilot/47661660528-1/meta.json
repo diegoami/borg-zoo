@@ -1,0 +1,270 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "pborg-flight-1770-no_choke": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_choke.",
+        "settings": {
+          "borg_param_caution_breeder_choke": 0
+        },
+        "sha256": "6bc2000b778799843adb861bd642a84fa1e017baa8707a16e1132e38aa79e121"
+      },
+      "pborg-flight-1770-no_choke-x8": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_choke-x8.",
+        "settings": {
+          "borg_param_caution_breeder_choke": 0,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "ba8f3cfa7c89cab1b10011d33564a50f9de06cd7487712d1dd897127e4b69209"
+      },
+      "pborg-flight-1770-no_hunt": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_hunt.",
+        "settings": {
+          "borg_param_caution_breeder_hunt_before_take": 0
+        },
+        "sha256": "dc1e9682daa885f426466656ea031e7a9b0d51cb010b2bb1e8ccae3ba332af61"
+      },
+      "pborg-flight-1770-no_hunt-x8": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_hunt-x8.",
+        "settings": {
+          "borg_param_caution_breeder_hunt_before_take": 0,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "0354c8b975f90e39e0bc4df3a2f737f55e57e34b9b7091abc71531557b5ec99b"
+      },
+      "pborg-flight-1770-no_sleeper": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_sleeper.",
+        "settings": {
+          "borg_param_kill_flow_sleeping_close": 0
+        },
+        "sha256": "03be0a50984d8a992de5f44960cf189602ea071b50a648eedb286a639a1243f8"
+      },
+      "pborg-flight-1770-no_sleeper-x8": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_sleeper-x8.",
+        "settings": {
+          "borg_param_kill_flow_sleeping_close": 0,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "df856d059589833b43cd5deb0cb55d359eb97c548acf8b20aa3de509c2673384"
+      },
+      "pborg-flight-1770-no_unarmed": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_unarmed.",
+        "settings": {
+          "borg_param_caution_unarmed_leave": 0
+        },
+        "sha256": "833859a08fa78b7a0f2cce447309b28703cf70babb977ddcca75eab5d31e7d4b"
+      },
+      "pborg-flight-1770-no_unarmed-x8": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm no_unarmed-x8.",
+        "settings": {
+          "borg_param_caution_unarmed_leave": 0,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "5023931772fa54c2606124636cc952761db7153d31ef23f2520a11ee29497f78"
+      },
+      "pborg-flight-1770-off": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm off.",
+        "settings": {
+          "borg_param_caution_breeder_choke": 0,
+          "borg_param_caution_breeder_hunt_before_take": 0,
+          "borg_param_caution_unarmed_leave": 0,
+          "borg_param_kill_flow_sleeping_close": 0,
+          "borg_param_town_oil_flasks__priest": 10,
+          "borg_param_town_staple_oil__priest": 8
+        },
+        "sha256": "03db9f35bdb1e978201a243e0d8c70563a0001d6f30b3d6c29421c325d1f8dc0"
+      },
+      "pborg-flight-1770-off-x8": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm off-x8.",
+        "settings": {
+          "borg_param_caution_breeder_choke": 0,
+          "borg_param_caution_breeder_hunt_before_take": 0,
+          "borg_param_caution_unarmed_leave": 0,
+          "borg_param_kill_flow_sleeping_close": 0,
+          "borg_param_town_oil_flasks__priest": 10,
+          "borg_param_town_staple_oil__priest": 8,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "a7bc05fa095df58151b2aa524850add31b2aa8fdb69d3b452797ce1848e833eb"
+      },
+      "pborg-flight-1770-old_oil": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm old_oil.",
+        "settings": {
+          "borg_param_town_oil_flasks__priest": 10,
+          "borg_param_town_staple_oil__priest": 8
+        },
+        "sha256": "fab81174872cd33d6560fcd6d66eefdf046df83f8835dd70ca37d0fbbfa2b84c"
+      },
+      "pborg-flight-1770-old_oil-x8": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm old_oil-x8.",
+        "settings": {
+          "borg_param_town_oil_flasks__priest": 10,
+          "borg_param_town_staple_oil__priest": 8,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "c85eb33e27e9f23ec404ace2bda3b9a6e33109701a1383298b22d53164d8adf2"
+      },
+      "pborg-flight-1770-ship": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm ship.",
+        "settings": {},
+        "sha256": "24b489f6e5bc4727a7767f0fc33c8d2519ef42259f8571a6a27f461d4fc5d249"
+      },
+      "pborg-flight-1770-ship-x8": {
+        "description": "borg-zoo#1010 (pborg-breeder-flight-1770-switches-pilot.yaml): arm ship-x8.",
+        "settings": {
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "c2f82a935b7f9adf997455ec4cb0e6b66a62512280bbed10340533dea9c25b12"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-main-25725c28": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Parametrized-Borg main 25725c28 (PR 1772 promoted track-p 1a33c449; PR 1771, #1770). Breeder hunt before pickup, sleeping monsters not skipped, corridor stand, unarmed flight, Priest oil staple 12 and knee 15, all shipped. Shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "25725c28f27cbec86f8d9e206e4e10538a92c9ac",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
+        }
+      }
+    },
+    "suites": {
+      "classes-18": {
+        "birth": "assigned",
+        "cap": 100000,
+        "characters": {
+          "classes": [
+            "Warrior",
+            "Mage",
+            "Druid",
+            "Priest",
+            "Necromancer",
+            "Paladin",
+            "Rogue",
+            "Ranger",
+            "Blackguard"
+          ],
+          "races": [
+            "Human",
+            "Half-Elf",
+            "Elf",
+            "Hobbit",
+            "Gnome",
+            "Dwarf",
+            "Half-Orc",
+            "Half-Troll",
+            "Dunadan",
+            "High-Elf",
+            "Kobold"
+          ]
+        },
+        "description": "Every class twice: 18 fresh seeds, 100,000 engine turns, classes dealt and races cycled as in classes-1800. A smoke suite for assigned births.",
+        "role": "pilot",
+        "saves": false,
+        "seed_rule": {
+          "count": 18,
+          "generator": "sha256-v1"
+        },
+        "seeds": [
+          1085222502,
+          1548306106,
+          102023799,
+          1569794094,
+          300036923,
+          766958386,
+          1502695781,
+          226104090,
+          1472012981,
+          1019921749,
+          801785300,
+          934061548,
+          592068863,
+          1574344917,
+          661409606,
+          1381972077,
+          1739161339,
+          888896726
+        ],
+        "stall_seconds": 90,
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-06 14:55 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-main-25725c28",
+    "control_profile": "pborg-flight-1770-off",
+    "definition": "definitions/pborg-breeder-flight-1770-switches-pilot.yaml",
+    "description": "On Parametrized-Borg main 25725c28, in the normal world and in breeders-x8, what does each of the five shipped changes (sleeping monsters not skipped, breeder hunt before pickup, corridor stand, unarmed flight, Priest oil) do alone against all five at their earlier values, in deaths, CL5 by 100,000 turns and depth? Does the zoo accept the __priest class suffix in an override? Generated from definitions/pborg-breeder-flight-1770-switches-pilot.yaml: 14 arms on 4.2.6-reborn-rust-main-25725c28, suite classes-18.",
+    "issue": 1010,
+    "name": "pborg-breeder-flight-1770-switches-pilot",
+    "owner_authorization": "2026-12-06, owner: \"Promote the main and dispatch the zoo with latest head\" (Parametrized-Borg#1770, borg-zoo#1010). RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+    "prespecified": "Pilot (RULES 14), fixed 2026-12-06 before any result. Suite classes-18: 18 starts, 100,000 engine turns, one binary (main 25725c28). Fourteen arms, paired by start: off (all five changes at their earlier values), ship (the shipped settings), and no_sleeper, no_hunt, no_choke, no_unarmed, old_oil (one change at its earlier value, the others shipped), each in the normal world and in breeders-x8 (suffix -x8). A world's arms are compared only within that world; off and off-x8 are the controls. off = kill_flow_sleeping_close 0, caution_breeder_hunt_before_take 0, caution_breeder_choke 0, caution_unarmed_leave 0, Priest town_staple_oil 8 and town_oil_flasks 10.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name, including the __priest values; the same borg_world_data_sha256 in all breeders-x8 arms; the normal arms carry no world. In the normal world, off must play as track-p 496cb436 does on these starts (compared against the ctl arm of pborg-breeder-flight-1770-ctl-ship-pilot, same suite).\nReport per arm and world, paired by start against the world's off: deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs, identical plays; starts where the unarmed flight fired and the levels left; Priest flasks bought and thrown. Descriptive; no claim of improvement.",
+    "profiles": [
+      "pborg-flight-1770-off",
+      "pborg-flight-1770-ship",
+      "pborg-flight-1770-no_sleeper",
+      "pborg-flight-1770-no_hunt",
+      "pborg-flight-1770-no_choke",
+      "pborg-flight-1770-no_unarmed",
+      "pborg-flight-1770-old_oil",
+      "pborg-flight-1770-off-x8",
+      "pborg-flight-1770-ship-x8",
+      "pborg-flight-1770-no_sleeper-x8",
+      "pborg-flight-1770-no_hunt-x8",
+      "pborg-flight-1770-no_choke-x8",
+      "pborg-flight-1770-no_unarmed-x8",
+      "pborg-flight-1770-old_oil-x8"
+    ],
+    "question": "On Parametrized-Borg main 25725c28, in the normal world and in breeders-x8, what does each of the five shipped changes (sleeping monsters not skipped, breeder hunt before pickup, corridor stand, unarmed flight, Priest oil) do alone against all five at their earlier values, in deaths, CL5 by 100,000 turns and depth? Does the zoo accept the __priest class suffix in an override?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-main-25725c28"
+    ],
+    "suites": [
+      "classes-18"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47661660528-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47661660528",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "338a293e5f574aed27c9ff32d26f16199384af4a"
+}
