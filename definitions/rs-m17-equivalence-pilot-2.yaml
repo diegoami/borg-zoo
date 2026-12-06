@@ -1,0 +1,33 @@
+# borg-zoo#1006: the equivalence pilot again, with the C role on the same exact turn boundary and depth stream as the Rust role. A new run that corrects rs-m17-equivalence-pilot (RULES 4).
+name: rs-m17-equivalence-pilot-2
+issue: 1006
+tier: pilot
+question: Does borg-rs 4.2.6-impact-v17 (Rust) play the same games as its own C Borg and as patched-borg-c 4.2.6-impact-v17, start by start?
+description: |-
+  Corrects rs-m17-equivalence-pilot (run 47644093038), whose rs-m17-c arm ran on the after-key turn boundary and without the depth stream, while rs-m17 ran exact: this run gives rs-m17-c exact_turns and depth_stream like rs-m17. Nothing else changes. Pilot of exactly three arms on classes-18, all in one workflow run (RULES 16, 7), profile `normal` (all four mode settings pinned off) on every arm:
+  patched-borg-c 4.2.6-impact-v17 (bbc-m17, e08c901e), borg-rs 4.2.6-impact-v17 as the Rust Borg (rs-m17, 44545ac5) and the same borg-rs tree
+  as the C Borg under the borgh frontend (rs-m17-c). All three link Angband 57ec343de. borg-rs removed the munchkin and Lunal modes (borg-rs#60),
+  so the one profile all three can run is the unrestricted/normal one with modes off; patched-borg-c v17 ships those modes off as well
+  (borg_munchkin_start, borg_munchkin_by_class since I-003, borg_lunal_mode and borg_self_lunal all FALSE), so `normal` states what its default does.
+  The three shipped borg.txt files are not byte-equal (the Rust-only borg_town_* and buy-strategy keys, the removed-modes text, and the munchkin
+  conditions in the value rules, which are no-ops with the modes off); the read lists them. Descriptive only (RULES 8): per start, whether rs-m17
+  equals rs-m17-c exactly, and how bbc-m17 compares.
+owner_authorization: |-
+  2026-12-06: the owner asked the zoo session to verify that borg-rs 4.2.6-impact-v17 is equivalent to patched-borg-c 4.2.6-impact-v17, pilot first on classes-18; the next tier waits for the owner's call (RULES 14, 16).
+specimens:
+- 4.2.6-bbc-m17
+- 4.2.6-rs-m17
+- 4.2.6-rs-m17-c
+suites:
+- classes-18
+profile_prefix: ''
+arms:
+  normal:
+    borg_munchkin_start: false
+    borg_munchkin_by_class: false
+    borg_self_lunal: false
+    borg_lunal_mode: false
+control_specimen: 4.2.6-bbc-m17
+control_profile: normal
+extra:
+  retain_evidence: true
