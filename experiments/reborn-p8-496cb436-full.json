@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-p8-496cb436-full",
+  "issue": 756,
+  "definition": "definitions/reborn-p8-496cb436-full.yaml",
+  "question": "On the full tier of classes-1800 (starts 901-1800, 100 per class: the release block), does the track-p head 496cb436 keep all 900 starts alive at the cap, and how do its deaths, poison deaths, CL5 by the cutoff and stalls compare, start by start, with the previous head fec275c1 played in the same run?",
+  "description": "On the full tier of classes-1800 (starts 901-1800, 100 per class: the release block), does the track-p head 496cb436 keep all 900 starts alive at the cap, and how do its deaths, poison deaths, CL5 by the cutoff and stalls compare, start by start, with the previous head fec275c1 played in the same run? Generated from definitions/reborn-p8-496cb436-full.yaml: 1 arms on 4.2.6-reborn-rust-trackp-fec275c1, 4.2.6-reborn-rust-trackp-496cb436, suite classes-1800-full.",
+  "prespecified": "Fixed 2026-12-06 before any result. The 900 starts of classes-1800-full (starts 901-1800, 100 per class: the release block), normal world, 100,000 exact engine turns, GCC right-to-left argument evaluation, each build's shipped settings, profiles, scary list and plans, zero profile overrides; one binary per build. Builds: track-p 496cb43667059b2121fbc9d632d5d12dcdd043b6 (the head: PR 1768 merged) and the control track-p fec275c16af1a675e2e14f06fc3dc37774b5bd2f (the PR 1760 promotion candidate). The difference between them is the #1762 slow walk-away rules (the slow step first in the think) and the #1763 curves (Neutralize Poison curve 200 x 1, Detect Invisible curve 150, no poison or Detect Invisible floors). Main is not a control (owner, 2026-12-04: obsolete). This block was read for earlier builds (7d16b6fc, fec275c1, main c75c62e6; borg-zoo#756 runs 47464511633, 47483234718): report it as a release comparison, not a confirmation, and compare with those runs build to build, not pooled. Gate: one binary per build; no config_error; every cell ends in death, turn_cap or borg_stopped; stalls and wall timeouts reported start by start with their reasons; the births match across the builds; the effective settings of the head are the shipped ones (town_neutralize_curve_percent 200, town_neutralize_curve_count 1, town_invisible_curve_percent 150, town_prepared_poison 0, town_prepared_invisible 0, caution_walk_away_slow 1, caution_walk_away_slow_first 1; checked in borg-core/src/params.rs and harness/pborg.yaml at 496cb436). The owner's target is 0 Track P deaths and all 900 Track P games alive at the cap. Report per build: deaths and causes (poison deaths apart), CL5 by 100,000 turns (RULES 22) and alive at the cap with CL5, median final CL and maximum depth per class, DL5 as a diagnostic; paired against the control: rescued and newly killed starts, identical plays; stalls. For every death in either build, the same start's outcome in the other. Purchases of Neutralize Poison and Detect Invisible per game, the turn of the first one, and what the first visits buy of Cure Light, Cure Serious, Phase Door, oil and missiles, from the retained messages, as in the big tier's read. Descriptive; no claim of improvement (RULES 14).",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-fec275c1",
+    "4.2.6-reborn-rust-trackp-496cb436"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-1800-full"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-fec275c1",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-06, owner: \"Do the full 900 on the head\", after the big tier read (run 47585324751: 540 starts per build, no death or stall in either build). The pilot gate (reborn-p8-496cb436-pilot, run 47584481753) and the big tier are read.",
+  "retain_evidence": true
+}
