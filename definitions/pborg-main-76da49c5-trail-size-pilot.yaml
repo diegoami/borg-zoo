@@ -1,0 +1,24 @@
+# borg-zoo#1010, Parametrized-Borg main 76da49c5: the breeder trail at smaller settings, in the normal world and in breeders-x8 (RULES 21).
+name: pborg-main-76da49c5-trail-size-pilot
+issue: 1010
+question: >-
+  On Parametrized-Borg main 76da49c5, in the normal world and in breeders-x8, what do two smaller settings of the breeder trail (caution_breeder_trail_turns, _radius and _steps: 20/4/15 and 8/3/6) do against the shipped 60/8/40, in deaths, CL5 by 100,000 turns, depth, and how much of the play the trail takes?
+tier: pilot
+specimens:
+- 4.2.6-reborn-rust-main-76da49c5
+profile_prefix: pborg-trail-76da49c5
+arms:
+  ship: {}
+  small: {borg_param_caution_breeder_trail_turns: 20, borg_param_caution_breeder_trail_radius: 4, borg_param_caution_breeder_trail_steps: 15}
+  tiny: {borg_param_caution_breeder_trail_turns: 8, borg_param_caution_breeder_trail_radius: 3, borg_param_caution_breeder_trail_steps: 6}
+  ship-x8: {borg_world: breeders-x8}
+  small-x8: {borg_world: breeders-x8, borg_param_caution_breeder_trail_turns: 20, borg_param_caution_breeder_trail_radius: 4, borg_param_caution_breeder_trail_steps: 15}
+  tiny-x8: {borg_world: breeders-x8, borg_param_caution_breeder_trail_turns: 8, borg_param_caution_breeder_trail_radius: 3, borg_param_caution_breeder_trail_steps: 6}
+control: ["ship"]
+owner_authorization: >-
+  2026-12-07, owner: "Do lever 1, a pilot with smaller trail settings" (after the pilot run 47797537271 and T1 run 47803109295 were read). Pilot only; larger tiers are the owner's call after the gate is read (RULES 14).
+extra: {retain_evidence: true}
+prespecified: |
+  Pilot (RULES 14), fixed 2026-12-07 before any result. Suite classes-18: 18 starts, 100,000 engine turns, one binary (main 76da49c5). Six arms, paired by start: ship (trail turns 60, radius 8, steps 40), small (20, 4, 15) and tiny (8, 3, 6), each in the normal world and in breeders-x8 (suffix -x8). A world's arms are compared only within that world; ship and ship-x8 are the controls. Every other setting is the shipped one.
+  Gate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name; the same borg_world_data_sha256 as run 47797537271 in all x8 arms and none in the normal arms. Control reuse: ship plays, start by start (same keys.log), as the ship arm of run 47797537271, and ship-x8 as its ship-x8; a start that differs is reported with its first differing key before any other result is read.
+  Report per arm and world, paired by start against the world's ship: deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs, identical plays (a start is identical when the trail never reached the larger setting's limit). From the retained notes: trail routes started and trail flow steps per start (the share of game turns), the species whose kill started each trail, and where a trail ended and why. Human Paladin 766958386 in breeders-x8 (died at 47,338 under ship-x8) is reported alive or dead in every arm. Descriptive; no claim of improvement or harm from counts.

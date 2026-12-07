@@ -15734,6 +15734,50 @@
         "borg_world": "breeders-x8",
         "borg_param_stair_scum_max_hp__druid": 24
       }
+    },
+    "pborg-trail-76da49c5-ship": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-trail-size-pilot.yaml): arm ship.",
+      "settings": {}
+    },
+    "pborg-trail-76da49c5-small": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-trail-size-pilot.yaml): arm small.",
+      "settings": {
+        "borg_param_caution_breeder_trail_turns": 20,
+        "borg_param_caution_breeder_trail_radius": 4,
+        "borg_param_caution_breeder_trail_steps": 15
+      }
+    },
+    "pborg-trail-76da49c5-tiny": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-trail-size-pilot.yaml): arm tiny.",
+      "settings": {
+        "borg_param_caution_breeder_trail_turns": 8,
+        "borg_param_caution_breeder_trail_radius": 3,
+        "borg_param_caution_breeder_trail_steps": 6
+      }
+    },
+    "pborg-trail-76da49c5-ship-x8": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-trail-size-pilot.yaml): arm ship-x8.",
+      "settings": {
+        "borg_world": "breeders-x8"
+      }
+    },
+    "pborg-trail-76da49c5-small-x8": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-trail-size-pilot.yaml): arm small-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_trail_turns": 20,
+        "borg_param_caution_breeder_trail_radius": 4,
+        "borg_param_caution_breeder_trail_steps": 15
+      }
+    },
+    "pborg-trail-76da49c5-tiny-x8": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-trail-size-pilot.yaml): arm tiny-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_trail_turns": 8,
+        "borg_param_caution_breeder_trail_radius": 3,
+        "borg_param_caution_breeder_trail_steps": 6
+      }
     }
   }
 }
