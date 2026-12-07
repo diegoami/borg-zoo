@@ -1,0 +1,251 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "pborg-main-76da49c5-no_druid": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_druid.",
+        "settings": {
+          "borg_param_stair_scum_max_hp__druid": 24
+        },
+        "sha256": "d364f3dee1c125dab7f503d34c4baa664f902915782678614255b711e40d1020"
+      },
+      "pborg-main-76da49c5-no_druid-x8": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_druid-x8.",
+        "settings": {
+          "borg_param_stair_scum_max_hp__druid": 24,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "8cda19bf04b9c93e1f133ff60b6c8ec3a6b242f468f9e2e0c60129b3d09c8a2c"
+      },
+      "pborg-main-76da49c5-no_percent": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_percent.",
+        "settings": {
+          "borg_param_caution_retreat_danger_percent": 0,
+          "borg_param_caution_retreat_danger_percent_breeders": 0
+        },
+        "sha256": "43f35c817825e119d6156dcd7f03e57b471da45d88c003b0de07bfa652f19a06"
+      },
+      "pborg-main-76da49c5-no_percent-x8": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_percent-x8.",
+        "settings": {
+          "borg_param_caution_retreat_danger_percent": 0,
+          "borg_param_caution_retreat_danger_percent_breeders": 0,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "d753057354c992baa07f1b415bce456eaec96adc4c9edde8e3e81da61a7873a9"
+      },
+      "pborg-main-76da49c5-no_stuck": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_stuck.",
+        "settings": {
+          "borg_param_escape_phase_stuck_twitches": 0
+        },
+        "sha256": "556c36577edc990435104e2ce03feaec70ca9227a893d28d5f6793275fd0ee9a"
+      },
+      "pborg-main-76da49c5-no_stuck-x8": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_stuck-x8.",
+        "settings": {
+          "borg_param_escape_phase_stuck_twitches": 0,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "e8ea6e128304b6c5d3ae3764fd06aae07fc1b2706b7619db8b2d5b74662e2e59"
+      },
+      "pborg-main-76da49c5-no_trail": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_trail.",
+        "settings": {
+          "borg_param_caution_breeder_trail": 0
+        },
+        "sha256": "b8587e90c70a6e645d202aa9c3269688ea20a90a84e3acbe9c7a0e42d95e0556"
+      },
+      "pborg-main-76da49c5-no_trail-x8": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_trail-x8.",
+        "settings": {
+          "borg_param_caution_breeder_trail": 0,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "e7dfa729c531753e1f1262b006e1b78a649e31ad36dc21584214e423db295ebc"
+      },
+      "pborg-main-76da49c5-off": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm off.",
+        "settings": {
+          "borg_param_caution_breeder_trail": 0,
+          "borg_param_caution_retreat_danger_percent": 0,
+          "borg_param_caution_retreat_danger_percent_breeders": 0,
+          "borg_param_escape_phase_stuck_twitches": 0,
+          "borg_param_stair_scum_max_hp__druid": 24
+        },
+        "sha256": "b6c762507b0ed5eb2acb9ce1a7ea9c42630e9c282a3438826b02b722b36c572a"
+      },
+      "pborg-main-76da49c5-off-x8": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm off-x8.",
+        "settings": {
+          "borg_param_caution_breeder_trail": 0,
+          "borg_param_caution_retreat_danger_percent": 0,
+          "borg_param_caution_retreat_danger_percent_breeders": 0,
+          "borg_param_escape_phase_stuck_twitches": 0,
+          "borg_param_stair_scum_max_hp__druid": 24,
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "aeb19b9a14f2b17bca1a1e44eccd19878a9bbd3acf8a5874416cd0f57f64cecf"
+      },
+      "pborg-main-76da49c5-ship": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm ship.",
+        "settings": {},
+        "sha256": "53d358a13f0712effe0e2032ff58ba35147383ff7490f4d23abf4f525fb0a788"
+      },
+      "pborg-main-76da49c5-ship-x8": {
+        "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm ship-x8.",
+        "settings": {
+          "borg_world": "breeders-x8"
+        },
+        "sha256": "8dfc22f4dcd7adac3e87a83954821f57572e7a3faee321b57bb6608e9b0326e4"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-main-76da49c5": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Parametrized-Borg main 76da49c5 (PRs 1776, 1777 via track-p, promotion 1778). Shipped borg-rs core.",
+        "loop_checks": true,
+        "ref": "76da49c5128312f99338efba5db6dafd41cc6163",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+        },
+        "worlds": {
+          "breeders-x8": "9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de"
+        }
+      }
+    },
+    "suites": {
+      "classes-18": {
+        "birth": "assigned",
+        "cap": 100000,
+        "characters": {
+          "classes": [
+            "Warrior",
+            "Mage",
+            "Druid",
+            "Priest",
+            "Necromancer",
+            "Paladin",
+            "Rogue",
+            "Ranger",
+            "Blackguard"
+          ],
+          "races": [
+            "Human",
+            "Half-Elf",
+            "Elf",
+            "Hobbit",
+            "Gnome",
+            "Dwarf",
+            "Half-Orc",
+            "Half-Troll",
+            "Dunadan",
+            "High-Elf",
+            "Kobold"
+          ]
+        },
+        "description": "Every class twice: 18 fresh seeds, 100,000 engine turns, classes dealt and races cycled as in classes-1800. A smoke suite for assigned births.",
+        "role": "pilot",
+        "saves": false,
+        "seed_rule": {
+          "count": 18,
+          "generator": "sha256-v1"
+        },
+        "seeds": [
+          1085222502,
+          1548306106,
+          102023799,
+          1569794094,
+          300036923,
+          766958386,
+          1502695781,
+          226104090,
+          1472012981,
+          1019921749,
+          801785300,
+          934061548,
+          592068863,
+          1574344917,
+          661409606,
+          1381972077,
+          1739161339,
+          888896726
+        ],
+        "stall_seconds": 90,
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-07 10:29 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-main-76da49c5",
+    "control_profile": "pborg-main-76da49c5-off",
+    "definition": "definitions/pborg-main-76da49c5-switches-pilot.yaml",
+    "description": "On Parametrized-Borg main 76da49c5, in the normal world and in breeders-x8, what does each of the four changes since 25725c28 (retreat percent 33/66, breeder trail, stuck Phase Door, Druid stair-scum HP 30) do alone against all four at their earlier values, in deaths, CL5 by 100,000 turns and depth? Generated from definitions/pborg-main-76da49c5-switches-pilot.yaml: 12 arms on 4.2.6-reborn-rust-main-76da49c5, suite classes-18.",
+    "issue": 1010,
+    "name": "pborg-main-76da49c5-switches-pilot",
+    "owner_authorization": "2026-12-07, owner: \"ok plan a zoo run\", then \"yes, validate it and prepare the request text\". Drafted only: not filed, not dispatched; dispatch awaits the owner. RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+    "prespecified": "Pilot (RULES 14), fixed 2026-12-07 before any result. Suite classes-18: 18 starts, 100,000 engine turns, one binary (main 76da49c5). Twelve arms, paired by start: off (all four changes at their earlier values), ship (the shipped settings), and no_percent, no_trail, no_stuck, no_druid (one change at its earlier value, the others shipped), each in the normal world and in breeders-x8 (suffix -x8). A world's arms are compared only within that world; off and off-x8 are the controls. off = caution_retreat_danger_percent 0, caution_retreat_danger_percent_breeders 0, caution_breeder_trail 0, escape_phase_stuck_twitches 0, Druid stair_scum_max_hp 24 (shipped 33, 66, 1, 30, Druid 30). no_percent sets both retreat percents to 0.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name, including the __druid value; the same borg_world_data_sha256 in all breeders-x8 arms; the normal arms carry no world. Control reuse: off must play, start by start (same keys.log), as the ship arm of pborg-breeder-flight-1770-switches-pilot (main 25725c28, same suite) does, and off-x8 as its ship-x8. A start that differs is reported with its first differing key before any other result is read; it means the new code changed play outside the four switches.\nReport per arm and world, paired by start against the world's off: deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs, identical plays. From the retained evidence, counts per switch: stuck Phase Door casts and what followed, trail routes started and the kills they were started by, retreats cut by the percent and by the surround clause, Druid starts above 24 HP that stair-scummed. Descriptive; no claim of improvement or harm from counts.",
+    "profiles": [
+      "pborg-main-76da49c5-off",
+      "pborg-main-76da49c5-ship",
+      "pborg-main-76da49c5-no_percent",
+      "pborg-main-76da49c5-no_trail",
+      "pborg-main-76da49c5-no_stuck",
+      "pborg-main-76da49c5-no_druid",
+      "pborg-main-76da49c5-off-x8",
+      "pborg-main-76da49c5-ship-x8",
+      "pborg-main-76da49c5-no_percent-x8",
+      "pborg-main-76da49c5-no_trail-x8",
+      "pborg-main-76da49c5-no_stuck-x8",
+      "pborg-main-76da49c5-no_druid-x8"
+    ],
+    "question": "On Parametrized-Borg main 76da49c5, in the normal world and in breeders-x8, what does each of the four changes since 25725c28 (retreat percent 33/66, breeder trail, stuck Phase Door, Druid stair-scum HP 30) do alone against all four at their earlier values, in deaths, CL5 by 100,000 turns and depth?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-main-76da49c5"
+    ],
+    "suites": [
+      "classes-18"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47797537271-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47797537271",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "ce3f0ddaccec42d5035bf694a251ab8c7382168b"
+}
