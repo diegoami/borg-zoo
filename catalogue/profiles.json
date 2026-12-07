@@ -15778,6 +15778,51 @@
         "borg_param_caution_breeder_trail_radius": 3,
         "borg_param_caution_breeder_trail_steps": 6
       }
+    },
+    "pborg-flee-up-291a19b6-new": {
+      "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm new.",
+      "settings": {}
+    },
+    "pborg-flee-up-291a19b6-old": {
+      "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm old.",
+      "settings": {
+        "borg_param_caution_flee_up_first": 0,
+        "borg_param_explore_stranded_down_anchor": 0,
+        "borg_param_stair_scum_max_hp": 24,
+        "borg_param_stair_scum_max_hp__druid": 30,
+        "borg_param_stair_scum_max_level__warrior": 4,
+        "borg_scary_list_lines": [
+          "small kobold | 5-8"
+        ]
+      }
+    },
+    "pborg-flee-up-291a19b6-no-up-first": {
+      "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm no-up-first.",
+      "settings": {
+        "borg_param_caution_flee_up_first": 0
+      }
+    },
+    "pborg-flee-up-291a19b6-no-anchor": {
+      "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm no-anchor.",
+      "settings": {
+        "borg_param_explore_stranded_down_anchor": 0
+      }
+    },
+    "pborg-flee-up-291a19b6-old-scum": {
+      "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm old-scum.",
+      "settings": {
+        "borg_param_stair_scum_max_hp": 24,
+        "borg_param_stair_scum_max_hp__druid": 30,
+        "borg_param_stair_scum_max_level__warrior": 4
+      }
+    },
+    "pborg-flee-up-291a19b6-old-kobold": {
+      "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm old-kobold.",
+      "settings": {
+        "borg_scary_list_lines": [
+          "small kobold | 5-8"
+        ]
+      }
     }
   }
 }
