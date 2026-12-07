@@ -1,0 +1,195 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "pborg-flee-up-291a19b6-new": {
+        "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm new.",
+        "settings": {},
+        "sha256": "2827046ad046007f902e70a95f76fa044e874673331795e544950045ad2f8ca8"
+      },
+      "pborg-flee-up-291a19b6-no-anchor": {
+        "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm no-anchor.",
+        "settings": {
+          "borg_param_explore_stranded_down_anchor": 0
+        },
+        "sha256": "68ad254a6762d279e511882193f3d25ff3b06704313d599c20146c206d702a0d"
+      },
+      "pborg-flee-up-291a19b6-no-up-first": {
+        "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm no-up-first.",
+        "settings": {
+          "borg_param_caution_flee_up_first": 0
+        },
+        "sha256": "6bfa8aeaf8061982846e62fafc4bbf196d4576e2261024ad54aee2809db6b214"
+      },
+      "pborg-flee-up-291a19b6-old": {
+        "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm old.",
+        "settings": {
+          "borg_param_caution_flee_up_first": 0,
+          "borg_param_explore_stranded_down_anchor": 0,
+          "borg_param_stair_scum_max_hp": 24,
+          "borg_param_stair_scum_max_hp__druid": 30,
+          "borg_param_stair_scum_max_level__warrior": 4,
+          "borg_scary_list_lines": [
+            "small kobold | 5-8"
+          ]
+        },
+        "sha256": "1a58385b6faea0f14cab8213e9decd14e7d1e92dbaf0781fb5254c6265c00258"
+      },
+      "pborg-flee-up-291a19b6-old-kobold": {
+        "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm old-kobold.",
+        "settings": {
+          "borg_scary_list_lines": [
+            "small kobold | 5-8"
+          ]
+        },
+        "sha256": "6e5b305276db7ee2c5a757e56b045462ed1a0a7a41a0e82e050cd20318478607"
+      },
+      "pborg-flee-up-291a19b6-old-scum": {
+        "description": "borg-zoo#1010 (pborg-flee-up-291a19b6-pilot.yaml): arm old-scum.",
+        "settings": {
+          "borg_param_stair_scum_max_hp": 24,
+          "borg_param_stair_scum_max_hp__druid": 30,
+          "borg_param_stair_scum_max_level__warrior": 4
+        },
+        "sha256": "00315dbcea7606f236a57f5f4e2d7b11808ec601730651dba1bcac14de22c902"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-flee-up-291a19b6": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Parametrized-Borg branch claude/peaceful-lovelace-h8acyf at 291a19b6 (main 76da49c5 plus caution_flee_up_first, explore_stranded_down_anchor, stair scum to level 5 for every class, small kobold 2-4). Pilot build, not a shipped one.",
+        "ref": "291a19b6ec44cf8325a8a8e2569782b500f0acd9",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
+        }
+      }
+    },
+    "suites": {
+      "classes-18": {
+        "birth": "assigned",
+        "cap": 100000,
+        "characters": {
+          "classes": [
+            "Warrior",
+            "Mage",
+            "Druid",
+            "Priest",
+            "Necromancer",
+            "Paladin",
+            "Rogue",
+            "Ranger",
+            "Blackguard"
+          ],
+          "races": [
+            "Human",
+            "Half-Elf",
+            "Elf",
+            "Hobbit",
+            "Gnome",
+            "Dwarf",
+            "Half-Orc",
+            "Half-Troll",
+            "Dunadan",
+            "High-Elf",
+            "Kobold"
+          ]
+        },
+        "description": "Every class twice: 18 fresh seeds, 100,000 engine turns, classes dealt and races cycled as in classes-1800. A smoke suite for assigned births.",
+        "role": "pilot",
+        "saves": false,
+        "seed_rule": {
+          "count": 18,
+          "generator": "sha256-v1"
+        },
+        "seeds": [
+          1085222502,
+          1548306106,
+          102023799,
+          1569794094,
+          300036923,
+          766958386,
+          1502695781,
+          226104090,
+          1472012981,
+          1019921749,
+          801785300,
+          934061548,
+          592068863,
+          1574344917,
+          661409606,
+          1381972077,
+          1739161339,
+          888896726
+        ],
+        "stall_seconds": 90,
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-07 20:59 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-flee-up-291a19b6",
+    "control_profile": "pborg-flee-up-291a19b6-old",
+    "definition": "definitions/pborg-flee-up-291a19b6-pilot.yaml",
+    "description": "On Parametrized-Borg claude/peaceful-lovelace-h8acyf at 291a19b6 (main 76da49c5 plus four changes: the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4), what does each change do, switched back one at a time, in deaths, CL5 by 100,000 turns and depth? Generated from definitions/pborg-flee-up-291a19b6-pilot.yaml: 6 arms on 4.2.6-reborn-rust-flee-up-291a19b6, suite classes-18.",
+    "issue": 1010,
+    "name": "pborg-flee-up-291a19b6-pilot",
+    "owner_authorization": "2026-12-07, owner: \"ok let us make it run away from it while stair scumming, 2-4 , and then do some zoo tests\". Pilot only; larger tiers are the owner's call after the gate is read (RULES 14).",
+    "prespecified": "Pilot (RULES 14), fixed 2026-12-07 before any result. Suite classes-18: 18 starts, 100,000 engine turns, one binary (Parametrized-Borg 291a19b6). Six arms, all on that binary, paired by start: new (the shipped settings of the build), old (the four changes switched back: caution_flee_up_first 0, explore_stranded_down_anchor 0, stair_scum_max_hp 24 with the Druid's 30, stair_scum_max_level 4 for the Warrior, and the line small kobold | 5-8), and four arms that switch back one change each (no-up-first, no-anchor, old-scum, old-kobold). The control is old. Every other setting is the shipped one.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name (the kobold arms' scary list ends with the small kobold at 5-8 over the shipped 2-4). Control check: old must play, start by start (same keys.log), as the ship arm of the main 76da49c5 trail-size pilot (run 47895478632) on the same 18 starts, since it is that build's shipped play; a start that differs is reported with its first differing key before any other result is read.\nReport per arm paired by start against old: deaths and causes, CL at death and depth, CL5 by the cap, maximum depth; rescued and newly killed pairs and identical plays. From the retained notes: starts with a flight that took a down staircase (new and old), starts that were Stranded on arrival, the turn stair scum ended. Descriptive; no claim of improvement or harm from counts of 18 starts.",
+    "profiles": [
+      "pborg-flee-up-291a19b6-new",
+      "pborg-flee-up-291a19b6-old",
+      "pborg-flee-up-291a19b6-no-up-first",
+      "pborg-flee-up-291a19b6-no-anchor",
+      "pborg-flee-up-291a19b6-old-scum",
+      "pborg-flee-up-291a19b6-old-kobold"
+    ],
+    "question": "On Parametrized-Borg claude/peaceful-lovelace-h8acyf at 291a19b6 (main 76da49c5 plus four changes: the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4), what does each change do, switched back one at a time, in deaths, CL5 by 100,000 turns and depth?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-flee-up-291a19b6"
+    ],
+    "suites": [
+      "classes-18"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "47915539162-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/47915539162",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "819a93f4c20f11c5319c2f5b8db9b78a9923ddcd"
+}
