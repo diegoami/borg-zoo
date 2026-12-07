@@ -1,0 +1,27 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-flee-up-291a19b6-pilot",
+  "issue": 1010,
+  "definition": "definitions/pborg-flee-up-291a19b6-pilot.yaml",
+  "question": "On Parametrized-Borg claude/peaceful-lovelace-h8acyf at 291a19b6 (main 76da49c5 plus four changes: the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4), what does each change do, switched back one at a time, in deaths, CL5 by 100,000 turns and depth?",
+  "description": "On Parametrized-Borg claude/peaceful-lovelace-h8acyf at 291a19b6 (main 76da49c5 plus four changes: the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4), what does each change do, switched back one at a time, in deaths, CL5 by 100,000 turns and depth? Generated from definitions/pborg-flee-up-291a19b6-pilot.yaml: 6 arms on 4.2.6-reborn-rust-flee-up-291a19b6, suite classes-18.",
+  "prespecified": "Pilot (RULES 14), fixed 2026-12-07 before any result. Suite classes-18: 18 starts, 100,000 engine turns, one binary (Parametrized-Borg 291a19b6). Six arms, all on that binary, paired by start: new (the shipped settings of the build), old (the four changes switched back: caution_flee_up_first 0, explore_stranded_down_anchor 0, stair_scum_max_hp 24 with the Druid's 30, stair_scum_max_level 4 for the Warrior, and the line small kobold | 5-8), and four arms that switch back one change each (no-up-first, no-anchor, old-scum, old-kobold). The control is old. Every other setting is the shipped one.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name (the kobold arms' scary list ends with the small kobold at 5-8 over the shipped 2-4). Control check: old must play, start by start (same keys.log), as the ship arm of the main 76da49c5 trail-size pilot (run 47895478632) on the same 18 starts, since it is that build's shipped play; a start that differs is reported with its first differing key before any other result is read.\nReport per arm paired by start against old: deaths and causes, CL at death and depth, CL5 by the cap, maximum depth; rescued and newly killed pairs and identical plays. From the retained notes: starts with a flight that took a down staircase (new and old), starts that were Stranded on arrival, the turn stair scum ended. Descriptive; no claim of improvement or harm from counts of 18 starts.",
+  "specimens": [
+    "4.2.6-reborn-rust-flee-up-291a19b6"
+  ],
+  "profiles": [
+    "pborg-flee-up-291a19b6-new",
+    "pborg-flee-up-291a19b6-old",
+    "pborg-flee-up-291a19b6-no-up-first",
+    "pborg-flee-up-291a19b6-no-anchor",
+    "pborg-flee-up-291a19b6-old-scum",
+    "pborg-flee-up-291a19b6-old-kobold"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-flee-up-291a19b6",
+  "control_profile": "pborg-flee-up-291a19b6-old",
+  "owner_authorization": "2026-12-07, owner: \"ok let us make it run away from it while stair scumming, 2-4 , and then do some zoo tests\". Pilot only; larger tiers are the owner's call after the gate is read (RULES 14).",
+  "retain_evidence": true
+}

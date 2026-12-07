@@ -1,0 +1,29 @@
+# borg-zoo#1010, Parametrized-Borg branch 291a19b6 (on main 76da49c5): the low-level flight changes, each switched back in turn (RULES 21).
+name: pborg-flee-up-291a19b6-pilot
+issue: 1010
+question: >-
+  On Parametrized-Borg claude/peaceful-lovelace-h8acyf at 291a19b6 (main 76da49c5 plus four changes: the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4), what does each change do, switched back one at a time, in deaths, CL5 by 100,000 turns and depth?
+tier: pilot
+specimen:
+  name: 4.2.6-reborn-rust-flee-up-291a19b6
+  repository: diegoami/Parametrized-Borg
+  ref: 291a19b6ec44cf8325a8a8e2569782b500f0acd9
+  label: Parametrized-Borg branch claude/peaceful-lovelace-h8acyf at 291a19b6 (main 76da49c5 plus caution_flee_up_first, explore_stranded_down_anchor, stair scum to level 5 for every class, small kobold 2-4). Pilot build, not a shipped one.
+  scary_lists:
+    scary_monsters.txt: 5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5
+profile_prefix: pborg-flee-up-291a19b6
+arms:
+  new: {}
+  old: {borg_param_caution_flee_up_first: 0, borg_param_explore_stranded_down_anchor: 0, borg_param_stair_scum_max_hp: 24, borg_param_stair_scum_max_hp__druid: 30, borg_param_stair_scum_max_level__warrior: 4, borg_scary_list_lines: ["small kobold | 5-8"]}
+  no-up-first: {borg_param_caution_flee_up_first: 0}
+  no-anchor: {borg_param_explore_stranded_down_anchor: 0}
+  old-scum: {borg_param_stair_scum_max_hp: 24, borg_param_stair_scum_max_hp__druid: 30, borg_param_stair_scum_max_level__warrior: 4}
+  old-kobold: {borg_scary_list_lines: ["small kobold | 5-8"]}
+control: ["old"]
+owner_authorization: >-
+  2026-12-07, owner: "ok let us make it run away from it while stair scumming, 2-4 , and then do some zoo tests". Pilot only; larger tiers are the owner's call after the gate is read (RULES 14).
+extra: {retain_evidence: true}
+prespecified: |
+  Pilot (RULES 14), fixed 2026-12-07 before any result. Suite classes-18: 18 starts, 100,000 engine turns, one binary (Parametrized-Borg 291a19b6). Six arms, all on that binary, paired by start: new (the shipped settings of the build), old (the four changes switched back: caution_flee_up_first 0, explore_stranded_down_anchor 0, stair_scum_max_hp 24 with the Druid's 30, stair_scum_max_level 4 for the Warrior, and the line small kobold | 5-8), and four arms that switch back one change each (no-up-first, no-anchor, old-scum, old-kobold). The control is old. Every other setting is the shipped one.
+  Gate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name (the kobold arms' scary list ends with the small kobold at 5-8 over the shipped 2-4). Control check: old must play, start by start (same keys.log), as the ship arm of the main 76da49c5 trail-size pilot (run 47895478632) on the same 18 starts, since it is that build's shipped play; a start that differs is reported with its first differing key before any other result is read.
+  Report per arm paired by start against old: deaths and causes, CL at death and depth, CL5 by the cap, maximum depth; rescued and newly killed pairs and identical plays. From the retained notes: starts with a flight that took a down staircase (new and old), starts that were Stranded on arrival, the turn stair scum ended. Descriptive; no claim of improvement or harm from counts of 18 starts.
