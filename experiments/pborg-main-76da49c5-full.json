@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-main-76da49c5-full",
+  "issue": 1010,
+  "definition": "definitions/pborg-main-76da49c5-full.yaml",
+  "question": "On the 900 starts of the release block (classes-1800 starts 901-1800) at 100,000 turns, on Parametrized-Borg main 76da49c5 (the 25725c28 shipped settings plus retreat percent 33/66, breeder trail, stuck Phase Door and Druid stair-scum HP 30, all shipped), what are the deaths, causes, CL5 and depth, and how do they compare start by start with run 47663991728 (main 25725c28, shipped, same suite)?",
+  "description": "On the 900 starts of the release block (classes-1800 starts 901-1800) at 100,000 turns, on Parametrized-Borg main 76da49c5 (the 25725c28 shipped settings plus retreat percent 33/66, breeder trail, stuck Phase Door and Druid stair-scum HP 30, all shipped), what are the deaths, causes, CL5 and depth, and how do they compare start by start with run 47663991728 (main 25725c28, shipped, same suite)? Generated from definitions/pborg-main-76da49c5-full.yaml: 1 arms on 4.2.6-reborn-rust-main-76da49c5, suite classes-1800-full.",
+  "prespecified": "Fixed 2026-12-07 before any result of this run. Suite classes-1800-full in the normal world at an exact 100000-turn cap, the shipped settings of main 76da49c5, zero profile overrides; one binary. Verify the pin, assigned births, exact cap and cell coverage; no configuration or harness errors; every stall and timeout reported start by start with its reason. Report deaths and causes, CL5 by the cap, alive at the cap with CL5, deepest depth, median final CL and depth per class; paired start by start with the control (run 47663991728, main 25725c28 shipped): identical, rescued, newly killed, both dead; any start alive at the control and dead here is listed, with its first differing key. Flags, not ship-blocks (the owner decides): CL5 by the cap more than 3 percentage points below the control; any class with more deaths than at the control. From the retained notes: starts where the breeder trail fired and where it ended without reaching the kill; starts where the stuck Phase Door was allowed and what followed; Druid starts above 24 HP that stair-scummed. The pilot's one death (Human Paladin 766958386 in breeders-x8, borg-zoo#1010) is outside this suite. Descriptive (RULES 14); no improvement or harm is claimed from counts.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-76da49c5"
+  ],
+  "profiles": [
+    "pborg-main-76da49c5-ship"
+  ],
+  "suites": [
+    "classes-1800-full"
+  ],
+  "control": "4.2.6-reborn-rust-main-76da49c5",
+  "control_profile": "pborg-main-76da49c5-ship",
+  "owner_authorization": "2026-12-07, owner: \"Do classes-1800-ful[l]\", after the pilot gate (run 47797537271: control reuse identical on 36 of 36 pairs) was read. One shipped arm; no control rerun: run 47663991728 (main 25725c28, shipped) is the control. No single-switch arms at this tier.",
+  "retain_evidence": true
+}
