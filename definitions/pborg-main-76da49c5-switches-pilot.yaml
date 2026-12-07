@@ -1,0 +1,37 @@
+# borg-zoo#1010, Parametrized-Borg: the four changes since 25725c28 (PRs 1776, 1777), each switched off alone, in the normal world and in breeders-x8 (RULES 21).
+name: pborg-main-76da49c5-switches-pilot
+issue: 1010
+question: >-
+  On Parametrized-Borg main 76da49c5, in the normal world and in breeders-x8, what does each of the four
+  changes since 25725c28 (retreat percent 33/66, breeder trail, stuck Phase Door, Druid stair-scum HP 30)
+  do alone against all four at their earlier values, in deaths, CL5 by 100,000 turns and depth?
+tier: pilot
+specimen:
+  name: 4.2.6-reborn-rust-main-76da49c5
+  repository: diegoami/Parametrized-Borg
+  ref: 76da49c5128312f99338efba5db6dafd41cc6163
+  label: "Parametrized-Borg main 76da49c5 (PRs 1776, 1777 via track-p, promotion 1778). Shipped borg-rs core."
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+  worlds: {breeders-x8: 9530ff138a4b6ca1d66b3ca351ae52f943c1951eaf76f1ead25a2b9b81b6e2de}
+profile_prefix: pborg-main-76da49c5
+arms:
+  "off": {borg_param_caution_retreat_danger_percent: 0, borg_param_caution_retreat_danger_percent_breeders: 0, borg_param_caution_breeder_trail: 0, borg_param_escape_phase_stuck_twitches: 0, borg_param_stair_scum_max_hp__druid: 24}
+  ship: {}
+  no_percent: {borg_param_caution_retreat_danger_percent: 0, borg_param_caution_retreat_danger_percent_breeders: 0}
+  no_trail: {borg_param_caution_breeder_trail: 0}
+  no_stuck: {borg_param_escape_phase_stuck_twitches: 0}
+  no_druid: {borg_param_stair_scum_max_hp__druid: 24}
+  off-x8: {borg_world: breeders-x8, borg_param_caution_retreat_danger_percent: 0, borg_param_caution_retreat_danger_percent_breeders: 0, borg_param_caution_breeder_trail: 0, borg_param_escape_phase_stuck_twitches: 0, borg_param_stair_scum_max_hp__druid: 24}
+  ship-x8: {borg_world: breeders-x8}
+  no_percent-x8: {borg_world: breeders-x8, borg_param_caution_retreat_danger_percent: 0, borg_param_caution_retreat_danger_percent_breeders: 0}
+  no_trail-x8: {borg_world: breeders-x8, borg_param_caution_breeder_trail: 0}
+  no_stuck-x8: {borg_world: breeders-x8, borg_param_escape_phase_stuck_twitches: 0}
+  no_druid-x8: {borg_world: breeders-x8, borg_param_stair_scum_max_hp__druid: 24}
+control: ["off"]
+owner_authorization: '2026-12-07, owner: "ok plan a zoo run", then "yes, validate it and prepare the request text". Drafted only: not filed, not dispatched; dispatch awaits the owner. RULES 14: a pilot; larger tiers are the owner''s call after the gate is read.'
+extra: {retain_evidence: true}
+prespecified: |
+  Pilot (RULES 14), fixed 2026-12-07 before any result. Suite classes-18: 18 starts, 100,000 engine turns, one binary (main 76da49c5). Twelve arms, paired by start: off (all four changes at their earlier values), ship (the shipped settings), and no_percent, no_trail, no_stuck, no_druid (one change at its earlier value, the others shipped), each in the normal world and in breeders-x8 (suffix -x8). A world's arms are compared only within that world; off and off-x8 are the controls. off = caution_retreat_danger_percent 0, caution_retreat_danger_percent_breeders 0, caution_breeder_trail 0, escape_phase_stuck_twitches 0, Druid stair_scum_max_hp 24 (shipped 33, 66, 1, 30, Druid 30). no_percent sets both retreat percents to 0.
+  Gate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name, including the __druid value; the same borg_world_data_sha256 in all breeders-x8 arms; the normal arms carry no world. Control reuse: off must play, start by start (same keys.log), as the ship arm of pborg-breeder-flight-1770-switches-pilot (main 25725c28, same suite) does, and off-x8 as its ship-x8. A start that differs is reported with its first differing key before any other result is read; it means the new code changed play outside the four switches.
+  Report per arm and world, paired by start against the world's off: deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs, identical plays. From the retained evidence, counts per switch: stuck Phase Door casts and what followed, trail routes started and the kills they were started by, retreats cut by the percent and by the surround clause, Druid starts above 24 HP that stair-scummed. Descriptive; no claim of improvement or harm from counts.

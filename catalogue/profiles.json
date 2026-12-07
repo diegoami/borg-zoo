@@ -15649,6 +15649,91 @@
         "borg_param_town_staple_oil__priest": 8,
         "borg_param_town_oil_flasks__priest": 10
       }
+    },
+    "pborg-main-76da49c5-off": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm off.",
+      "settings": {
+        "borg_param_caution_retreat_danger_percent": 0,
+        "borg_param_caution_retreat_danger_percent_breeders": 0,
+        "borg_param_caution_breeder_trail": 0,
+        "borg_param_escape_phase_stuck_twitches": 0,
+        "borg_param_stair_scum_max_hp__druid": 24
+      }
+    },
+    "pborg-main-76da49c5-ship": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm ship.",
+      "settings": {}
+    },
+    "pborg-main-76da49c5-no_percent": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_percent.",
+      "settings": {
+        "borg_param_caution_retreat_danger_percent": 0,
+        "borg_param_caution_retreat_danger_percent_breeders": 0
+      }
+    },
+    "pborg-main-76da49c5-no_trail": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_trail.",
+      "settings": {
+        "borg_param_caution_breeder_trail": 0
+      }
+    },
+    "pborg-main-76da49c5-no_stuck": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_stuck.",
+      "settings": {
+        "borg_param_escape_phase_stuck_twitches": 0
+      }
+    },
+    "pborg-main-76da49c5-no_druid": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_druid.",
+      "settings": {
+        "borg_param_stair_scum_max_hp__druid": 24
+      }
+    },
+    "pborg-main-76da49c5-off-x8": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm off-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_retreat_danger_percent": 0,
+        "borg_param_caution_retreat_danger_percent_breeders": 0,
+        "borg_param_caution_breeder_trail": 0,
+        "borg_param_escape_phase_stuck_twitches": 0,
+        "borg_param_stair_scum_max_hp__druid": 24
+      }
+    },
+    "pborg-main-76da49c5-ship-x8": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm ship-x8.",
+      "settings": {
+        "borg_world": "breeders-x8"
+      }
+    },
+    "pborg-main-76da49c5-no_percent-x8": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_percent-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_retreat_danger_percent": 0,
+        "borg_param_caution_retreat_danger_percent_breeders": 0
+      }
+    },
+    "pborg-main-76da49c5-no_trail-x8": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_trail-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_caution_breeder_trail": 0
+      }
+    },
+    "pborg-main-76da49c5-no_stuck-x8": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_stuck-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_escape_phase_stuck_twitches": 0
+      }
+    },
+    "pborg-main-76da49c5-no_druid-x8": {
+      "description": "borg-zoo#1010 (pborg-main-76da49c5-switches-pilot.yaml): arm no_druid-x8.",
+      "settings": {
+        "borg_world": "breeders-x8",
+        "borg_param_stair_scum_max_hp__druid": 24
+      }
     }
   }
 }
