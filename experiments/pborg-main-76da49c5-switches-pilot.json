@@ -1,0 +1,33 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-main-76da49c5-switches-pilot",
+  "issue": 1010,
+  "definition": "definitions/pborg-main-76da49c5-switches-pilot.yaml",
+  "question": "On Parametrized-Borg main 76da49c5, in the normal world and in breeders-x8, what does each of the four changes since 25725c28 (retreat percent 33/66, breeder trail, stuck Phase Door, Druid stair-scum HP 30) do alone against all four at their earlier values, in deaths, CL5 by 100,000 turns and depth?",
+  "description": "On Parametrized-Borg main 76da49c5, in the normal world and in breeders-x8, what does each of the four changes since 25725c28 (retreat percent 33/66, breeder trail, stuck Phase Door, Druid stair-scum HP 30) do alone against all four at their earlier values, in deaths, CL5 by 100,000 turns and depth? Generated from definitions/pborg-main-76da49c5-switches-pilot.yaml: 12 arms on 4.2.6-reborn-rust-main-76da49c5, suite classes-18.",
+  "prespecified": "Pilot (RULES 14), fixed 2026-12-07 before any result. Suite classes-18: 18 starts, 100,000 engine turns, one binary (main 76da49c5). Twelve arms, paired by start: off (all four changes at their earlier values), ship (the shipped settings), and no_percent, no_trail, no_stuck, no_druid (one change at its earlier value, the others shipped), each in the normal world and in breeders-x8 (suffix -x8). A world's arms are compared only within that world; off and off-x8 are the controls. off = caution_retreat_danger_percent 0, caution_retreat_danger_percent_breeders 0, caution_breeder_trail 0, escape_phase_stuck_twitches 0, Druid stair_scum_max_hp 24 (shipped 33, 66, 1, 30, Druid 30). no_percent sets both retreat percents to 0.\nGate: one binary; no config_error; every cell ends in death, turn_cap or borg_stopped; the effective settings are as the arms name, including the __druid value; the same borg_world_data_sha256 in all breeders-x8 arms; the normal arms carry no world. Control reuse: off must play, start by start (same keys.log), as the ship arm of pborg-breeder-flight-1770-switches-pilot (main 25725c28, same suite) does, and off-x8 as its ship-x8. A start that differs is reported with its first differing key before any other result is read; it means the new code changed play outside the four switches.\nReport per arm and world, paired by start against the world's off: deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs, identical plays. From the retained evidence, counts per switch: stuck Phase Door casts and what followed, trail routes started and the kills they were started by, retreats cut by the percent and by the surround clause, Druid starts above 24 HP that stair-scummed. Descriptive; no claim of improvement or harm from counts.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-76da49c5"
+  ],
+  "profiles": [
+    "pborg-main-76da49c5-off",
+    "pborg-main-76da49c5-ship",
+    "pborg-main-76da49c5-no_percent",
+    "pborg-main-76da49c5-no_trail",
+    "pborg-main-76da49c5-no_stuck",
+    "pborg-main-76da49c5-no_druid",
+    "pborg-main-76da49c5-off-x8",
+    "pborg-main-76da49c5-ship-x8",
+    "pborg-main-76da49c5-no_percent-x8",
+    "pborg-main-76da49c5-no_trail-x8",
+    "pborg-main-76da49c5-no_stuck-x8",
+    "pborg-main-76da49c5-no_druid-x8"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-76da49c5",
+  "control_profile": "pborg-main-76da49c5-off",
+  "owner_authorization": "2026-12-07, owner: \"ok plan a zoo run\", then \"yes, validate it and prepare the request text\". Drafted only: not filed, not dispatched; dispatch awaits the owner. RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+  "retain_evidence": true
+}
