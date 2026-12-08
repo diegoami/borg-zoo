@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-trackp-160d1b95-pilot",
+  "issue": 1019,
+  "definition": "definitions/reborn-trackp-160d1b95-pilot.yaml",
+  "question": "Does the track-p head 160d1b95 (PR 1780 merged) clear the build and configuration gate with the shipped settings, before any larger status tier?",
+  "description": "Does the track-p head 160d1b95 (PR 1780 merged) clear the build and configuration gate with the shipped settings, before any larger status tier? Generated from definitions/reborn-trackp-160d1b95-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-160d1b95, suite classes-18.",
+  "prespecified": "18 matched birth tuples on one build in the normal world at 100,000 exact engine turns, GCC right-to-left argument evaluation, the head's shipped settings, profile, scary list and plans, zero profile overrides. Verify all 18 cells, the source and engine pins (160d1b956dd1b4e00d9e540b912d1bb3603c2fcb), births, exact cap and the applied settings (caution_breeder_trail 1, caution_breeder_trail_turns 20, caution_breeder_trail_radius 4, caution_breeder_trail_steps 15, caution_flee_up_first 1, explore_stranded_down_anchor 1). Require zero configuration or harness errors and report any abnormal outcome with its reason. Report deaths and causes, CL5 by 100,000 turns and alive at the cap with CL5. Single build, no control arm: the read is descriptive.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-160d1b95"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-160d1b95",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-08, owner: \"Do track p\". RULES 16: this pilot runs first; no larger tier before its gate is read and the owner agrees (RULES 14).",
+  "retain_evidence": true
+}
