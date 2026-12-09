@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-main-edf654a3-pilot",
+  "issue": 1010,
+  "definition": "definitions/pborg-main-edf654a3-pilot.yaml",
+  "question": "On Parametrized-Borg track-p caad0e4d (the tree of main edf654a3: the whole promotion since main 76da49c5), against main 76da49c5, how many of the 18 starts play differently at 100,000 turns, and do deaths, CL5 and depth change? The pilot of exactly the arms of the verysmall tier.",
+  "description": "On Parametrized-Borg track-p caad0e4d (the tree of main edf654a3: the whole promotion since main 76da49c5), against main 76da49c5, how many of the 18 starts play differently at 100,000 turns, and do deaths, CL5 and depth change? The pilot of exactly the arms of the verysmall tier. Generated from definitions/pborg-main-edf654a3-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-76da49c5, 4.2.6-reborn-rust-trackp-caad0e4d, suite classes-18.",
+  "prespecified": "Pilot (RULES 16), fixed 2026-12-10 before any result. Two builds, no overrides: main 76da49c5 (control) and track-p caad0e4d (tree of main edf654a3). Suite classes-18: 18 starts, 100,000 engine turns, paired by start.\nGate: one binary per specimen; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout. Control and arm reuse: 76da49c5 plays, start by start (same keys.log), as in run 48245843352, and caad0e4d as in run 48423437777; a start that differs is reported with its first differing key before any other result is read.\nReport: starts that play differently (play hash), deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs. Descriptive; no claim of improvement or harm from counts of 18 starts.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-76da49c5",
+    "4.2.6-reborn-rust-trackp-caad0e4d"
+  ],
+  "profiles": [
+    "pborg-edf654a3-default"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-76da49c5",
+  "control_profile": "pborg-edf654a3-default",
+  "owner_authorization": "2026-12-10, owner: \"Larger tier\"; RULES 16 requires a pilot of exactly the tier's arms first. Pilot only; the verysmall tier is dispatched after this gate is read.",
+  "retain_evidence": true
+}

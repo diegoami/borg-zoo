@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-main-00962922-pilot",
+  "issue": 1010,
+  "definition": "definitions/pborg-main-00962922-pilot.yaml",
+  "question": "On Parametrized-Borg main 00962922 (promotion 1781 of track-p: the engine at 57ec343de, borg-core v17, the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4, the breeder trail 20/4/15), against main 76da49c5, how many of the 18 starts play differently at 100,000 turns, and do deaths, CL5 and depth change?",
+  "description": "On Parametrized-Borg main 00962922 (promotion 1781 of track-p: the engine at 57ec343de, borg-core v17, the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4, the breeder trail 20/4/15), against main 76da49c5, how many of the 18 starts play differently at 100,000 turns, and do deaths, CL5 and depth change? Generated from definitions/pborg-main-00962922-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-76da49c5, 4.2.6-reborn-rust-main-00962922, suite classes-18.",
+  "prespecified": "Pilot (RULES 14), fixed 2026-12-09 before any result. Two builds, no overrides: main 76da49c5 (control) and main 00962922 (the promotion of track-p c36769c7). Suite classes-18: 18 starts, 100,000 engine turns, paired by start.\nGate: one binary per specimen; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout; the scary list of 00962922 is the one named (small kobold at 2-4). Control reuse: main 76da49c5 plays, start by start (same keys.log), as the ship arm of the trail-size pilot (run 47895478632) on the same 18 starts; a start that differs is reported with its first differing key before any other result is read.\nReport per specimen paired by start against main 76da49c5: how many starts play differently (play hash), deaths and causes, CL at death and depth, CL5 by the cap, maximum depth; rescued and newly killed pairs, identical plays. The set of changes is the whole promotion, so no per-change attribution is claimed (the 291a19b6 pilot, run 47915539162, separated the four play changes on the older engine). Descriptive; no claim of improvement or harm from counts of 18 starts.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-76da49c5",
+    "4.2.6-reborn-rust-main-00962922"
+  ],
+  "profiles": [
+    "pborg-main-00962922-default"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-76da49c5",
+  "control_profile": "pborg-main-00962922-default",
+  "owner_authorization": "2026-12-08/09, owner: \"Monitor review when ok merge and do the zoo\" (Parametrized-Borg#1781, borg-zoo#1010); the owner merged the promotion at 06:40 UTC on 2026-12-09. RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+  "retain_evidence": true
+}

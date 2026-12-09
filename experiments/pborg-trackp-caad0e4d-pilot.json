@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-trackp-caad0e4d-pilot",
+  "issue": 1010,
+  "definition": "definitions/pborg-trackp-caad0e4d-pilot.yaml",
+  "question": "On Parametrized-Borg track-p caad0e4d (main 00962922 plus PR 1783: while poisoned or cut with Recall pending, the light-emergency and late dungeon waits cure, heal, hold or stay one turn instead of resting or navigating), against main 00962922, how many of the 18 starts play differently at 100,000 turns, and do deaths, CL5 and depth change?",
+  "description": "On Parametrized-Borg track-p caad0e4d (main 00962922 plus PR 1783: while poisoned or cut with Recall pending, the light-emergency and late dungeon waits cure, heal, hold or stay one turn instead of resting or navigating), against main 00962922, how many of the 18 starts play differently at 100,000 turns, and do deaths, CL5 and depth change? Generated from definitions/pborg-trackp-caad0e4d-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-00962922, 4.2.6-reborn-rust-trackp-caad0e4d, suite classes-18.",
+  "prespecified": "Pilot (RULES 14), fixed 2026-12-09 before any result. Two builds, no overrides: main 00962922 (control) and track-p caad0e4d. Suite classes-18: 18 starts, 100,000 engine turns, paired by start. The two builds differ in the afflicted Recall waits only (borg-core: borg_caution, borg_think_dungeon, borg_think_dungeon_util; params and docs); the smoke suites play identically on both settings.\nGate: one binary per specimen; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout; the scary list is the one named. Control reuse: main 00962922 plays, start by start (same keys.log), as the 00962922 arm of run 48245843352 on the same 18 starts; a start that differs is reported with its first differing key before any other result is read.\nReport: how many starts play differently (play hash), deaths and causes, CL5 by the cap, maximum depth; rescued and newly killed pairs. A start whose play differs is expected only where a poisoned or cut Borg waited for Recall; for each, the first differing key and the wait that was entered. Descriptive; no claim of improvement or harm from counts of 18 starts.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-00962922",
+    "4.2.6-reborn-rust-trackp-caad0e4d"
+  ],
+  "profiles": [
+    "pborg-trackp-caad0e4d-default"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-00962922",
+  "control_profile": "pborg-trackp-caad0e4d-default",
+  "owner_authorization": "2026-12-09, owner: \"Do the merge to main but we need a zoo\" (the track-p to main promotion carrying Parametrized-Borg#1783, borg-zoo#1010). RULES 14: a pilot; larger tiers are the owner's call after the gate is read.",
+  "retain_evidence": true
+}
