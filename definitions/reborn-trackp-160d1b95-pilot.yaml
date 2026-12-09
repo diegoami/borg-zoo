@@ -1,0 +1,33 @@
+# borg-zoo#1019: the Track P status pilot of track-p 160d1b95 (PR 1780 merged). Owner, 2026-12-08: "Do track p". One build, the shipped
+# settings, no control arm (the owner's 2026-12-04 rule for status runs). 18 matched starts, 100,000 exact turns.
+# Write the catalogue entries with: python3 -m zoo define definitions/reborn-trackp-160d1b95-pilot.yaml
+name: reborn-trackp-160d1b95-pilot
+issue: 1019
+question: >-
+  Does the track-p head 160d1b95 (PR 1780 merged) clear the build and configuration gate with the shipped settings, before any larger
+  status tier?
+tier: pilot
+specimen:
+  name: 4.2.6-reborn-rust-trackp-160d1b95
+  repository: diegoami/Parametrized-Borg
+  ref: 160d1b956dd1b4e00d9e540b912d1bb3603c2fcb
+  label: >-
+    Track P 160d1b95: PR 1780 merged on main 76da49c5 (same tree as the PR head cd4cb9ac). The breeder trail ships smaller (20 turns,
+    radius 4, 15 steps; was 60/8/40), caution_flee_up_first 1 (up staircase first in any flight), explore_stranded_down_anchor 1, the
+    stair scum to level 5 for every class, and the small kobold back on the scary list at 2-4. Shipped borg-rs core.
+  loop_checks: true
+  scary_lists:
+    scary_monsters.txt: 5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-trackp-160d1b95
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: >-
+  2026-12-08, owner: "Do track p". RULES 16: this pilot runs first; no larger tier before its gate is read and the owner agrees (RULES 14).
+extra: {retain_evidence: true}
+prespecified: >-
+  18 matched birth tuples on one build in the normal world at 100,000 exact engine turns, GCC right-to-left argument evaluation, the
+  head's shipped settings, profile, scary list and plans, zero profile overrides. Verify all 18 cells, the source and engine pins
+  (160d1b956dd1b4e00d9e540b912d1bb3603c2fcb), births, exact cap and the applied settings (caution_breeder_trail 1,
+  caution_breeder_trail_turns 20, caution_breeder_trail_radius 4, caution_breeder_trail_steps 15, caution_flee_up_first 1,
+  explore_stranded_down_anchor 1). Require zero configuration or harness errors and report any abnormal outcome with its reason.
+  Report deaths and causes, CL5 by 100,000 turns and alive at the cap with CL5. Single build, no control arm: the read is descriptive.
