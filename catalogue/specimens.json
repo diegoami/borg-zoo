@@ -4784,6 +4784,20 @@
       "scary_lists": {
         "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
       }
+    },
+    "4.2.6-reborn-rust-trackp-c36769c7": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/Parametrized-Borg",
+      "ref": "c36769c7e12f10f3aa898be6d7c20e50e85d90e9",
+      "label": "Track P c36769c7: the promotion head of Parametrized-Borg#1781. PR 1782 (the two review fixes: the up staircase gate reads free and reachable from the same staircases; the other Recall waits stay one turn while poisoned or cut) on PR 1780 (track-p 160d1b95: the breeder trail at 20 turns, radius 4, 15 steps; caution_flee_up_first 1; explore_stranded_down_anchor 1; the stair scum to level 5 for every class; the small kobold on the scary list at 2-4), on engine 57ec343de and borg-core v17. Shipped borg-rs core.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
+      }
     }
   }
 }

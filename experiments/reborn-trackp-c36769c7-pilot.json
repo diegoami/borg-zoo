@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-trackp-c36769c7-pilot",
+  "issue": 1019,
+  "definition": "definitions/reborn-trackp-c36769c7-pilot.yaml",
+  "question": "Does the track-p head c36769c7 (PR 1782 merged, the promotion head of Parametrized-Borg#1781) clear the build and configuration gate with the shipped settings, before any larger status tier?",
+  "description": "Does the track-p head c36769c7 (PR 1782 merged, the promotion head of Parametrized-Borg#1781) clear the build and configuration gate with the shipped settings, before any larger status tier? Generated from definitions/reborn-trackp-c36769c7-pilot.yaml: 1 arms on 4.2.6-reborn-rust-trackp-c36769c7, suite classes-18.",
+  "prespecified": "18 matched birth tuples on one build in the normal world at 100,000 exact engine turns, GCC right-to-left argument evaluation, the head's shipped settings, profile, scary list and plans, zero profile overrides. Verify all 18 cells, the source and engine pins (c36769c7e12f10f3aa898be6d7c20e50e85d90e9), births, exact cap and the applied settings (caution_breeder_trail 1, caution_breeder_trail_turns 20, caution_breeder_trail_radius 4, caution_breeder_trail_steps 15, caution_flee_up_first 1, explore_stranded_down_anchor 1). Require zero configuration or harness errors and report any abnormal outcome with its reason. Report deaths and causes, CL5 by 100,000 turns and alive at the cap with CL5. Single build, no control arm: the read is descriptive.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-c36769c7"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-c36769c7",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-08, owner: \"Do track p\" (the promotion PR asks for a zoo run). This pilot is of the head that succeeded track-p 160d1b95 (the pilot dispatched on the owner's word of 2026-12-09); its dispatch waits for the owner's word. RULES 16: no larger tier before its gate is read and the owner agrees (RULES 14).",
+  "retain_evidence": true
+}
