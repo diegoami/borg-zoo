@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "reborn-trackp-c36769c7-b900",
+  "issue": 1019,
+  "definition": "definitions/reborn-trackp-c36769c7-b900.yaml",
+  "question": "On 900 fresh starts (classes-1800-b starts 901-1800, 100 per class) at 100,000 turns, does track-p c36769c7 again keep every start alive to the cap, and is CL5 by the cutoff again lower than in the earlier runs, for the same classes?",
+  "description": "On 900 fresh starts (classes-1800-b starts 901-1800, 100 per class) at 100,000 turns, does track-p c36769c7 again keep every start alive to the cap, and is CL5 by the cutoff again lower than in the earlier runs, for the same classes? Generated from definitions/reborn-trackp-c36769c7-b900.yaml: 1 arms on 4.2.6-reborn-rust-trackp-c36769c7, suite classes-1800-b-rest-900.",
+  "prespecified": "Fixed 2026-12-09 before any result of this run. The 900 starts 901-1800 of classes-1800-b (100 per class, the classes-1800 race cycle), seeds this build has not played (the first block, run 48414126272, played classes-1800-full), in the normal world at 100,000 exact engine turns, GCC right-to-left argument evaluation, the shipped settings of track-p c36769c7e12f10f3aa898be6d7c20e50e85d90e9, zero profile overrides; one binary. Verify the pin, assigned births, exact cap and cell coverage; no configuration or harness errors; every stall and timeout reported start by start with its reason (RULES 6). The owner's target is 0 deaths and all 900 alive at the cap. Report deaths and causes, CL5 by 100,000 turns (RULES 22), alive at the cap with CL5, the number of starts that never went below DL1, and the median final CL and mean maximum depth per class (the Paladin, Mage and Priest classes apart, as the first block showed their CL5 low). Reference runs on the same 900 starts, each a different build and run (RULES 7: say plainly what differs, never pool): main 25725c28 (run 47663994275) and main c54682c7 (run 47597619282); paired start by start with each: identical, rescued, newly killed, both dead; every start alive in a reference and dead here is listed with its first differing key, and every reference death with its outcome here. Flags, not ship-blocks (the owner decides): CL5 by the cutoff more than 3 percentage points below a reference; any class with more deaths than in a reference. Descriptive (RULES 14); no improvement or harm is claimed from counts; the two blocks are reported side by side, not pooled.",
+  "specimens": [
+    "4.2.6-reborn-rust-trackp-c36769c7"
+  ],
+  "profiles": [
+    "reborn-p8-release-gate-pilot-shipped"
+  ],
+  "suites": [
+    "classes-1800-b-rest-900"
+  ],
+  "control": "4.2.6-reborn-rust-trackp-c36769c7",
+  "control_profile": "reborn-p8-release-gate-pilot-shipped",
+  "owner_authorization": "2026-12-09, owner: \"Othr 900 seeds\", after the first block of this build (run 48414126272: 900 of 900 alive, CL5 758 of 900 against 820 for main 76da49c5, flags raised) was read. One shipped arm; no control rerun. No larger tier without the owner's word.",
+  "retain_evidence": false
+}
