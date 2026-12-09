@@ -1,0 +1,36 @@
+# borg-zoo#1019: the Track P status pilot of track-p c36769c7 (PR 1782 merged), the promotion head of Parametrized-Borg#1781.
+# Owner, 2026-12-08: "Do track p". One build, the shipped settings, no control arm (the owner's 2026-12-04 rule for status runs).
+# 18 matched starts, 100,000 exact turns. Write the catalogue entries with: python3 -m zoo define definitions/reborn-trackp-c36769c7-pilot.yaml
+name: reborn-trackp-c36769c7-pilot
+issue: 1019
+question: >-
+  Does the track-p head c36769c7 (PR 1782 merged, the promotion head of Parametrized-Borg#1781) clear the build and configuration gate
+  with the shipped settings, before any larger status tier?
+tier: pilot
+specimen:
+  name: 4.2.6-reborn-rust-trackp-c36769c7
+  repository: diegoami/Parametrized-Borg
+  ref: c36769c7e12f10f3aa898be6d7c20e50e85d90e9
+  label: >-
+    Track P c36769c7: the promotion head of Parametrized-Borg#1781. PR 1782 (the two review fixes: the up staircase gate reads free and
+    reachable from the same staircases; the other Recall waits stay one turn while poisoned or cut) on PR 1780 (track-p 160d1b95:
+    the breeder trail at 20 turns, radius 4, 15 steps; caution_flee_up_first 1; explore_stranded_down_anchor 1; the stair scum to
+    level 5 for every class; the small kobold on the scary list at 2-4), on engine 57ec343de and borg-core v17. Shipped borg-rs core.
+  loop_checks: true
+  scary_lists:
+    scary_monsters.txt: 5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5
+profiles: [reborn-p8-release-gate-pilot-shipped]
+control_specimen: 4.2.6-reborn-rust-trackp-c36769c7
+control_profile: reborn-p8-release-gate-pilot-shipped
+owner_authorization: >-
+  2026-12-08, owner: "Do track p" (the promotion PR asks for a zoo run). This pilot is of the head that succeeded track-p 160d1b95 (the
+  pilot dispatched on the owner's word of 2026-12-09); its dispatch waits for the owner's word. RULES 16: no larger tier before its gate
+  is read and the owner agrees (RULES 14).
+extra: {retain_evidence: true}
+prespecified: >-
+  18 matched birth tuples on one build in the normal world at 100,000 exact engine turns, GCC right-to-left argument evaluation, the
+  head's shipped settings, profile, scary list and plans, zero profile overrides. Verify all 18 cells, the source and engine pins
+  (c36769c7e12f10f3aa898be6d7c20e50e85d90e9), births, exact cap and the applied settings (caution_breeder_trail 1,
+  caution_breeder_trail_turns 20, caution_breeder_trail_radius 4, caution_breeder_trail_steps 15, caution_flee_up_first 1,
+  explore_stranded_down_anchor 1). Require zero configuration or harness errors and report any abnormal outcome with its reason.
+  Report deaths and causes, CL5 by 100,000 turns and alive at the cap with CL5. Single build, no control arm: the read is descriptive.
