@@ -1,0 +1,37 @@
+# borg-zoo#1019: the full tier of the Track P status study of track-p c36769c7 (PR 1782 merged, the promotion head of Parametrized-Borg#1781).
+# Owner, 2026-12-09: "Ok do the next tier", after the pilot reborn-trackp-c36769c7-pilot (run 48309310503) was read. One build, the shipped
+# settings, no control arm in the run (the owner's 2026-12-04 rule for status runs): earlier runs on the same 900 starts are the reference.
+# Write the catalogue entries with: python3 -m zoo define definitions/reborn-trackp-c36769c7-full.yaml
+name: reborn-trackp-c36769c7-full
+issue: 1019
+question: >-
+  On the 900 starts of classes-1800-full (starts 901-1800, 100 per class: the release block) at 100,000 turns, what are the deaths,
+  causes, CL5 by the cutoff and depth of track-p c36769c7 (the promotion head), and how do they compare start by start with the
+  earlier runs on the same starts?
+tier: full
+suite: classes-1800-full
+specimens:
+- 4.2.6-reborn-rust-trackp-c36769c7
+profiles: [reborn-p8-release-gate-pilot-shipped]
+owner_authorization: >-
+  2026-12-09, owner: "Ok do the next tier", after the pilot gate (run 48309310503: 18 of 18 cells, applied settings as shipped, 0 deaths,
+  key hashes identical to the 160d1b95 pilot on 18 of 18 starts) was read. One shipped arm; no control rerun. No larger tier without
+  the owner's word.
+extra: {retain_evidence: true}
+prespecified: >-
+  Fixed 2026-12-09 before any result of this run. The 900 starts of classes-1800-full (starts 901-1800, 100 per class: the release
+  block), normal world, 100,000 exact engine turns, GCC right-to-left argument evaluation, the shipped settings of track-p
+  c36769c7e12f10f3aa898be6d7c20e50e85d90e9, zero profile overrides; one binary. Verify the pin, assigned births, exact cap and cell
+  coverage; no configuration or harness errors; every stall and timeout reported start by start with its reason; the applied settings
+  (caution_breeder_trail 1, caution_breeder_trail_turns 20, caution_breeder_trail_radius 4, caution_breeder_trail_steps 15,
+  caution_flee_up_first 1, explore_stranded_down_anchor 1) read from the retained params-core.json.
+  Reference runs on the same 900 starts, each a different build and run (RULES 7: say plainly what differs, never pool): main 76da49c5
+  (run 47803109295, the nearest build; 898 alive, 2 deaths), main 25725c28 (run 47663991728) and track-p 496cb436 (run 47590638138).
+  Report deaths and causes, CL5 by the cutoff (RULES 22), alive at the cap with CL5, deepest depth, the number of starts that never went
+  below DL1, and the median final CL and depth per class; paired start by start with run 47803109295: identical, rescued, newly
+  killed, both dead; every start alive in the reference and dead here is listed with its first differing key, and every reference death
+  with its outcome here. Flags, not ship-blocks (the owner decides): CL5 by the cutoff more than 3 percentage points below the
+  reference; any class with more deaths than in the reference. The owner's target is 0 deaths and all 900 alive at the cap. From the
+  retained notes: starts where the flee went up first and where the breeder trail fired; starts that stayed on DL1 to the cap; any note
+  that shows the up-staircase gate or the Recall wait of PR 1782 acting. Descriptive (RULES 14); no improvement or harm is claimed from
+  counts.
