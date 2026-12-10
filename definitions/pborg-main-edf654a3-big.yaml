@@ -1,0 +1,19 @@
+# borg-zoo#1010, Parametrized-Borg main edf654a3 (tree of track-p caad0e4d, the 2026-12-09 promotion 1785) against main 76da49c5, big tier (classes-1800 starts 361-900, 100,000 turns) (RULES 14, 21).
+name: pborg-main-edf654a3-big
+issue: 1010
+question: >-
+  On Parametrized-Borg main edf654a3 (tree 1486ca0f, also that of track-p caad0e4d: engine 57ec343de, borg-core v17, the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4, the breeder trail 20/4/15 and the afflicted Recall waits), against main 76da49c5, on 540 more starts (60 per class, starts 361-900, disjoint from the smaller tiers), what changes in deaths and causes, CL5 by 100,000 turns, depth and how many starts play differently?
+tier: big
+specimens:
+  - 4.2.6-reborn-rust-main-76da49c5
+  - 4.2.6-reborn-rust-main-edf654a3
+profiles: [pborg-edf654a3-default]
+control_specimen: 4.2.6-reborn-rust-main-76da49c5
+control_profile: pborg-edf654a3-default
+owner_authorization: >-
+  2026-12-10, owner: "Larger tier", then "Do not care about drops just make bigger runs" (after the pilots 48245843352 and 48423437777 were read; the pilot of exactly these arms is the run of pborg-main-edf654a3-pilot). The verysmall (run 48560530185), small-rest (run 48577137234) and medium (run 48579252543) tiers were read; big is the next tier (RULES 14).
+extra: {retain_evidence: true}
+prespecified: |
+  Big tier (RULES 14), fixed 2026-12-10 before any result. Two builds, no overrides: main 76da49c5 (control) and main edf654a3 (the promotion 1785, tree 1486ca0f). Suite classes-1800-big: 540 starts (60 per class, starts 361-900), 100,000 engine turns, paired by start. The pilot of exactly these arms (run 48558981751) the verysmall tier (run 48560530185, starts 1-45: no deaths in either arm, CL5 on 41 and 36 starts) the small-rest tier (run 48577137234, starts 46-90: no deaths in either arm, CL5 on 39 and 40 starts) and the medium tier (run 48579252543, starts 91-360: no deaths in either arm, CL5 on 240 and 222 starts) were read first; the earlier pilots 48245843352 (00962922 against 76da49c5) and 48423437777 (caad0e4d against 00962922) had no deaths in either arm.
+  Gate: one binary per specimen; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout; the scary list of edf654a3 is the one named (small kobold at 2-4). Control reuse: for the starts that classes-18 and classes-1800-verysmall share, if any, 76da49c5 plays as in run 48245843352 (same keys.log); a start that differs is reported with its first differing key before any other result is read.
+  Report, paired by start against 76da49c5: deaths and causes, CL at death and depth, CL5 by the cap, maximum depth, starts that left DL1; rescued and newly killed pairs, identical plays. The set of changes is the whole promotion since 76da49c5, so no per-change attribution is claimed (the 291a19b6 pilot, run 47915539162, separated the four play changes on the older engine). Flags, report only: newly killed starts (alive at 76da49c5, dead now); CL5 by the cap more than 3 percentage points below the control. Descriptive; no claim of improvement or harm from counts of 540 starts.
