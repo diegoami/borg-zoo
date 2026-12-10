@@ -1,0 +1,44 @@
+# Answers borg-zoo#1014
+name: core-v17-pilot
+issue: 1014
+question: Does the patched-borg-c v17 carry in the shipped borg-rs core (units 0151-0154), apart from the engine move to Angband 57ec343de and the low-level flight changes (#1780/#1782) that went in with it, change survival and progress?
+tier: pilot
+specimens:
+- name: 4.2.6-reborn-rust-main-76da49c5
+  repository: diegoami/Parametrized-Borg
+  ref: 76da49c5128312f99338efba5db6dafd41cc6163
+  label: 'Parametrized-Borg main 76da49c5 (merge of PR 1778, track-p 96943a91 promoted). Control. Engine c14fa18b, borg-core v16 (borg-rs 62899a63). Shipped borg-rs core.'
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+- name: 4.2.6-reborn-rust-engine-57ec343de-24ca044a
+  repository: diegoami/Parametrized-Borg
+  ref: 24ca044a2b084f352a8c789ea0c7713472903d1c
+  label: 'track-p 24ca044a (merge of PR 1773): engine 57ec343de, borg-core still v16. Separates the engine move from the core carry.'
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+- name: 4.2.6-reborn-rust-core-v17-37d7a477
+  repository: diegoami/Parametrized-Borg
+  ref: 37d7a4773e4023d57c6127f6a469c417621203f0
+  label: 'track-p 37d7a477 (merge of PR 1775; after PR 1774): engine 57ec343de, borg-core 597f39e8 = borg-rs track-p with patched-borg-c v17 units 0151-0154, borg-rs pin 4e23de14. Before #1780/#1782.'
+  scary_lists: {scary_monsters.txt: 64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade}
+- name: 4.2.6-reborn-rust-main-00962922
+  repository: diegoami/Parametrized-Borg
+  ref: 00962922488b90686b6a509e15a59305b67c0e03
+  label: 'Parametrized-Borg main 00962922 (merge of PR 1781, track-p c36769c7): the v17 carry plus the low-level flights (up staircase first, down anchor, stair scum to level 5, small kobold 2-4, breeder trail 20/4/15; review follow-up PR 1782). Shipped borg-rs core.'
+  scary_lists: {scary_monsters.txt: 5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5}
+settings:
+  borg_reborn_core: borg-rs
+  borg_reborn_errand: none
+profile_prefix: ''
+arms:
+  core-v17-shipped: {}
+control_specimen: 4.2.6-reborn-rust-main-76da49c5
+control_profile: core-v17-shipped
+extra: {retain_evidence: true}
+prespecified: |
+  Pilot on classes-18 at the tier's turn cap, four specimens, one arm, each step paired on the
+  start: engine (main 76da49c5 -> 24ca044a), core v17 (24ca044a -> 37d7a477), low-level flights
+  (37d7a477 -> main 00962922), and the whole promotion (76da49c5 -> 00962922). Report matched
+  starts, alive at cap, deaths, stalls, timeouts and invalid results, paired rescues and newly
+  killed starts, and max depth and character level per class. For the core step also report
+  starts whose first key difference falls at a lock-pick or a device use (0152 changes the keys
+  there). Nothing is claimed for a number of starts this small; no larger tier follows without
+  the owner's approval.

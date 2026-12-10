@@ -15823,6 +15823,49 @@
           "small kobold | 5-8"
         ]
       }
+    },
+    "core-v17-shipped": {
+      "description": "borg-zoo#1014 (core-v17-pilot.yaml): arm core-v17-shipped.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none"
+      }
+    },
+    "core-v17-switches-pilot-v17-v17": {
+      "description": "borg-zoo#1014 (core-v17-switches-pilot.yaml): arm v17, v17.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none"
+      }
+    },
+    "core-v17-switches-pilot-v17-v16-brands": {
+      "description": "borg-zoo#1014 (core-v17-switches-pilot.yaml): arm v17, v16-brands.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_param_power_equipment_wb_fire_weight": 3,
+        "borg_param_power_equipment_wb_cold_weight": 3,
+        "borg_param_power_equipment_wb_pois_weight": 0
+      }
+    },
+    "core-v17-switches-pilot-old-repeat-v17": {
+      "description": "borg-zoo#1014 (core-v17-switches-pilot.yaml): arm old-repeat, v17.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_param_item_use_no_repeat": 0
+      }
+    },
+    "core-v17-switches-pilot-old-repeat-v16-brands": {
+      "description": "borg-zoo#1014 (core-v17-switches-pilot.yaml): arm old-repeat, v16-brands.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none",
+        "borg_param_item_use_no_repeat": 0,
+        "borg_param_power_equipment_wb_fire_weight": 3,
+        "borg_param_power_equipment_wb_cold_weight": 3,
+        "borg_param_power_equipment_wb_pois_weight": 0
+      }
     }
   }
 }

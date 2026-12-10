@@ -1,0 +1,24 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "core-v17-pilot",
+  "issue": 1014,
+  "definition": "definitions/core-v17-pilot.yaml",
+  "question": "Does the patched-borg-c v17 carry in the shipped borg-rs core (units 0151-0154), apart from the engine move to Angband 57ec343de and the low-level flight changes (#1780/#1782) that went in with it, change survival and progress?",
+  "description": "Does the patched-borg-c v17 carry in the shipped borg-rs core (units 0151-0154), apart from the engine move to Angband 57ec343de and the low-level flight changes (#1780/#1782) that went in with it, change survival and progress? Generated from definitions/core-v17-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-76da49c5, 4.2.6-reborn-rust-engine-57ec343de-24ca044a, 4.2.6-reborn-rust-core-v17-37d7a477, 4.2.6-reborn-rust-main-00962922, suite classes-18.",
+  "prespecified": "Pilot on classes-18 at the tier's turn cap, four specimens, one arm, each step paired on the\nstart: engine (main 76da49c5 -> 24ca044a), core v17 (24ca044a -> 37d7a477), low-level flights\n(37d7a477 -> main 00962922), and the whole promotion (76da49c5 -> 00962922). Report matched\nstarts, alive at cap, deaths, stalls, timeouts and invalid results, paired rescues and newly\nkilled starts, and max depth and character level per class. For the core step also report\nstarts whose first key difference falls at a lock-pick or a device use (0152 changes the keys\nthere). Nothing is claimed for a number of starts this small; no larger tier follows without\nthe owner's approval.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-76da49c5",
+    "4.2.6-reborn-rust-engine-57ec343de-24ca044a",
+    "4.2.6-reborn-rust-core-v17-37d7a477",
+    "4.2.6-reborn-rust-main-00962922"
+  ],
+  "profiles": [
+    "core-v17-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-76da49c5",
+  "control_profile": "core-v17-shipped",
+  "retain_evidence": true
+}
