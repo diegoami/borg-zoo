@@ -1,0 +1,181 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "core-v17-switches-pilot-old-repeat-v16-brands": {
+        "description": "borg-zoo#1014 (core-v17-switches-pilot.yaml): arm old-repeat, v16-brands.",
+        "settings": {
+          "borg_param_item_use_no_repeat": 0,
+          "borg_param_power_equipment_wb_cold_weight": 3,
+          "borg_param_power_equipment_wb_fire_weight": 3,
+          "borg_param_power_equipment_wb_pois_weight": 0,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none"
+        },
+        "sha256": "3a1d710e5828bfb1ad8f8c98c3df8c3e4aeba79ff29cd07cd2809d6cd1ea3a5a"
+      },
+      "core-v17-switches-pilot-old-repeat-v17": {
+        "description": "borg-zoo#1014 (core-v17-switches-pilot.yaml): arm old-repeat, v17.",
+        "settings": {
+          "borg_param_item_use_no_repeat": 0,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none"
+        },
+        "sha256": "8c8ee5845a0c93082f2c77b11035b7850220f47002cdd1dd5ccd31714cb57c17"
+      },
+      "core-v17-switches-pilot-v17-v16-brands": {
+        "description": "borg-zoo#1014 (core-v17-switches-pilot.yaml): arm v17, v16-brands.",
+        "settings": {
+          "borg_param_power_equipment_wb_cold_weight": 3,
+          "borg_param_power_equipment_wb_fire_weight": 3,
+          "borg_param_power_equipment_wb_pois_weight": 0,
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none"
+        },
+        "sha256": "0c823c6c08cf15e0ee01e9603474ea574831507c7f7f213a2587e254157424e0"
+      },
+      "core-v17-switches-pilot-v17-v17": {
+        "description": "borg-zoo#1014 (core-v17-switches-pilot.yaml): arm v17, v17.",
+        "settings": {
+          "borg_reborn_core": "borg-rs",
+          "borg_reborn_errand": "none"
+        },
+        "sha256": "8c716a32cd38a7e357bc2d84eb8ab848456a0a625db3f203357ff2ef42136747"
+      }
+    },
+    "specimens": {
+      "4.2.6-reborn-rust-main-00962922": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Parametrized-Borg main 00962922 (merge of PR 1781, track-p c36769c7): the v17 carry plus the low-level flights (up staircase first, down anchor, stair scum to level 5, small kobold 2-4, breeder trail 20/4/15; review follow-up PR 1782). Shipped borg-rs core.",
+        "ref": "00962922488b90686b6a509e15a59305b67c0e03",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
+        }
+      }
+    },
+    "suites": {
+      "classes-18": {
+        "birth": "assigned",
+        "cap": 100000,
+        "characters": {
+          "classes": [
+            "Warrior",
+            "Mage",
+            "Druid",
+            "Priest",
+            "Necromancer",
+            "Paladin",
+            "Rogue",
+            "Ranger",
+            "Blackguard"
+          ],
+          "races": [
+            "Human",
+            "Half-Elf",
+            "Elf",
+            "Hobbit",
+            "Gnome",
+            "Dwarf",
+            "Half-Orc",
+            "Half-Troll",
+            "Dunadan",
+            "High-Elf",
+            "Kobold"
+          ]
+        },
+        "description": "Every class twice: 18 fresh seeds, 100,000 engine turns, classes dealt and races cycled as in classes-1800. A smoke suite for assigned births.",
+        "role": "pilot",
+        "saves": false,
+        "seed_rule": {
+          "count": 18,
+          "generator": "sha256-v1"
+        },
+        "seeds": [
+          1085222502,
+          1548306106,
+          102023799,
+          1569794094,
+          300036923,
+          766958386,
+          1502695781,
+          226104090,
+          1472012981,
+          1019921749,
+          801785300,
+          934061548,
+          592068863,
+          1574344917,
+          661409606,
+          1381972077,
+          1739161339,
+          888896726
+        ],
+        "stall_seconds": 90,
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-10 10:51 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-reborn-rust-main-00962922",
+    "control_profile": "core-v17-switches-pilot-v17-v17",
+    "definition": "definitions/core-v17-switches-pilot.yaml",
+    "description": "Of the v17 carry's shipped changes, which switchable ones (no-repeat device commands, the weapon-brand valuation) move play on main 00962922? Generated from definitions/core-v17-switches-pilot.yaml: 4 arms on 4.2.6-reborn-rust-main-00962922, suite classes-18.",
+    "issue": 1014,
+    "name": "core-v17-switches-pilot",
+    "prespecified": "Pilot on classes-18, same turn cap. Four arms (2 x 2), paired on the start against the\nshipped v17 values. item_use_no_repeat 0 plays the v16 device keys; fire and cold 3 with\npoison 0 gives the v16 brand valuation (the x3 weights have no v16 counterpart and stay).\nReport the same measures as the first definition, and for each arm the starts whose keys\ndiffer from the control and where they first differ. Nothing here changes a shipped value;\nany change goes through a Parametrized-Borg PR after the owner agrees.",
+    "profiles": [
+      "core-v17-switches-pilot-v17-v17",
+      "core-v17-switches-pilot-v17-v16-brands",
+      "core-v17-switches-pilot-old-repeat-v17",
+      "core-v17-switches-pilot-old-repeat-v16-brands"
+    ],
+    "question": "Of the v17 carry's shipped changes, which switchable ones (no-repeat device commands, the weapon-brand valuation) move play on main 00962922?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-reborn-rust-main-00962922"
+    ],
+    "suites": [
+      "classes-18"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "48527469054-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/48527469054",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "f8d1efab28686bc6f93a800f85582b96c4987e85"
+}
