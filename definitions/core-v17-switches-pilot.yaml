@@ -1,0 +1,28 @@
+# Answers borg-zoo#1014 (run after core-v17-pilot; specimen 4.2.6-reborn-rust-main-00962922 then in the catalogue)
+name: core-v17-switches-pilot
+issue: 1014
+question: Of the v17 carry's shipped changes, which switchable ones (no-repeat device commands, the weapon-brand valuation) move play on main 00962922?
+tier: pilot
+specimens: [4.2.6-reborn-rust-main-00962922]
+settings:
+  borg_reborn_core: borg-rs
+  borg_reborn_errand: none
+vary:
+  repeat:
+    v17: {}
+    old-repeat: {borg_param_item_use_no_repeat: 0}
+  brands:
+    v17: {}
+    v16-brands:
+      borg_param_power_equipment_wb_fire_weight: 3
+      borg_param_power_equipment_wb_cold_weight: 3
+      borg_param_power_equipment_wb_pois_weight: 0
+control: [v17, v17]
+extra: {retain_evidence: true}
+prespecified: |
+  Pilot on classes-18, same turn cap. Four arms (2 x 2), paired on the start against the
+  shipped v17 values. item_use_no_repeat 0 plays the v16 device keys; fire and cold 3 with
+  poison 0 gives the v16 brand valuation (the x3 weights have no v16 counterpart and stay).
+  Report the same measures as the first definition, and for each arm the starts whose keys
+  differ from the control and where they first differ. Nothing here changes a shipped value;
+  any change goes through a Parametrized-Borg PR after the owner agrees.

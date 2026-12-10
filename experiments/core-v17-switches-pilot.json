@@ -1,0 +1,24 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "core-v17-switches-pilot",
+  "issue": 1014,
+  "definition": "definitions/core-v17-switches-pilot.yaml",
+  "question": "Of the v17 carry's shipped changes, which switchable ones (no-repeat device commands, the weapon-brand valuation) move play on main 00962922?",
+  "description": "Of the v17 carry's shipped changes, which switchable ones (no-repeat device commands, the weapon-brand valuation) move play on main 00962922? Generated from definitions/core-v17-switches-pilot.yaml: 4 arms on 4.2.6-reborn-rust-main-00962922, suite classes-18.",
+  "prespecified": "Pilot on classes-18, same turn cap. Four arms (2 x 2), paired on the start against the\nshipped v17 values. item_use_no_repeat 0 plays the v16 device keys; fire and cold 3 with\npoison 0 gives the v16 brand valuation (the x3 weights have no v16 counterpart and stay).\nReport the same measures as the first definition, and for each arm the starts whose keys\ndiffer from the control and where they first differ. Nothing here changes a shipped value;\nany change goes through a Parametrized-Borg PR after the owner agrees.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-00962922"
+  ],
+  "profiles": [
+    "core-v17-switches-pilot-v17-v17",
+    "core-v17-switches-pilot-v17-v16-brands",
+    "core-v17-switches-pilot-old-repeat-v17",
+    "core-v17-switches-pilot-old-repeat-v16-brands"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-reborn-rust-main-00962922",
+  "control_profile": "core-v17-switches-pilot-v17-v17",
+  "retain_evidence": true
+}

@@ -4798,6 +4798,45 @@
       "scary_lists": {
         "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
       }
+    },
+    "4.2.6-reborn-rust-engine-57ec343de-24ca044a": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/Parametrized-Borg",
+      "ref": "24ca044a2b084f352a8c789ea0c7713472903d1c",
+      "label": "track-p 24ca044a (merge of PR 1773): engine 57ec343de, borg-core still v16. Separates the engine move from the core carry.",
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      }
+    },
+    "4.2.6-reborn-rust-core-v17-37d7a477": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/Parametrized-Borg",
+      "ref": "37d7a4773e4023d57c6127f6a469c417621203f0",
+      "label": "track-p 37d7a477 (merge of PR 1775; after PR 1774): engine 57ec343de, borg-core 597f39e8 = borg-rs track-p with patched-borg-c v17 units 0151-0154, borg-rs pin 4e23de14. Before #1780/#1782.",
+      "scary_lists": {
+        "scary_monsters.txt": "64df9439d931730c639433a88c677f4fcd41ced1723a1761cc5598fc028caade"
+      }
+    },
+    "4.2.6-reborn-rust-main-00962922": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/Parametrized-Borg",
+      "ref": "00962922488b90686b6a509e15a59305b67c0e03",
+      "label": "Parametrized-Borg main 00962922 (merge of PR 1781, track-p c36769c7): the v17 carry plus the low-level flights (up staircase first, down anchor, stair scum to level 5, small kobold 2-4, breeder trail 20/4/15; review follow-up PR 1782). Shipped borg-rs core.",
+      "scary_lists": {
+        "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
+      }
     }
   }
 }
