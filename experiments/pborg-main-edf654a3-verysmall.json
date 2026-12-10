@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-main-edf654a3-verysmall",
+  "issue": 1010,
+  "definition": "definitions/pborg-main-edf654a3-verysmall.yaml",
+  "question": "On Parametrized-Borg main edf654a3 (tree 1486ca0f, also that of track-p caad0e4d: engine 57ec343de, borg-core v17, the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4, the breeder trail 20/4/15 and the afflicted Recall waits), against main 76da49c5, on 45 starts (5 per class), what changes in deaths and causes, CL5 by 100,000 turns, depth and how many starts play differently?",
+  "description": "On Parametrized-Borg main edf654a3 (tree 1486ca0f, also that of track-p caad0e4d: engine 57ec343de, borg-core v17, the up staircase first in any flight, a down staircase as anchor for the Stranded rule, stair scum to level 5 for every class, the small kobold scary to 2-4, the breeder trail 20/4/15 and the afflicted Recall waits), against main 76da49c5, on 45 starts (5 per class), what changes in deaths and causes, CL5 by 100,000 turns, depth and how many starts play differently? Generated from definitions/pborg-main-edf654a3-verysmall.yaml: 1 arms on 4.2.6-reborn-rust-main-76da49c5, 4.2.6-reborn-rust-main-edf654a3, suite classes-1800-verysmall.",
+  "prespecified": "Verysmall tier (RULES 14), fixed 2026-12-10 before any result. Two builds, no overrides: main 76da49c5 (control) and main edf654a3 (the promotion 1785, tree 1486ca0f). Suite classes-1800-verysmall: 45 starts (5 per class), 100,000 engine turns, paired by start. The pilot of exactly these arms is pborg-main-edf654a3-pilot (to be read first); the earlier pilots 48245843352 (00962922 against 76da49c5) and 48423437777 (caad0e4d against 00962922) had no deaths in either arm.\nGate: one binary per specimen; no config_error; every cell ends in death, turn_cap or borg_stopped; no stall or timeout; the scary list of edf654a3 is the one named (small kobold at 2-4). Control reuse: for the starts that classes-18 and classes-1800-verysmall share, if any, 76da49c5 plays as in run 48245843352 (same keys.log); a start that differs is reported with its first differing key before any other result is read.\nReport, paired by start against 76da49c5: deaths and causes, CL at death and depth, CL5 by the cap, maximum depth, starts that left DL1; rescued and newly killed pairs, identical plays. The set of changes is the whole promotion since 76da49c5, so no per-change attribution is claimed (the 291a19b6 pilot, run 47915539162, separated the four play changes on the older engine). Flags, report only: newly killed starts (alive at 76da49c5, dead now); CL5 by the cap more than 3 percentage points below the control. Descriptive; no claim of improvement or harm from counts of 45 starts.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-76da49c5",
+    "4.2.6-reborn-rust-main-edf654a3"
+  ],
+  "profiles": [
+    "pborg-edf654a3-default"
+  ],
+  "suites": [
+    "classes-1800-verysmall"
+  ],
+  "control": "4.2.6-reborn-rust-main-76da49c5",
+  "control_profile": "pborg-edf654a3-default",
+  "owner_authorization": "2026-12-10, owner: \"Larger tier\" (after the pilots 48245843352 and 48423437777 were read; the pilot of exactly these arms is the run of pborg-main-edf654a3-pilot). Verysmall is the next tier after the pilot (RULES 14); small-rest, medium and larger follow only after this gate is read and the owner agrees.",
+  "retain_evidence": true
+}
