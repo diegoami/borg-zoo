@@ -1,0 +1,27 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-vs-cborg-500k-pilot",
+  "issue": 1028,
+  "definition": "definitions/pborg-vs-cborg-500k-pilot.yaml",
+  "question": "The same two Borgs on the same build at a 500,000-turn cap: how do deaths, CL5 and depth compare when the games run five times longer than the 100,000-turn pilot?",
+  "description": "The same two Borgs on the same build at a 500,000-turn cap: how do deaths, CL5 and depth compare when the games run five times longer than the 100,000-turn pilot? Generated from definitions/pborg-vs-cborg-500k-pilot.yaml: 1 arms on 4.2.6-reborn-rust-main-95956af5, 4.2.6-reborn-cborg-95956af5, suite classes-18-500k.",
+  "prespecified": "Fixed 2026-12-20 before any result. 18 assigned births (classes-1800 starts 1-18, one per class) in the\nnormal world at an exact 500,000-turn cap: PBorg with its shipped harness/pborg.yaml, CBorg with\nupstream's shipped src/borg/borg.txt, zero profile overrides. Verify the source and engine pins\n(95956af5, f4f05914), the C template hash, the assigned births, the exact cap and cell coverage;\nrequire zero configuration or harness errors; report every stall and timeout (RULES 6). Report deaths\nand causes, CL5 by 100,000 turns (RULES 22), alive at 100,000 with CL5, alive at 500,000, deepest\ndepth, median final CL per class, and the paired table against PBorg (rescued, newly killed, both\ndied, both lived, identical plays). classes-18-500k is classes-1800 starts 1-18; classes-18, the\n100,000-turn pilot's suite, has a different seed assignment. The CBorg arm reports no effective\nsettings: its configuration is checked in the written borg.txt only. Gate before any larger tier.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-95956af5",
+    "4.2.6-reborn-cborg-95956af5"
+  ],
+  "profiles": [
+    "pborg-vs-cborg-shipped"
+  ],
+  "suites": [
+    "classes-18-500k"
+  ],
+  "control": "4.2.6-reborn-rust-main-95956af5",
+  "control_profile": "pborg-vs-cborg-shipped",
+  "owner_authorization": "2026-12-20, owner: \"comparisons of the current borg in parametrized borg vs cborg, head of angband/angband, 100k and 500k turns\"; chose the CBorg arm on the same combined build (-cborg) over a C-observer specimen. RULES 16: the pilots first.",
+  "retain_evidence": true,
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-main-95956af5": 1,
+    "4.2.6-reborn-cborg-95956af5": 1
+  }
+}
