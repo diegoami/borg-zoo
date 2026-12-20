@@ -3,6 +3,27 @@
 The [Track P play-style candidate index](PLAY-STYLE-CANDIDATES.md) lists
 plausible changes and neutral settings available to adopt for play style.
 
+## Pickup after the 2026-12-20 session
+
+**#1028, PBorg against CBorg at angband head.** A `kind: borg-rs` specimen
+with `"cborg": true` plays upstream's C Borg on the same combined build
+(borgh's `-cborg` switch, Parametrized-Borg #1288), with upstream's
+`src/borg/borg.txt` staged as `user/borg.txt`; the adapter, its tests and the
+design note are on `main` (PR #1029). The smoke
+([50669718967](https://github.com/diegoami/borg-zoo/actions/runs/50669718967))
+and the two pilots passed their gates and are read on the issue:
+`pborg-vs-cborg-100k-pilot` (run `50670348971`, `classes-18`) and
+`pborg-vs-cborg-500k-pilot` (run `50670351746`, `classes-18-500k`), both on
+Parametrized-Borg `main` `95956af5` (tag `v0.1.0-alpha.4`, engine `f4f05914`).
+PBorg: 0 and 1 deaths, CL5 by 100,000 turns 15/18 and 16/18; CBorg: 5 and 11
+deaths, CL5 4/18 and 5/18, deeper play. **The next tier is the owner's call**:
+`classes-1800-small` at 100,000 turns and `classes-1800-small-500k` at 500,000
+turns are the natural slices (a 500k PBorg cell took a median of 115 s on a
+runner, CBorg 22 s). borg-cemetery's `rerun-death.py` cannot rerun a CBorg
+dossier yet (it rebuilds `borg.txt` from the Rust Borg's template and stops on
+the hash): to route. This session's scratch (a Parametrized-Borg checkout and
+builds, about 0.7 GB under `/tmp/opencode`) is disposable.
+
 ## Pickup after the 2026-12-05 session
 
 State at about 03:30 UTC on 2026-12-05. **Recheck every status below against
@@ -233,6 +254,12 @@ before acting.
   through Docker.
 - Merging with `gh pr merge` was refused by the permission layer on the one
   occasion the owner had not asked for it. Merge when the owner said to.
+- A CBorg arm (`"cborg": true`, borg-zoo#1028) is a specimen flag, not a
+  profile: it needs a combined build whose frontend has `-cborg` and
+  `engine/angband/src/borg/borg.txt`. The plan refuses `borg_plan`,
+  `borg_scary_list` and `borg_scary_list_lines` on it, and a setting its
+  `borg.txt` does not define is a `config_error`. Its death bundles replay in
+  the zoo, but borg-cemetery's `rerun-death.py` does not play CBorg yet.
 
 ## Two lines of Parametrized-Borg: baselines (owner, 2026-11-22, #645)
 

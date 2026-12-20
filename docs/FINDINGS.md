@@ -1,5 +1,22 @@
 # Findings
 
+## Current PBorg against upstream CBorg on the same build: pilots (#1028, 2026-12-20)
+
+The owner asked on 2026-12-20 for the current Parametrized-Borg against CBorg at angband/angband's head, at 100,000 and 500,000 turns. The [Zoo #1028](https://github.com/diegoami/borg-zoo/issues/1028) pilots played two arms on the same combined build, `diegoami/Parametrized-Borg` `main` `95956af5` (tag `v0.1.0-alpha.4`, engine `f4f05914`, the upstream head of 2026-12-15): PBorg with its shipped `harness/pborg.yaml`, and upstream's C Borg (`src/borg` at `f4f05914`) through borgh's `-cborg` switch with upstream's own `src/borg/borg.txt`. Same binary, engine, frontend and seeds, so every start pairs. `track-p` is 14 commits behind `main` and still on engine `57ec343de`, so it is not the line this measures. The smoke ([50669718967](https://github.com/diegoami/borg-zoo/actions/runs/50669718967), 6 cells) and both pilots passed their gates: no configuration errors, stalls or timeouts, exact caps, one binary per arm, and every death replayed into a death bundle with status `reproduced`.
+
+| | 100,000 turns (`classes-18`) | | 500,000 turns (`classes-18-500k`) | |
+|---|---|---|---|---|
+| | PBorg | CBorg | PBorg | CBorg |
+| deaths | 0/18 | 5/18 | 1/18 | 11/18 |
+| CL5 by 100,000 turns | 15/18 | 4/18 | 16/18 | 5/18 |
+| alive at the cap | 18/18 | 13/18 | 17/18 | 7/18 |
+| median max depth | 1 | 2 | 2 | 3 |
+| median max level | 6 | 4 | 10 | 7 |
+
+Paired against PBorg, the 100,000-turn pilot ([50670348971](https://github.com/diegoami/borg-zoo/actions/runs/50670348971)) has 5 newly killed and 0 rescued (McNemar p = 0.0625); the 500,000-turn pilot ([50670351746](https://github.com/diegoami/borg-zoo/actions/runs/50670351746)) has 10 newly killed, 0 rescued and 1 both died (p = 0.00195). CL5 is lost 11 times and gained 0 times in each (p = 0.00098). PBorg's one death across the 36 starts is a Half-Elf Blackguard at turn 457,298 (CL18, DL4, a giant white louse), whose CBorg twin died earlier at turn 362,598 (CL14, DL5, a rot jelly). CBorg reaches depth sooner and farther in both pilots (at 500,000 turns DL10 in 4 of 18 starts against none, and DL2 at a median turn of 15,868 against 209,949), and dies there: 61% of its starts are dead at 500,000 turns against 6% of PBorg's.
+
+These are 18 starts per cap, descriptive only (RULES 8), not a claim. The two pilots' suites differ (`classes-18` against `classes-1800` starts 1-18), so their levels are read within each pilot. The next tier is the owner's call (RULES 14).
+
 ## borg-rs 4.2.6-impact-v17 against patched-borg-c 4.2.6-impact-v17: pilot (#1006, 2026-12-06)
 
 The [Zoo #1006](https://github.com/diegoami/borg-zoo/issues/1006) pilot played
