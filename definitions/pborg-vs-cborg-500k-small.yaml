@@ -1,0 +1,33 @@
+# borg-zoo#1028: the 500,000-turn small tier of the current PBorg (Parametrized-Borg main 95956af5,
+# tag v0.1.0-alpha.4) against upstream CBorg on the same combined build (borgh's -cborg switch,
+# Parametrized-Borg #1288), both on angband/angband's head f4f05914. classes-1800 starts 1-90 (10 per class).
+# Owner, 2026-12-20: "make sure you make the full experiments for both and publish in borg-zoo".
+# RULES 14: each tier is dispatched after the previous tier's gate is read.
+# Write the catalogue entries with:
+# python3 -m zoo define definitions/pborg-vs-cborg-500k-small.yaml
+name: pborg-vs-cborg-500k-small
+issue: 1028
+question: >-
+  At 500,000 turns on the first 90 starts of classes-1800, how do the current PBorg and upstream CBorg compare start by start?
+suite: classes-1800-small-500k
+specimens: [4.2.6-reborn-rust-main-95956af5, 4.2.6-reborn-cborg-95956af5]
+profiles: [pborg-vs-cborg-shipped]
+control_specimen: 4.2.6-reborn-rust-main-95956af5
+control_profile: pborg-vs-cborg-shipped
+owner_authorization: >-
+  2026-12-20, owner: "make sure you make the full experiments for both and publish in borg-zoo".
+  The ladder of RULES 14 (small, medium, big, full), each tier dispatched after the previous tier's
+  gate is read.
+extra:
+  shards_by_specimen: {'4.2.6-reborn-rust-main-95956af5': 2, '4.2.6-reborn-cborg-95956af5': 1}
+prespecified: |
+  Fixed 2026-12-20 before any result. Starts 1-90 of classes-1800 (10 per class) at an exact 500,000-turn cap: PBorg with its
+  shipped harness/pborg.yaml, CBorg with upstream's shipped src/borg/borg.txt, zero profile overrides,
+  the same build and the same births as the pilot. Gate: every cell present, zero configuration or harness
+  errors, every stall and timeout reported (RULES 6), the cap exact in every survivor, one binary per
+  arm, engine f4f05914, the C template hash recorded. A tier that fails its gate stops the ladder.
+  Report, on this tier and on everything collected so far in this study: deaths and causes, CL5 by
+  100,000 turns (RULES 22), alive at 100,000 with CL5, alive at the cap, deepest depth, median final
+  CL per class, and the paired table against PBorg (rescued, newly killed, both died, both lived,
+  identical plays). Raw evidence is not retained for this tier; every death is replayed into a death
+  bundle.

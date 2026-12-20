@@ -1,0 +1,26 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-vs-cborg-500k-big",
+  "issue": 1028,
+  "definition": "definitions/pborg-vs-cborg-500k-big.yaml",
+  "question": "At 500,000 turns on starts 361-900 of classes-1800, how do the current PBorg and upstream CBorg compare start by start?",
+  "description": "At 500,000 turns on starts 361-900 of classes-1800, how do the current PBorg and upstream CBorg compare start by start? Generated from definitions/pborg-vs-cborg-500k-big.yaml: 1 arms on 4.2.6-reborn-rust-main-95956af5, 4.2.6-reborn-cborg-95956af5, suite classes-1800-big-500k.",
+  "prespecified": "Fixed 2026-12-20 before any result. Starts 361-900 of classes-1800 (60 per class) at an exact 500,000-turn cap: PBorg with its\nshipped harness/pborg.yaml, CBorg with upstream's shipped src/borg/borg.txt, zero profile overrides,\nthe same build and the same births as the pilot. Gate: every cell present, zero configuration or harness\nerrors, every stall and timeout reported (RULES 6), the cap exact in every survivor, one binary per\narm, engine f4f05914, the C template hash recorded. A tier that fails its gate stops the ladder.\nReport, on this tier and on everything collected so far in this study: deaths and causes, CL5 by\n100,000 turns (RULES 22), alive at 100,000 with CL5, alive at the cap, deepest depth, median final\nCL per class, and the paired table against PBorg (rescued, newly killed, both died, both lived,\nidentical plays). Raw evidence is not retained for this tier; every death is replayed into a death\nbundle.",
+  "specimens": [
+    "4.2.6-reborn-rust-main-95956af5",
+    "4.2.6-reborn-cborg-95956af5"
+  ],
+  "profiles": [
+    "pborg-vs-cborg-shipped"
+  ],
+  "suites": [
+    "classes-1800-big-500k"
+  ],
+  "control": "4.2.6-reborn-rust-main-95956af5",
+  "control_profile": "pborg-vs-cborg-shipped",
+  "owner_authorization": "2026-12-20, owner: \"make sure you make the full experiments for both and publish in borg-zoo\". The ladder of RULES 14 (small, medium, big, full), each tier dispatched after the previous tier's gate is read.",
+  "shards_by_specimen": {
+    "4.2.6-reborn-rust-main-95956af5": 7,
+    "4.2.6-reborn-cborg-95956af5": 2
+  }
+}

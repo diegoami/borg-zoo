@@ -3547,6 +3547,30 @@
       "wall_seconds": 12600,
       "stall_seconds": 180,
       "saves": false
+    },
+    "classes-1800-medium-500k": {
+      "description": "The classes-1800 starts 91-360 (30 per class) at a 500,000-turn cap: the medium tier of the PBorg-versus-CBorg ladder (borg-zoo#1028).",
+      "role": "development",
+      "subset": {
+        "suite": "classes-1800",
+        "range": [90, 360]
+      },
+      "cap": 500000,
+      "wall_seconds": 5400,
+      "stall_seconds": 180,
+      "saves": false
+    },
+    "classes-1800-big-500k": {
+      "description": "The classes-1800 starts 361-900 (60 per class) at a 500,000-turn cap: the big tier of the PBorg-versus-CBorg ladder (borg-zoo#1028).",
+      "role": "development",
+      "subset": {
+        "suite": "classes-1800",
+        "range": [360, 900]
+      },
+      "cap": 500000,
+      "wall_seconds": 5400,
+      "stall_seconds": 180,
+      "saves": false
     }
   }
 }
