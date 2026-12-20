@@ -125,6 +125,21 @@ generate per-cell game data and records `world` provenance. The build's
 engine, while a saved suite requires the exact engine in its protocol.
 See [SUITE-RUNS](SUITE-RUNS.md).
 
+**CBorg on a combined build** (borg-zoo#1028). A Parametrized-Borg specimen
+with `"cborg": true` plays upstream's C Borg instead of the Rust one on the
+same combined build: borgh's `-cborg` switch (Parametrized-Borg #1288)
+selects it. The build keeps upstream's `engine/angband/src/borg/borg.txt` as
+`cborg.txt` (its SHA-256 in `build.json`, and the build refuses a checkout
+whose frontend has no `-cborg` switch); the cell stages it as `user/borg.txt`
+with the profile's settings and the runner's forced lines overridden in it,
+stages no `pborg.yaml`, and records `config_format: borg.txt` and `cborg:
+true`. The C Borg reports no effective settings, so a profile setting its
+configuration does not define is a `config_error`, and `borg_plan`,
+`borg_scary_list` and `borg_scary_list_lines` are refused at plan time. Engine,
+frontend and seeds are the Rust Borg's, so the two pair start by start within
+one harness kind. A CBorg death is bundled and replayed like any other
+borg-rs death; borg-cemetery's `rerun-death.py` does not play CBorg yet.
+
 Natural-death bundles are outlined in [CEMETERY-DEATHS](CEMETERY-DEATHS.md).
 Raw evidence can also be retained for every cell, including survivors.
 

@@ -1,0 +1,53 @@
+# borg-zoo#1028: the 100,000-turn pilot of the current PBorg (Parametrized-Borg main 95956af5, tag
+# v0.1.0-alpha.4) against upstream CBorg on the same combined build (borgh's -cborg switch,
+# Parametrized-Borg #1288). Both are on angband/angband's head f4f05914. RULES 16: the pilot first.
+# Write the catalogue entries with:
+# python3 -m zoo define definitions/pborg-vs-cborg-100k-pilot.yaml
+name: pborg-vs-cborg-100k-pilot
+issue: 1028
+question: >-
+  On Parametrized-Borg main 95956af5 (engine f4f05914, angband/angband's head), how does PBorg with its
+  shipped settings compare with upstream CBorg with its own borg.txt on the same engine, frontend and
+  18 starts at 100,000 turns?
+tier: pilot
+specimens:
+- name: 4.2.6-reborn-rust-main-95956af5
+  repository: diegoami/Parametrized-Borg
+  ref: 95956af50b0ad2b7d689403cd385c28b4c028ddb
+  label: >-
+    Parametrized-Borg main 95956af5 (tag v0.1.0-alpha.4, the merge of PR 1801, 2026-12-19): the current
+    head, on upstream Angband f4f05914 (angband/angband's head on 2026-12-15) with the shipped borg-rs
+    core (borg-core PIN d491c430). PR 1801 changes release packaging only: the game binary is the
+    v0.1.0-alpha.3 one (34b08999). Shipped harness/pborg.yaml.
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5}
+- name: 4.2.6-reborn-cborg-95956af5
+  repository: diegoami/Parametrized-Borg
+  ref: 95956af50b0ad2b7d689403cd385c28b4c028ddb
+  label: >-
+    Upstream CBorg on the same combined build: angband/angband's src/borg at f4f05914 (the head on
+    2026-12-15), played through borgh's -cborg switch (Parametrized-Borg #1288) with upstream's own
+    src/borg/borg.txt. The control for the current PBorg: same engine, frontend and seeds, so starts
+    pair. borg-zoo#1028.
+  cborg: true
+  loop_checks: true
+profiles: [pborg-vs-cborg-shipped]
+control_specimen: 4.2.6-reborn-rust-main-95956af5
+control_profile: pborg-vs-cborg-shipped
+owner_authorization: >-
+  2026-12-20, owner: "comparisons of the current borg in parametrized borg vs cborg, head of
+  angband/angband, 100k and 500k turns"; chose the CBorg arm on the same combined build (-cborg) over a
+  C-observer specimen. RULES 16: the pilots first.
+extra:
+  retain_evidence: true
+  shards_by_specimen: {'4.2.6-reborn-rust-main-95956af5': 1, '4.2.6-reborn-cborg-95956af5': 1}
+prespecified: |
+  Fixed 2026-12-20 before any result. 18 assigned births (classes-18, two per class) in the normal world
+  at an exact 100,000-turn cap: PBorg with its shipped harness/pborg.yaml, CBorg with upstream's shipped
+  src/borg/borg.txt, zero profile overrides. Verify the source and engine pins (95956af5, f4f05914), the
+  C template hash, the assigned births, the exact cap and cell coverage; require zero configuration or
+  harness errors; report every stall and timeout (RULES 6). Report deaths and causes, CL5 by 100,000
+  turns (RULES 22), alive at the cap with CL5, deepest depth, median final CL per class, and the paired
+  table against PBorg (rescued, newly killed, both died, both lived, identical plays). The CBorg arm
+  reports no effective settings: its configuration is checked in the written borg.txt only. Gate before
+  any larger tier.

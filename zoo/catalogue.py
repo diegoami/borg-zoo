@@ -269,6 +269,19 @@ def experiment(path, cat=None):
     for name in exp['specimens']:
         if specimens[name].get('pending'):
             raise ValueError(f'{name} cannot be measured yet: {specimens[name]["pending"]}')
+        if 'cborg' in specimens[name] and type(specimens[name]['cborg']) is not bool:
+            raise ValueError(f'{name}: cborg must be true or false')
+        if specimens[name].get('cborg'):
+            # borg-zoo#1028: upstream's C Borg on a combined build; it reads
+            # its own borg.txt and none of the Rust Borg's data files.
+            from . import borgrs
+            if specimens[name].get('kind') != 'borg-rs':
+                raise ValueError(f'{name}: cborg needs a borg-rs specimen (a combined build)')
+            for prof in (p for n in exp['profiles'] for p in profile_parts(cat, n)):
+                bad = sorted(k for k in cat['profiles'][prof].get('settings', {})
+                             if k in borgrs.CBORG_UNSUPPORTED)
+                if bad:
+                    raise ValueError(f'{prof}: {name} plays CBorg, which does not read ' + ', '.join(bad))
         if specimens[name].get('town_shadow_records'):
             spec = specimens[name]
             if (spec.get('kind') != 'borg-rs' or spec.get('impl') != 'rust'

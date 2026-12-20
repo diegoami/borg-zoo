@@ -24,6 +24,11 @@ already in the cemetery.
 Only borg-rs cells (borg-rs and Parametrized-Borg) are bundled. A death of
 another harness kind is listed in the index as `unsupported`, never
 dropped. An experiment opts out with "cemetery_deaths": false.
+
+A CBorg death (a combined build's -cborg arm, borg-zoo#1028) is bundled the
+same way, and its config.txt says `cborg=1`. borg-cemetery's rerun-death.py
+does not play CBorg yet: it rebuilds the cell's borg.txt from the Rust
+Borg's own template and stops on the hash.
 """
 import hashlib
 import json
@@ -84,6 +89,11 @@ def config_text(record, cell, spec, profile, race_i, cls_i, borg_txt, plan_sha, 
              f"zoo_suite={cell['suite']}"]
     if record.get('config_format') != 'pborg.yaml':
         lines.append(f'borg_txt_sha256={hashlib.sha256(borg_txt.encode()).hexdigest()}')
+    if record.get('cborg'):
+        # Which Borg read that borg.txt (borg-zoo#1028). borg-cemetery's rerun-death.py
+        # does not play CBorg yet: it rebuilds the cell's borg.txt from the Rust
+        # Borg's own template and stops on the hash.
+        lines.append('cborg=1')
     if record.get('pborg_yaml_sha256'):
         lines.append(f"pborg_yaml_sha256={record['pborg_yaml_sha256']}")
     if scary:
@@ -144,22 +154,25 @@ def replay_borgrs(record, cell, build_dir, cat, out, provenance, keep=False):
         (out / d).mkdir(parents=True)
     race, cls = cat_mod.character(suite, cell['seed']) or ('Human', 'Warrior')
     race_i, cls_i = cat_mod.RACES.index(race), cat_mod.CLASSES.index(cls)
-    text = borgrs.config_text(build_dir, profile, race_i, cls_i)
+    cborg = bool(spec.get('cborg'))
+    if cborg != bool(record.get('cborg')):
+        raise ValueError('the cell and its specimen disagree on which Borg played')
+    text = borgrs.config_text(build_dir, profile, race_i, cls_i, cborg=cborg)
     if hashlib.sha256(text.encode()).hexdigest() != record.get('config_sha256'):
         raise ValueError('effective configuration differs from the one the cell played')
-    yaml_sha = borgrs.stage_config(build_dir, out, text, manifest)
+    yaml_sha = borgrs.stage_config(build_dir, out, text, manifest, cborg=cborg)
     if yaml_sha != record.get('pborg_yaml_sha256'):
         raise ValueError('pborg.yaml differs from the one the cell played')
     plan = profile['settings'].get('borg_plan')
     plan_sha = borgrs.ship_plan(spec, manifest, build_dir, out, plan) if plan is not None else None
-    template = borgrs.yaml_template(build_dir)
+    template = borgrs.yaml_template(build_dir, cborg)
     if bool(template) != (record.get('config_format') == 'pborg.yaml'):
         raise ValueError('configuration format differs from the one the cell played')
     editor = borgrs.yaml_editor(build_dir) if template else None
     scary, _ = borgrs.scary_name(profile, text, yaml_settings=editor.settings(text) if editor else None)
     scary_sha = (borgrs.ship_scary_list(spec, manifest, build_dir, out, scary, borgrs.scary_lines(profile))
                  if scary is not None else None)
-    base = (template or build_dir / 'borg.txt').read_text(encoding='utf-8')
+    base = (template or build_dir / (borgrs.CBORG_FILE if cborg else 'borg.txt')).read_text(encoding='utf-8')
     world = borgrs.world_name(profile, base, yaml_settings=editor.settings(base) if editor else None)
     world_record, data_root = borgrs.make_world(spec, manifest, build_dir, out, world) if world else (None, None)
     if world_record and record.get('world') and world_record['data_sha256'] != record['world'].get('data_sha256'):
@@ -202,7 +215,7 @@ def replay_borgrs(record, cell, build_dir, cat, out, provenance, keep=False):
     for d in ('save', 'archive', 'panic', 'scores'):
         shutil.rmtree(out / d, ignore_errors=True)
     trace = trim_trace(out / 'trace-core.jsonl')
-    return status, why, {'impl': spec['impl'], 'repository': spec.get('repository'), 'ref': spec['ref'],
+    return status, why, {'impl': spec['impl'], 'cborg': cborg, 'repository': spec.get('repository'), 'ref': spec['ref'],
                          'source_sha256': (manifest.get('build_id') or {}).get('source_sha256'),
                          'binary_sha256': manifest.get('binary_sha256'), 'replay_keys_sha256': keys_sha,
                          'trace_core': trace}

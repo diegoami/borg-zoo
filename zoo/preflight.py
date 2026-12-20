@@ -7,7 +7,9 @@ What is checked, per specimen of the experiment (or of the one arm):
 - for a Neo original, the pinned toolkit's build script does not hard-code
   other source pins than the specimen's own (borg-zoo#79 follow-up: the
   toolkit at tracker 2668adc5 refuses any engine but 5a9cab2, and the first
-  smoke of neo-765-original failed there, skipping every run job).
+  smoke of neo-765-original failed there, skipping every run job);
+- for a CBorg specimen (borg-zoo#1028), that its tree has the combined
+  build's `-cborg` switch and upstream's own `src/borg/borg.txt`.
 
 Network lookups go through `fetch(repository, ref, path)`, which returns the
 file's text or None, so tests can stand in for it.
@@ -62,4 +64,16 @@ def check(exp, cat=None, fetch=git_fetch_file):
                                 f'source pins {sorted(p[:8] for p in pins - own)} that this specimen does not '
                                 f'use (its engine {spec["engine_ref"][:8]}, Borg {spec["ref"][:8]}); the build '
                                 'will refuse it')
+        if spec.get('cborg'):
+            # borg-zoo#1028: a CBorg specimen needs the combined build's switch
+            # and upstream's own borg.txt in its tree; the build refuses
+            # otherwise, and a preflight says so before anything is built.
+            for path, needle, why in (
+                    ('engine/frontend/main-borgh.c', '-cborg', 'its borgh frontend has no -cborg switch'),
+                    ('engine/angband/src/borg/borg.txt', None, 'upstream src/borg/borg.txt is not in its tree')):
+                text = fetch(spec['repository'], spec['ref'], path)
+                if text is None:
+                    problems.append(f'{name}: cannot read {path} at {spec["repository"]}@{spec["ref"][:8]}')
+                elif needle and needle not in text:
+                    problems.append(f'{name}: {why} ({spec["repository"]}@{spec["ref"][:8]})')
     return problems

@@ -56,6 +56,16 @@ Limits compared with the better-borg-c observer, recorded per cell:
   records "worlds_from" in build.json.
 - a specimen with "loop_checks": true (and every plan specimen) gets the
   frozen-turn stall and the key-outlier flag without carrying plans.
+- a specimen with "cborg": true (borg-zoo#1028) plays upstream's C Borg on
+  the same combined build instead of the Rust one: the frontend's -cborg
+  switch (Parametrized-Borg #1288) selects it, and its settings are
+  upstream's own engine/angband/src/borg/borg.txt, kept by the build as
+  cborg.txt and written as the cell's user/borg.txt with the profile's
+  settings overridden in it. No pborg.yaml is staged: the C Borg reads
+  borg.txt and reports no effective settings, so a profile setting the C
+  configuration does not define is a config_error, never a silently ignored
+  line. Same engine, frontend and seeds as the Rust Borg of that build, so
+  the two pair start by start.
 - every inherited BORG_* environment variable is cleared before a cell.
 """
 import hashlib
@@ -181,6 +191,17 @@ def sha256(path):
 # paths afterwards.
 AMBIENT_PREFIX = 'BORG_'
 
+
+# Upstream's C Borg settings file in a combined Parametrized-Borg checkout
+# (angband/angband's src/borg/borg.txt, byte for byte at the engine pin), and
+# the name the build keeps it under next to pborg.yaml (borg-zoo#1028).
+CBORG_TEMPLATE = 'engine/angband/src/borg/borg.txt'
+CBORG_FILE = 'cborg.txt'
+# The switch the combined build's borgh frontend answers to select the C Borg.
+CBORG_FLAG = '-cborg'
+# Profile settings only the Rust Borg or the adapter itself reads: a CBorg
+# arm cannot mean them, so the plan refuses them before anything is built.
+CBORG_UNSUPPORTED = ('borg_plan', 'borg_scary_list', 'borg_scary_list_lines')
 
 # The core's copy of the plan it loaded, in the output directory (the parent
 # of -summary when BORG_RUN_DIR is unset): the evidence a plan was in force,
@@ -412,10 +433,22 @@ def build(spec, source, out, worlds_source=None):
     shutil.copy(source / 'harness' / template, out / template)
     if native_yaml:
         shutil.copy(source / 'harness/pborg-settings.py', out / 'pborg-settings.py')
+    cborg = bool(spec.get('cborg'))
+    if cborg:
+        if not native_yaml:
+            raise ValueError(f'specimen at {spec["ref"]} plays CBorg, but its checkout has no harness/pborg.yaml '
+                             '(a combined build)')
+        frontend = source / 'engine/frontend/main-borgh.c'
+        if not frontend.is_file() or CBORG_FLAG not in frontend.read_text(encoding='utf-8', errors='replace'):
+            raise ValueError(f'specimen at {spec["ref"]} plays CBorg, but its borgh frontend has no {CBORG_FLAG} switch')
+        shipped = source / CBORG_TEMPLATE
+        if not shipped.is_file():
+            raise ValueError(f'specimen at {spec["ref"]} plays CBorg, but {CBORG_TEMPLATE} is not in its checkout')
+        shutil.copy(shipped, out / CBORG_FILE)
     text = (out / template).read_text(encoding='utf-8')
     values = yaml_editor(out).settings(text) if native_yaml else None
     scary, _ = scary_name({'settings': {}}, text, yaml_settings=values)
-    if scary and scary not in (spec.get('scary_lists') or {}):
+    if scary and not cborg and scary not in (spec.get('scary_lists') or {}):
         raise ValueError(f"harness/{template} at {spec['ref']} selects scary list {scary}, which the specimen "
                          'does not pin ("scary_lists": {name: sha256}, borg-zoo#228)')
     if (out / 'plans').exists():
@@ -437,6 +470,8 @@ def build(spec, source, out, worlds_source=None):
                 'platform': f'{platform.system()} {platform.machine()}', 'complete': True}
     converter = source / 'harness/pborg-config.py'
     staged = out / 'pborg-config.py'
+    if cborg:
+        manifest['cborg_template_sha256'] = sha256(out / CBORG_FILE)
     if native_yaml:
         manifest['pborg_template_sha256'] = sha256(out / template)
         staged.unlink(missing_ok=True)
@@ -482,21 +517,16 @@ def yaml_editor(build_dir):
     return editor
 
 
-def yaml_template(build_dir):
+def yaml_template(build_dir, cborg=False):
+    """The build's PBorg YAML settings template; None for a CBorg specimen or a text build."""
+    if cborg:
+        return None
     path = Path(build_dir) / 'pborg.yaml'
     return path if path.is_file() else None
 
 
-def config_text(build_dir, profile, race=0, cls=0):
-    template = yaml_template(build_dir)
-    if template:
-        overrides = {'borg_respawn_race': str(race), 'borg_respawn_class': str(cls),
-                     'borg_cheat_death': 'FALSE', 'borg_respawn_winners': 'FALSE'}
-        overrides.update((name, cat_mod.setting_value(value))
-                         for name, value in sorted(borg_txt_settings(profile).items()))
-        return yaml_editor(build_dir).edit(template.read_text(encoding='utf-8'),
-                                           overrides.items(), remove=('borg_world',))
-    base = (Path(build_dir) / 'borg.txt').read_text()
+def text_config(base, profile, race=0, cls=0):
+    """A text borg.txt: the runner's forced lines and the profile's settings over BASE."""
     text = cat_mod._override(base, 'borg_respawn_race', str(race))
     text = cat_mod._override(text, 'borg_respawn_class', str(cls))
     text = cat_mod._override(text, 'borg_cheat_death', 'FALSE')
@@ -507,8 +537,39 @@ def config_text(build_dir, profile, race=0, cls=0):
     return WORLD_LINE.sub('', text)
 
 
-def stage_config(build_dir, out, text, manifest):
+def config_text(build_dir, profile, race=0, cls=0, cborg=False):
+    template = yaml_template(build_dir, cborg)
+    if template:
+        overrides = {'borg_respawn_race': str(race), 'borg_respawn_class': str(cls),
+                     'borg_cheat_death': 'FALSE', 'borg_respawn_winners': 'FALSE'}
+        overrides.update((name, cat_mod.setting_value(value))
+                         for name, value in sorted(borg_txt_settings(profile).items()))
+        return yaml_editor(build_dir).edit(template.read_text(encoding='utf-8'),
+                                           overrides.items(), remove=('borg_world',))
+    base = (Path(build_dir) / (CBORG_FILE if cborg else 'borg.txt')).read_text()
+    return text_config(base, profile, race, cls)
+
+
+def cborg_unknown_settings(build_dir, profile):
+    """Profile settings upstream's C borg.txt does not define as active lines.
+
+    The C Borg reports no effective settings, so this is the only check that
+    an arm's setting reached a Borg that knows it: an undefined line would
+    be ignored in silence.
+    """
+    template = (Path(build_dir) / CBORG_FILE).read_text(encoding='utf-8')
+    return sorted(name for name in borg_txt_settings(profile)
+                  if not re.search(rf'^[ \t]*{re.escape(name)}[ \t]*=', template, re.M))
+
+
+def stage_config(build_dir, out, text, manifest, cborg=False):
     """Write the settings consumed by this specimen and return its YAML hash."""
+    if cborg:
+        template = Path(build_dir) / CBORG_FILE
+        if not template.is_file() or sha256(template) != manifest.get('cborg_template_sha256'):
+            raise ValueError('CBorg settings template differs from the build manifest')
+        (out / 'user/borg.txt').write_text(text)
+        return None
     template = yaml_template(build_dir)
     if template:
         if sha256(template) != manifest.get('pborg_template_sha256'):
@@ -646,6 +707,8 @@ def command(game_bin, out, cell, race_i, cls_i, suite, spec, keep=False, data_ro
          '-keylog', str(out / 'keys.log'), '-summary', str(out / 'summary.json'), '-menu-letters']
     if spec.get('exact_turns'):
         argv.append('-exact-turns')
+    if spec.get('cborg'):
+        argv.append(CBORG_FLAG)
     if spec.get('depth_stream') or keep:
         argv += ['-statelog', str(out / 'state.log')]
     if keep:
@@ -671,12 +734,18 @@ def run_cell(cell, build_dir, work, cat, keep=False):
         (out / d).mkdir(parents=True)
     race, cls = cat_mod.character(suite, cell['seed']) or ('Human', 'Warrior')
     race_i, cls_i = cat_mod.RACES.index(race), cat_mod.CLASSES.index(cls)
-    text = config_text(build_dir, profile, race_i, cls_i)
-    yaml_sha = stage_config(build_dir, out, text, manifest)
-    template = yaml_template(build_dir)
+    cborg = bool(spec.get('cborg'))
+    if cborg and (unsupported := sorted(k for k in profile['settings'] if k in CBORG_UNSUPPORTED)):
+        raise ValueError('a CBorg arm cannot set ' + ', '.join(unsupported))
+    text = config_text(build_dir, profile, race_i, cls_i, cborg=cborg)
+    yaml_sha = stage_config(build_dir, out, text, manifest, cborg=cborg)
+    template = yaml_template(build_dir, cborg)
     editor = yaml_editor(build_dir) if template else None
     values = editor.settings(text) if editor else None
     mismatch = check_config(text, profile, yaml_settings=values)
+    if cborg and (unknown := cborg_unknown_settings(build_dir, profile)):
+        mismatch = (mismatch + '; ' if mismatch else '') + \
+            'settings the C Borg configuration does not define: ' + ', '.join(unknown)
     plan = profile['settings'].get('borg_plan')
     plan_sha = ship_plan(spec, manifest, build_dir, out, plan) if plan is not None else None
     scary, scary_source = scary_name(profile, text, yaml_settings=values)
@@ -684,7 +753,7 @@ def run_cell(cell, build_dir, work, cat, keep=False):
     if lines and scary is None:
         raise ValueError('borg_scary_list_lines with no scary list (the compiled C list takes no lines)')
     scary_sha = ship_scary_list(spec, manifest, build_dir, out, scary, lines) if scary is not None else None
-    base = (template or build_dir / 'borg.txt').read_text(encoding='utf-8')
+    base = (template or build_dir / (CBORG_FILE if cborg else 'borg.txt')).read_text(encoding='utf-8')
     world = world_name(profile, base, yaml_settings=editor.settings(base) if editor else None)
     world_record, data_root = make_world(spec, manifest, build_dir, out, world) if world else (None, None)
     game = build_dir / 'game'
@@ -820,7 +889,9 @@ def run_cell(cell, build_dir, work, cat, keep=False):
         'boundary': 'exact' if spec.get('exact_turns') else 'after-key',
         'outcome': outcome, 'runner_outcome': summary.get('stop_reason'),
         'config_error': mismatch,
-        'config_checked': 'native effective_settings and written file' if spec.get('verify_effective_settings') else 'written file (effective settings not required for this specimen)',
+        'config_checked': ('native effective_settings and written file' if spec.get('verify_effective_settings')
+                           else 'written file (the C Borg reports no effective settings)' if cborg
+                           else 'written file (effective settings not required for this specimen)'),
         'native_reported_settings': native_settings or None,
         'settings_resolved': settings_receipt.collect(out, summary.get('class'), profile['settings']),
         'effective_settings': {name: native_settings.get(name)
@@ -878,4 +949,8 @@ def run_cell(cell, build_dir, work, cat, keep=False):
         record['pborg_yaml_sha256'] = yaml_sha
     if template:
         record['config_format'] = 'pborg.yaml'
+    elif cborg:
+        # The C Borg's own borg.txt; the cell says which Borg read it.
+        record['config_format'] = 'borg.txt'
+        record['cborg'] = True
     return record
