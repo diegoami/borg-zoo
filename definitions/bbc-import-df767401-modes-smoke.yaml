@@ -1,0 +1,22 @@
+name: bbc-import-df767401-modes-smoke
+folder: smoke
+issue: 1037
+question: Can the C Borg before and after the official df767401d import play all four explicit mode profiles?
+specimens:
+  - 4.2.6-bbc-a6fa8bb
+  - name: 4.2.6-bbc-8cb6614
+    kind: better-borg-c
+    repository: diegoami/patched-borg-c
+    ref: 8cb6614e27bbc64608d873378dcf5a8e387296a9
+    mode_side: post
+    label: "Native C v18 plus official Angband df767401d with its Borg changes (patched-borg-c PR 624, Zoo #1037)."
+    source: https://github.com/diegoami/patched-borg-c/commit/8cb6614e27bbc64608d873378dcf5a8e387296a9
+suite: smoke
+profiles: [normal, lunal, c-munchkin-only, c-unrestricted]
+control_specimen: 4.2.6-bbc-a6fa8bb
+control_profile: normal
+extra: {retain_evidence: true, game_date: "2026-12-11"}
+prespecified: |-
+  Require all 24 cells, one observer build per specimen and matching explicit
+  options. Report stalls and other abnormal outcomes per arm. No reading of
+  survival at 20,000 turns.

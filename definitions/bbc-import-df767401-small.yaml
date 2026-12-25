@@ -1,0 +1,20 @@
+name: bbc-import-df767401-small
+issue: 1037
+tier: small
+question: Does the official df767401d import increase deaths by 100,000 turns compared with 4.2.6-impact-v18?
+specimens: [4.2.6-bbc-a6fa8bb, 4.2.6-bbc-8cb6614]
+profiles: [normal, c-munchkin-only]
+control_specimen: 4.2.6-bbc-a6fa8bb
+control_profile: normal
+extra: {retain_evidence: true, game_date: "2026-12-11"}
+prespecified: |-
+  Two profiles. The munchkin-only pairs are reported beside the normal ones
+  and have the same stop rule for harm, but no exclusion claim: they end at
+  360 starts. Report deaths per class, stalls and CL5 by 100,000 turns.
+  Decision rule, fixed 2026-12-25 before any result (borg-zoo#1037). Endpoint:
+  death by 100,000 engine turns in the normal profile, paired by start.
+  Regression excluded: after all 1,800 classes-1800 starts, the upper one-sided
+  95% limit of the paired change in death rate is below 4 percentage points.
+  Harmful: at any tier, more deaths with two-sided McNemar p below 0.01; stop
+  and look for the cause. Otherwise undecided. Earlier tiers can stop the study
+  for harm but cannot declare the regression excluded.
