@@ -16,7 +16,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from . import catalogue as cat_mod
-from . import stall
+from . import gamedate, stall
 
 VALID = ('death', 'turn_cap', 'completion')
 DEPTH_MARKS = (1, 2, 3, 4, 5, 6, 8, 10, 15, 20)
@@ -194,7 +194,7 @@ def summarise(cell, result, trace_text, profile, spec, suite, build_manifest):
     }
 
 
-def run_cell(cell, build_dir, harness, work, cat=None, keep=False, source=None, toolkit=None):
+def run_cell(cell, build_dir, harness, work, cat=None, keep=False, source=None, toolkit=None, game_date=None):
     cat = cat or cat_mod.catalogue()
     if cat['specimens']['specimens'][cell['specimen']].get('kind') == 'neo-original':
         from . import neo_original
@@ -239,6 +239,13 @@ def run_cell(cell, build_dir, harness, work, cat=None, keep=False, source=None, 
     trace = trace_path.read_text(errors='replace') if trace_path.exists() else ''
     record = summarise(cell, result, trace, profile, spec, suite, manifest)
     record['profile_applied'] = applied
+    if game_date:
+        record['game_date'] = game_date
+        terminal = out / 'terminal.log'
+        wrong = gamedate.problem(game_date, terminal.read_text(errors='replace') if terminal.exists() else '')
+        if wrong and record['outcome'] in (*VALID, 'config_error'):
+            record['outcome'] = 'config_error'
+            record['config_error'] = '; '.join(filter(None, [record['config_error'], wrong]))
     if not keep:
         for name in ('trace.txt', 'terminal.log'):
             path = out / name

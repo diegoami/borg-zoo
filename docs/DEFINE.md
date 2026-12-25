@@ -126,6 +126,18 @@ For a rolling Track P bug hunt, pin each batch and use three run shards for
 the nine-game 3M pilot. Keep the save smoke separate and inspect the gate
 before launching long games. Leave slots for the next pinned head.
 
+## A fixed game date for native C games
+
+The C game reads the system clock to decide which monsters are in season. From
+24 to 26 December "red-hatted elves" fill the town and kill new characters, so
+results from those days cannot be compared with others (borg-zoo#1033). Use
+`extra: {game_date: "2026-12-11"}` to make every game of a `better-borg-c`
+experiment see that date, whatever day it runs. Quote the date. The game and
+the Borg are not changed (`zoo/gamedate.py`).
+
+Each cell records `game_date`. A game that did not report that date is a
+`config_error`. The cell's `calendar` field still holds the real run time.
+
 ## Saving deaths in the cemetery
 
 Rust headless comparisons replay natural deaths into separate `deaths-*`

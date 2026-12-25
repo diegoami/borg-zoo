@@ -6,7 +6,7 @@ specimens: [4.2.6-bbc-220eeb1, 4.2.6-bbc-753fc1e]
 profiles: [normal, c-munchkin-only]
 control_specimen: 4.2.6-bbc-220eeb1
 control_profile: normal
-extra: {retain_evidence: true}
+extra: {retain_evidence: true, game_date: "2026-12-11"}
 prespecified: |-
   Two profiles. The munchkin-only pairs are reported beside the normal ones
   and have the same stop rule for harm, but no exclusion claim: they end at
