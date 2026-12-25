@@ -1,0 +1,2022 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "normal": {
+        "description": "Ordinary play with every mode flag pinned off: no munchkin start, no munchkin by class, no Lunal. The arm every change can be checked against. Only builds that know borg_munchkin_by_class (better-borg-c fd683ced and later) can run it; older builds ignore the unknown setting, the observer cannot verify it, and the run is a config_error.",
+        "settings": {
+          "borg_lunal_mode": false,
+          "borg_munchkin_by_class": false,
+          "borg_munchkin_start": false,
+          "borg_self_lunal": false
+        },
+        "sha256": "b67c601bb7ce659bfef67b5aca175f7656c1423e8f5d68d79bbe6c20d1c40d20"
+      }
+    },
+    "specimens": {
+      "4.2.6-bbc-220eeb1": {
+        "kind": "better-borg-c",
+        "label": "Native C main before carries 0156-0170, on official Angband 87994255b (Zoo #1033).",
+        "mode_side": "post",
+        "ref": "220eeb19ba0e14754de6d025e289d5b8104a0a83",
+        "repository": "diegoami/patched-borg-c",
+        "source": "https://github.com/diegoami/patched-borg-c/commit/220eeb19ba0e14754de6d025e289d5b8104a0a83"
+      },
+      "4.2.6-bbc-8cb6614": {
+        "kind": "better-borg-c",
+        "label": "Native C v18 plus official Angband df767401d with its Borg changes (patched-borg-c PR 624, Zoo #1037).",
+        "mode_side": "post",
+        "ref": "8cb6614e27bbc64608d873378dcf5a8e387296a9",
+        "repository": "diegoami/patched-borg-c",
+        "source": "https://github.com/diegoami/patched-borg-c/commit/8cb6614e27bbc64608d873378dcf5a8e387296a9"
+      },
+      "4.2.6-bbc-a6fa8bb": {
+        "kind": "better-borg-c",
+        "label": "Native C main 220eeb1 plus the twenty carries 0156-0175 (patched-borg-c PR 614, Zoo #1033).",
+        "mode_side": "post",
+        "ref": "a6fa8bb47318d58a1353d890b0ccee1e2c269110",
+        "repository": "diegoami/patched-borg-c",
+        "source": "https://github.com/diegoami/patched-borg-c/commit/a6fa8bb47318d58a1353d890b0ccee1e2c269110"
+      }
+    },
+    "suites": {
+      "priests-600-full": {
+        "assigned_characters": {
+          "1005144350": [
+            "Gnome",
+            "Priest"
+          ],
+          "1013879721": [
+            "Gnome",
+            "Priest"
+          ],
+          "1017267502": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1027890951": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1036138706": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1041610666": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1047335665": [
+            "Gnome",
+            "Priest"
+          ],
+          "1053230718": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1053249486": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1054096188": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1057467557": [
+            "Elf",
+            "Priest"
+          ],
+          "1057891119": [
+            "Human",
+            "Priest"
+          ],
+          "1058030395": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1068314815": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "106962183": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1071962317": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1074635120": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1076196105": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1077324927": [
+            "Gnome",
+            "Priest"
+          ],
+          "1079121008": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1079859909": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1082504111": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1086972358": [
+            "Human",
+            "Priest"
+          ],
+          "1091979232": [
+            "Kobold",
+            "Priest"
+          ],
+          "1093813122": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1096975394": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1097589483": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1097898391": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1102491978": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1108090908": [
+            "Gnome",
+            "Priest"
+          ],
+          "1108978928": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "111380241": [
+            "Human",
+            "Priest"
+          ],
+          "1115320527": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1125289929": [
+            "Human",
+            "Priest"
+          ],
+          "1128252722": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1139939795": [
+            "Elf",
+            "Priest"
+          ],
+          "1142572147": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1145451842": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1151472147": [
+            "Elf",
+            "Priest"
+          ],
+          "1159332483": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1167134193": [
+            "Elf",
+            "Priest"
+          ],
+          "1176277739": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1192219405": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1199361101": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1204634680": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1207795465": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1208831125": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1208907278": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1224015632": [
+            "Elf",
+            "Priest"
+          ],
+          "1226734459": [
+            "Elf",
+            "Priest"
+          ],
+          "1231500381": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1231811095": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1233994628": [
+            "Kobold",
+            "Priest"
+          ],
+          "1234883364": [
+            "Elf",
+            "Priest"
+          ],
+          "1241278997": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1274876987": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1276349121": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1276725435": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1281531864": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1283352363": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1283707415": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1286156837": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1290512001": [
+            "Gnome",
+            "Priest"
+          ],
+          "1295657280": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1299825878": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1304663032": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1304807633": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1322653070": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1323948617": [
+            "Elf",
+            "Priest"
+          ],
+          "1324838080": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1325559219": [
+            "Gnome",
+            "Priest"
+          ],
+          "1342088845": [
+            "Hobbit",
+            "Priest"
+          ],
+          "136408380": [
+            "Elf",
+            "Priest"
+          ],
+          "1375663962": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1388284472": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1389403959": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1393122751": [
+            "Kobold",
+            "Priest"
+          ],
+          "1393684341": [
+            "Dwarf",
+            "Priest"
+          ],
+          "139508712": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1395674257": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1418802822": [
+            "Elf",
+            "Priest"
+          ],
+          "1419245286": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1422667510": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1423501599": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1425048626": [
+            "Human",
+            "Priest"
+          ],
+          "1431334252": [
+            "Kobold",
+            "Priest"
+          ],
+          "1442647924": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1457325631": [
+            "Gnome",
+            "Priest"
+          ],
+          "1457339555": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1462118232": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1464565327": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1476437721": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1478251311": [
+            "Dwarf",
+            "Priest"
+          ],
+          "148500414": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1485641661": [
+            "Kobold",
+            "Priest"
+          ],
+          "1489549750": [
+            "Kobold",
+            "Priest"
+          ],
+          "1492560201": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1492819645": [
+            "Gnome",
+            "Priest"
+          ],
+          "1498819542": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1498912799": [
+            "Kobold",
+            "Priest"
+          ],
+          "1500374270": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1502781824": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1514452706": [
+            "Kobold",
+            "Priest"
+          ],
+          "1516499358": [
+            "Kobold",
+            "Priest"
+          ],
+          "1521323219": [
+            "Gnome",
+            "Priest"
+          ],
+          "1523758189": [
+            "Kobold",
+            "Priest"
+          ],
+          "1536170367": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1536831000": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1539068650": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1540676173": [
+            "Dwarf",
+            "Priest"
+          ],
+          "154178772": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1547620515": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1552594726": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1560973811": [
+            "Human",
+            "Priest"
+          ],
+          "1576378498": [
+            "Human",
+            "Priest"
+          ],
+          "157985465": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1584783399": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1588404110": [
+            "Gnome",
+            "Priest"
+          ],
+          "1589802636": [
+            "Dwarf",
+            "Priest"
+          ],
+          "160707635": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1609402246": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1613750467": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1615936860": [
+            "Dunadan",
+            "Priest"
+          ],
+          "161904011": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1630004010": [
+            "Human",
+            "Priest"
+          ],
+          "1635884593": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1637031096": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1639907651": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1658532658": [
+            "Kobold",
+            "Priest"
+          ],
+          "1660648533": [
+            "Gnome",
+            "Priest"
+          ],
+          "1664615688": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1665314105": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1669037611": [
+            "Kobold",
+            "Priest"
+          ],
+          "1674186778": [
+            "Elf",
+            "Priest"
+          ],
+          "1692423452": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1698672256": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1699886729": [
+            "Elf",
+            "Priest"
+          ],
+          "1700004984": [
+            "Kobold",
+            "Priest"
+          ],
+          "1713123177": [
+            "Hobbit",
+            "Priest"
+          ],
+          "171329604": [
+            "Kobold",
+            "Priest"
+          ],
+          "1713404343": [
+            "Kobold",
+            "Priest"
+          ],
+          "1713954914": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1716116757": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1718223707": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "1723146224": [
+            "Elf",
+            "Priest"
+          ],
+          "1729022839": [
+            "Human",
+            "Priest"
+          ],
+          "1729282515": [
+            "Elf",
+            "Priest"
+          ],
+          "1733892821": [
+            "Elf",
+            "Priest"
+          ],
+          "1741477872": [
+            "Elf",
+            "Priest"
+          ],
+          "1744527211": [
+            "Elf",
+            "Priest"
+          ],
+          "1746757955": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1753034896": [
+            "Human",
+            "Priest"
+          ],
+          "1755203820": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1756295096": [
+            "Human",
+            "Priest"
+          ],
+          "1768141120": [
+            "Gnome",
+            "Priest"
+          ],
+          "1777250248": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "177741830": [
+            "Kobold",
+            "Priest"
+          ],
+          "1812520343": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1815031000": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1818711841": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1819949003": [
+            "Gnome",
+            "Priest"
+          ],
+          "1827291281": [
+            "Elf",
+            "Priest"
+          ],
+          "1842158193": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1844171273": [
+            "Gnome",
+            "Priest"
+          ],
+          "1852920761": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1855984861": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1863528156": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1865152808": [
+            "Gnome",
+            "Priest"
+          ],
+          "1872378353": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "187364000": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1874313766": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1878690333": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1881983726": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1885516356": [
+            "Human",
+            "Priest"
+          ],
+          "1902874969": [
+            "High-Elf",
+            "Priest"
+          ],
+          "190450993": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1907842913": [
+            "Elf",
+            "Priest"
+          ],
+          "1909889505": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1910243127": [
+            "High-Elf",
+            "Priest"
+          ],
+          "1917741228": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "1917917105": [
+            "Kobold",
+            "Priest"
+          ],
+          "1923758973": [
+            "Dunadan",
+            "Priest"
+          ],
+          "19265070": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1933759327": [
+            "Gnome",
+            "Priest"
+          ],
+          "193551867": [
+            "Human",
+            "Priest"
+          ],
+          "1946235986": [
+            "Dwarf",
+            "Priest"
+          ],
+          "194764604": [
+            "Kobold",
+            "Priest"
+          ],
+          "1950248205": [
+            "Dunadan",
+            "Priest"
+          ],
+          "1952092437": [
+            "Elf",
+            "Priest"
+          ],
+          "1954568835": [
+            "High-Elf",
+            "Priest"
+          ],
+          "196409952": [
+            "Hobbit",
+            "Priest"
+          ],
+          "1966025717": [
+            "Dunadan",
+            "Priest"
+          ],
+          "19673140": [
+            "Dwarf",
+            "Priest"
+          ],
+          "1975420522": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "199280810": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "1993330907": [
+            "Kobold",
+            "Priest"
+          ],
+          "1998150905": [
+            "High-Elf",
+            "Priest"
+          ],
+          "2000163675": [
+            "Dunadan",
+            "Priest"
+          ],
+          "2001423826": [
+            "Kobold",
+            "Priest"
+          ],
+          "2006621684": [
+            "Elf",
+            "Priest"
+          ],
+          "2019168262": [
+            "Kobold",
+            "Priest"
+          ],
+          "2023469177": [
+            "Human",
+            "Priest"
+          ],
+          "2028091651": [
+            "Kobold",
+            "Priest"
+          ],
+          "2030695566": [
+            "Hobbit",
+            "Priest"
+          ],
+          "2035858585": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "2042807200": [
+            "Human",
+            "Priest"
+          ],
+          "2044190133": [
+            "High-Elf",
+            "Priest"
+          ],
+          "2045472187": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "204680851": [
+            "Human",
+            "Priest"
+          ],
+          "2047345796": [
+            "Hobbit",
+            "Priest"
+          ],
+          "2062610247": [
+            "Kobold",
+            "Priest"
+          ],
+          "2064885023": [
+            "Gnome",
+            "Priest"
+          ],
+          "2065367709": [
+            "Kobold",
+            "Priest"
+          ],
+          "2067856": [
+            "Human",
+            "Priest"
+          ],
+          "2068655219": [
+            "Human",
+            "Priest"
+          ],
+          "2070697831": [
+            "Hobbit",
+            "Priest"
+          ],
+          "2072521029": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "2075813977": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "207764987": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "2079375092": [
+            "Kobold",
+            "Priest"
+          ],
+          "2085615550": [
+            "Kobold",
+            "Priest"
+          ],
+          "2087898631": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "2094173131": [
+            "High-Elf",
+            "Priest"
+          ],
+          "2102040083": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "2111173285": [
+            "High-Elf",
+            "Priest"
+          ],
+          "2115168127": [
+            "High-Elf",
+            "Priest"
+          ],
+          "2120462913": [
+            "High-Elf",
+            "Priest"
+          ],
+          "2131080496": [
+            "Gnome",
+            "Priest"
+          ],
+          "2140033015": [
+            "Human",
+            "Priest"
+          ],
+          "2140654372": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "2141406054": [
+            "High-Elf",
+            "Priest"
+          ],
+          "2141997056": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "2144139446": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "215470080": [
+            "Gnome",
+            "Priest"
+          ],
+          "218831205": [
+            "Human",
+            "Priest"
+          ],
+          "224364055": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "224742726": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "234097843": [
+            "Kobold",
+            "Priest"
+          ],
+          "236658391": [
+            "Human",
+            "Priest"
+          ],
+          "241191162": [
+            "Kobold",
+            "Priest"
+          ],
+          "25294797": [
+            "Elf",
+            "Priest"
+          ],
+          "264491551": [
+            "Gnome",
+            "Priest"
+          ],
+          "266221837": [
+            "Human",
+            "Priest"
+          ],
+          "268207765": [
+            "Gnome",
+            "Priest"
+          ],
+          "268411555": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "276738153": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "285465899": [
+            "Elf",
+            "Priest"
+          ],
+          "286554996": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "306966518": [
+            "Human",
+            "Priest"
+          ],
+          "316464031": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "319188779": [
+            "Hobbit",
+            "Priest"
+          ],
+          "319358018": [
+            "Dunadan",
+            "Priest"
+          ],
+          "323012772": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "330246969": [
+            "Kobold",
+            "Priest"
+          ],
+          "337014160": [
+            "Dunadan",
+            "Priest"
+          ],
+          "344375141": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "346161713": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "355939671": [
+            "High-Elf",
+            "Priest"
+          ],
+          "36139597": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "374900289": [
+            "Dwarf",
+            "Priest"
+          ],
+          "375114928": [
+            "Human",
+            "Priest"
+          ],
+          "38560338": [
+            "Dwarf",
+            "Priest"
+          ],
+          "389055919": [
+            "Hobbit",
+            "Priest"
+          ],
+          "393169242": [
+            "Gnome",
+            "Priest"
+          ],
+          "408460272": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "41214919": [
+            "Gnome",
+            "Priest"
+          ],
+          "414199266": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "415969469": [
+            "Elf",
+            "Priest"
+          ],
+          "423185523": [
+            "Gnome",
+            "Priest"
+          ],
+          "431454715": [
+            "Hobbit",
+            "Priest"
+          ],
+          "431611539": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "433331533": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "436886190": [
+            "Dunadan",
+            "Priest"
+          ],
+          "447468644": [
+            "Elf",
+            "Priest"
+          ],
+          "450036831": [
+            "Hobbit",
+            "Priest"
+          ],
+          "45663503": [
+            "Dwarf",
+            "Priest"
+          ],
+          "45886893": [
+            "Human",
+            "Priest"
+          ],
+          "463998207": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "472341539": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "473788409": [
+            "Elf",
+            "Priest"
+          ],
+          "477141078": [
+            "Dwarf",
+            "Priest"
+          ],
+          "485114066": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "487129346": [
+            "High-Elf",
+            "Priest"
+          ],
+          "487986601": [
+            "Human",
+            "Priest"
+          ],
+          "493810440": [
+            "Dunadan",
+            "Priest"
+          ],
+          "494338894": [
+            "Hobbit",
+            "Priest"
+          ],
+          "49547544": [
+            "High-Elf",
+            "Priest"
+          ],
+          "499263471": [
+            "Human",
+            "Priest"
+          ],
+          "504326377": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "506705629": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "507649983": [
+            "Dwarf",
+            "Priest"
+          ],
+          "51569953": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "520957854": [
+            "Hobbit",
+            "Priest"
+          ],
+          "522781887": [
+            "Human",
+            "Priest"
+          ],
+          "522989575": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "523492534": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "52728544": [
+            "Dunadan",
+            "Priest"
+          ],
+          "551051451": [
+            "Dwarf",
+            "Priest"
+          ],
+          "560198056": [
+            "Gnome",
+            "Priest"
+          ],
+          "567569047": [
+            "Elf",
+            "Priest"
+          ],
+          "584139941": [
+            "Dunadan",
+            "Priest"
+          ],
+          "587312402": [
+            "High-Elf",
+            "Priest"
+          ],
+          "5931904": [
+            "Hobbit",
+            "Priest"
+          ],
+          "615890073": [
+            "High-Elf",
+            "Priest"
+          ],
+          "618791901": [
+            "Gnome",
+            "Priest"
+          ],
+          "620699610": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "620924698": [
+            "Human",
+            "Priest"
+          ],
+          "628333459": [
+            "Dwarf",
+            "Priest"
+          ],
+          "630518361": [
+            "Gnome",
+            "Priest"
+          ],
+          "632545881": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "637658261": [
+            "Kobold",
+            "Priest"
+          ],
+          "641552677": [
+            "Dwarf",
+            "Priest"
+          ],
+          "648854699": [
+            "Elf",
+            "Priest"
+          ],
+          "649465118": [
+            "Hobbit",
+            "Priest"
+          ],
+          "651640842": [
+            "Gnome",
+            "Priest"
+          ],
+          "652012859": [
+            "Dunadan",
+            "Priest"
+          ],
+          "661052954": [
+            "Dunadan",
+            "Priest"
+          ],
+          "66393233": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "664859317": [
+            "Gnome",
+            "Priest"
+          ],
+          "667390097": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "671629338": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "672215172": [
+            "Hobbit",
+            "Priest"
+          ],
+          "677331729": [
+            "High-Elf",
+            "Priest"
+          ],
+          "678586072": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "680634029": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "694475470": [
+            "High-Elf",
+            "Priest"
+          ],
+          "698813345": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "704685418": [
+            "Kobold",
+            "Priest"
+          ],
+          "709014146": [
+            "Dwarf",
+            "Priest"
+          ],
+          "720849999": [
+            "Gnome",
+            "Priest"
+          ],
+          "7224158": [
+            "Dunadan",
+            "Priest"
+          ],
+          "738136960": [
+            "Hobbit",
+            "Priest"
+          ],
+          "742818975": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "743023103": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "753002271": [
+            "Dunadan",
+            "Priest"
+          ],
+          "757446575": [
+            "Elf",
+            "Priest"
+          ],
+          "759927610": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "762659553": [
+            "Dwarf",
+            "Priest"
+          ],
+          "763364187": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "769241284": [
+            "Kobold",
+            "Priest"
+          ],
+          "771403128": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "794183296": [
+            "Elf",
+            "Priest"
+          ],
+          "799697594": [
+            "Dwarf",
+            "Priest"
+          ],
+          "802617916": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "80883359": [
+            "Gnome",
+            "Priest"
+          ],
+          "822666844": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "825547901": [
+            "Gnome",
+            "Priest"
+          ],
+          "834478": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "837795193": [
+            "Dunadan",
+            "Priest"
+          ],
+          "841162967": [
+            "Dunadan",
+            "Priest"
+          ],
+          "842970571": [
+            "Human",
+            "Priest"
+          ],
+          "844469890": [
+            "Hobbit",
+            "Priest"
+          ],
+          "845111033": [
+            "Elf",
+            "Priest"
+          ],
+          "850441309": [
+            "Hobbit",
+            "Priest"
+          ],
+          "883485855": [
+            "Gnome",
+            "Priest"
+          ],
+          "884485122": [
+            "Elf",
+            "Priest"
+          ],
+          "888146123": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "891136910": [
+            "Elf",
+            "Priest"
+          ],
+          "89238146": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "896052805": [
+            "Dwarf",
+            "Priest"
+          ],
+          "900990538": [
+            "Gnome",
+            "Priest"
+          ],
+          "905468631": [
+            "Elf",
+            "Priest"
+          ],
+          "922944554": [
+            "Dunadan",
+            "Priest"
+          ],
+          "93372299": [
+            "Dwarf",
+            "Priest"
+          ],
+          "934443084": [
+            "High-Elf",
+            "Priest"
+          ],
+          "938586334": [
+            "Kobold",
+            "Priest"
+          ],
+          "946309085": [
+            "Kobold",
+            "Priest"
+          ],
+          "947994637": [
+            "Human",
+            "Priest"
+          ],
+          "948419150": [
+            "Hobbit",
+            "Priest"
+          ],
+          "954594775": [
+            "Dwarf",
+            "Priest"
+          ],
+          "964948178": [
+            "Hobbit",
+            "Priest"
+          ],
+          "967757646": [
+            "Human",
+            "Priest"
+          ],
+          "974725955": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "97507045": [
+            "Human",
+            "Priest"
+          ],
+          "9796415": [
+            "Elf",
+            "Priest"
+          ],
+          "981572406": [
+            "Half-Orc",
+            "Priest"
+          ],
+          "987515110": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "987786398": [
+            "Half-Troll",
+            "Priest"
+          ],
+          "993629603": [
+            "Human",
+            "Priest"
+          ],
+          "997090493": [
+            "Human",
+            "Priest"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 100000,
+        "description": "Starts 221-600 of priests-600 (borg-zoo#1039). The three steps are disjoint and together are exactly priests-600.",
+        "role": "confirmation",
+        "saves": false,
+        "seeds": [
+          967757646,
+          1208907278,
+          1744527211,
+          160707635,
+          1819949003,
+          1389403959,
+          433331533,
+          2141997056,
+          1615936860,
+          1902874969,
+          2019168262,
+          947994637,
+          1422667510,
+          415969469,
+          1342088845,
+          651640842,
+          1639907651,
+          36139597,
+          414199266,
+          837795193,
+          677331729,
+          938586334,
+          620924698,
+          431611539,
+          891136910,
+          844469890,
+          900990538,
+          896052805,
+          344375141,
+          987786398,
+          1419245286,
+          1076196105,
+          1669037611,
+          1425048626,
+          161904011,
+          1741477872,
+          1476437721,
+          1933759327,
+          1375663962,
+          157985465,
+          1536831000,
+          1295657280,
+          2044190133,
+          177741830,
+          204680851,
+          680634029,
+          1733892821,
+          1500374270,
+          825547901,
+          954594775,
+          286554996,
+          1071962317,
+          493810440,
+          1852920761,
+          1393122751,
+          997090493,
+          1975420522,
+          757446575,
+          389055919,
+          264491551,
+          38560338,
+          1108978928,
+          1283352363,
+          1128252722,
+          2094173131,
+          234097843,
+          266221837,
+          1746757955,
+          9796415,
+          19265070,
+          618791901,
+          1393684341,
+          187364000,
+          323012772,
+          1199361101,
+          355939671,
+          1091979232,
+          306966518,
+          1878690333,
+          1151472147,
+          1286156837,
+          393169242,
+          1442647924,
+          763364187,
+          51569953,
+          148500414,
+          487129346,
+          2028091651,
+          1630004010,
+          1498819542,
+          2006621684,
+          1909889505,
+          1865152808,
+          799697594,
+          1664615688,
+          1713954914,
+          1395674257,
+          1584783399,
+          1523758189,
+          1057891119,
+          1017267502,
+          1057467557,
+          1881983726,
+          1768141120,
+          507649983,
+          759927610,
+          1102491978,
+          1950248205,
+          49547544,
+          1516499358,
+          1729022839,
+          620699610,
+          1729282515,
+          1818711841,
+          1047335665,
+          45663503,
+          1208831125,
+          771403128,
+          1241278997,
+          190450993,
+          194764604,
+          499263471,
+          2045472187,
+          1139939795,
+          450036831,
+          1844171273,
+          641552677,
+          472341539,
+          523492534,
+          1692423452,
+          1142572147,
+          1514452706,
+          522781887,
+          2102040083,
+          905468631,
+          520957854,
+          1290512001,
+          374900289,
+          2075813977,
+          1053230718,
+          841162967,
+          1815031000,
+          1993330907,
+          2042807200,
+          2035858585,
+          1952092437,
+          964948178,
+          41214919,
+          1946235986,
+          316464031,
+          346161713,
+          1966025717,
+          1231811095,
+          2001423826,
+          1576378498,
+          667390097,
+          1224015632,
+          672215172,
+          1457325631,
+          709014146,
+          1093813122,
+          987515110,
+          1423501599,
+          2141406054,
+          241191162,
+          236658391,
+          1872378353,
+          285465899,
+          2070697831,
+          1588404110,
+          1589802636,
+          199280810,
+          1502781824,
+          337014160,
+          1207795465,
+          1700004984,
+          97507045,
+          1457339555,
+          136408380,
+          1713123177,
+          1013879721,
+          93372299,
+          1027890951,
+          1276725435,
+          1492560201,
+          1304663032,
+          637658261,
+          218831205,
+          1176277739,
+          648854699,
+          319188779,
+          1005144350,
+          1665314105,
+          834478,
+          1635884593,
+          922944554,
+          1096975394,
+          769241284,
+          2068655219,
+          1097898391,
+          884485122,
+          948419150,
+          2131080496,
+          1041610666,
+          1097589483,
+          678586072,
+          753002271,
+          1998150905,
+          1498912799,
+          1885516356,
+          66393233,
+          845111033,
+          1283707415,
+          2064885023,
+          628333459,
+          981572406,
+          2140654372,
+          661052954,
+          2120462913,
+          330246969,
+          993629603,
+          89238146,
+          1167134193,
+          1539068650,
+          1521323219,
+          106962183,
+          1079121008,
+          268411555,
+          1159332483,
+          1842158193,
+          1485641661,
+          1125289929,
+          1204634680,
+          794183296,
+          1304807633,
+          268207765,
+          551051451,
+          1855984861,
+          1058030395,
+          1079859909,
+          1910243127,
+          704685418,
+          1756295096,
+          1698672256,
+          1226734459,
+          2030695566,
+          883485855,
+          1299825878,
+          224742726,
+          742818975,
+          1276349121,
+          1755203820,
+          171329604,
+          2067856,
+          485114066,
+          473788409,
+          1552594726,
+          1660648533,
+          477141078,
+          207764987,
+          224364055,
+          652012859,
+          934443084,
+          2062610247,
+          1560973811,
+          743023103,
+          567569047,
+          649465118,
+          423185523,
+          1613750467,
+          1324838080,
+          974725955,
+          52728544,
+          615890073,
+          946309085,
+          193551867,
+          154178772,
+          1827291281,
+          5931904,
+          1077324927,
+          1322653070,
+          1068314815,
+          1777250248,
+          1923758973,
+          694475470,
+          1431334252,
+          842970571,
+          1863528156,
+          1323948617,
+          494338894,
+          630518361,
+          1464565327,
+          1231500381,
+          2072521029,
+          2000163675,
+          2115168127,
+          1917917105,
+          2023469177,
+          1053249486,
+          1907842913,
+          1536170367,
+          664859317,
+          762659553,
+          1281531864,
+          1718223707,
+          436886190,
+          1115320527,
+          1489549750,
+          2140033015,
+          632545881,
+          1418802822,
+          1637031096,
+          80883359,
+          1036138706,
+          506705629,
+          822666844,
+          1609402246,
+          1274876987,
+          2065367709,
+          45886893,
+          2087898631,
+          25294797,
+          196409952,
+          215470080,
+          1478251311,
+          504326377,
+          2144139446,
+          1054096188,
+          587312402,
+          1658532658,
+          1086972358,
+          1874313766,
+          447468644,
+          1082504111,
+          1492819645,
+          19673140,
+          139508712,
+          408460272,
+          1192219405,
+          1462118232,
+          2085615550,
+          1753034896,
+          671629338,
+          1234883364,
+          2047345796,
+          560198056,
+          1812520343,
+          463998207,
+          698813345,
+          319358018,
+          2111173285,
+          1233994628,
+          375114928,
+          1917741228,
+          1674186778,
+          850441309,
+          1108090908,
+          1540676173,
+          802617916,
+          522989575,
+          584139941,
+          1547620515,
+          2079375092,
+          487986601,
+          1074635120,
+          1723146224,
+          431454715,
+          720849999,
+          1716116757,
+          1145451842,
+          888146123,
+          7224158,
+          1954568835,
+          1713404343,
+          111380241,
+          276738153,
+          1699886729,
+          738136960,
+          1325559219,
+          1388284472
+        ],
+        "stall_seconds": 90,
+        "subset": {
+          "range": [
+            220,
+            600
+          ],
+          "suite": "priests-600"
+        },
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-25 20:08 UTC",
+  "environment": {
+    "arg_orders": [],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-bbc-220eeb1",
+    "control_profile": "normal",
+    "definition": "definitions/bbc-priests-600-full.yaml",
+    "description": "Do Priests die more often by 100,000 turns with the C Borg carries 0156-0175? Generated from definitions/bbc-priests-600-full.yaml: 1 arms on 4.2.6-bbc-220eeb1, 4.2.6-bbc-a6fa8bb, 4.2.6-bbc-8cb6614, suite priests-600-full.",
+    "game_date": "2026-12-11",
+    "issue": 1039,
+    "name": "bbc-priests-600-full",
+    "owner_authorization": "Owner, 2026-12-25: test the Priests. The pilot runs first; this step needs a further go-ahead.",
+    "prespecified": "Gate: all 1140 cells (380 starts, 3 builds), one configuration, no\nconfig_error; stalls, crashes and timeouts listed per arm.\nDecision rule, fixed 2026-12-25 before any result (borg-zoo#1039). Primary\ncomparison: a6fa8bb (v18) against 220eeb1, death by 100,000 engine turns,\npaired by start, on all 600 starts of priests-600. Confirmed: more deaths\nwith two-sided exact McNemar p below 0.05. Excluded: the upper one-sided 95%\nlimit of the paired change in death rate is below 4 percentage points.\nOtherwise undecided; if both hold, a confirmed but small harm. An earlier\nstep stops the study only for harm at p below 0.01. The classes-1800 Priest\nstarts that raised the question are not pooled. 8cb6614 is descriptive.",
+    "profiles": [
+      "normal"
+    ],
+    "question": "Do Priests die more often by 100,000 turns with the C Borg carries 0156-0175?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-bbc-220eeb1",
+      "4.2.6-bbc-a6fa8bb",
+      "4.2.6-bbc-8cb6614"
+    ],
+    "suites": [
+      "priests-600-full"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "51839680870-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/51839680870",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "781df2852e83c374be17f14497c59e246003c82e"
+}
