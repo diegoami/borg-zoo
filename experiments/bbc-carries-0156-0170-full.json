@@ -1,0 +1,22 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "bbc-carries-0156-0170-full",
+  "issue": 1033,
+  "definition": "definitions/bbc-carries-0156-0170-full.yaml",
+  "question": "Do the C Borg carries 0156-0170 increase deaths by 100,000 turns compared with the main they were built on?",
+  "description": "Do the C Borg carries 0156-0170 increase deaths by 100,000 turns compared with the main they were built on? Generated from definitions/bbc-carries-0156-0170-full.yaml: 1 arms on 4.2.6-bbc-220eeb1, 4.2.6-bbc-753fc1e, suite classes-1800-full.",
+  "prespecified": "Normal profile only. Report deaths per class, stalls and CL5 by 100,000\nturns, on this tier and on all starts collected so far.\nDecision rule, fixed 2026-12-25 before any result (borg-zoo#1033). Endpoint:\ndeath by 100,000 engine turns in the normal profile, paired by start.\nRegression excluded: after all 1,800 classes-1800 starts, the upper one-sided\n95% limit of the paired change in death rate is below 4 percentage points.\nHarmful: at any tier, more deaths with two-sided McNemar p below 0.01; stop\nand look for the cause. Otherwise undecided. Earlier tiers can stop the study\nfor harm but cannot declare the regression excluded.",
+  "specimens": [
+    "4.2.6-bbc-220eeb1",
+    "4.2.6-bbc-753fc1e"
+  ],
+  "profiles": [
+    "normal"
+  ],
+  "suites": [
+    "classes-1800-full"
+  ],
+  "control": "4.2.6-bbc-220eeb1",
+  "control_profile": "normal",
+  "retain_evidence": true
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "bbc-carries-0156-0170-modes-smoke",
+  "issue": 1033,
+  "definition": "definitions/bbc-carries-0156-0170-modes-smoke.yaml",
+  "question": "Can the C Borg before and after carries 0156-0170 play all four explicit mode profiles?",
+  "description": "Can the C Borg before and after carries 0156-0170 play all four explicit mode profiles? Generated from definitions/bbc-carries-0156-0170-modes-smoke.yaml: 4 arms on 4.2.6-bbc-220eeb1, 4.2.6-bbc-753fc1e, suite smoke.",
+  "prespecified": "Require all 24 cells, one observer build per specimen and matching explicit\noptions. Report stalls and other abnormal outcomes per arm. No reading of\nsurvival at 20,000 turns.",
+  "specimens": [
+    "4.2.6-bbc-220eeb1",
+    "4.2.6-bbc-753fc1e"
+  ],
+  "profiles": [
+    "normal",
+    "lunal",
+    "c-munchkin-only",
+    "c-unrestricted"
+  ],
+  "suites": [
+    "smoke"
+  ],
+  "control": "4.2.6-bbc-220eeb1",
+  "control_profile": "normal",
+  "retain_evidence": true
+}

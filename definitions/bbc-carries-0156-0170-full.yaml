@@ -1,0 +1,19 @@
+name: bbc-carries-0156-0170-full
+issue: 1033
+tier: full
+question: Do the C Borg carries 0156-0170 increase deaths by 100,000 turns compared with the main they were built on?
+specimens: [4.2.6-bbc-220eeb1, 4.2.6-bbc-753fc1e]
+profiles: [normal]
+control_specimen: 4.2.6-bbc-220eeb1
+control_profile: normal
+extra: {retain_evidence: true}
+prespecified: |-
+  Normal profile only. Report deaths per class, stalls and CL5 by 100,000
+  turns, on this tier and on all starts collected so far.
+  Decision rule, fixed 2026-12-25 before any result (borg-zoo#1033). Endpoint:
+  death by 100,000 engine turns in the normal profile, paired by start.
+  Regression excluded: after all 1,800 classes-1800 starts, the upper one-sided
+  95% limit of the paired change in death rate is below 4 percentage points.
+  Harmful: at any tier, more deaths with two-sided McNemar p below 0.01; stop
+  and look for the cause. Otherwise undecided. Earlier tiers can stop the study
+  for harm but cannot declare the regression excluded.
