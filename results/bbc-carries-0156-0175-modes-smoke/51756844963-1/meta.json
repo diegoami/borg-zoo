@@ -1,0 +1,139 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "c-munchkin-only": {
+        "description": "borg-zoo#846 (c-v15-v16-modes-smoke.yaml): arm c-munchkin-only.",
+        "settings": {
+          "borg_lunal_mode": false,
+          "borg_munchkin_by_class": false,
+          "borg_munchkin_start": true,
+          "borg_self_lunal": false
+        },
+        "sha256": "73d39aef9015c62c9dfde6c0c47579144d2723de3417ae507e3da9af76571ecf"
+      },
+      "c-unrestricted": {
+        "description": "borg-zoo#846 (c-v15-v16-modes-smoke.yaml): arm c-unrestricted.",
+        "settings": {
+          "borg_lunal_mode": true,
+          "borg_munchkin_by_class": true,
+          "borg_munchkin_start": true,
+          "borg_self_lunal": true
+        },
+        "sha256": "5c8d8dd6dd4a564ea657d1965201ae00476aa59d0e002df079399c3c2fd76a0f"
+      },
+      "lunal": {
+        "description": "Lunal, the deep stair-scum path (borg_think_dungeon_lunal, borg_flow_take_lunal), munchkin off: borg_self_lunal enters the mode when the Borg is prepared for 15 levels deeper and maxdepth >= depth + 15 (borg-think-dungeon.c), so an arm needs a long suite - or a deep-start suite the zoo does not have yet - or it measures nothing. The 0101/0101a fixes live on this path and only exist from 4.2.6-bbc-9ca98661 on. borg_plays_risky must stay off (a risky Borg is in a hurry and never enters).",
+        "settings": {
+          "borg_lunal_mode": true,
+          "borg_munchkin_by_class": false,
+          "borg_munchkin_start": false,
+          "borg_self_lunal": true
+        },
+        "sha256": "d820c03c4c30bdacff41e01288c181ad302dd4efbf2122621797b5cf740f9d65"
+      },
+      "normal": {
+        "description": "Ordinary play with every mode flag pinned off: no munchkin start, no munchkin by class, no Lunal. The arm every change can be checked against. Only builds that know borg_munchkin_by_class (better-borg-c fd683ced and later) can run it; older builds ignore the unknown setting, the observer cannot verify it, and the run is a config_error.",
+        "settings": {
+          "borg_lunal_mode": false,
+          "borg_munchkin_by_class": false,
+          "borg_munchkin_start": false,
+          "borg_self_lunal": false
+        },
+        "sha256": "b67c601bb7ce659bfef67b5aca175f7656c1423e8f5d68d79bbe6c20d1c40d20"
+      }
+    },
+    "specimens": {
+      "4.2.6-bbc-220eeb1": {
+        "kind": "better-borg-c",
+        "label": "Native C main before carries 0156-0170, on official Angband 87994255b (Zoo #1033).",
+        "mode_side": "post",
+        "ref": "220eeb19ba0e14754de6d025e289d5b8104a0a83",
+        "repository": "diegoami/patched-borg-c",
+        "source": "https://github.com/diegoami/patched-borg-c/commit/220eeb19ba0e14754de6d025e289d5b8104a0a83"
+      },
+      "4.2.6-bbc-a6fa8bb": {
+        "kind": "better-borg-c",
+        "label": "Native C main 220eeb1 plus the twenty carries 0156-0175 (patched-borg-c PR 614, Zoo #1033).",
+        "mode_side": "post",
+        "ref": "a6fa8bb47318d58a1353d890b0ccee1e2c269110",
+        "repository": "diegoami/patched-borg-c",
+        "source": "https://github.com/diegoami/patched-borg-c/commit/a6fa8bb47318d58a1353d890b0ccee1e2c269110"
+      }
+    },
+    "suites": {
+      "smoke": {
+        "birth": "fixed",
+        "cap": 20000,
+        "description": "better-borg-c frozen cohort v1: 3 seeds, 20,000 engine turns",
+        "role": "pilot",
+        "saves": false,
+        "seeds": [
+          11,
+          29,
+          47
+        ],
+        "stall_seconds": 45,
+        "wall_seconds": 180
+      }
+    }
+  },
+  "completed": "2026-12-25 08:46 UTC",
+  "environment": {
+    "arg_orders": [],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "4.2.6-bbc-220eeb1",
+    "control_profile": "normal",
+    "definition": "definitions/bbc-carries-0156-0175-modes-smoke.yaml",
+    "description": "Can the C Borg before and after carries 0156-0175 play all four explicit mode profiles? Generated from definitions/bbc-carries-0156-0175-modes-smoke.yaml: 4 arms on 4.2.6-bbc-220eeb1, 4.2.6-bbc-a6fa8bb, suite smoke.",
+    "game_date": "2026-12-11",
+    "issue": 1033,
+    "name": "bbc-carries-0156-0175-modes-smoke",
+    "prespecified": "Require all 24 cells, one observer build per specimen and matching explicit\noptions. Report stalls and other abnormal outcomes per arm. No reading of\nsurvival at 20,000 turns.",
+    "profiles": [
+      "normal",
+      "lunal",
+      "c-munchkin-only",
+      "c-unrestricted"
+    ],
+    "question": "Can the C Borg before and after carries 0156-0175 play all four explicit mode profiles?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "4.2.6-bbc-220eeb1",
+      "4.2.6-bbc-a6fa8bb"
+    ],
+    "suites": [
+      "smoke"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "51756844963-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/51756844963",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "7b13622270013b48466cab7944ff6f9ca9c49707"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "cause": "an ochre jelly",
+    "cell": "smoke/4.2.6-bbc-220eeb1/c-unrestricted/29",
+    "class": "Warrior",
+    "diagnosis": "unassessed",
+    "died_after_cap": null,
+    "evidence": {
+      "cell": "smoke/4.2.6-bbc-220eeb1/c-unrestricted/29",
+      "complete": true,
+      "files": {
+        "archive/Measure.map": {
+          "bytes": 31255,
+          "sha256": "bd22607fa04043a489aafe2d7046e10aa8fae54136f3c581809f57a674649330"
+        },
+        "input.txt": {
+          "bytes": 118,
+          "sha256": "092a1075b723b9b4e1bf867049efc18acf74591971f46658340ba615cd0d7c74"
+        },
+        "result.json": {
+          "bytes": 52182,
+          "sha256": "3d36438b21fd088698fd53cc7a8a024b88ee9cf06d3c9ce86b367891f10c4538"
+        },
+        "save/Measure": {
+          "bytes": 60060,
+          "sha256": "f76d4b7abd1ad48773730eb37c505307d1f94172d805330e894c879c907803ea"
+        },
+        "terminal.log": {
+          "bytes": 25,
+          "sha256": "09e1769933d592efa721dbf892d64b661d5e67e10aee755e1d916e1ed21ee49d"
+        },
+        "trace.txt": {
+          "bytes": 1000944,
+          "sha256": "69043fa429669aeccc88833d9b779de59ebdf98b4eee1991352299480bd41aa8"
+        },
+        "user/CharOutput.txt": {
+          "bytes": 113,
+          "sha256": "ab225cae71acc0cabd8e5c04e4e9a86b2a5d09ba268072f45db2399a6f86efdc"
+        },
+        "user/borg.txt": {
+          "bytes": 157,
+          "sha256": "074a5f08970eedfb7cdbbd7c0f2fa5643a139a7b9f0cbd3979ca18aa997390fc"
+        },
+        "user/lore.txt": {
+          "bytes": 43786,
+          "sha256": "22dd4e88afdb1d0cd0d1b2e9a5f0242bfa4c6f4e7173c48e30f5653665f4f60e"
+        },
+        "user/window.prf": {
+          "bytes": 393,
+          "sha256": "065d489b097f395404ab33c6c61bbb1013ddbd40269106aaf323d62d76fe80d5"
+        }
+      },
+      "missing_required": [],
+      "schema": "borg-zoo/evidence@1"
+    },
+    "final": {
+      "decisions": 4001,
+      "depth": 10,
+      "hp": -5,
+      "kind": "death",
+      "level": 12,
+      "max_depth": 11,
+      "max_level": 12,
+      "turn": 17211
+    },
+    "outcome": "death",
+    "qualification": "Recorded outcome only; no causal diagnosis or replay fidelity claimed.",
+    "race": "Human",
+    "seed": 29,
+    "specimen": "4.2.6-bbc-220eeb1"
+  }
+]
