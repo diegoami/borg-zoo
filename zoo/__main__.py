@@ -8,7 +8,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
 from . import catalogue as cat_mod
-from . import harness, site, evidence, preflight, configuration, deaths
+from . import harness, site, evidence, preflight, configuration, deaths, gamedate
 
 
 def cmd_arms(args):
@@ -57,9 +57,13 @@ def cmd_run(args):
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    if exp.get('game_date'):
+        gamedate.install(exp['game_date'], f'{args.work}-game-date')
+
     def one(cell):
         keep = args.keep or exp.get('retain_evidence', False)
-        record = harness.run_cell(cell, args.build, args.harness, args.work, cat, keep=keep, source=args.source, toolkit=args.toolkit)
+        record = harness.run_cell(cell, args.build, args.harness, args.work, cat, keep=keep, source=args.source, toolkit=args.toolkit,
+                                  game_date=exp.get('game_date'))
         applied, requested = cat_mod.resolve_profile(cat, cell)
         record['requested_profile_settings'] = requested.get('settings', {})
         directory = Path(args.work) / cat_mod.cell_key(cell)

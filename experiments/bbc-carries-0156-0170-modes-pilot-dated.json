@@ -1,0 +1,27 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "bbc-carries-0156-0170-modes-pilot-dated",
+  "issue": 1033,
+  "definition": "definitions/bbc-carries-0156-0170-modes-pilot-dated.yaml",
+  "question": "Do the C Borg carries 0156-0170 increase deaths by 100,000 turns compared with the main they were built on?",
+  "description": "Do the C Borg carries 0156-0170 increase deaths by 100,000 turns compared with the main they were built on? Generated from definitions/bbc-carries-0156-0170-modes-pilot-dated.yaml: 4 arms on 4.2.6-bbc-220eeb1, 4.2.6-bbc-753fc1e, suite classes-18.",
+  "prespecified": "Repeats bbc-carries-0156-0170-modes-pilot (run 51741040733), which ran on 25\nDecember, when seasonal monsters fill the town. Every game now sees\n2026-12-11. The first run stays on the results branch and is not pooled.\nPilot on classes-18. Gate: all 144 cells collected, applied settings match\neach profile, and no new kind of stall, crash or invalid result in the after\narm. Compare the two builds only within a profile. Count Munchkin and Lunal\naction notes and mark a mode without observed action as unexercised.\nDecision rule, fixed 2026-12-25 before any result (borg-zoo#1033). Endpoint:\ndeath by 100,000 engine turns in the normal profile, paired by start.\nRegression excluded: after all 1,800 classes-1800 starts, the upper one-sided\n95% limit of the paired change in death rate is below 4 percentage points.\nHarmful: at any tier, more deaths with two-sided McNemar p below 0.01; stop\nand look for the cause. Otherwise undecided. Earlier tiers can stop the study\nfor harm but cannot declare the regression excluded.",
+  "specimens": [
+    "4.2.6-bbc-220eeb1",
+    "4.2.6-bbc-753fc1e"
+  ],
+  "profiles": [
+    "normal",
+    "c-munchkin-only",
+    "lunal",
+    "c-unrestricted"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-bbc-220eeb1",
+  "control_profile": "normal",
+  "owner_authorization": "Owner, 2026-12-25: add the fixed date and repeat the pilot.",
+  "retain_evidence": true,
+  "game_date": "2026-12-11"
+}

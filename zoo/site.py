@@ -1141,9 +1141,15 @@ def run_page(meta, cells):
     builds_inner.append(f'<p class="muted">Harness {harness_link} '
                         f'<code>{esc(harness.get("commit", "–"))}</code> · '
                         f'compilers {esc(", ".join(env.get("compilers", [])))} · platforms {esc(", ".join(env.get("platforms", [])))} · '
-                        f'calendar: native clock, all arms in one workflow run</p>')
+                        f'calendar: {esc(calendar_note(meta["experiment"]))}</p>')
     parts.append(fold('Builds compared and environment', ''.join(builds_inner)))
     return page(f'{page_title} · borg-zoo', ''.join(parts))
+
+
+def calendar_note(exp):
+    if exp.get('game_date'):
+        return f"every game plays on {exp['game_date']} (fixed game date)"
+    return 'native clock, all arms in one workflow run'
 
 
 def final_values(cells, field):

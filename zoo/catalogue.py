@@ -263,6 +263,11 @@ def experiment(path, cat=None):
         if not exp.get('retain_evidence') or any(
                 specimens[name].get('kind') != 'borg-rs' for name in exp['specimens']):
             raise ValueError('checkpoint capture requires borg-rs adapters and retain_evidence')
+    if 'game_date' in exp:
+        from . import gamedate
+        gamedate.parse(exp['game_date'])
+        if any(specimens[name].get('kind', 'better-borg-c') != 'better-borg-c' for name in exp['specimens']):
+            raise ValueError('game_date works only for better-borg-c specimens')
     if 'town_dump' in exp and type(exp['town_dump']) is not bool:
         raise ValueError('town_dump must be true or false')
     if exp.get('town_dump') and (not exp.get('retain_evidence') or any(
