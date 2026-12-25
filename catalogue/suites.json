@@ -3571,6 +3571,82 @@
       "wall_seconds": 5400,
       "stall_seconds": 180,
       "saves": false
+    },
+    "priests-600": {
+      "description": "600 fresh Priest starts, races cycled, 100,000 engine turns, for confirming the Priest lead of borg-zoo#1033 (borg-zoo#1039). Prespecified tests only.",
+      "role": "confirmation",
+      "seed_rule": {
+        "generator": "sha256-v1",
+        "count": 600
+      },
+      "birth": "assigned",
+      "characters": {
+        "classes": [
+          "Priest"
+        ],
+        "races": [
+          "Human",
+          "Half-Elf",
+          "Elf",
+          "Hobbit",
+          "Gnome",
+          "Dwarf",
+          "Half-Orc",
+          "Half-Troll",
+          "Dunadan",
+          "High-Elf",
+          "Kobold"
+        ]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
+    },
+    "priests-600-pilot": {
+      "description": "Starts 1-22 of priests-600 (borg-zoo#1039). The three steps are disjoint and together are exactly priests-600.",
+      "role": "pilot",
+      "subset": {
+        "suite": "priests-600",
+        "range": [
+          0,
+          22
+        ]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
+    },
+    "priests-600-medium": {
+      "description": "Starts 23-220 of priests-600 (borg-zoo#1039). The three steps are disjoint and together are exactly priests-600.",
+      "role": "confirmation",
+      "subset": {
+        "suite": "priests-600",
+        "range": [
+          22,
+          220
+        ]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
+    },
+    "priests-600-full": {
+      "description": "Starts 221-600 of priests-600 (borg-zoo#1039). The three steps are disjoint and together are exactly priests-600.",
+      "role": "confirmation",
+      "subset": {
+        "suite": "priests-600",
+        "range": [
+          220,
+          600
+        ]
+      },
+      "cap": 100000,
+      "wall_seconds": 900,
+      "stall_seconds": 90,
+      "saves": false
     }
   }
 }

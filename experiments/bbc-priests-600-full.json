@@ -1,0 +1,25 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "bbc-priests-600-full",
+  "issue": 1039,
+  "definition": "definitions/bbc-priests-600-full.yaml",
+  "question": "Do Priests die more often by 100,000 turns with the C Borg carries 0156-0175?",
+  "description": "Do Priests die more often by 100,000 turns with the C Borg carries 0156-0175? Generated from definitions/bbc-priests-600-full.yaml: 1 arms on 4.2.6-bbc-220eeb1, 4.2.6-bbc-a6fa8bb, 4.2.6-bbc-8cb6614, suite priests-600-full.",
+  "prespecified": "Gate: all 1140 cells (380 starts, 3 builds), one configuration, no\nconfig_error; stalls, crashes and timeouts listed per arm.\nDecision rule, fixed 2026-12-25 before any result (borg-zoo#1039). Primary\ncomparison: a6fa8bb (v18) against 220eeb1, death by 100,000 engine turns,\npaired by start, on all 600 starts of priests-600. Confirmed: more deaths\nwith two-sided exact McNemar p below 0.05. Excluded: the upper one-sided 95%\nlimit of the paired change in death rate is below 4 percentage points.\nOtherwise undecided; if both hold, a confirmed but small harm. An earlier\nstep stops the study only for harm at p below 0.01. The classes-1800 Priest\nstarts that raised the question are not pooled. 8cb6614 is descriptive.",
+  "specimens": [
+    "4.2.6-bbc-220eeb1",
+    "4.2.6-bbc-a6fa8bb",
+    "4.2.6-bbc-8cb6614"
+  ],
+  "profiles": [
+    "normal"
+  ],
+  "suites": [
+    "priests-600-full"
+  ],
+  "control": "4.2.6-bbc-220eeb1",
+  "control_profile": "normal",
+  "owner_authorization": "Owner, 2026-12-25: test the Priests. The pilot runs first; this step needs a further go-ahead.",
+  "retain_evidence": true,
+  "game_date": "2026-12-11"
+}

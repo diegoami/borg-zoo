@@ -1,0 +1,22 @@
+name: bbc-priests-600-pilot
+issue: 1039
+suite: priests-600-pilot
+pilot: true
+question: Do Priests die more often by 100,000 turns with the C Borg carries 0156-0175?
+specimens: [4.2.6-bbc-220eeb1, 4.2.6-bbc-a6fa8bb, 4.2.6-bbc-8cb6614]
+profiles: [normal]
+control_specimen: 4.2.6-bbc-220eeb1
+control_profile: normal
+owner_authorization: "Owner, 2026-12-25: test the Priests."
+extra: {retain_evidence: true, game_date: "2026-12-11"}
+prespecified: |-
+  Gate: all 66 cells (22 starts, 3 builds), one configuration, no
+  config_error; stalls, crashes and timeouts listed per arm.
+  Decision rule, fixed 2026-12-25 before any result (borg-zoo#1039). Primary
+  comparison: a6fa8bb (v18) against 220eeb1, death by 100,000 engine turns,
+  paired by start, on all 600 starts of priests-600. Confirmed: more deaths
+  with two-sided exact McNemar p below 0.05. Excluded: the upper one-sided 95%
+  limit of the paired change in death rate is below 4 percentage points.
+  Otherwise undecided; if both hold, a confirmed but small harm. An earlier
+  step stops the study only for harm at p below 0.01. The classes-1800 Priest
+  starts that raised the question are not pooled. 8cb6614 is descriptive.
