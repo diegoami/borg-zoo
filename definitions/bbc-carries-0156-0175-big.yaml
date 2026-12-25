@@ -1,16 +1,15 @@
-name: bbc-carries-0156-0170-small
+name: bbc-carries-0156-0175-big
 issue: 1033
-tier: small
-question: Do the C Borg carries 0156-0170 increase deaths by 100,000 turns compared with the main they were built on?
-specimens: [4.2.6-bbc-220eeb1, 4.2.6-bbc-753fc1e]
-profiles: [normal, c-munchkin-only]
+tier: big
+question: Do the C Borg carries 0156-0175 increase deaths by 100,000 turns compared with the main they were built on?
+specimens: [4.2.6-bbc-220eeb1, 4.2.6-bbc-a6fa8bb]
+profiles: [normal]
 control_specimen: 4.2.6-bbc-220eeb1
 control_profile: normal
 extra: {retain_evidence: true, game_date: "2026-12-11"}
 prespecified: |-
-  Two profiles. The munchkin-only pairs are reported beside the normal ones
-  and have the same stop rule for harm, but no exclusion claim: they end at
-  360 starts. Report deaths per class, stalls and CL5 by 100,000 turns.
+  Normal profile only. Report deaths per class, stalls and CL5 by 100,000
+  turns, on this tier and on all starts collected so far.
   Decision rule, fixed 2026-12-25 before any result (borg-zoo#1033). Endpoint:
   death by 100,000 engine turns in the normal profile, paired by start.
   Regression excluded: after all 1,800 classes-1800 starts, the upper one-sided
