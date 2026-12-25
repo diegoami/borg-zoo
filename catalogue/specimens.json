@@ -4863,6 +4863,22 @@
       "label": "Upstream CBorg on the same combined build: angband/angband's src/borg at f4f05914 (the head on 2026-12-15), played through borgh's -cborg switch (Parametrized-Borg #1288) with upstream's own src/borg/borg.txt. The control for the current PBorg: same engine, frontend and seeds, so starts pair. borg-zoo#1028.",
       "cborg": true,
       "loop_checks": true
+    },
+    "4.2.6-bbc-220eeb1": {
+      "kind": "better-borg-c",
+      "repository": "diegoami/patched-borg-c",
+      "ref": "220eeb19ba0e14754de6d025e289d5b8104a0a83",
+      "mode_side": "post",
+      "label": "Native C main before carries 0156-0170, on official Angband 87994255b (Zoo #1033).",
+      "source": "https://github.com/diegoami/patched-borg-c/commit/220eeb19ba0e14754de6d025e289d5b8104a0a83"
+    },
+    "4.2.6-bbc-753fc1e": {
+      "kind": "better-borg-c",
+      "repository": "diegoami/patched-borg-c",
+      "ref": "753fc1ecdac31531e6c5f0f79b5551ec1c15f974",
+      "mode_side": "post",
+      "label": "Native C main 220eeb1 plus the fifteen carries 0156-0170 (patched-borg-c PR 614, Zoo #1033).",
+      "source": "https://github.com/diegoami/patched-borg-c/commit/753fc1ecdac31531e6c5f0f79b5551ec1c15f974"
     }
   }
 }
