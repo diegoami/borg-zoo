@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "bbc-import-df767401-full",
+  "issue": 1037,
+  "definition": "definitions/bbc-import-df767401-full.yaml",
+  "question": "Does the official df767401d import increase deaths by 100,000 turns compared with 4.2.6-impact-v18?",
+  "description": "Does the official df767401d import increase deaths by 100,000 turns compared with 4.2.6-impact-v18? Generated from definitions/bbc-import-df767401-full.yaml: 1 arms on 4.2.6-bbc-a6fa8bb, 4.2.6-bbc-8cb6614, suite classes-1800-full.",
+  "prespecified": "Normal profile only. Report deaths per class, stalls and CL5 by 100,000\nturns, on this tier and on all starts collected so far.\nDecision rule, fixed 2026-12-25 before any result (borg-zoo#1037). Endpoint:\ndeath by 100,000 engine turns in the normal profile, paired by start.\nRegression excluded: after all 1,800 classes-1800 starts, the upper one-sided\n95% limit of the paired change in death rate is below 4 percentage points.\nHarmful: at any tier, more deaths with two-sided McNemar p below 0.01; stop\nand look for the cause. Otherwise undecided. Earlier tiers can stop the study\nfor harm but cannot declare the regression excluded.",
+  "specimens": [
+    "4.2.6-bbc-a6fa8bb",
+    "4.2.6-bbc-8cb6614"
+  ],
+  "profiles": [
+    "normal"
+  ],
+  "suites": [
+    "classes-1800-full"
+  ],
+  "control": "4.2.6-bbc-a6fa8bb",
+  "control_profile": "normal",
+  "retain_evidence": true,
+  "game_date": "2026-12-11"
+}
