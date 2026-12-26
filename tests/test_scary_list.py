@@ -163,6 +163,7 @@ class ScaryListTest(unittest.TestCase):
             (src / 'harness').mkdir(parents=True)
             (src / 'harness/borg.txt').write_text(self.SHIPPED)
             (src / 'build/rust/game').mkdir(parents=True)
+            (src / 'build/rust/BUILD_ID').write_text('impl=rust\n')
             spec = {'ref': 'abc', 'impl': 'rust'}
             with patch('zoo.borgrs.subprocess.check_output', return_value='abc\n'), \
                     patch('zoo.borgrs.subprocess.run'):

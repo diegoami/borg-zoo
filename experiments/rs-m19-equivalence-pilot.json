@@ -1,0 +1,24 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "rs-m19-equivalence-pilot",
+  "issue": 1041,
+  "definition": "definitions/rs-m19-equivalence-pilot.yaml",
+  "question": "Do the v19 Track O and Track R Rust builds play the same starts as the matching patched C Borg?",
+  "description": "Three pinned builds on official Angband df767401d, with the shipped v19 configuration and the normal profile. All arms use the borgh frontend, the frozen classes-18 roster, and the same exact 100,000-turn cap.",
+  "prespecified": "Account for all 54 cells. Check build, data and settings receipts, then compare each Rust arm with C by assigned start and key stream. For any divergence, retain and inspect the first changed key and related state and messages. Report deaths, abnormal stops and known CL5 attainment by the cap as descriptive pilot results.",
+  "specimens": [
+    "4.2.6-rs-m19-c",
+    "4.2.6-rs-m19",
+    "4.2.6-rs-m19-track-r"
+  ],
+  "profiles": [
+    "normal"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "4.2.6-rs-m19-c",
+  "control_profile": "normal",
+  "owner_authorization": "Run the v19 equivalence pilot after the Track R pristine gates and the Track O tag.",
+  "retain_evidence": true
+}

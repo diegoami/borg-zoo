@@ -4895,6 +4895,40 @@
       "mode_side": "post",
       "label": "Native C v18 plus official Angband df767401d with its Borg changes (patched-borg-c PR 624, Zoo #1037).",
       "source": "https://github.com/diegoami/patched-borg-c/commit/8cb6614e27bbc64608d873378dcf5a8e387296a9"
+    },
+    "4.2.6-rs-m19-c": {
+      "kind": "borg-rs",
+      "impl": "c",
+      "depth_stream": true,
+      "role": "control",
+      "repository": "diegoami/borg-rs",
+      "ref": "2505941e18a5b1fe0079eb5567d1682ac78f8000",
+      "exact_turns": true,
+      "label": "Patched C Borg from the independently accepted Track P v19 donor.",
+      "source": "https://github.com/diegoami/borg-rs/pull/621#pullrequestreview-6513978133"
+    },
+    "4.2.6-rs-m19": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-rs",
+      "ref": "572b0742ca3d24f81eafd347cac7d04bdbc9be54",
+      "tag": "4.2.6-impact-v19",
+      "exact_turns": true,
+      "label": "Track O Rust Borg at the borg-rs v19 tag.",
+      "source": "https://github.com/diegoami/borg-rs/tree/4.2.6-impact-v19"
+    },
+    "4.2.6-rs-m19-track-r": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/borg-rs",
+      "ref": "d201677b13b431a4811233112af66eac6207bb33",
+      "exact_turns": true,
+      "label": "Track R Rust Borg with its default patched-v19 profile after the pristine caution fix.",
+      "source": "https://github.com/diegoami/borg-rs/pull/633"
     }
   }
 }
