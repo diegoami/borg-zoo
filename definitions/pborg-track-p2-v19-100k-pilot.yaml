@@ -1,0 +1,38 @@
+name: pborg-track-p2-v19-100k-pilot
+issue: 1044
+question: >-
+  How does the reviewed v18 and v19 Borg carry change play at 100k engine turns on
+  Parametrized-Borg Track P2 at shipped settings, with the engine held at f4f05914?
+tier: pilot
+suite: classes-18
+specimens:
+- name: pborg-track-p2-before-v19-917b0027
+  repository: diegoami/Parametrized-Borg
+  ref: 917b002797822dc337949f0e1c940cff2b0f3d1b
+  label: "Track P2 branch point, vendored borg-rs d491c430 on Angband f4f05914. Shipped settings."
+  loop_checks: true
+- name: pborg-track-p2-v19-7d7047d4
+  repository: diegoami/Parametrized-Borg
+  ref: 7d7047d4b7f9d0ce0691678e4651c60693058657
+  label: "Track P2 v18 and v19 carry, Parametrized-Borg PR 1812. Vendored borg-rs 2505941 on Angband f4f05914. Shipped settings."
+  loop_checks: true
+profile_prefix: pborg-track-p2-v19
+arms:
+  shipped: {}
+control_specimen: pborg-track-p2-before-v19-917b0027
+control_profile: pborg-track-p2-v19-shipped
+owner_authorization: >-
+  The owner requested the Parametrized-Borg track-p2 carry and Zoo experiments
+  with longer games. The 500k pilot follows inspection of the 100k quality gate.
+extra:
+  retain_evidence: true
+prespecified: |
+  Two exact builds, paired by the 18 assigned births in this suite. Inspect the completed
+  100k pilot before starting the 500k pilot. The suites use different starts.
+  Require the two source pins, the same engine pin f4f05914 and shipped settings,
+  and 36 completed cells per horizon. Inspect every abnormal or premature stop,
+  configuration error, stall and timeout before proceeding. Check the exact turn
+  cap on each survivor. Retain the raw evidence.
+  Report CL5 by 100,000 turns, alive at 100,000 turns with CL5, deaths, maximum
+  dungeon depth, paired outcome changes and play hashes. Report the 500,000-turn
+  survivor and depth outcomes separately. Treat both pilots as descriptive.

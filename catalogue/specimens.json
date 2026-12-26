@@ -4929,6 +4929,28 @@
       "exact_turns": true,
       "label": "Track R Rust Borg with its default patched-v19 profile after the pristine caution fix.",
       "source": "https://github.com/diegoami/borg-rs/pull/633"
+    },
+    "pborg-track-p2-before-v19-917b0027": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/Parametrized-Borg",
+      "ref": "917b002797822dc337949f0e1c940cff2b0f3d1b",
+      "label": "Track P2 branch point, vendored borg-rs d491c430 on Angband f4f05914. Shipped settings.",
+      "loop_checks": true
+    },
+    "pborg-track-p2-v19-7d7047d4": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/Parametrized-Borg",
+      "ref": "7d7047d4b7f9d0ce0691678e4651c60693058657",
+      "label": "Track P2 v18 and v19 carry, Parametrized-Borg PR 1812. Vendored borg-rs 2505941 on Angband f4f05914. Shipped settings.",
+      "loop_checks": true
     }
   }
 }
