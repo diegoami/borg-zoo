@@ -2,9 +2,9 @@
 
 A borg-rs specimen is a borg-rs commit built with harness/build.sh, either
 with the Rust Borg (impl "rust") or with the C Borg compiled in the same tree
-(impl "c"). Runs mirror harness/run.sh: the run's user/borg.txt is the
-checkout's harness/borg.txt with the profile's settings applied, and the
-borgh frontend writes summary.json and keys.log. New combined Borg builds
+(impl "c"). Runs mirror harness/run.sh and apply the profile's settings
+to the checkout's shipped config. The borgh frontend writes summary.json
+and keys.log. New combined Borg builds
 provide a converter for staging pborg.yaml before play. The text settings
 are retained as the historical configuration receipt.
 
@@ -422,15 +422,24 @@ def build(spec, source, out, worlds_source=None):
     out.mkdir(parents=True, exist_ok=True)
     with (out / 'build.log').open('w') as log:
         subprocess.run(['harness/build.sh'], cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-    game = source / 'build' / impl / 'game'
+    build_dir = source / 'build' / impl
+    build_id = dict(line.split('=', 1) for line in (build_dir / 'BUILD_ID').read_text().splitlines()
+                    if '=' in line)
+    game = build_dir / 'game'
     if (out / 'game').exists():
         shutil.rmtree(out / 'game')
     shutil.copytree(game, out / 'game', symlinks=False)
     native_yaml = (source / 'harness/pborg.yaml').is_file()
     template = 'pborg.yaml' if native_yaml else 'borg.txt'
+    input_template = source / 'harness' / template
+    # Track R's harness/run.sh selects this shipped config for these compiled profiles.
+    patched_template = source / 'harness/borg-patched-v17.txt'
+    if (not native_yaml and impl == 'rust' and build_id.get('rust_profile') in ('patched-v17', 'patched-v19')
+            and patched_template.is_file()):
+        input_template = patched_template
     other_config = 'borg.txt' if native_yaml else 'pborg.yaml'
     (out / other_config).unlink(missing_ok=True)
-    shutil.copy(source / 'harness' / template, out / template)
+    shutil.copy(input_template, out / template)
     if native_yaml:
         shutil.copy(source / 'harness/pborg-settings.py', out / 'pborg-settings.py')
     cborg = bool(spec.get('cborg'))
@@ -449,7 +458,7 @@ def build(spec, source, out, worlds_source=None):
     values = yaml_editor(out).settings(text) if native_yaml else None
     scary, _ = scary_name({'settings': {}}, text, yaml_settings=values)
     if scary and not cborg and scary not in (spec.get('scary_lists') or {}):
-        raise ValueError(f"harness/{template} at {spec['ref']} selects scary list {scary}, which the specimen "
+        raise ValueError(f"harness/{input_template.name} at {spec['ref']} selects scary list {scary}, which the specimen "
                          'does not pin ("scary_lists": {name: sha256}, borg-zoo#228)')
     if (out / 'plans').exists():
         shutil.rmtree(out / 'plans')
@@ -460,8 +469,6 @@ def build(spec, source, out, worlds_source=None):
     if (out / 'worlds').exists():
         shutil.rmtree(out / 'worlds')
     worlds, world_tool = copy_worlds(spec, source, out, worlds_source)
-    build_id = dict(line.split('=', 1) for line in (source / 'build' / impl / 'BUILD_ID').read_text().splitlines()
-                    if '=' in line)
     manifest = {'kind': 'borg-rs', 'impl': impl, 'source_commit': head,
                 'binary_sha256': sha256(out / 'game/angband'),
                 'build_id': build_id,
@@ -472,6 +479,9 @@ def build(spec, source, out, worlds_source=None):
     staged = out / 'pborg-config.py'
     if cborg:
         manifest['cborg_template_sha256'] = sha256(out / CBORG_FILE)
+    if input_template == patched_template:
+        manifest['borg_template'] = str(input_template.relative_to(source))
+        manifest['borg_template_sha256'] = sha256(out / template)
     if native_yaml:
         manifest['pborg_template_sha256'] = sha256(out / template)
         staged.unlink(missing_ok=True)
@@ -579,6 +589,8 @@ def stage_config(build_dir, out, text, manifest, cborg=False):
     settings_format = (manifest.get('build_id') or {}).get('pborg_config')
     digest = manifest.get('pborg_converter_sha256')
     if settings_format != 'yaml':
+        if (template_sha := manifest.get('borg_template_sha256')) and sha256(build_dir / 'borg.txt') != template_sha:
+            raise ValueError('Borg settings template differs from the build manifest')
         (out / 'user/borg.txt').write_text(text)
         return None
     converter = build_dir / 'pborg-config.py'

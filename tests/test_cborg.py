@@ -185,7 +185,7 @@ class CBorgPreflightTest(unittest.TestCase):
         self.assertEqual(preflight.check(self.experiment(), cat, fetch=lambda r, f, p: None), [])
 
 
-class CBorgBuildTest(unittest.TestCase):
+class BorgRsBuildTest(unittest.TestCase):
     def source(self, root, frontend='    } else if (streq(argv[i], "-cborg")) {\n'):
         src = root / 'src'
         (src / 'harness').mkdir(parents=True)
@@ -236,6 +236,28 @@ class CBorgBuildTest(unittest.TestCase):
             manifest = self.build(src, out)
             self.assertNotIn('cborg_template_sha256', manifest)
             self.assertFalse((out / 'cborg.txt').exists())
+
+    def test_track_r_build_uses_the_compiled_profiles_shipped_config(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = self.source(root)
+            (src / 'harness/pborg.yaml').unlink()
+            (src / 'harness/borg.txt').write_text('legacy rules\n')
+            patched = 'patched rules\n'
+            (src / 'harness/borg-patched-v17.txt').write_text(patched)
+            for profile in ('patched-v16', 'patched-v17', 'patched-v19'):
+                with self.subTest(profile=profile):
+                    (src / 'build/rust/BUILD_ID').write_text(
+                        f'impl=rust\nrust_profile={profile}\nbinary_sha256={sha("binary")}\n')
+                    out = root / profile
+                    manifest = self.build(src, out)
+                    if profile == 'patched-v16':
+                        self.assertEqual((out / 'borg.txt').read_text(), 'legacy rules\n')
+                        self.assertNotIn('borg_template_sha256', manifest)
+                    else:
+                        self.assertEqual((out / 'borg.txt').read_text(), patched)
+                        self.assertEqual(manifest['borg_template'], 'harness/borg-patched-v17.txt')
+                        self.assertEqual(manifest['borg_template_sha256'], sha(patched))
 
 
 if __name__ == '__main__':
