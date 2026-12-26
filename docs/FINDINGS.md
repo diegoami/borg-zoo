@@ -1,5 +1,25 @@
 # Findings
 
+## v19 patched C, Track O and Track R equivalence pilot (#1041, 2026-12-26)
+
+All 54 normal-profile cells completed on `classes-18` with the exact
+100,000-turn cap. The pinned arms were Track P's patched C Borg
+`2505941`, Track O Rust `572b074` (tag `4.2.6-impact-v19`), and
+Track R Rust `d201677` (the default `patched-v19` profile). Each arm
+had 5 deaths, 13 caps, and 6 of 18 starts reaching CL5 by the cap.
+There were no abnormal outcomes and the paired configuration hashes
+matched in all 18 starts. [Definition](../definitions/rs-m19-equivalence-pilot.yaml) ·
+[Run](https://github.com/diegoami/borg-zoo/actions/runs/52020166474) ·
+[Published cells](https://github.com/diegoami/borg-zoo/tree/results/results/rs-m19-equivalence-pilot/52020166474-1)
+
+Both Rust arms match byte for byte on keys, messages, and state. Each
+Rust run starts with one space at turn 1 after the four retired-mode
+warnings. Removing that key and its duplicate initial state row gives
+an exact match with C for all 18 starts. Messages likewise match after
+accounting for the warnings, C's startup Ready note, and the one-key
+counter offset. The stored hashes retain these startup differences.
+[Readout on #1041](https://github.com/diegoami/borg-zoo/issues/1041#issuecomment-8105517026)
+
 ## Current PBorg against upstream CBorg on the same build: pilots (#1028, 2026-12-20)
 
 The owner asked on 2026-12-20 for the current Parametrized-Borg against CBorg at angband/angband's head, at 100,000 and 500,000 turns. The [Zoo #1028](https://github.com/diegoami/borg-zoo/issues/1028) pilots played two arms on the same combined build, `diegoami/Parametrized-Borg` `main` `95956af5` (tag `v0.1.0-alpha.4`, engine `f4f05914`, the upstream head of 2026-12-15): PBorg with its shipped `harness/pborg.yaml`, and upstream's C Borg (`src/borg` at `f4f05914`) through borgh's `-cborg` switch with upstream's own `src/borg/borg.txt`. Same binary, engine, frontend and seeds, so every start pairs. `track-p` is 14 commits behind `main` and still on engine `57ec343de`, so it is not the line this measures. The smoke ([50669718967](https://github.com/diegoami/borg-zoo/actions/runs/50669718967), 6 cells) and both pilots passed their gates: no configuration errors, stalls or timeouts, exact caps, one binary per arm, and every death replayed into a death bundle with status `reproduced`.
