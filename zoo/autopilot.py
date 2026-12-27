@@ -1,8 +1,8 @@
 """Automatic pilots for Parametrized-Borg pull requests (borg-zoo#827).
 
-A Parametrized-Borg pull request into `track-p` that carries the label
+A Parametrized-Borg pull request into `track-p2` that carries the label
 `zoo-pilot` gets the zoo's standard paired pilot: its head against its
-merge base with `track-p`, the shipped settings in both arms, the 45 starts
+merge base with `track-p2`, the shipped settings in both arms, the 45 starts
 of `classes-1800-verysmall` at 100,000 turns. Nobody opens a request issue or
 a zoo session; a scheduled workflow (`.github/workflows/auto-pilot.yml`) does
 this, using only the workflow's own token (a public repository is readable
@@ -44,7 +44,7 @@ from . import define, preflight, stats
 
 ROOT = cat_mod.ROOT
 SOURCE = 'diegoami/Parametrized-Borg'
-BASE_BRANCH = 'track-p'
+BASE_BRANCH = 'track-p2'
 ZOO = 'diegoami/borg-zoo'
 ISSUE = 827                       # the zoo issue every generated definition names
 TIER = 'verysmall'                # classes-1800 starts 1-45, 100,000 turns
@@ -98,7 +98,7 @@ def gh_api(path, method='GET', body=None, token=None):
 
 
 def requested_pulls(api, label):
-    """Open pull requests into track-p that carry `label`, oldest first."""
+    """Open pull requests into the integration branch with `label`, oldest first."""
     out, page = [], 1
     while True:
         batch = api(f'repos/{SOURCE}/pulls?state=open&base={BASE_BRANCH}&per_page=100&page={page}')
@@ -277,7 +277,8 @@ def definition(number, head, base, head_inputs, base_inputs):
             'plays). A pilot is a lead for the pull request\'s own checks, never a claim of improvement '
             '(RULES 8).'),
         'extra': {'retain_evidence': False,
-                  'auto_pilot': {'pull_request': f'{SOURCE}#{number}', 'head': head, 'merge_base': base}},
+                  'auto_pilot': {'pull_request': f'{SOURCE}#{number}', 'head': head,
+                                 'base_branch': BASE_BRANCH, 'merge_base': base}},
     }
 
 
@@ -534,6 +535,8 @@ def result_text(meta, cells, site='https://diegoami.github.io/borg-zoo/'):
     exp = meta['experiment']
     auto = exp.get('auto_pilot', {})
     head, base = auto.get('head', ''), auto.get('merge_base', '')
+    # Pilots recorded before the switch always compared with track-p.
+    base_branch = auto.get('base_branch', 'track-p')
     control, profile = exp['control'], exp['control_profile']
     by = {}
     for c in cells:
@@ -546,7 +549,7 @@ def result_text(meta, cells, site='https://diegoami.github.io/borg-zoo/'):
                     f'{s["cl5_reached"]} / {s["cl5_known"]} | {s["median_max_level"]} | '
                     f'{", ".join(f"{k} {v}" for k, v in sorted(other.items())) or "none"} |')
     lines = [f'**Automatic pilot of {auto.get("pull_request", exp["name"])}**: head `{head[:8]}` against its '
-             f'`{BASE_BRANCH}` merge base `{base[:8]}`, shipped settings, classes-1800 starts 1-45, 100,000 turns.', '',
+             f'`{base_branch}` merge base `{base[:8]}`, shipped settings, classes-1800 starts 1-45, 100,000 turns.', '',
              '| build | cells | deaths / finished | CL5 by 100,000 turns | median max level | other outcomes |',
              '|---|---|---|---|---|---|', *rows, '']
     if control in by and specimen_name(head) in by:

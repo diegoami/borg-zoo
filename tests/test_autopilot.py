@@ -13,7 +13,7 @@ BASE = 'b' * 40
 OTHER = 'c' * 40
 
 
-def pull(number, sha, labels=('zoo-pilot',), base='track-p'):
+def pull(number, sha, labels=('zoo-pilot',), base='track-p2'):
     return {'number': number, 'title': f't{number}', 'head': {'sha': sha}, 'base': {'ref': base},
             'labels': [{'name': n} for n in labels]}
 
@@ -44,9 +44,22 @@ class NamesTest(unittest.TestCase):
 
 
 class SelectTest(unittest.TestCase):
-    def test_only_labelled_pulls_into_track_p_oldest_first(self):
-        api = Api(**{'repos/diegoami/Parametrized-Borg/pulls': [pull(9, HEAD), pull(3, BASE), pull(5, OTHER, labels=('bug',))]})
+    def test_only_labelled_pulls_into_track_p2_oldest_first(self):
+        requests = []
+
+        def api(path):
+            requests.append(path)
+            return [pull(9, HEAD), pull(3, BASE), pull(5, OTHER, labels=('bug',))]
+
         self.assertEqual([p['number'] for p in ap.requested_pulls(api, 'zoo-pilot')], [3, 9])
+        self.assertEqual(requests, ['repos/diegoami/Parametrized-Borg/pulls?state=open&base=track-p2&per_page=100&page=1'])
+
+    def test_comparison_resolves_the_track_p2_merge_base_for_the_exact_head(self):
+        def api(path):
+            self.assertEqual(path, f'repos/diegoami/Parametrized-Borg/compare/track-p2...{HEAD}')
+            return {'merge_base_commit': {'sha': BASE}}
+
+        self.assertEqual(ap.merge_base(api, HEAD), BASE)
 
     def test_a_piloted_head_is_not_piloted_again(self):
         pulls = [pull(3, HEAD), pull(4, BASE)]
@@ -388,6 +401,8 @@ class GenerateTest(unittest.TestCase):
         self.assertEqual(exp['suites'], ['classes-1800-verysmall'])
         self.assertTrue(exp['pilot'])
         self.assertEqual(exp['auto_pilot']['head'], HEAD)
+        self.assertEqual(exp['auto_pilot']['base_branch'], 'track-p2')
+        self.assertEqual(exp['auto_pilot']['merge_base'], BASE)
         specimens = json.loads((self.root / 'catalogue/specimens.json').read_text())['specimens']
         self.assertEqual(specimens[ap.specimen_name(HEAD)]['scary_lists'], scary['scary_lists'])
         self.assertIn('not a shipped build', specimens[ap.specimen_name(HEAD)]['label'])
@@ -426,10 +441,16 @@ class ResultTest(unittest.TestCase):
         loaded = ap.load_result(self.results(), ap.experiment_name(7, HEAD), '555-1')
         text = ap.result_text(*loaded)
         self.assertIn('diegoami/Parametrized-Borg#7', text)
+        self.assertIn('`track-p` merge base `bbbbbbbb`', text)
         self.assertIn('rescued 2', text)
         self.assertIn('newly killed 1', text)
         self.assertIn('| head `aaaaaaaa` | 3 | 1 / 3 |', text)
         self.assertIn('| merge base `bbbbbbbb` | 3 | 2 / 3 |', text)
+
+    def test_new_results_name_the_recorded_base_branch(self):
+        meta, cells = ap.load_result(self.results(), ap.experiment_name(7, HEAD), '555-1')
+        meta['experiment']['auto_pilot']['base_branch'] = 'track-p2'
+        self.assertIn('`track-p2` merge base `bbbbbbbb`', ap.result_text(meta, cells))
 
     def test_only_the_exact_run_and_attempt_is_ever_used(self):
         results = self.results()
