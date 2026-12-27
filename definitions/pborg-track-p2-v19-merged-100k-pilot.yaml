@@ -1,0 +1,31 @@
+name: pborg-track-p2-v19-merged-100k-pilot
+issue: 1044
+question: >-
+  How do the Track P2 v19 review fixes change normal-world play at 100k
+  engine turns compared with the carry before review, at shipped settings?
+tier: pilot
+suite: classes-18
+specimens:
+- pborg-track-p2-v19-9474d730-shipped
+- name: pborg-track-p2-v19-cdaeb6b4-shipped
+  repository: diegoami/Parametrized-Borg
+  ref: cdaeb6b4376851ded3a0927cb12ae736a71d8d21
+  label: "Track P2 v18 and v19 carry with the review fixes from Parametrized-Borg PR 1812. Vendored borg-rs 2505941 on Angband f4f05914. Shipped settings."
+  loop_checks: true
+  scary_lists: {scary_monsters.txt: 5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5}
+profiles: [pborg-track-p2-v19-shipped]
+control_specimen: pborg-track-p2-v19-9474d730-shipped
+control_profile: pborg-track-p2-v19-shipped
+owner_authorization: >-
+  The owner requested Zoo experiments on the Track P2 carry, including longer
+  games. Inspect the 100k quality gate before dispatching the 500k pilot.
+extra:
+  retain_evidence: true
+prespecified: |
+  Pair the two builds by the 18 assigned births in this suite. Require the exact
+  source pins, engine f4f05914, identical resolved shipped settings and pinned
+  scary list, and retained evidence for all 36 cells at each horizon. Require
+  ordinary deaths or exact turn caps, and investigate each abnormal outcome.
+  Report CL5 by 100,000 turns, alive at 100,000 turns with CL5, deaths, maximum
+  dungeon depth, paired outcome changes and play hashes. Also report 500,000-turn
+  survivor outcomes. These pilots are descriptive and use different starts.

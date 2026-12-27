@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-track-p2-v19-merged-100k-pilot",
+  "issue": 1044,
+  "definition": "definitions/pborg-track-p2-v19-merged-100k-pilot.yaml",
+  "question": "How do the Track P2 v19 review fixes change normal-world play at 100k engine turns compared with the carry before review, at shipped settings?",
+  "description": "How do the Track P2 v19 review fixes change normal-world play at 100k engine turns compared with the carry before review, at shipped settings? Generated from definitions/pborg-track-p2-v19-merged-100k-pilot.yaml: 1 arms on pborg-track-p2-v19-9474d730-shipped, pborg-track-p2-v19-cdaeb6b4-shipped, suite classes-18.",
+  "prespecified": "Pair the two builds by the 18 assigned births in this suite. Require the exact\nsource pins, engine f4f05914, identical resolved shipped settings and pinned\nscary list, and retained evidence for all 36 cells at each horizon. Require\nordinary deaths or exact turn caps, and investigate each abnormal outcome.\nReport CL5 by 100,000 turns, alive at 100,000 turns with CL5, deaths, maximum\ndungeon depth, paired outcome changes and play hashes. Also report 500,000-turn\nsurvivor outcomes. These pilots are descriptive and use different starts.",
+  "specimens": [
+    "pborg-track-p2-v19-9474d730-shipped",
+    "pborg-track-p2-v19-cdaeb6b4-shipped"
+  ],
+  "profiles": [
+    "pborg-track-p2-v19-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "pborg-track-p2-v19-9474d730-shipped",
+  "control_profile": "pborg-track-p2-v19-shipped",
+  "owner_authorization": "The owner requested Zoo experiments on the Track P2 carry, including longer games. Inspect the 100k quality gate before dispatching the 500k pilot.",
+  "retain_evidence": true
+}
