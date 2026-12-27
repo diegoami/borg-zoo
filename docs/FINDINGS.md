@@ -1,5 +1,33 @@
 # Findings
 
+## Parametrized-Borg Track P2 v19 review fixes at 100k and 500k turns (#1044, 2026-12-27)
+
+These pilots compared the previously measured Track P2 carry at
+`9474d730` with the reviewed merge at `cdaeb6b4`. Both builds carry borg-rs
+donor `2505941` and ran on Angband `f4f05914` with the same shipped settings
+and scary-monster list. Each horizon used 18 paired starts from its own seed
+set. All 72 cells passed build identity, configuration, birth, completion
+and retained-evidence checks. [Parametrized-Borg #1812](https://github.com/diegoami/Parametrized-Borg/pull/1812) · [100k run](https://github.com/diegoami/borg-zoo/actions/runs/52114474310) · [500k run](https://github.com/diegoami/borg-zoo/actions/runs/52115292883)
+
+| Measure | 100k before review | 100k merged | 500k before review | 500k merged |
+|---|---:|---:|---:|---:|
+| Deaths | 0/18 | 0/18 | 0/18 | 0/18 |
+| Reached the cap alive | 18/18 | 18/18 | 18/18 | 18/18 |
+| Reached CL5 by 100k | 15/18 | 15/18 | 16/18 | 16/18 |
+| Alive at 100k with CL5 | 15/18 | 15/18 | 16/18 | 16/18 |
+| Median deepest dungeon level | 1 | 1 | 2 | 2 |
+
+- **100k.** 18/18 pairs have the same play hash. CL5 attainment matched in all 18 pairs. [Run](https://github.com/diegoami/borg-zoo/actions/runs/52114474310)
+- **500k.** 15/18 pairs have the same play hash. CL5 attainment matched in all 18 pairs. [Run](https://github.com/diegoami/borg-zoo/actions/runs/52115292883)
+
+At 500k, seven starts reached dungeon level 5 with the build before review and six with the merged build. The Half-Elf Rogue at seed `1759555484` reached dungeon level 5 and character level 11 before review, and dungeon level 3 and character level 9 on the merged build. The other two starts with changed play logs were the Half-Elf Warrior at seed `1859521195` (deepest dungeon level 7 before review and 6 after) and the Half-Elf Druid at seed `507571350` (deepest dungeon level 3 on both builds). Both builds reached dungeon level 7 in their deepest start.
+
+These pilots describe the paired starts played. Survival and early character progress matched across both horizons. The longer pilot recorded shallower descents for two starts on the merged build.
+
+[100k cells](https://github.com/diegoami/borg-zoo/tree/results/results/pborg-track-p2-v19-merged-100k-pilot/52114474310-1) · [100k definition](https://github.com/diegoami/borg-zoo/blob/main/definitions/pborg-track-p2-v19-merged-100k-pilot.yaml) · [500k cells](https://github.com/diegoami/borg-zoo/tree/results/results/pborg-track-p2-v19-merged-500k-pilot/52115292883-1) · [500k definition](https://github.com/diegoami/borg-zoo/blob/main/definitions/pborg-track-p2-v19-merged-500k-pilot.yaml)
+
+[Issue readout](https://github.com/diegoami/borg-zoo/issues/1044#issuecomment-8121626102)
+
 ## Parametrized-Borg Track P2 v19 pilots at 100k and 500k turns (#1044, 2026-12-27)
 
 The two paired pilots compared Parametrized-Borg `917b0027` with Track P2 `9474d730`. The candidate carries borg-rs donor `2505941`. Both ran the shipped profile on Angband `f4f05914`. Each horizon had 18 paired starts with exact turn caps. Each pilot used its own seed set. All 72 cells passed the build, configuration, completion and retained-evidence checks. [Parametrized-Borg #1812](https://github.com/diegoami/Parametrized-Borg/pull/1812) · [100k run](https://github.com/diegoami/borg-zoo/actions/runs/52031053041) · [500k run](https://github.com/diegoami/borg-zoo/actions/runs/52031844433)
