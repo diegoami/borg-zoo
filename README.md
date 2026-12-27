@@ -79,7 +79,7 @@ catalogue file's top-level fields sweeps everything. The full sweep
 specimen) runs on pushes to `main` and nightly, so a regression in an
 unchanged experiment shows within a day.
 
-Automatic pilots: a Parametrized-Borg pull request into `track-p` labelled
+Automatic pilots: a Parametrized-Borg pull request into `track-p2` labelled
 `zoo-pilot` is piloted without a request (head against its merge base,
 classes-1800 starts 1-45): [docs/AUTOPILOT.md](docs/AUTOPILOT.md).
 
