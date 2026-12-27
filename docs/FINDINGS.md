@@ -1,5 +1,27 @@
 # Findings
 
+## Parametrized-Borg Track P2 v19 pilots at 100k and 500k turns (#1044, 2026-12-27)
+
+The two paired pilots compared Parametrized-Borg `917b0027` with Track P2 `9474d730`. The candidate carries borg-rs donor `2505941`. Both ran the shipped profile on Angband `f4f05914`. Each horizon had 18 paired starts with exact turn caps. Each pilot used its own seed set. All 72 cells passed the build, configuration, completion and retained-evidence checks. [Parametrized-Borg #1812](https://github.com/diegoami/Parametrized-Borg/pull/1812) · [100k run](https://github.com/diegoami/borg-zoo/actions/runs/52031053041) · [500k run](https://github.com/diegoami/borg-zoo/actions/runs/52031844433)
+
+| Measure | 100k control | 100k carry | 500k control | 500k carry |
+|---|---:|---:|---:|---:|
+| Deaths | 0/18 | 0/18 | 1/18 | 0/18 |
+| Reached the cap alive | 18/18 | 18/18 | 17/18 | 18/18 |
+| Reached CL5 by 100k | 15/18 | 15/18 | 16/18 | 16/18 |
+| Alive at 100k with CL5 | 15/18 | 15/18 | 16/18 | 16/18 |
+| Median deepest dungeon level | 1 | 1 | 2 | 2 |
+
+- **100k.** 13 of 18 pairs shared identical key logs. Every pair agreed on survival and CL5 attainment. [Run](https://github.com/diegoami/borg-zoo/actions/runs/52031053041)
+- **500k.** 1 of 18 pairs shared identical key logs. The carry kept one additional start alive. Every pair agreed on CL5 attainment. [Run](https://github.com/diegoami/borg-zoo/actions/runs/52031844433)
+  - Seed `446353753`, Half-Elf Blackguard. The control died at turn 457,298 to a giant white louse. The carry reached the cap at 500,000 turns.
+
+At 100k, the Half-Elf Blackguard from seed `888896726` finished at CL8 and had reached DL2 with the carry. The control finished at CL6 and had reached DL1. At 500k, both builds reached DL7 in their deepest start. The Half-Elf Blackguard that survived only with the carry finished at CL14 and reached DL7. Its control reached CL18 and DL6 before dying.
+
+These results describe the starts played within each pilot.
+
+[Issue readout](https://github.com/diegoami/borg-zoo/issues/1044#issuecomment-8107697597) · [100k cells](https://github.com/diegoami/borg-zoo/tree/results/results/pborg-track-p2-v19-100k-pilot/52031053041-1) · [500k cells](https://github.com/diegoami/borg-zoo/tree/results/results/pborg-track-p2-v19-500k-pilot/52031844433-1)
+
 ## v19 patched C, Track O and Track R equivalence pilot (#1041, 2026-12-26)
 
 All 54 normal-profile cells completed on `classes-18` with the exact
