@@ -1,0 +1,211 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "pborg-track-p2-v19-shipped": {
+        "description": "borg-zoo#1044 (pborg-track-p2-v19-100k-pilot.yaml): arm shipped.",
+        "settings": {},
+        "sha256": "1f6569a399e28891e8369bb1c216acb698d5080c6999c50a04445f6bdb13eccc"
+      }
+    },
+    "specimens": {
+      "pborg-track-p2-before-v19-917b0027-shipped": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Track P2 branch point, vendored borg-rs d491c430 on Angband f4f05914. Shipped settings.",
+        "loop_checks": true,
+        "ref": "917b002797822dc337949f0e1c940cff2b0f3d1b",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
+        }
+      },
+      "pborg-track-p2-v19-9474d730-shipped": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "Track P2 v18 and v19 carry, Parametrized-Borg PR 1812. Vendored borg-rs 2505941 on Angband f4f05914. Shipped settings.",
+        "loop_checks": true,
+        "ref": "9474d7308b14cd06214cdafc0f02db8741551ca3",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
+        }
+      }
+    },
+    "suites": {
+      "classes-18-500k": {
+        "assigned_characters": {
+          "1199401383": [
+            "Half-Elf",
+            "Necromancer"
+          ],
+          "1217781050": [
+            "Human",
+            "Priest"
+          ],
+          "1277697136": [
+            "Human",
+            "Rogue"
+          ],
+          "129607500": [
+            "Human",
+            "Ranger"
+          ],
+          "1584060551": [
+            "Half-Elf",
+            "Paladin"
+          ],
+          "1751715076": [
+            "Human",
+            "Blackguard"
+          ],
+          "1758620521": [
+            "Half-Elf",
+            "Ranger"
+          ],
+          "1759555484": [
+            "Half-Elf",
+            "Rogue"
+          ],
+          "176707408": [
+            "Human",
+            "Necromancer"
+          ],
+          "1859521195": [
+            "Half-Elf",
+            "Warrior"
+          ],
+          "2097768768": [
+            "Human",
+            "Mage"
+          ],
+          "2109297965": [
+            "Human",
+            "Druid"
+          ],
+          "247597266": [
+            "Half-Elf",
+            "Mage"
+          ],
+          "352388688": [
+            "Human",
+            "Paladin"
+          ],
+          "446353753": [
+            "Half-Elf",
+            "Blackguard"
+          ],
+          "507571350": [
+            "Half-Elf",
+            "Druid"
+          ],
+          "584077430": [
+            "Half-Elf",
+            "Priest"
+          ],
+          "884072154": [
+            "Human",
+            "Warrior"
+          ]
+        },
+        "birth": "assigned",
+        "cap": 500000,
+        "description": "The 18 classes-1800 starts (1 per class) at a 500,000-turn cap: the pilot of the 500k-turn studies (the cap classes mirror classes-18-300k).",
+        "role": "pilot",
+        "saves": false,
+        "seeds": [
+          884072154,
+          2097768768,
+          2109297965,
+          1217781050,
+          176707408,
+          352388688,
+          1277697136,
+          129607500,
+          1751715076,
+          1859521195,
+          247597266,
+          507571350,
+          584077430,
+          1199401383,
+          1584060551,
+          1759555484,
+          1758620521,
+          446353753
+        ],
+        "stall_seconds": 180,
+        "subset": {
+          "range": [
+            0,
+            18
+          ],
+          "suite": "classes-1800"
+        },
+        "wall_seconds": 5400
+      }
+    }
+  },
+  "completed": "2026-12-27 00:40 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "pborg-track-p2-before-v19-917b0027-shipped",
+    "control_profile": "pborg-track-p2-v19-shipped",
+    "definition": "definitions/pborg-track-p2-v19-500k-pilot.yaml",
+    "description": "How does the reviewed v18 and v19 Borg carry change play at 500k engine turns on Parametrized-Borg Track P2 at shipped settings, with the engine held at f4f05914? Generated from definitions/pborg-track-p2-v19-500k-pilot.yaml: 1 arms on pborg-track-p2-before-v19-917b0027-shipped, pborg-track-p2-v19-9474d730-shipped, suite classes-18-500k.",
+    "issue": 1044,
+    "name": "pborg-track-p2-v19-500k-pilot",
+    "owner_authorization": "The owner requested the Parametrized-Borg track-p2 carry and Zoo experiments with longer games. The 500k pilot follows inspection of the 100k quality gate.",
+    "prespecified": "Two exact builds, paired by the 18 assigned births in this suite. Inspect the completed\n100k pilot before starting the 500k pilot. The suites use different starts.\nRequire the two source pins, the same engine pin f4f05914 and shipped settings,\nand 36 completed cells per horizon. Inspect every abnormal or premature stop,\nconfiguration error, stall and timeout before proceeding. Check the exact turn\ncap on each survivor. Retain the raw evidence.\nReport CL5 by 100,000 turns, alive at 100,000 turns with CL5, deaths, maximum\ndungeon depth, paired outcome changes and play hashes. Report the 500,000-turn\nsurvivor and depth outcomes separately. Treat both pilots as descriptive.",
+    "profiles": [
+      "pborg-track-p2-v19-shipped"
+    ],
+    "question": "How does the reviewed v18 and v19 Borg carry change play at 500k engine turns on Parametrized-Borg Track P2 at shipped settings, with the engine held at f4f05914?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "pborg-track-p2-before-v19-917b0027-shipped",
+      "pborg-track-p2-v19-9474d730-shipped"
+    ],
+    "suites": [
+      "classes-18-500k"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "52031844433-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/52031844433",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "92c6ca6d85d5914252f2a36ab9aef2b904432a76"
+}
