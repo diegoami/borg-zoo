@@ -4,11 +4,11 @@
   "issue": 1044,
   "definition": "definitions/pborg-track-p2-v19-500k-pilot.yaml",
   "question": "How does the reviewed v18 and v19 Borg carry change play at 500k engine turns on Parametrized-Borg Track P2 at shipped settings, with the engine held at f4f05914?",
-  "description": "How does the reviewed v18 and v19 Borg carry change play at 500k engine turns on Parametrized-Borg Track P2 at shipped settings, with the engine held at f4f05914? Generated from definitions/pborg-track-p2-v19-500k-pilot.yaml: 1 arms on pborg-track-p2-before-v19-917b0027, pborg-track-p2-v19-9474d730, suite classes-18-500k.",
+  "description": "How does the reviewed v18 and v19 Borg carry change play at 500k engine turns on Parametrized-Borg Track P2 at shipped settings, with the engine held at f4f05914? Generated from definitions/pborg-track-p2-v19-500k-pilot.yaml: 1 arms on pborg-track-p2-before-v19-917b0027-shipped, pborg-track-p2-v19-9474d730-shipped, suite classes-18-500k.",
   "prespecified": "Two exact builds, paired by the 18 assigned births in this suite. Inspect the completed\n100k pilot before starting the 500k pilot. The suites use different starts.\nRequire the two source pins, the same engine pin f4f05914 and shipped settings,\nand 36 completed cells per horizon. Inspect every abnormal or premature stop,\nconfiguration error, stall and timeout before proceeding. Check the exact turn\ncap on each survivor. Retain the raw evidence.\nReport CL5 by 100,000 turns, alive at 100,000 turns with CL5, deaths, maximum\ndungeon depth, paired outcome changes and play hashes. Report the 500,000-turn\nsurvivor and depth outcomes separately. Treat both pilots as descriptive.",
   "specimens": [
-    "pborg-track-p2-before-v19-917b0027",
-    "pborg-track-p2-v19-9474d730"
+    "pborg-track-p2-before-v19-917b0027-shipped",
+    "pborg-track-p2-v19-9474d730-shipped"
   ],
   "profiles": [
     "pborg-track-p2-v19-shipped"
@@ -16,7 +16,7 @@
   "suites": [
     "classes-18-500k"
   ],
-  "control": "pborg-track-p2-before-v19-917b0027",
+  "control": "pborg-track-p2-before-v19-917b0027-shipped",
   "control_profile": "pborg-track-p2-v19-shipped",
   "owner_authorization": "The owner requested the Parametrized-Borg track-p2 carry and Zoo experiments with longer games. The 500k pilot follows inspection of the 100k quality gate.",
   "retain_evidence": true
