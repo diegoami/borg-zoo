@@ -4962,6 +4962,34 @@
       "ref": "9474d7308b14cd06214cdafc0f02db8741551ca3",
       "label": "Track P2 v18 and v19 carry, Parametrized-Borg PR 1812. Vendored borg-rs 2505941 on Angband f4f05914. Shipped settings.",
       "loop_checks": true
+    },
+    "pborg-track-p2-before-v19-917b0027-shipped": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/Parametrized-Borg",
+      "ref": "917b002797822dc337949f0e1c940cff2b0f3d1b",
+      "label": "Track P2 branch point, vendored borg-rs d491c430 on Angband f4f05914. Shipped settings.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
+      }
+    },
+    "pborg-track-p2-v19-9474d730-shipped": {
+      "kind": "borg-rs",
+      "impl": "rust",
+      "exact_turns": true,
+      "depth_stream": true,
+      "role": "candidate",
+      "repository": "diegoami/Parametrized-Borg",
+      "ref": "9474d7308b14cd06214cdafc0f02db8741551ca3",
+      "label": "Track P2 v18 and v19 carry, Parametrized-Borg PR 1812. Vendored borg-rs 2505941 on Angband f4f05914. Shipped settings.",
+      "loop_checks": true,
+      "scary_lists": {
+        "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
+      }
     }
   }
 }
