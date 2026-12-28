@@ -15874,6 +15874,13 @@
     "pborg-track-p2-v19-shipped": {
       "description": "borg-zoo#1044 (pborg-track-p2-v19-100k-pilot.yaml): arm shipped.",
       "settings": {}
+    },
+    "autopilot-ship": {
+      "description": "borg-zoo#827 (autopilot-pr1816-00173e31.yaml): arm ship.",
+      "settings": {
+        "borg_reborn_core": "borg-rs",
+        "borg_reborn_errand": "none"
+      }
     }
   }
 }
