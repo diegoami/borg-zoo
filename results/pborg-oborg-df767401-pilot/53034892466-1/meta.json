@@ -1,0 +1,159 @@
+{
+  "catalogue": {
+    "harness": {
+      "commit": "9ca986616cca66fe0f09de2b4cdc48591f94d33d",
+      "history": [
+        {
+          "commit": "fc9d97cb46aa0aaa27773e5c83a41ec395d515fc",
+          "note": "harness until the mode-cutoff restart (borg-zoo#54). The runner and observer are unchanged at the new pin; the bump keeps the harness commit at the specimens' tree after the 0100/0101/0101a fixes. A proposed runner change that would have recorded the applied configuration text (better-borg-c PR 435) was closed as mis-filed and is not needed: configuration_sha256 already identifies what a run applied.",
+          "until": "2026-11-10"
+        },
+        {
+          "commit": "8c23ec0d4840246bbc47324a1673fa7aa714c056",
+          "note": "live watchdog read could abort a run on a split UTF-8 character (better-borg-c#220); fixed by 56ccf741. The observer is unchanged between the two pins.",
+          "until": "2026-11-08"
+        }
+      ],
+      "note": "The better-borg-c runner and observer at this commit build and run every specimen. A specimen is the game and Borg source at its own ref; the observer instrumentation comes from the harness commit. It applies to specimens of kind \"better-borg-c\" (the default). Specimens of kind \"borg-rs\" are built and run by borg-rs's own harness at the specimen's ref (harness/build.sh and the borgh frontend). This pin is also a specimen ref (4.2.6-bbc-9ca98661): the harness bumped with the mode-cutoff restart so runner and specimens move together (borg-zoo#54).",
+      "repository": "diegoami/patched-borg-c",
+      "runner": "tools/measure-native.py"
+    },
+    "profiles": {
+      "pborg-oborg-df767401-pilot-shipped": {
+        "description": "borg-zoo#1052 (pborg-oborg-df767401-pilot.yaml): arm shipped.",
+        "settings": {},
+        "sha256": "6d8a49a6459be63b73fd123e4dd3d3363eb80ad5c20d433684ea3e8a9f3e7329"
+      }
+    },
+    "specimens": {
+      "oborg-v19-572b0742-shipped": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "OBorg Track O v19. This build has one play mode.",
+        "play_mode": "single",
+        "ref": "572b0742ca3d24f81eafd347cac7d04bdbc9be54",
+        "repository": "diegoami/borg-rs",
+        "role": "candidate",
+        "source": "https://github.com/diegoami/borg-rs/tree/4.2.6-impact-v19",
+        "tag": "4.2.6-impact-v19"
+      },
+      "pborg-main-1b756d91-df767401": {
+        "depth_stream": true,
+        "exact_turns": true,
+        "impl": "rust",
+        "kind": "borg-rs",
+        "label": "PBorg after PR 1818, with engine df767401 and vendored core d491c430.",
+        "ref": "1b756d915313f03e6d1bc9b9605975bfac3adf3f",
+        "repository": "diegoami/Parametrized-Borg",
+        "role": "candidate",
+        "scary_lists": {
+          "scary_monsters.txt": "5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5"
+        },
+        "source": "https://github.com/diegoami/Parametrized-Borg/pull/1818"
+      }
+    },
+    "suites": {
+      "classes-18": {
+        "birth": "assigned",
+        "cap": 100000,
+        "characters": {
+          "classes": [
+            "Warrior",
+            "Mage",
+            "Druid",
+            "Priest",
+            "Necromancer",
+            "Paladin",
+            "Rogue",
+            "Ranger",
+            "Blackguard"
+          ],
+          "races": [
+            "Human",
+            "Half-Elf",
+            "Elf",
+            "Hobbit",
+            "Gnome",
+            "Dwarf",
+            "Half-Orc",
+            "Half-Troll",
+            "Dunadan",
+            "High-Elf",
+            "Kobold"
+          ]
+        },
+        "description": "Every class twice: 18 fresh seeds, 100,000 engine turns, classes dealt and races cycled as in classes-1800. A smoke suite for assigned births.",
+        "role": "pilot",
+        "saves": false,
+        "seed_rule": {
+          "count": 18,
+          "generator": "sha256-v1"
+        },
+        "seeds": [
+          1085222502,
+          1548306106,
+          102023799,
+          1569794094,
+          300036923,
+          766958386,
+          1502695781,
+          226104090,
+          1472012981,
+          1019921749,
+          801785300,
+          934061548,
+          592068863,
+          1574344917,
+          661409606,
+          1381972077,
+          1739161339,
+          888896726
+        ],
+        "stall_seconds": 90,
+        "wall_seconds": 900
+      }
+    }
+  },
+  "completed": "2026-12-31 20:48 UTC",
+  "environment": {
+    "arg_orders": [
+      "rtl"
+    ],
+    "compilers": [
+      "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    ],
+    "platforms": [
+      "Linux x86_64"
+    ]
+  },
+  "experiment": {
+    "control": "oborg-v19-572b0742-shipped",
+    "control_profile": "pborg-oborg-df767401-pilot-shipped",
+    "definition": "definitions/pborg-oborg-df767401-pilot.yaml",
+    "description": "How do PBorg and OBorg v19 play the same starts on Angband df767401 at shipped settings? Generated from definitions/pborg-oborg-df767401-pilot.yaml: 1 arms on pborg-main-1b756d91-df767401, oborg-v19-572b0742-shipped, suite classes-18.",
+    "issue": 1052,
+    "name": "pborg-oborg-df767401-pilot",
+    "owner_authorization": "The owner approved merging PBorg PR 1818 and starting a Zoo run.",
+    "prespecified": "Use the 18 assigned classes-18 starts and an exact 100,000-engine-turn cap. Verify both build pins, shared upstream engine base and game data, assigned births, each build's shipped settings and all 36 cells. Report CL5 by the cap, survival, depth and abnormal stops. Retain the first differing key and nearby messages and state for each diverging pair. The pilot is descriptive.",
+    "profiles": [
+      "pborg-oborg-df767401-pilot-shipped"
+    ],
+    "question": "How do PBorg and OBorg v19 play the same starts on Angband df767401 at shipped settings?",
+    "retain_evidence": true,
+    "schema": "borg-zoo/experiment@1",
+    "specimens": [
+      "pborg-main-1b756d91-df767401",
+      "oborg-v19-572b0742-shipped"
+    ],
+    "suites": [
+      "classes-18"
+    ]
+  },
+  "missing_cells": 0,
+  "run_id": "53034892466-1",
+  "run_url": "https://github.com/diegoami/borg-zoo/actions/runs/53034892466",
+  "schema": "borg-zoo/run@1",
+  "zoo_commit": "e90491268f4e859fa94ab19050365bee40eb4315"
+}
