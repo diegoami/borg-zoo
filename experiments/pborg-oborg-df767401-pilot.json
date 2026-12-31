@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-oborg-df767401-pilot",
+  "issue": 1052,
+  "definition": "definitions/pborg-oborg-df767401-pilot.yaml",
+  "question": "How do PBorg and OBorg v19 play the same starts on Angband df767401 at shipped settings?",
+  "description": "How do PBorg and OBorg v19 play the same starts on Angband df767401 at shipped settings? Generated from definitions/pborg-oborg-df767401-pilot.yaml: 1 arms on pborg-main-1b756d91-df767401, oborg-v19-572b0742-shipped, suite classes-18.",
+  "prespecified": "Use the 18 assigned classes-18 starts and an exact 100,000-engine-turn cap. Verify both build pins, shared upstream engine base and game data, assigned births, each build's shipped settings and all 36 cells. Report CL5 by the cap, survival, depth and abnormal stops. Retain the first differing key and nearby messages and state for each diverging pair. The pilot is descriptive.",
+  "specimens": [
+    "pborg-main-1b756d91-df767401",
+    "oborg-v19-572b0742-shipped"
+  ],
+  "profiles": [
+    "pborg-oborg-df767401-pilot-shipped"
+  ],
+  "suites": [
+    "classes-18"
+  ],
+  "control": "oborg-v19-572b0742-shipped",
+  "control_profile": "pborg-oborg-df767401-pilot-shipped",
+  "owner_authorization": "The owner approved merging PBorg PR 1818 and starting a Zoo run.",
+  "retain_evidence": true
+}
