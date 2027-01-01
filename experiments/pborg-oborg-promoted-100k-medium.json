@@ -1,0 +1,26 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-oborg-promoted-100k-medium",
+  "issue": 1052,
+  "definition": "definitions/pborg-oborg-promoted-100k-medium.yaml",
+  "question": "How do promoted PBorg and OBorg v19 compare over the next 270 paired starts at 100,000 turns?",
+  "description": "How do promoted PBorg and OBorg v19 compare over the next 270 paired starts at 100,000 turns? Generated from definitions/pborg-oborg-promoted-100k-medium.yaml: 1 arms on pborg-main-aae9cd17-df767401, oborg-v19-572b0742-shipped, suite classes-1800-medium.",
+  "prespecified": "Use starts 91\u2013360 of classes-1800, 30 fresh pairs per class, with an exact 100,000-engine-turn cap and each build's shipped settings. Use the same two build pins and profile as the 90-pair tier (Zoo workflow 53117436190), which passed all 180 records and its evidence inventory. Report all 540 outcomes and verify assigned births, the engine and build provenance, settings and exact boundaries. Compare paired CL5 attainment by 100,000 turns, survival, deaths and maximum dungeon depth for this tier and across the first 360 starts. Retain the cell receipts and death bundles. Report stalls, timeouts, crashes and harness or configuration errors separately.",
+  "specimens": [
+    "pborg-main-aae9cd17-df767401",
+    "oborg-v19-572b0742-shipped"
+  ],
+  "profiles": [
+    "pborg-oborg-promoted-100k-pilot-shipped"
+  ],
+  "suites": [
+    "classes-1800-medium"
+  ],
+  "control": "oborg-v19-572b0742-shipped",
+  "control_profile": "pborg-oborg-promoted-100k-pilot-shipped",
+  "owner_authorization": "The owner asked to continue at larger scale after the 90-pair tier finished.",
+  "shards_by_specimen": {
+    "pborg-main-aae9cd17-df767401": 8,
+    "oborg-v19-572b0742-shipped": 4
+  }
+}
