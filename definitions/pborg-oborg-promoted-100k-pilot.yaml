@@ -1,0 +1,35 @@
+name: pborg-oborg-promoted-100k-pilot
+issue: 1052
+question: How do promoted PBorg and OBorg v19 play the same starts on Angband df767401 at shipped settings?
+tier: pilot
+specimens:
+  - name: pborg-main-aae9cd17-df767401
+    repository: diegoami/Parametrized-Borg
+    ref: aae9cd17dce26bfef687fec32966c564a2109bb1
+    label: PBorg after Track P2 promotion PR 1820, with engine df767401 and vendored core 2505941e.
+    source: https://github.com/diegoami/Parametrized-Borg/pull/1820
+    scary_lists: {scary_monsters.txt: 5c4abfb3f71926573f79e43c4a47bfb604f48b06af0e694812b99fdec48c07f5}
+    exact_turns: true
+    depth_stream: true
+  - name: oborg-v19-572b0742-shipped
+    repository: diegoami/borg-rs
+    ref: 572b0742ca3d24f81eafd347cac7d04bdbc9be54
+    tag: 4.2.6-impact-v19
+    label: OBorg Track O v19. This build has one play mode.
+    source: https://github.com/diegoami/borg-rs/tree/4.2.6-impact-v19
+    play_mode: single
+    exact_turns: true
+    depth_stream: true
+arms:
+  shipped: {}
+control_specimen: oborg-v19-572b0742-shipped
+control_profile: pborg-oborg-promoted-100k-pilot-shipped
+owner_authorization: The owner approved merging PBorg PR 1820 and expanding the Zoo comparison.
+extra:
+  retain_evidence: true
+prespecified: >-
+  Use the 18 assigned classes-18 starts and an exact 100,000-engine-turn cap.
+  Verify both build pins, shared upstream engine base and game data, assigned
+  births, each build's shipped settings and all 36 cells. Report CL5 by the
+  cap, survival, depth and abnormal stops. Retain the first differing key and
+  nearby messages and state for each diverging pair. The pilot is descriptive.

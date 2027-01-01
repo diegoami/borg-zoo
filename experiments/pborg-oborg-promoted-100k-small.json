@@ -1,0 +1,23 @@
+{
+  "schema": "borg-zoo/experiment@1",
+  "name": "pborg-oborg-promoted-100k-small",
+  "issue": 1052,
+  "definition": "definitions/pborg-oborg-promoted-100k-small.yaml",
+  "question": "How do promoted PBorg and OBorg v19 compare over 90 paired starts at 100,000 turns?",
+  "description": "How do promoted PBorg and OBorg v19 compare over 90 paired starts at 100,000 turns? Generated from definitions/pborg-oborg-promoted-100k-small.yaml: 1 arms on pborg-main-aae9cd17-df767401, oborg-v19-572b0742-shipped, suite classes-1800-small.",
+  "prespecified": "Use the 90 assigned classes-1800-small starts, ten per class, with an exact 100,000-engine-turn cap and both builds' shipped settings. Dispatch after verifying all 36 pilot cells, build pins, shared engine base, assigned births, applied settings and normal deaths or exact turn caps. Count all 180 cells in the larger tier, including failures. Report paired CL5 attainment by 100,000 turns, alive at the cap, deaths, maximum depth and abnormal stops, overall and by class. Use paired survival and progress differences to describe this cohort.",
+  "specimens": [
+    "pborg-main-aae9cd17-df767401",
+    "oborg-v19-572b0742-shipped"
+  ],
+  "profiles": [
+    "pborg-oborg-promoted-100k-pilot-shipped"
+  ],
+  "suites": [
+    "classes-1800-small"
+  ],
+  "control": "oborg-v19-572b0742-shipped",
+  "control_profile": "pborg-oborg-promoted-100k-pilot-shipped",
+  "owner_authorization": "The owner approved the larger comparison after the promotion of PBorg PR 1820.",
+  "retain_evidence": true
+}
